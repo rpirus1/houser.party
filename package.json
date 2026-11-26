@@ -18,6 +18,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "validate-content": "tsx scripts/validate-content.ts",
+    "find-candidates": "tsx scripts/find-candidates.ts",
     "check": "pnpm validate-content && pnpm typecheck && pnpm lint && pnpm format:check",
     "test": "vitest run",
     "test:watch": "vitest",
