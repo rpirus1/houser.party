@@ -1,0 +1,68 @@
+---
+/**
+ * Dev-only showcase for <DnaChart>. Never part of the product.
+ *
+ * In production builds this route returns 404 (`astro build` then emits a plain 404 body for it).
+ * It is rendered under `astro dev`, or when the build sets HOUSER_DEV_PAGES=1 (the Playwright
+ * webServer does, so the e2e tests can reach it).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DnaChart from '../../components/DnaChart.astro';
+import type { DnaSize } from '../../components/dna/geometry';
+
+if (!import.meta.env.DEV && process.env.HOUSER_DEV_PAGES !== '1') {
+  return new Response(null, { status: 404, statusText: 'Not Found' });
+}
+
+const afro = { tempo: 6, groove: 8, percussion: 9, melody: 4, vocals: 3, energy: 6 };
+const melodic = { tempo: 6.5, groove: 5, percussion: 4, melody: 9, vocals: 3, energy: 7 };
+const extremes = { tempo: 0, groove: 10, percussion: 0, melody: 10, vocals: 0, energy: 10 };
+
+const one = [{ label: 'Afro house', dna: afro, style: 'a' as const }];
+const two = [
+  { label: 'Afro house', dna: afro, style: 'a' as const },
+  { label: 'Melodic house', dna: melodic, style: 'b' as const },
+];
+const edge = [{ label: 'Extremes', dna: extremes, style: 'a' as const }];
+const sizes: DnaSize[] = ['sm', 'md', 'lg'];
+---
+
+<BaseLayout title="DNA chart showcase" description="Dev only: DnaChart states." noindex>
+  <h1 class="text-3xl font-bold">DnaChart showcase</h1>
+  <p class="mt-2 text-text-muted">Dev only. Every variant × size, one and two series.</p>
+
+  <section class="mt-10" aria-labelledby="grey">
+    <h2 id="grey" class="text-xl font-semibold">
+      Greyscale check (two series)
+    </h2>
+    <p class="mt-1 text-sm text-text-muted">
+      Same charts with a greyscale filter: the series must still differ by line, hatch and marker.
+    </p>
+    <div
+      data-testid="greyscale"
+      class="mt-4 flex flex-wrap items-start gap-8 rounded-lg bg-surface-raised p-6"
+      style="filter: grayscale(1)"
+    >
+      <DnaChart series={two} variant="radar" size="lg" />
+      <DnaChart series={two} variant="bars" size="md" />
+    </div>
+  </section>
+
+  {(['radar', 'bars'] as const).map((variant) => (
+    <section class="mt-12" aria-labelledby={`h-${variant}`}>
+      <h2 id={`h-${variant}`} class="text-xl font-semibold capitalize">
+        {variant}
+      </h2>
+      {sizes.map((size) => (
+        <div class="mt-6" data-testid={`${variant}-${size}`}>
+          <h3 class="mb-3 text-sm font-medium uppercase tracking-wide text-text-muted">{size}</h3>
+          <div class="flex flex-wrap items-start gap-8">
+            <DnaChart series={one} variant={variant} size={size} />
+            <DnaChart series={two} variant={variant} size={size} />
+            <DnaChart series={edge} variant={variant} size={size} />
+          </div>
+        </div>
+      ))}
+    </section>
+  ))}
+</BaseLayout>

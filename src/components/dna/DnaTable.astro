@@ -1,0 +1,36 @@
+---
+import { DIMENSIONS, clampDna } from '../../core/types';
+import { DIMENSION_LABELS, formatValue, type DnaSeries } from './geometry';
+
+interface Props {
+  title: string;
+  series: readonly DnaSeries[];
+}
+
+const { title, series } = Astro.props;
+---
+
+<!-- Visually hidden, read by screen readers: every value of every series. -->
+<div class="sr-only">
+  <table>
+    <caption>{`${title} (scale 0–10)`}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Dimension</th>
+        {series.map((item) => (
+          <th scope="col">{item.label}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {DIMENSIONS.map((dim) => (
+        <tr>
+          <th scope="row">{DIMENSION_LABELS[dim]}</th>
+          {series.map((item) => (
+            <td>{formatValue(clampDna(item.dna)[dim])}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
