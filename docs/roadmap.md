@@ -5,6 +5,11 @@
 **The single overview.** The coordinator updates this file after every merge. Status: `todo` · `ready` (deps merged) · `wip` · `review` (PR open) · `done` · `blocked`.
 Owner: **CC** = Claude Code session, **R** = Ruslan. Model = suggested session model. Task cards are in `docs/tasks/<ID>.md`.
 
+## Pending instructions from Ruslan (26 Nov)
+
+- **Show drafts on the live site until the custom domain (W2-12).** Only Ruslan visits `workers.dev`, so hiding drafts makes no sense yet. Implement in PR #8 (W1-09 session): one switch `SHOW_DRAFTS` in `src/lib/site-config.ts` (true for now) used instead of `import.meta.env.DEV` in `publishedOnly()` calls; keep the "Draft" badge; add `<meta name="robots" content="noindex">` to draft pages; ADR D23. W2-12 flips `SHOW_DRAFTS` to false before the domain goes live.
+- **No new sessions until Ruslan says so** (token budget). Next up when resumed: the SHOW_DRAFTS change → W1-03 + W1-13.
+
 ## Week 1
 
 | ID    | Task                                               | Owner            | Model  | Deps            | Status                          | Session / PR |
