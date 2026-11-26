@@ -1,25 +1,32 @@
 # Roadmap: Phase 1 (v0.1)
 
+**Live:** https://houser.ruslan-pirus.workers.dev (deploys on every push to `main`; PRs get a preview URL comment)
+
 **The single overview.** The coordinator updates this file after every merge. Status: `todo` · `ready` (deps merged) · `wip` · `review` (PR open) · `done` · `blocked`.
 Owner: **CC** = Claude Code session, **R** = Ruslan. Model = suggested session model. Task cards are in `docs/tasks/<ID>.md`.
+
+## Pending instructions from Ruslan (26 Nov)
+
+- **Show drafts on the live site until the custom domain (W2-12).** Only Ruslan visits `workers.dev`, so hiding drafts makes no sense yet. Implement in PR #8 (W1-09 session): one switch `SHOW_DRAFTS` in `src/lib/site-config.ts` (true for now) used instead of `import.meta.env.DEV` in `publishedOnly()` calls; keep the "Draft" badge; add `<meta name="robots" content="noindex">` to draft pages; ADR D23. W2-12 flips `SHOW_DRAFTS` to false before the domain goes live.
+- **No new sessions until Ruslan says so** (token budget). Next up when resumed: the SHOW_DRAFTS change → W1-03 + W1-13.
 
 ## Week 1
 
 | ID    | Task                                               | Owner            | Model  | Deps            | Status                          | Session / PR |
 | ----- | -------------------------------------------------- | ---------------- | ------ | --------------- | ------------------------------- | ------------ |
 | W1-01 | Bootstrap repo, tooling, docs, Claude setup        | CC (coordinator) | Opus   | —               | done                            | PR #1        |
-| W1-02 | Cloudflare deploy + CI                             | CC               | Sonnet | W1-01, R tokens | wip                             | w1-02-deploy |
-| W1-03 | Spike: previews, iOS audio, terms; `/api/previews` | CC + R           | Sonnet | W1-02           | todo                            |              |
+| W1-02 | Cloudflare deploy + CI                             | CC               | Sonnet | W1-01, R tokens | done                            | PR #7        |
+| W1-03 | Spike: previews, iOS audio, terms; `/api/previews` | CC + R           | Sonnet | W1-02           | ready                           |              |
 | W1-04 | Design tokens + base layout + HeroUI measure       | CC               | Sonnet | W1-01           | done                            | PR #2        |
 | W1-05 | Content schemas + `validate-content`               | CC               | Sonnet | W1-01           | done                            | PR #3        |
 | W1-06 | `src/core` DNA math (test-first)                   | CC               | Opus   | W1-01           | done                            | PR #4        |
 | W1-07 | DNA visual component                               | CC               | Sonnet | W1-04, W1-06    | done                            | PR #6        |
 | W1-08 | Draft 17 subgenre files                            | CC → R           | Sonnet | W1-05           | review (needs R content review) | PR #5        |
-| W1-09 | Subgenre pages + index + /learn                    | CC               | Sonnet | W1-07, W1-08    | wip (on PR #5 drafts)           | w1-09-pages  |
+| W1-09 | Subgenre pages + index + /learn                    | CC               | Sonnet | W1-07, W1-08    | review (stacked on PR #5)       | PR #8        |
 | W1-10 | `find-candidates` script                           | CC               | Sonnet | W1-03, W1-08    | todo                            |              |
 | W1-11 | Global audio controller                            | CC               | Sonnet | W1-03, W1-04    | todo                            |              |
 | W1-12 | Dev-only curation UI                               | CC               | Sonnet | W1-10, W1-11    | todo                            |              |
-| W1-13 | Create D1 (EU) + apply migration                   | CC               | Haiku  | W1-02           | todo                            |              |
+| W1-13 | Create D1 (EU) + apply migration                   | CC               | Haiku  | W1-02           | ready                           |              |
 | W1-R  | Curation round 1, DNA seed review, buy domain      | R                | —      | W1-12           | todo                            |              |
 
 ## Week 2

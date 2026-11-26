@@ -6,8 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ### Added
 
-- W1-09: `/subgenres/[slug]` (17 drafts: answer-first summary, DNA chart, BPM/era, cues, reference-track placeholder, anchors, related, sources), `/subgenres` index (house vs neighbours, mini DNA charts), `/learn` hub, JSON-LD (DefinedTerm/Set, FAQPage, BreadcrumbList), `src/lib/seo.ts`. Drafts render with a badge in dev only (D23). 0 KB JS.
+- W1-09: `/subgenres/[slug]` (17 drafts: answer-first summary, DNA chart, BPM/era, cues, reference-track placeholder, anchors, related, sources), `/subgenres` index (house vs neighbours, mini DNA charts), `/learn` hub, JSON-LD (DefinedTerm/Set, FAQPage, BreadcrumbList), `src/lib/seo.ts`. Drafts show on workers.dev with a badge and `noindex` while `SHOW_DRAFTS` is on (D23; W2-12 turns it off). 0 KB JS.
 - W1-08: draft content for the 17 launch styles (`content/subgenres/*.md`, all `status: draft`), the relation graph and Ruslan's review checklist in `docs/content-review.md`.
+- W1-02: Cloudflare deploy and CI. `@astrojs/cloudflare` + `wrangler.jsonc` (Worker `houser`, static assets), `ci.yml` (check, test, build, Playwright chromium) and `deploy.yml` (`wrangler deploy` on main, `versions upload` + PR preview comment on PRs). Decision D22.
 - W1-07: `DnaChart.astro` (radar and bars, sm/md/lg, 1–2 series told apart by dash, hatch and marker, `role="img"` + hidden data table, 0 KB JS) and the dev-only showcase `/dev/dna` (D21).
 - W1-04: design tokens (`src/styles/tokens.css`: dark-first palette, 6 DNA colours + pattern ids, type scale, radii, motion, reduced motion), `BaseLayout` with skip link, header, footer attribution, `Seo`, and a temporary HeroUI probe island (29.9 KB gz, decision D19).
 - W1-05: content collections and zod schemas (`subgenres`, `comparisons`, `tracks`), `publishedOnly()`, and `scripts/validate-content.ts` (schema + graph checks, draft list) wired into `pnpm check`.

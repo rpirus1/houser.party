@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DnaChart from '../../components/DnaChart.astro';
 import Breadcrumbs from '../../components/subgenre/Breadcrumbs.astro';
@@ -7,7 +7,6 @@ import DraftBadge from '../../components/subgenre/DraftBadge.astro';
 import JsonLd from '../../components/subgenre/JsonLd.astro';
 import ReferenceTracksPlaceholder from '../../components/subgenre/ReferenceTracksPlaceholder.astro';
 import RelatedLinks from '../../components/subgenre/RelatedLinks.astro';
-import { publishedOnly } from '../../core/content-schema';
 import {
   SUBGENRE_INDEX,
   bpmLabel,
@@ -18,11 +17,10 @@ import {
   subgenrePageTitle,
   subgenrePath,
 } from '../../lib/seo';
-import { includeDrafts, loadSubgenres } from './_data';
+import { loadSubgenreEntries, loadSubgenres } from './_data';
 
 export async function getStaticPaths() {
-  const all = await getCollection('subgenres');
-  return publishedOnly(all, includeDrafts).map((entry) => ({
+  return (await loadSubgenreEntries()).map((entry) => ({
     params: { slug: entry.id },
     props: { entry },
   }));
@@ -51,6 +49,7 @@ const links = [
   title={subgenrePageTitle(sg)}
   description={subgenreDescription(sg)}
   canonical={subgenrePath(slug)}
+  noindex={sg.status === 'draft'}
 >
   <JsonLd slot="head" data={jsonLd} />
 

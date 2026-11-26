@@ -121,12 +121,26 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - `src/pages/dev/dna.astro` returns 404 unless `astro dev` or `HOUSER_DEV_PAGES=1` at build. The Playwright webServer sets it so e2e can reach the page; deploy builds do not.
 - **Consequences:** a production build still emits `/dev/dna/index.html` containing a 404 body (Astro writes a file for a static route even when it returns 404). For a truly absent route, add an Astro integration that injects `/dev/*` routes only for `astro dev` (needs `astro.config.mjs`; not in this card).
 
-## D23 — Subgenre pages: drafts in dev and e2e only; canonical and JSON-LD shape (26 Nov 2026)
+## D22 — Cloudflare adapter settings and deploy flow (26 Nov 2026)
 
-- **Context:** W1-09. Every content file is still `status: draft`, so `publishedOnly()` leaves the production build with no subgenre pages, yet Ruslan must review the drafts through these pages and the e2e crawl needs 17 pages.
+- **Context:** W1-02. `@astrojs/cloudflare` 14 turns on a KV session binding and an Images binding by default, and prerenders in workerd. The site is static and on free tiers (D4, D6).
 - **Decision:**
-  - `src/pages/subgenres/_data.ts` includes drafts only when `astro dev` runs or the build sets `HOUSER_INCLUDE_DRAFTS=1` or `HOUSER_DEV_PAGES=1` (the Playwright webServer already sets the latter). A deploy build sets neither, so drafts never ship. Every draft renders a "Draft — not published" badge.
-  - Links to related, confused-with and evolved-from styles are rendered only when the target page exists in the same build, so a partial publish never produces a broken link.
-  - JSON-LD: `DefinedTerm` per page (member of the `DefinedTermSet` on `/subgenres`), `BreadcrumbList`, and a `FAQPage` with three questions (what is it, what BPM, how to recognise it by ear) whose answers are the visible summary, BPM line and cues.
-  - The page body Markdown (`What it sounds like`, `Where it came from`, `How to tell it apart`) renders after the cues, before reference tracks, so the card's section order still holds.
-- **Consequences:** `astro.config.mjs` has no `site` yet, so `Seo.astro` emits no `<link rel="canonical">` and JSON-LD URLs are root-relative. Set `site` once the production domain exists (W1-02 / Ruslan) and both become absolute with no page changes. When comparison and daily pages land, remove them from `NOT_BUILT_YET` in `tests/e2e/subgenre.spec.ts`.
+  - `session: false` and `imageService: 'compile'`: no auto-provisioned KV namespace, no runtime Images binding. Re-enable when a feature needs them.
+  - `prerenderEnvironment: 'node'`: static pages are rendered in Node at build time. In workerd `process.env.HOUSER_DEV_PAGES` (D21) is empty, so the e2e-only `/dev/dna` page disappeared.
+  - `wrangler.jsonc` stays minimal (`name`, `main`, `assets`, `observability`). W1-13 (D1) and W2-10 (Analytics Engine) add their bindings to it. `wrangler` is a devDependency and CI calls it through `pnpm exec` (no wrangler-action).
+  - Production: a push to `main` runs `wrangler deploy`. PRs from this repo run `wrangler versions upload`; the preview URL is read from `WRANGLER_OUTPUT_FILE_PATH` and posted as one PR comment that is updated on each push. Fork and Dependabot PRs skip the preview (no secrets).
+  - `workerd: true` added to `allowBuilds` in `pnpm-workspace.yaml` (pnpm 12 blocks install scripts otherwise).
+- **Consequences:** until the first `/api/*` route exists there is no Worker script (assets only, 0 KiB). From then on the adapter emits `main` and the 3 MiB / 10 ms free-plan limits apply.
+
+> > > > > > > origin/main
+
+## D23 — Drafts visible on workers.dev until the custom domain; W2-12 flips SHOW_DRAFTS off (26 Nov 2026)
+
+- **Context:** W1-09. Every content file is still `status: draft`, and Ruslan, the only visitor of the workers.dev site, reviews the drafts there. `publishedOnly()` alone would leave the deployed site with no subgenre pages.
+- **Decision:**
+  - `src/lib/site-config.ts` exports `SHOW_DRAFTS` (`true` for now). Every `publishedOnly()` call on the subgenre pages passes it (via `src/pages/subgenres/_data.ts`), in dev and in production builds alike. W2-12 sets it to `false` when the custom domain launches; from then on only `reviewed` content ships.
+  - A draft page renders a "Draft — not published" badge and `<meta name="robots" content="noindex">`. `/subgenres` and `/learn` are `noindex` while they show any draft.
+  - The `DefinedTermSet` JSON-LD lists `reviewed` entries only (no set is emitted when there are none), and a draft's `DefinedTerm` does not point at it. There is no sitemap yet; when one is added it must skip drafts too.
+  - Links to related, confused-with and evolved-from styles render only when the target page exists in the same build, so turning drafts off never leaves a broken link.
+  - JSON-LD per page: `DefinedTerm`, `BreadcrumbList`, and a `FAQPage` (what is it, what BPM, how to recognise it by ear) whose answers are the visible summary, BPM line and cues. The page body Markdown renders after the cues, before the reference-track placeholder.
+- **Consequences:** when `SHOW_DRAFTS` goes `false`, `tests/e2e/subgenre.spec.ts` needs reviewed content or fixtures (it assumes the 17 draft pages exist). `astro.config.mjs` still has no `site`, so `Seo.astro` emits no `<link rel="canonical">` and JSON-LD URLs are root-relative; set `site` with the custom domain (W2-12) and both become absolute.

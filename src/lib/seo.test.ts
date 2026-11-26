@@ -79,14 +79,24 @@ describe('json-ld', () => {
     expect(b.itemListElement.map((i) => i.position)).toEqual([1, 2]);
     expect(b.itemListElement[1]?.item).toBe('https://h.example/subgenres');
   });
-  it('links the DefinedTerm to the DefinedTermSet on the index', () => {
-    const t = definedTerm('deep-house', sg, 'https://h.example') as Record<string, string>;
-    const set = definedTermSet([{ id: 'deep-house', data: sg }], 'https://h.example') as Record<
-      string,
-      string
-    >;
+  it('links a reviewed DefinedTerm to the DefinedTermSet on the index', () => {
+    const reviewed: Subgenre = { ...sg, status: 'reviewed' };
+    const t = definedTerm('deep-house', reviewed, 'https://h.example') as Record<string, string>;
+    const set = definedTermSet(
+      [{ id: 'deep-house', data: reviewed }],
+      'https://h.example',
+    ) as Record<string, string>;
     expect(t['inDefinedTermSet']).toBe(set['@id']);
     expect(t['@type']).toBe('DefinedTerm');
+  });
+  it('keeps drafts out of the DefinedTermSet and does not link them to it', () => {
+    expect(definedTermSet([{ id: 'deep-house', data: sg }])).toBeNull();
+    const mixed = definedTermSet([
+      { id: 'deep-house', data: sg },
+      { id: 'tech-house', data: { ...sg, name: 'Tech House', status: 'reviewed' } },
+    ]) as { hasDefinedTerm: { name: string }[] };
+    expect(mixed.hasDefinedTerm.map((t) => t.name)).toEqual(['Tech House']);
+    expect(definedTerm('deep-house', sg)).not.toHaveProperty('inDefinedTermSet');
   });
   it('builds FAQPage questions whose cue answer joins every cue', () => {
     const f = faqPage(sg) as {

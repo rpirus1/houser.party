@@ -102,21 +102,30 @@ export function definedTerm(slug: string, sg: Subgenre, site?: URL | string): Js
     name: sg.name,
     description: sg.summary,
     url: absoluteUrl(subgenrePath(slug), site),
-    inDefinedTermSet: absoluteUrl(`${SUBGENRE_INDEX.path}#set`, site),
+    // Drafts are not in the set (see `definedTermSet`).
+    ...(sg.status === 'reviewed'
+      ? { inDefinedTermSet: absoluteUrl(`${SUBGENRE_INDEX.path}#set`, site) }
+      : {}),
   };
 }
 
+/**
+ * The set lists `reviewed` entries only; drafts are never part of it. Returns null when there is
+ * nothing to list, so no empty set is emitted.
+ */
 export function definedTermSet(
   entries: readonly { id: string; data: Subgenre }[],
   site?: URL | string,
-): JsonLd {
+): JsonLd | null {
+  const published = entries.filter((e) => e.data.status === 'reviewed');
+  if (published.length === 0) return null;
   return {
     '@context': 'https://schema.org',
     '@type': 'DefinedTermSet',
     '@id': `${absoluteUrl(SUBGENRE_INDEX.path, site)}#set`,
     name: 'House music subgenres',
     url: absoluteUrl(SUBGENRE_INDEX.path, site),
-    hasDefinedTerm: entries.map((e) => ({
+    hasDefinedTerm: published.map((e) => ({
       '@type': 'DefinedTerm',
       name: e.data.name,
       description: e.data.summary,

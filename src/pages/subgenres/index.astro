@@ -4,7 +4,7 @@ import Breadcrumbs from '../../components/subgenre/Breadcrumbs.astro';
 import JsonLd from '../../components/subgenre/JsonLd.astro';
 import SubgenreCard from '../../components/subgenre/SubgenreCard.astro';
 import { SUBGENRE_INDEX, breadcrumbList, definedTermSet } from '../../lib/seo';
-import { loadSubgenres } from './_data';
+import { hasDraft, loadSubgenres } from './_data';
 
 const entries = await loadSubgenres();
 const groups = [
@@ -26,13 +26,15 @@ const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'Subgenres', path: SUBGENRE_INDEX.path },
 ];
-const jsonLd = [definedTermSet(entries, Astro.site), breadcrumbList(crumbs, Astro.site)];
+const set = definedTermSet(entries, Astro.site);
+const jsonLd = [...(set ? [set] : []), breadcrumbList(crumbs, Astro.site)];
 ---
 
 <BaseLayout
   title={SUBGENRE_INDEX.title}
   description={SUBGENRE_INDEX.description}
   canonical={SUBGENRE_INDEX.path}
+  noindex={hasDraft(entries)}
 >
   <JsonLd slot="head" data={jsonLd} />
 

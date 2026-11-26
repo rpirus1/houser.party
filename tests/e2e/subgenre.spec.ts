@@ -1,8 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * The webServer builds with HOUSER_DEV_PAGES=1, which includes `status: draft` content (every
- * file is still a draft). A deploy build does not, so drafts never ship (see _data.ts).
+ * Every content file is still `status: draft` and `SHOW_DRAFTS` is true (src/lib/site-config.ts,
+ * D23), so all 17 pages are built, badged and `noindex`. W2-12 flips SHOW_DRAFTS off for the
+ * custom domain: then these tests need reviewed content (or fixtures) to keep passing.
  */
 const SLUGS = [
   'afro-house',
@@ -89,9 +90,14 @@ test.describe('subgenre pages', () => {
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
 
-  test('drafts are badged', async ({ page }) => {
+  test('drafts are badged and noindex', async ({ page }) => {
     await page.goto('/subgenres/afro-house');
     await expect(page.getByTestId('draft-badge').first()).toHaveText(/Draft — not published/);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    // A draft is not linked to the (not yet existing) DefinedTermSet.
+    const term = (await jsonLd(page)).find((b) => b['@type'] === 'DefinedTerm');
+    expect(term).toBeTruthy();
+    expect(term).not.toHaveProperty('inDefinedTermSet');
   });
 
   test('titles, descriptions are unique and canonical is the page path', async ({ page }) => {
@@ -155,12 +161,15 @@ test.describe('/subgenres index', () => {
     expect(house_y).toBeLessThan(neigh_y);
   });
 
-  test('has a DefinedTermSet with all 17 terms', async ({ page }) => {
+  test('is noindex and its JSON-LD set leaves drafts out', async ({ page }) => {
+    for (const path of ['/subgenres', '/learn']) {
+      await page.goto(path);
+      await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute('content', 'noindex');
+    }
     await page.goto('/subgenres');
-    const set = (await jsonLd(page)).find((b) => b['@type'] === 'DefinedTermSet') as {
-      hasDefinedTerm: unknown[];
-    };
-    expect(set.hasDefinedTerm).toHaveLength(17);
+    const types = (await jsonLd(page)).map((b) => b['@type']);
+    expect(types).toContain('BreadcrumbList');
+    expect(types).not.toContain('DefinedTermSet'); // all 17 are drafts
   });
 });
 
