@@ -89,8 +89,25 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
 
 - **Decision:** a track is game-eligible only if a `curator` label has confidence ≥ 0.8 and no conflicting curator label exists. Discogs disagreement flags it for review.
 
+## D18 — Content schema details (26 Nov 2026)
+
+- **Context:** W1-05 card leaves some schema details open.
+- **Decision:** zod comes from `astro/zod` (no extra dependency); schemas and graph checks live in `src/core/content-schema.ts`, shared by `content.config.ts` and `scripts/validate-content.ts` (which adds `yaml` as a devDependency for parsing). Subgenres need 3–5 cues and ≥ 2 sources (per `content/CLAUDE.md`). A track file is `tracks: [...]` in `content/tracks/<slug>.yaml`. A comparison file is `<a>-vs-<b>.md` with `subgenre_a`, `subgenre_b`, `title`, `summary`, `cues[]` (`side: a|b|both`), optional `track_a`/`track_b` track ids. `related` and `often_confused` must be symmetric; `evolved_from` is directed. `publishedOnly(entries, includeDrafts = false)` defaults to production behaviour; pages pass `import.meta.env.DEV`. Examples live in `content/_example/{valid,broken}/` (ignored by the collections, used by the tests).
+- **Consequences:** `pnpm check` runs `validate-content` first. Schema changes are made in `src/core/content-schema.ts`.
+
 ## D19 — HeroUI v3 measured and kept; its CSS is scoped to island pages (26 Nov 2026)
 
 - **Context:** C14 asked for a measured HeroUI island cost, with a stop-and-ask threshold of 50 KB gz.
 - **Decision:** HeroUI 3.2.8 (`@heroui/react` + `@heroui/styles`). A `client:visible` Button island measures **29.9 KB gz** for the HeroUI chunk (React runtime chunks are shared by any island: +69 KB gz), under the 50 KB threshold, so it stays. Its stylesheet (~40 KB gz) is imported by the island itself (`src/styles/heroui.css`), so only pages that render an island download it. Content pages keep ~3.5 KB gz of CSS and 0 KB JS. HeroUI's CSS variables are mapped onto Houser tokens in `heroui.css`; `tokens.css` remains the one place to re-skin.
 - **Consequences:** the tokens use `@theme` names; HeroUI variable overrides are unlayered (HeroUI's own sit in `@layer base`, which beats `@layer theme`). Watch the combined JS (~99 KB gz for the probe page) against the 200 KB budget as islands are added. Use per-component imports from `@heroui/react` only (tree-shaken, `sideEffects: false`).
+
+## D20 — DNA math parameters (26 Nov 2026)
+
+- **Context:** W1-06 needed concrete numbers where BRIEF §8, D14 and D17 give only the shape. (Numbered D20 because two open PRs both claim D18. Renumber on merge if needed.)
+- **Decision:**
+  - Match score = `round(100 · (0.6 · dnaScore + 0.4 · mixOverlap))`, where `dnaScore = (cos + 1) / 2` on DNA centred at 5. DNA only when either side has no mix (taste DNA).
+  - Track DNA: a subgenre labelled by several sources counts once, at its highest confidence. A BPM alone never yields a DNA.
+  - Taste DNA: decayed running mean, decay 0.9 per signal, like and "I'd go" weighted 1:1 (tunable constants).
+  - D17 "conflicting curator label" = another curator label on a different subgenre with confidence ≥ 0.5, so a tie counts as one. "Discogs disagreement" = Discogs has labels and none is the curator answer. It flags for review and doesn't block.
+  - No rounding inside `src/core`. Only `score` (integer) and reason texts (1 decimal) are rounded, and `roundDna` is for storage and display.
+- **Consequences:** all are named constants in `src/core`. Retune them after real data arrives (W2 curation).

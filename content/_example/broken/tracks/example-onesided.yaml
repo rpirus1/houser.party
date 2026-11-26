@@ -1,0 +1,7 @@
+tracks:
+  - id: dup
+    title: A
+    artist_display: A
+    labels:
+      - { subgenre: example-onesided, confidence: 0.5, source: curator }
+    status: candidate
