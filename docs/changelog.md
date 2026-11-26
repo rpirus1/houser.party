@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ### Added
 
+- W1-02: Cloudflare deploy and CI. `@astrojs/cloudflare` + `wrangler.jsonc` (Worker `houser`, static assets), `ci.yml` (check, test, build, Playwright chromium) and `deploy.yml` (`wrangler deploy` on main, `versions upload` + PR preview comment on PRs). Decision D22.
 - W1-07: `DnaChart.astro` (radar and bars, sm/md/lg, 1–2 series told apart by dash, hatch and marker, `role="img"` + hidden data table, 0 KB JS) and the dev-only showcase `/dev/dna` (D21).
 - W1-04: design tokens (`src/styles/tokens.css`: dark-first palette, 6 DNA colours + pattern ids, type scale, radii, motion, reduced motion), `BaseLayout` with skip link, header, footer attribution, `Seo`, and a temporary HeroUI probe island (29.9 KB gz, decision D19).
 - W1-05: content collections and zod schemas (`subgenres`, `comparisons`, `tracks`), `publishedOnly()`, and `scripts/validate-content.ts` (schema + graph checks, draft list) wired into `pnpm check`.

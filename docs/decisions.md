@@ -120,3 +120,14 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - DNA colours are applied with Tailwind `fill-dna-*` classes (listed literally in `src/components/dna/geometry.ts`). Tailwind v4 only emits `--color-dna-*` when a utility uses it, so a bare `var(--color-dna-tempo)` resolved to nothing (black).
   - `src/pages/dev/dna.astro` returns 404 unless `astro dev` or `HOUSER_DEV_PAGES=1` at build. The Playwright webServer sets it so e2e can reach the page; deploy builds do not.
 - **Consequences:** a production build still emits `/dev/dna/index.html` containing a 404 body (Astro writes a file for a static route even when it returns 404). For a truly absent route, add an Astro integration that injects `/dev/*` routes only for `astro dev` (needs `astro.config.mjs`; not in this card).
+
+## D22 — Cloudflare adapter settings and deploy flow (26 Nov 2026)
+
+- **Context:** W1-02. `@astrojs/cloudflare` 14 turns on a KV session binding and an Images binding by default, and prerenders in workerd. The site is static and on free tiers (D4, D6).
+- **Decision:**
+  - `session: false` and `imageService: 'compile'`: no auto-provisioned KV namespace, no runtime Images binding. Re-enable when a feature needs them.
+  - `prerenderEnvironment: 'node'`: static pages are rendered in Node at build time. In workerd `process.env.HOUSER_DEV_PAGES` (D21) is empty, so the e2e-only `/dev/dna` page disappeared.
+  - `wrangler.jsonc` stays minimal (`name`, `main`, `assets`, `observability`). W1-13 (D1) and W2-10 (Analytics Engine) add their bindings to it. `wrangler` is a devDependency and CI calls it through `pnpm exec` (no wrangler-action).
+  - Production: a push to `main` runs `wrangler deploy`. PRs from this repo run `wrangler versions upload`; the preview URL is read from `WRANGLER_OUTPUT_FILE_PATH` and posted as one PR comment that is updated on each push. Fork and Dependabot PRs skip the preview (no secrets).
+  - `workerd: true` added to `allowBuilds` in `pnpm-workspace.yaml` (pnpm 12 blocks install scripts otherwise).
+- **Consequences:** until the first `/api/*` route exists there is no Worker script (assets only, 0 KiB). From then on the adapter emits `main` and the 3 MiB / 10 ms free-plan limits apply.
