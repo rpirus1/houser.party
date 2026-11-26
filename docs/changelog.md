@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ### Added
 
+- W1-11: global audio controller (`src/lib/audio`, nanostores): one track at a time across islands, `play`/`pause`/`seek`/`switchTo(ref,{keepOffset})`, batched preview prefetch, re-resolve on expiry or error, GainNode fades behind one switch (`DEFAULT_FADE`), Media Session, Space and ←/→ keys. `PlayButton` and `MiniPlayer` islands, dev page `/dev/audio?spike=1`. Decision D27.
 - W2-04: daily game generator `src/core/game.ts` (5 rounds, easy→hard distractors, hint cue, 14-day no-repeat, weekly balance, graceful degradation) with seeded PRNG `src/core/seed.ts` and fixtures; `scripts/build-daily-games.ts` runs as `prebuild` and writes `public/daily/*.json` for 60 days (exits 0 with a warning while no tracks are approved; `--fixtures` for local dev). Decision D28.
 
 - W1-10: `pnpm find-candidates` (`--subgenre`, `--limit`, `--dry-run`): anchor artists → Deezer top tracks → `content/tracks/<slug>.yaml` as `status: candidate`, throttled (40 req / 5 s), 429 backoff, `.cache/` disk cache, idempotent merge. 510 candidates generated (30 per subgenre). Decision D26.
