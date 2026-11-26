@@ -20,6 +20,8 @@ export default defineConfig({
     : {
         command: `pnpm build && pnpm preview --port ${PORT}`,
         url: baseURL,
+        // Builds the dev-only showcase pages (src/pages/dev/*) so e2e can reach them.
+        env: { HOUSER_DEV_PAGES: '1' },
         reuseExistingServer: !process.env.CI,
         timeout: 180_000,
       },

@@ -5,22 +5,22 @@ Owner: **CC** = Claude Code session, **R** = Ruslan. Model = suggested session m
 
 ## Week 1
 
-| ID    | Task                                               | Owner            | Model  | Deps            | Status              | Session / PR  |
-| ----- | -------------------------------------------------- | ---------------- | ------ | --------------- | ------------------- | ------------- |
-| W1-01 | Bootstrap repo, tooling, docs, Claude setup        | CC (coordinator) | Opus   | —               | review              | PR #1         |
-| W1-02 | Cloudflare deploy + CI                             | CC               | Sonnet | W1-01, R tokens | blocked (R tokens)  |               |
-| W1-03 | Spike: previews, iOS audio, terms; `/api/previews` | CC + R           | Sonnet | W1-02           | todo                |               |
-| W1-04 | Design tokens + base layout + HeroUI measure       | CC               | Sonnet | W1-01           | review              | PR #2         |
-| W1-05 | Content schemas + `validate-content`               | CC               | Sonnet | W1-01           | review              | PR #3         |
-| W1-06 | `src/core` DNA math (test-first)                   | CC               | Opus   | W1-01           | review              | PR #4         |
-| W1-07 | DNA visual component                               | CC               | Sonnet | W1-04, W1-06    | todo (after #2, #4) |               |
-| W1-08 | Draft 17 subgenre files                            | CC → R           | Sonnet | W1-05           | wip (after W1-05)   | w1-05-content |
-| W1-09 | Subgenre pages + index + /learn                    | CC               | Sonnet | W1-07, W1-08    | todo                |               |
-| W1-10 | `find-candidates` script                           | CC               | Sonnet | W1-03, W1-08    | todo                |               |
-| W1-11 | Global audio controller                            | CC               | Sonnet | W1-03, W1-04    | todo                |               |
-| W1-12 | Dev-only curation UI                               | CC               | Sonnet | W1-10, W1-11    | todo                |               |
-| W1-13 | Create D1 (EU) + apply migration                   | CC               | Haiku  | W1-02           | todo                |               |
-| W1-R  | Curation round 1, DNA seed review, buy domain      | R                | —      | W1-12           | todo                |               |
+| ID    | Task                                               | Owner            | Model  | Deps            | Status                          | Session / PR |
+| ----- | -------------------------------------------------- | ---------------- | ------ | --------------- | ------------------------------- | ------------ |
+| W1-01 | Bootstrap repo, tooling, docs, Claude setup        | CC (coordinator) | Opus   | —               | done                            | PR #1        |
+| W1-02 | Cloudflare deploy + CI                             | CC               | Sonnet | W1-01, R tokens | wip                             | w1-02-deploy |
+| W1-03 | Spike: previews, iOS audio, terms; `/api/previews` | CC + R           | Sonnet | W1-02           | todo                            |              |
+| W1-04 | Design tokens + base layout + HeroUI measure       | CC               | Sonnet | W1-01           | done                            | PR #2        |
+| W1-05 | Content schemas + `validate-content`               | CC               | Sonnet | W1-01           | done                            | PR #3        |
+| W1-06 | `src/core` DNA math (test-first)                   | CC               | Opus   | W1-01           | done                            | PR #4        |
+| W1-07 | DNA visual component                               | CC               | Sonnet | W1-04, W1-06    | done                            | PR #6        |
+| W1-08 | Draft 17 subgenre files                            | CC → R           | Sonnet | W1-05           | review (needs R content review) | PR #5        |
+| W1-09 | Subgenre pages + index + /learn                    | CC               | Sonnet | W1-07, W1-08    | wip (on PR #5 drafts)           | w1-09-pages  |
+| W1-10 | `find-candidates` script                           | CC               | Sonnet | W1-03, W1-08    | todo                            |              |
+| W1-11 | Global audio controller                            | CC               | Sonnet | W1-03, W1-04    | todo                            |              |
+| W1-12 | Dev-only curation UI                               | CC               | Sonnet | W1-10, W1-11    | todo                            |              |
+| W1-13 | Create D1 (EU) + apply migration                   | CC               | Haiku  | W1-02           | todo                            |              |
+| W1-R  | Curation round 1, DNA seed review, buy domain      | R                | —      | W1-12           | todo                            |              |
 
 ## Week 2
 
@@ -57,7 +57,7 @@ Task cards for Week 2 are written by the coordinator just-in-time (end of Week 1
 ## Waiting on Ruslan
 
 - [ ] Node 22+ ✅ (24), pnpm ✅, `gh` logged in ✅
-- [ ] `wrangler login`; Cloudflare API token (Workers Scripts:Edit, D1:Edit, Account Analytics:Read) + account ID as GitHub secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, which unblocks W1-02
+- [x] `wrangler login`, Cloudflare API token + account ID as GitHub secrets (26 Nov)
 - [ ] Read the Deezer developer terms (W1-03)
 - [ ] Buy houser.party (Week 1)
 - [ ] ~2 h DNA seed + anchor review when W1-08 lands

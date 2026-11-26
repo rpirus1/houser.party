@@ -1,0 +1,124 @@
+---
+import { DIMENSIONS, clampDna } from '../../core/types';
+import DnaDefs from './DnaDefs.astro';
+import {
+  DIMENSION_FILL_CLASS,
+  DIMENSION_LABELS,
+  SIZES,
+  barLength,
+  formatValue,
+  type DnaSeries,
+  type DnaSize,
+} from './geometry';
+
+interface Props {
+  id: string;
+  title: string;
+  series: readonly DnaSeries[];
+  size: DnaSize;
+}
+
+const { id, title, series, size } = Astro.props;
+const s = SIZES[size];
+const ordered = [...series].sort((x, y) => (x.style === y.style ? 0 : x.style === 'a' ? -1 : 1));
+const barH = s.rowHeight;
+const gap = Math.max(2, Math.round(barH * 0.18));
+const groupH = ordered.length * barH + (ordered.length - 1) * gap;
+const rowGap = Math.round(barH * 0.7);
+const valueW = s.font * 2.6;
+const width = s.labelWidth + 8 + s.trackWidth + 6 + valueW;
+const height = DIMENSIONS.length * groupH + (DIMENSIONS.length - 1) * rowGap;
+const trackX = s.labelWidth + 8;
+---
+
+<svg
+  role="img"
+  aria-labelledby={`${id}-title`}
+  viewBox={`0 0 ${width} ${height}`}
+  width={width}
+  height={height}
+  class="dna-svg block h-auto max-w-full overflow-visible"
+  data-dna-variant="bars"
+  data-dna-size={size}
+>
+  <title id={`${id}-title`}>{title}</title>
+  <DnaDefs id={id} />
+
+  {DIMENSIONS.map((dim, row) => {
+    const top = row * (groupH + rowGap);
+    return (
+      <g data-dimension={dim}>
+        <text
+          x={s.labelWidth}
+          y={top + groupH / 2}
+          text-anchor="end"
+          dominant-baseline="middle"
+          font-size={s.font}
+          font-weight="600"
+          style="fill:var(--color-text)"
+        >
+          {DIMENSION_LABELS[dim]}
+        </text>
+        {ordered.map((item, k) => {
+          const y = top + k * (barH + gap);
+          const value = clampDna(item.dna)[dim];
+          const len = barLength(value, s.trackWidth);
+          const isB = item.style === 'b';
+          return (
+            <g data-series={item.style}>
+              <rect
+                x={trackX}
+                y={y}
+                width={s.trackWidth}
+                height={barH}
+                rx="2"
+                style="fill:var(--color-surface-overlay)"
+              ></rect>
+              <rect
+                x={trackX}
+                y={y}
+                width={len}
+                height={barH}
+                rx="2"
+                class={DIMENSION_FILL_CLASS[dim]}
+                fill-opacity={isB ? 0.35 : 1}
+              ></rect>
+              <rect
+                x={trackX}
+                y={y}
+                width={len}
+                height={barH}
+                rx="2"
+                fill={`url(#${id}-p-${dim})`}
+              ></rect>
+              {isB && (
+                <rect
+                  x={trackX + 0.75}
+                  y={y + 0.75}
+                  width={Math.max(0, len - 1.5)}
+                  height={barH - 1.5}
+                  rx="2"
+                  fill="none"
+                  style="stroke:var(--color-text)"
+                  stroke-width="1.5"
+                  stroke-dasharray="5 3"
+                ></rect>
+              )}
+              {s.showValues && (
+                <text
+                  x={trackX + s.trackWidth + 6}
+                  y={y + barH / 2}
+                  dominant-baseline="middle"
+                  font-size={s.font * (ordered.length > 1 ? 0.85 : 1)}
+                  style="fill:var(--color-text-muted)"
+                >
+                  {formatValue(value)}
+                </text>
+              )}
+            </g>
+          );
+        })}
+      </g>
+    );
+  })}
+</svg>

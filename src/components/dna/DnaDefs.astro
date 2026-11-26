@@ -1,0 +1,63 @@
+---
+/**
+ * SVG <defs> shared by both variants: one pattern per DNA dimension (the SVG twin of the
+ * `.dna-pattern-*` utilities in tokens.css) plus the hatch used for series `b`.
+ * Pattern ink and colours come from the design tokens, so a re-skin only edits tokens.css.
+ */
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const ink = 'fill:var(--pattern-ink);stroke:none';
+const inkLine = 'stroke:var(--pattern-ink);fill:none';
+---
+
+<defs>
+  <!-- tempo: diagonal stripes -->
+  <pattern
+    id={`${id}-p-tempo`}
+    width="6"
+    height="6"
+    patternUnits="userSpaceOnUse"
+    patternTransform="rotate(45)"
+  >
+    <rect width="2" height="6" style={ink}></rect>
+  </pattern>
+  <!-- groove: waves -->
+  <pattern id={`${id}-p-groove`} width="8" height="6" patternUnits="userSpaceOnUse">
+    <path d="M0 3 Q2 0 4 3 T8 3" stroke-width="1.6" style={inkLine}></path>
+  </pattern>
+  <!-- percussion: dots -->
+  <pattern id={`${id}-p-percussion`} width="6" height="6" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="1.5" style={ink}></circle>
+  </pattern>
+  <!-- melody: horizontal lines -->
+  <pattern id={`${id}-p-melody`} width="6" height="6" patternUnits="userSpaceOnUse">
+    <rect width="6" height="2" style={ink}></rect>
+  </pattern>
+  <!-- vocals: crosshatch -->
+  <pattern
+    id={`${id}-p-vocals`}
+    width="6"
+    height="6"
+    patternUnits="userSpaceOnUse"
+    patternTransform="rotate(45)"
+  >
+    <rect width="1.5" height="6" style={ink}></rect>
+    <rect width="6" height="1.5" style={ink}></rect>
+  </pattern>
+  <!-- energy: vertical stripes -->
+  <pattern id={`${id}-p-energy`} width="6" height="6" patternUnits="userSpaceOnUse">
+    <rect width="2" height="6" style={ink}></rect>
+  </pattern>
+  <!-- series b: diagonal hatch in the text colour -->
+  <pattern
+    id={`${id}-hatch`}
+    width="6"
+    height="6"
+    patternUnits="userSpaceOnUse"
+    patternTransform="rotate(-45)"
+  >
+    <rect width="2" height="6" style="fill:var(--color-text);opacity:0.45"></rect>
+  </pattern>
+</defs>

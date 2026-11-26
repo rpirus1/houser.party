@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 ### Added
 
 - W1-08: draft content for the 17 launch styles (`content/subgenres/*.md`, all `status: draft`), the relation graph and Ruslan's review checklist in `docs/content-review.md`.
+- W1-07: `DnaChart.astro` (radar and bars, sm/md/lg, 1–2 series told apart by dash, hatch and marker, `role="img"` + hidden data table, 0 KB JS) and the dev-only showcase `/dev/dna` (D21).
 - W1-04: design tokens (`src/styles/tokens.css`: dark-first palette, 6 DNA colours + pattern ids, type scale, radii, motion, reduced motion), `BaseLayout` with skip link, header, footer attribution, `Seo`, and a temporary HeroUI probe island (29.9 KB gz, decision D19).
 - W1-05: content collections and zod schemas (`subgenres`, `comparisons`, `tracks`), `publishedOnly()`, and `scripts/validate-content.ts` (schema + graph checks, draft list) wired into `pnpm check`.
 - W1-06: `src/core` DNA math. DNA types, BPM → tempo, track/mix/average DNA, match score (centred cosine + Σ min mix overlap) with deterministic reasons, taste DNA (decayed mean) and ear profile kept separate (D14), game eligibility (D17). Rounding only at API boundaries (`src/core/README.md`).
