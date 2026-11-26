@@ -1,0 +1,27 @@
+---
+/**
+ * /dev/curate: progress per subgenre (W1-12, D29). Local dev only.
+ *
+ * The file name starts with `_` so Astro's file router skips it; `astro.config.mjs` injects the
+ * route for `astro dev` and for nothing else, so a build has no such page. The PROD check below
+ * is a second lock. Keep this out of HOUSER_DEV_PAGES / `?spike=1`: curation writes local files.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CurateIndex from '../../../islands/CurateIndex';
+
+export const prerender = false;
+
+if (import.meta.env.PROD) return new Response(null, { status: 404, statusText: 'Not Found' });
+
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+
+<BaseLayout title="Curate tracks" description="Dev only: approve reference tracks." noindex>
+  <h1 class="text-3xl font-bold">Curate reference tracks</h1>
+  <p class="mt-2 text-text-muted">
+    Dev only. Approve 8–10 tracks per subgenre; changes are written straight to
+    <code>content/tracks/*.yaml</code>, so <code>git diff</code> shows what you did.
+  </p>
+  <CurateIndex client:only="react" />
+</BaseLayout>

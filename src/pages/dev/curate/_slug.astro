@@ -1,0 +1,25 @@
+---
+/**
+ * /dev/curate/<slug>: the curation list for one subgenre (W1-12, D29). Local dev only; see
+ * `_index.astro` for how the route is registered and locked.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CurateSubgenre from '../../../islands/CurateSubgenre';
+import MiniPlayer from '../../../islands/MiniPlayer';
+
+export const prerender = false;
+
+if (import.meta.env.PROD) return new Response(null, { status: 404, statusText: 'Not Found' });
+
+const { slug } = Astro.params;
+if (!slug || !/^[a-z0-9-]+$/.test(slug)) return new Response(null, { status: 404 });
+
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+
+<BaseLayout title={`Curate ${slug}`} description="Dev only: approve reference tracks." noindex>
+  <CurateSubgenre client:only="react" slug={slug} />
+  <div class="h-32" aria-hidden="true"></div>
+  <MiniPlayer client:only="react" />
+</BaseLayout>
