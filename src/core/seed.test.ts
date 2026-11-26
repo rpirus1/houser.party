@@ -39,7 +39,10 @@ describe('mulberry32 / seededRng', () => {
     expect(Math.min(...values)).toBeGreaterThanOrEqual(0);
     expect(Math.max(...values)).toBeLessThan(1);
     const buckets = Array.from({ length: 10 }, () => 0);
-    for (const v of values) buckets[Math.floor(v * 10)]!++;
+    for (const v of values) {
+      const i = Math.floor(v * 10);
+      buckets[i] = (buckets[i] ?? 0) + 1;
+    }
     for (const b of buckets) expect(b).toBeGreaterThan(850);
   });
 });
