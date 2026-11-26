@@ -1,0 +1,28 @@
+---
+import type { Crumb } from '../../lib/seo';
+
+interface Props {
+  /** Ancestors, then the current page last (rendered without a link). */
+  crumbs: readonly Crumb[];
+}
+const { crumbs } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="text-sm text-text-muted">
+  <ol class="m-0 flex list-none flex-wrap items-center gap-x-2 gap-y-1 p-0">
+    {crumbs.map((c, i) => (
+      <li class="flex items-center gap-2">
+        {i < crumbs.length - 1 ? (
+          <>
+            <a href={c.path}>{c.name}</a>
+            <span aria-hidden="true">/</span>
+          </>
+        ) : (
+          <span aria-current="page" class="text-text">
+            {c.name}
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

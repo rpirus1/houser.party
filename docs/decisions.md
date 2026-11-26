@@ -120,3 +120,13 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - DNA colours are applied with Tailwind `fill-dna-*` classes (listed literally in `src/components/dna/geometry.ts`). Tailwind v4 only emits `--color-dna-*` when a utility uses it, so a bare `var(--color-dna-tempo)` resolved to nothing (black).
   - `src/pages/dev/dna.astro` returns 404 unless `astro dev` or `HOUSER_DEV_PAGES=1` at build. The Playwright webServer sets it so e2e can reach the page; deploy builds do not.
 - **Consequences:** a production build still emits `/dev/dna/index.html` containing a 404 body (Astro writes a file for a static route even when it returns 404). For a truly absent route, add an Astro integration that injects `/dev/*` routes only for `astro dev` (needs `astro.config.mjs`; not in this card).
+
+## D23 — Subgenre pages: drafts in dev and e2e only; canonical and JSON-LD shape (26 Nov 2026)
+
+- **Context:** W1-09. Every content file is still `status: draft`, so `publishedOnly()` leaves the production build with no subgenre pages, yet Ruslan must review the drafts through these pages and the e2e crawl needs 17 pages.
+- **Decision:**
+  - `src/pages/subgenres/_data.ts` includes drafts only when `astro dev` runs or the build sets `HOUSER_INCLUDE_DRAFTS=1` or `HOUSER_DEV_PAGES=1` (the Playwright webServer already sets the latter). A deploy build sets neither, so drafts never ship. Every draft renders a "Draft — not published" badge.
+  - Links to related, confused-with and evolved-from styles are rendered only when the target page exists in the same build, so a partial publish never produces a broken link.
+  - JSON-LD: `DefinedTerm` per page (member of the `DefinedTermSet` on `/subgenres`), `BreadcrumbList`, and a `FAQPage` with three questions (what is it, what BPM, how to recognise it by ear) whose answers are the visible summary, BPM line and cues.
+  - The page body Markdown (`What it sounds like`, `Where it came from`, `How to tell it apart`) renders after the cues, before reference tracks, so the card's section order still holds.
+- **Consequences:** `astro.config.mjs` has no `site` yet, so `Seo.astro` emits no `<link rel="canonical">` and JSON-LD URLs are root-relative. Set `site` once the production domain exists (W1-02 / Ruslan) and both become absolute with no page changes. When comparison and daily pages land, remove them from `NOT_BUILT_YET` in `tests/e2e/subgenre.spec.ts`.
