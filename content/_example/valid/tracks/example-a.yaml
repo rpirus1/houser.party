@@ -1,0 +1,15 @@
+tracks:
+  - id: example-track-1
+    title: Example Track
+    artist_display: Example Artist One
+    providers:
+      deezer_id: 123456
+      isrc: GBAYE0601498
+    bpm: 122
+    preview_duration: 30
+    labels:
+      - subgenre: example-a
+        confidence: 0.9
+        source: curator
+    status: candidate
+    notes: Placeholder.
