@@ -33,8 +33,9 @@ describe('gameEligibility (D17)', () => {
   });
 
   it('rejects a track without curator labels, whatever other sources say', () => {
-    expect(gameEligibility([discogs('afro-house'), { ...discogs('afro-house'), source: 'model' }]))
-      .toEqual({ eligible: false, answer: null, reasons: ['no-curator-label'], needsReview: false });
+    expect(
+      gameEligibility([discogs('afro-house'), { ...discogs('afro-house'), source: 'model' }]),
+    ).toEqual({ eligible: false, answer: null, reasons: ['no-curator-label'], needsReview: false });
     expect(gameEligibility([]).reasons).toEqual(['no-curator-label']);
   });
 

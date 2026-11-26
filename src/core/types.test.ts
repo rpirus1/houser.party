@@ -39,7 +39,14 @@ describe('isDna', () => {
 describe('clampDna', () => {
   it('clamps each dimension into 0–10 and maps NaN to the midpoint', () => {
     expect(
-      clampDna({ tempo: -3, groove: 12, percussion: 4.25, melody: Number.NaN, vocals: 0, energy: 10 }),
+      clampDna({
+        tempo: -3,
+        groove: 12,
+        percussion: 4.25,
+        melody: Number.NaN,
+        vocals: 0,
+        energy: 10,
+      }),
     ).toEqual({ tempo: 0, groove: 10, percussion: 4.25, melody: 5, vocals: 0, energy: 10 });
   });
 });
@@ -66,9 +73,9 @@ describe('normalizeMix', () => {
   });
 
   it('drops zero, negative and non-finite shares', () => {
-    expect(
-      normalizeMix({ a: 1, b: 0, c: -2, d: Number.NaN, e: Number.POSITIVE_INFINITY }),
-    ).toEqual({ a: 1 });
+    expect(normalizeMix({ a: 1, b: 0, c: -2, d: Number.NaN, e: Number.POSITIVE_INFINITY })).toEqual(
+      { a: 1 },
+    );
   });
 
   it('returns an empty mix when nothing positive is left', () => {

@@ -234,6 +234,12 @@ describe('matchScore', () => {
       { dna: TECH, mix: { 'tech-house': 1 } },
       { dna: { ...TECH, vocals: 8 }, mix: { 'tech-house': 1 } },
     ).reasons.map((r) => r.kind);
-    expect(kinds).toEqual(['summary', 'shared-subgenre', 'shared-trait', 'shared-trait', 'main-difference']);
+    expect(kinds).toEqual([
+      'summary',
+      'shared-subgenre',
+      'shared-trait',
+      'shared-trait',
+      'main-difference',
+    ]);
   });
 });

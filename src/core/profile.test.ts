@@ -28,7 +28,13 @@ describe('taste DNA', () => {
 
   it('takes the first signal as is', () => {
     const state = updateTaste(EMPTY_TASTE, { kind: 'like', dna: LOW, mix: { 'deep-house': 1 } });
-    expect(state).toEqual({ dna: LOW, mix: { 'deep-house': 1 }, weight: 1, mixWeight: 1, count: 1 });
+    expect(state).toEqual({
+      dna: LOW,
+      mix: { 'deep-house': 1 },
+      weight: 1,
+      mixWeight: 1,
+      count: 1,
+    });
   });
 
   it('is a decayed running mean: newer signals count more', () => {
