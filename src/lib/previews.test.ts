@@ -95,10 +95,10 @@ describe('cache keys and TTL', () => {
   });
   it('stays below the signed-URL expiry (minus a safety margin)', () => {
     expect(cacheTtlSeconds(p(NOW + 15 * 60_000), NOW)).toBe(600);
-    expect(cacheTtlSeconds(p(NOW + 5 * 60_000), NOW)).toBe(240);
+    expect(cacheTtlSeconds(p(NOW + 5 * 60_000), NOW)).toBe(120);
   });
   it('does not cache URLs that are about to expire', () => {
-    expect(cacheTtlSeconds(p(NOW + 30_000), NOW)).toBe(0);
+    expect(cacheTtlSeconds(p(NOW + 170_000), NOW)).toBe(0);
     expect(cacheTtlSeconds(p(NOW - 1000), NOW)).toBe(0);
   });
 });

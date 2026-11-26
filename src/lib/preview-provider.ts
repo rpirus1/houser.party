@@ -37,8 +37,8 @@ export const PREVIEW_SECONDS = 30;
 export const MAX_IDS = 10;
 /** Upper bound for how long we cache a resolved preview. */
 export const MAX_CACHE_TTL_S = 600;
-/** Stop trusting a URL this long before it expires, so a client never starts a dying URL. */
-export const EXPIRY_MARGIN_S = 60;
+/** Never serve or cache a URL with less than this left (3 min), so a client can start a track and play its 30 s. */
+export const EXPIRY_MARGIN_S = 180;
 
 export const DEFAULT_USER_AGENT = 'Houser/0.1 (+https://houser.party)';
 
