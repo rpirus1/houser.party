@@ -1,0 +1,11 @@
+dist/
+.astro/
+.wrangler/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+public/daily/
+public/og/
+pnpm-lock.yaml
+docs/BRIEF.md
