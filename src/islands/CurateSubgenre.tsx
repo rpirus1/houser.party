@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Track } from '../core/content-schema';
 import {
   DEFAULT_CONFIDENCE,
@@ -64,7 +64,37 @@ function isTyping(el: EventTarget | null): boolean {
 const takesSpace = (el: EventTarget | null) =>
   el instanceof HTMLElement && ['BUTTON', 'A', 'INPUT', 'SELECT', 'TEXTAREA'].includes(el.tagName);
 
+/** Shows the error instead of a blank page if the list ever throws while rendering. */
+class CrashGuard extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null };
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+  render() {
+    if (!this.state.error) return this.props.children;
+    return (
+      <div role="alert" className="text-danger">
+        <p className="font-semibold">The curation list crashed: {this.state.error.message}</p>
+        <p className="mt-2">
+          Your decisions so far are saved in the YAML.{' '}
+          <button type="button" className="underline" onClick={() => location.reload()}>
+            Reload the page
+          </button>
+        </p>
+      </div>
+    );
+  }
+}
+
 export default function CurateSubgenre({ slug }: { slug: string }) {
+  return (
+    <CrashGuard>
+      <CurateList slug={slug} />
+    </CrashGuard>
+  );
+}
+
+function CurateList({ slug }: { slug: string }) {
   const [snap, setSnap] = useState<Snapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>('all');
