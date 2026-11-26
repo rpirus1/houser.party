@@ -6,6 +6,8 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ### Added
 
+- W2-04: daily game generator `src/core/game.ts` (5 rounds, easy→hard distractors, hint cue, 14-day no-repeat, weekly balance, graceful degradation) with seeded PRNG `src/core/seed.ts` and fixtures; `scripts/build-daily-games.ts` runs as `prebuild` and writes `public/daily/*.json` for 60 days (exits 0 with a warning while no tracks are approved; `--fixtures` for local dev). Decision D28.
+
 - W1-03: `GET /api/previews` (batched preview URLs, max 10 ids, memory + Cache API, Deezer primary with iTunes fallback, `PreviewProvider` in `src/lib/`), the phone audio spike `/dev/audio-spike?spike=1`, findings in D24 and the Deezer email draft `docs/deezer-email-draft.md`.
 - W1-13: D1 database `houser` in the EU jurisdiction (D25), `DB` binding in `wrangler.jsonc` with `migrations_dir`, typed in `src/env.d.ts`. `0001_init.sql` applied locally and remotely (11 tables).
 - W1-09: `/subgenres/[slug]` (17 drafts: answer-first summary, DNA chart, BPM/era, cues, reference-track placeholder, anchors, related, sources), `/subgenres` index (house vs neighbours, mini DNA charts), `/learn` hub, JSON-LD (DefinedTerm/Set, FAQPage, BreadcrumbList), `src/lib/seo.ts`. Drafts show on workers.dev with a badge and `noindex` while `SHOW_DRAFTS` is on (D23; W2-12 turns it off). 0 KB JS.
