@@ -131,3 +131,16 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - Production: a push to `main` runs `wrangler deploy`. PRs from this repo run `wrangler versions upload`; the preview URL is read from `WRANGLER_OUTPUT_FILE_PATH` and posted as one PR comment that is updated on each push. Fork and Dependabot PRs skip the preview (no secrets).
   - `workerd: true` added to `allowBuilds` in `pnpm-workspace.yaml` (pnpm 12 blocks install scripts otherwise).
 - **Consequences:** until the first `/api/*` route exists there is no Worker script (assets only, 0 KiB). From then on the adapter emits `main` and the 3 MiB / 10 ms free-plan limits apply.
+
+> > > > > > > origin/main
+
+## D23 — Drafts visible on workers.dev until the custom domain; W2-12 flips SHOW_DRAFTS off (26 Nov 2026)
+
+- **Context:** W1-09. Every content file is still `status: draft`, and Ruslan, the only visitor of the workers.dev site, reviews the drafts there. `publishedOnly()` alone would leave the deployed site with no subgenre pages.
+- **Decision:**
+  - `src/lib/site-config.ts` exports `SHOW_DRAFTS` (`true` for now). Every `publishedOnly()` call on the subgenre pages passes it (via `src/pages/subgenres/_data.ts`), in dev and in production builds alike. W2-12 sets it to `false` when the custom domain launches; from then on only `reviewed` content ships.
+  - A draft page renders a "Draft — not published" badge and `<meta name="robots" content="noindex">`. `/subgenres` and `/learn` are `noindex` while they show any draft.
+  - The `DefinedTermSet` JSON-LD lists `reviewed` entries only (no set is emitted when there are none), and a draft's `DefinedTerm` does not point at it. There is no sitemap yet; when one is added it must skip drafts too.
+  - Links to related, confused-with and evolved-from styles render only when the target page exists in the same build, so turning drafts off never leaves a broken link.
+  - JSON-LD per page: `DefinedTerm`, `BreadcrumbList`, and a `FAQPage` (what is it, what BPM, how to recognise it by ear) whose answers are the visible summary, BPM line and cues. The page body Markdown renders after the cues, before the reference-track placeholder.
+- **Consequences:** when `SHOW_DRAFTS` goes `false`, `tests/e2e/subgenre.spec.ts` needs reviewed content or fixtures (it assumes the 17 draft pages exist). `astro.config.mjs` still has no `site`, so `Seo.astro` emits no `<link rel="canonical">` and JSON-LD URLs are root-relative; set `site` with the custom domain (W2-12) and both become absolute.

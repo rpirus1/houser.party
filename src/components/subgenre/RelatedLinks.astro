@@ -1,0 +1,30 @@
+---
+import type { SubgenreEntry } from '../../pages/subgenres/_data';
+import { subgenrePath } from '../../lib/seo';
+
+interface Props {
+  slugs: readonly string[];
+  /** Everything that has a page. Slugs without one are dropped, so no link can be broken. */
+  available: ReadonlyMap<string, SubgenreEntry>;
+}
+const { slugs, available } = Astro.props;
+const items = slugs.flatMap((s) => {
+  const e = available.get(s);
+  return e ? [{ slug: s, name: e.data.name }] : [];
+});
+---
+
+{items.length > 0 && (
+  <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+    {items.map((i) => (
+      <li>
+        <a
+          href={subgenrePath(i.slug)}
+          class="inline-block rounded-full border border-border bg-surface-raised px-3 py-1.5 text-sm no-underline hover:border-accent"
+        >
+          {i.name}
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

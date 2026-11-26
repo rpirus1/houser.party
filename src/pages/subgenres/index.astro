@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/subgenre/Breadcrumbs.astro';
+import JsonLd from '../../components/subgenre/JsonLd.astro';
+import SubgenreCard from '../../components/subgenre/SubgenreCard.astro';
+import { SUBGENRE_INDEX, breadcrumbList, definedTermSet } from '../../lib/seo';
+import { hasDraft, loadSubgenres } from './_data';
+
+const entries = await loadSubgenres();
+const groups = [
+  {
+    id: 'house',
+    title: 'House subgenres',
+    intro: 'Styles that sit inside house music itself.',
+    items: entries.filter((e) => e.data.family === 'house'),
+  },
+  {
+    id: 'neighbours',
+    title: 'Neighbouring styles',
+    intro: 'Not house, but close enough that you will hear them in the same night or playlist.',
+    items: entries.filter((e) => e.data.family === 'neighbour'),
+  },
+].filter((g) => g.items.length > 0);
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Subgenres', path: SUBGENRE_INDEX.path },
+];
+const set = definedTermSet(entries, Astro.site);
+const jsonLd = [...(set ? [set] : []), breadcrumbList(crumbs, Astro.site)];
+---
+
+<BaseLayout
+  title={SUBGENRE_INDEX.title}
+  description={SUBGENRE_INDEX.description}
+  canonical={SUBGENRE_INDEX.path}
+  noindex={hasDraft(entries)}
+>
+  <JsonLd slot="head" data={jsonLd} />
+
+  <div class="flex flex-col gap-10">
+    <header class="flex flex-col gap-4">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1 class="m-0 text-4xl font-bold tracking-tight">House music subgenres</h1>
+      <p class="m-0 max-w-prose text-lg text-text-muted">
+        Each style has a sound DNA chart: six dimensions on a 0–10 scale, the same everywhere, so
+        you can compare any two at a glance. Open one to learn what to listen for.
+      </p>
+    </header>
+
+    {groups.length === 0 && (
+      <p data-testid="empty">No subgenre pages are published yet. Check back soon.</p>
+    )}
+
+    {groups.map((g) => (
+      <section aria-labelledby={`${g.id}-h`} data-testid={`group-${g.id}`}>
+        <h2 id={`${g.id}-h`} class="text-2xl font-semibold">
+          {g.title}
+        </h2>
+        <p class="mt-1 text-text-muted">{g.intro}</p>
+        <ul class="mt-5 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          {g.items.map((e) => (
+            <li>
+              <SubgenreCard entry={e} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
