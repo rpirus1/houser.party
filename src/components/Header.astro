@@ -1,0 +1,31 @@
+---
+const nav = [
+  { href: '/learn', label: 'Learn' },
+  { href: '/daily', label: 'Daily' },
+  { href: '/compare', label: 'Compare' },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="border-b border-border bg-surface-raised">
+  <div class="mx-auto flex max-w-page items-center justify-between gap-4 px-4 py-3">
+    <a href="/" class="text-xl font-bold tracking-tight text-text no-underline hover:text-text">
+      Houser
+    </a>
+    <nav aria-label="Main">
+      <ul class="flex items-center gap-1">
+        {nav.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              aria-current={path === href || path.startsWith(`${href}/`) ? 'page' : undefined}
+              class="inline-block rounded-md px-3 py-2 text-sm font-medium text-text-muted no-underline hover:text-text aria-[current=page]:bg-surface-overlay aria-[current=page]:text-text"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
