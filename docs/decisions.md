@@ -131,3 +131,13 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - Production: a push to `main` runs `wrangler deploy`. PRs from this repo run `wrangler versions upload`; the preview URL is read from `WRANGLER_OUTPUT_FILE_PATH` and posted as one PR comment that is updated on each push. Fork and Dependabot PRs skip the preview (no secrets).
   - `workerd: true` added to `allowBuilds` in `pnpm-workspace.yaml` (pnpm 12 blocks install scripts otherwise).
 - **Consequences:** until the first `/api/*` route exists there is no Worker script (assets only, 0 KiB). From then on the adapter emits `main` and the 3 MiB / 10 ms free-plan limits apply.
+
+## D25 — D1 database created with EU jurisdiction (26 Nov 2026)
+
+- **Context:** W1-13. D7 and PLAN §2c put Phase 2 data in D1. Data must stay in the EU (GDPR). Wrangler 4.168 `d1 create` offers two options: `--location` (a placement hint: weur, eeur, apac, …) and `--jurisdiction` (a restriction: eu, fedramp, us). Per the CLI help, a jurisdiction overrides the location hint.
+- **Decision:**
+  - Database `houser` created with `npx wrangler d1 create houser --jurisdiction eu`. Wrangler reported region EEUR. The ID is not a secret and is in `wrangler.jsonc`.
+  - `wrangler.jsonc` gets `d1_databases` with binding `DB`, `database_name: "houser"` and `migrations_dir: "migrations"`. The binding is named `DB`, not the `houser` that the wrangler snippet suggested.
+  - `src/env.d.ts` types `DB` through a minimal structural `D1Database` (prepare/batch/exec, plus bind/all/first/run on statements). `@cloudflare/workers-types` is not a direct dependency, and the card does not allow a `package.json` change. Replace these declarations with the official types if that package becomes a direct dependency.
+  - `migrations/0001_init.sql` is applied to the local and remote databases. Later schema changes go in new migrations.
+- **Consequences:** the jurisdiction is fixed at creation, so another jurisdiction would mean a new database. No runtime code uses `DB` yet (Phase 1). The Phase 2 `sync-db` script (out of scope here) will write to it.
