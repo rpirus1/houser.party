@@ -32,6 +32,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "astro": "^7.4.13",
+    "nanostores": "^1.5.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5"
