@@ -1,0 +1,7 @@
+tracks:
+  - id: dup
+    title: A
+    artist_display: A
+    labels:
+      - { subgenre: no-such-style, confidence: 1.5, source: curator }
+    status: candidate
