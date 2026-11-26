@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "tsx scripts/build-daily-games.ts",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
