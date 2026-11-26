@@ -143,6 +143,36 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - JSON-LD per page: `DefinedTerm`, `BreadcrumbList`, and a `FAQPage` (what is it, what BPM, how to recognise it by ear) whose answers are the visible summary, BPM line and cues. The page body Markdown renders after the cues, before the reference-track placeholder.
 - **Consequences:** when `SHOW_DRAFTS` goes `false`, `tests/e2e/subgenre.spec.ts` needs reviewed content or fixtures (it assumes the 17 draft pages exist). `astro.config.mjs` still has no `site`, so `Seo.astro` emits no `<link rel="canonical">` and JSON-LD URLs are root-relative; set `site` with the custom domain (W2-12) and both become absolute.
 
+## D24 — Preview API, audio spike findings and fade strategy (26 Nov 2026)
+
+- **Context:** W1-03. C1/C5/C15 needed facts about Deezer and iTunes previews, and the fade strategy for iOS, where `audio.volume` is read-only. (Numbered D24 because D22 and D23 are taken.)
+- **Verified on 26 Nov 2026** (curl against both APIs, `astro preview` in workerd, and desktop Chromium running `/dev/audio-spike`):
+  - **Expiry:** a Deezer preview URL is signed (`hdnea=exp=<epoch s>~acl=…~hmac=…`) and lives **900 s (15 min)**. `exp` is read from the URL, so nothing is hard-coded. Cache TTL is `min(600 s, time to exp − 180 s)`; a URL that has under **3 min** left is neither cached nor served from cache, so every response gives the client at least 3 min of validity (Android saw cached entries served at ~745 s remaining).
+  - **CORS:** the Deezer preview CDN (`cdnt-preview.dzcdn.net`) answers GET and OPTIONS with `Access-Control-Allow-Origin: *` (and allows the `Range` header). The iTunes CDN (`audio-ssl.itunes.apple.com`) does the same. A cross-origin `fetch()` with `Range` returns 206, and a `crossOrigin="anonymous"` element routed through `MediaElementSource` delivered real samples to an `AnalyserNode` (RMS 0.045 on desktop Chromium), so Web Audio is not blocked by tainting.
+  - **No batch endpoint on Deezer.** `/track/{id}` is one call per id, so `/api/previews` makes up to 10 parallel subrequests inside one Worker request (well under the free plan's 50 subrequests and Deezer's 50 req / 5 s). iTunes `lookup?id=a,b,c` is a true batch (1 call).
+  - **Cache API is a no-op on `*.workers.dev`** (Cloudflare docs). So the route layers a per-isolate memory cache in front of `caches.default`: the preview deploy and the current `workers.dev` site still get repeat hits, and a custom domain gets the shared edge cache without code changes. 5 ids: 250 ms cold, 9 ms warm locally.
+  - **Desktop Chromium:** a GainNode ramp took the signal from RMS 0.25 → 0.09 → 0.00 over 3 s; `audio.volume` is settable (reads back what you set). These are measured numbers; nobody listened.
+- **Decision (strategy):**
+  1. One code path on every platform: the audio controller (W1-11) creates each element with `crossOrigin = 'anonymous'`, routes it through `MediaElementSource → GainNode → destination`, and fades with `gain.linearRampToValueAtTime`. Because both CDNs send CORS headers there is no need for a platform split, and no need to proxy audio.
+  2. `audio.volume` is not used for fades. It is only a fallback if the Web Audio graph cannot be built.
+  3. Android Chrome confirms the path (table below). If the iPhone test shows the graph is silent or crossOrigin playback fails on iOS Safari, iOS falls back to a hard cut (C5's original fallback) and this entry gets amended.
+- **Decision (API):** `GET /api/previews?ids=dz:123,it:789` (max 10, deduplicated, `Cache-Control: no-store`, `X-Robots-Tag: noindex`). An entry may be a fallback pair, `dz:123|it:789` ("Deezer, else iTunes"). The fallback is tried only for entries the primary missed or errored on. The result is `{ previews: {id: {url, expiresAt, duration, source, link?}}, missing: [], cached: [] }`. `link` is the Apple Music page; it must be shown next to iTunes-sourced previews (D12). `duration` is the 30 s clip length, not the full track.
+- **Decision (spike page):** `/dev/audio-spike` is server-rendered and returns 404 unless `?spike=1` is present (or `astro dev` / `HOUSER_DEV_PAGES=1`). It sends `X-Robots-Tag: noindex, nofollow` and a `noindex` meta. The flag is a gate against stray visitors, not security: the page only plays 30 s previews. Delete the page once W1-11 ships.
+- **Phone results.** Android Chrome 158 (Android 10) was run by Ruslan on the PR preview on 26 Nov 2026. **iPhone is still pending.** Fill in the iPhone column from the page's "Copy results" output:
+
+  | Test                                          | iPhone Safari | Android Chrome                                                                           |
+  | --------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------- |
+  | Plain playback                                | _tbd_         | pass; starts in 20–131 ms; duration 30.0 s                                               |
+  | CORS element + Web Audio signal (test 3)      | _tbd_         | pass; Range fetch 206 audio/mpeg; RMS 0.05–0.26; ctx running                             |
+  | GainNode fade audible and smooth (test 4)     | _tbd_         | pass; RMS 0.27 → 0.10 → 0.00; heard smooth                                               |
+  | `audio.volume` fade (iOS expected: ignored)   | _tbd_         | settable (0.3 reads back); heard smooth                                                  |
+  | Media Session controls on lock screen / shade | _tbd_         | pass; play, pause, next, previous, seekto received; `navigator.audioSession` unsupported |
+  | Silent switch: plain vs GainNode (iOS)        | _tbd_         | n/a                                                                                      |
+  | A/B switch latency; auto-switch without a tap | _tbd_         | pass; tap 2–25 ms, auto (no tap) 3–17 ms                                                 |
+  | URL still valid after expiry (expected: 403)  | _tbd_         | 206 at 549 s before expiry; the after-expiry re-check did not complete (page closed)     |
+
+- **Consequences:** the W1-11 audio controller builds on the Web Audio path above. Cue timestamps (C4) stay phrased loosely: previews can change. A throttle is not implemented: 10 ids × many concurrent clients could exceed Deezer's 50 req / 5 s, but the cache makes that unlikely at launch. Revisit if Deezer returns quota errors (code 4; the provider throws on them so the fallback runs and nothing is cached). The Deezer terms question (C1) is unchanged: see `docs/deezer-email-draft.md`.
+
 ## D25 — D1 database created with EU jurisdiction (26 Nov 2026)
 
 - **Context:** W1-13. D7 and PLAN §2c put Phase 2 data in D1. Data must stay in the EU (GDPR). Wrangler 4.168 `d1 create` offers two options: `--location` (a placement hint: weur, eeur, apac, …) and `--jurisdiction` (a restriction: eu, fedramp, us). Per the CLI help, a jurisdiction overrides the location hint.
