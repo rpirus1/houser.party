@@ -420,9 +420,11 @@ export default function CurateSubgenre({ slug }: { slug: string }) {
                         step={STEP}
                         value={Math.min(1, Math.max(0.5, conf))}
                         className="min-h-11 w-44 accent-[var(--color-accent)]"
-                        onChange={(e) =>
-                          setConfs((c) => ({ ...c, [t.id]: Number(e.currentTarget.value) }))
-                        }
+                        onChange={(e) => {
+                          // Read it now: React clears `currentTarget` before a state updater runs.
+                          const value = Number(e.currentTarget.value);
+                          setConfs((c) => ({ ...c, [t.id]: value }));
+                        }}
                       />
                     </label>
                     <button

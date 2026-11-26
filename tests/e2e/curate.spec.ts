@@ -107,6 +107,22 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
     expect(after.slice(after.indexOf('tracks:')).match(/status: rejected/g)).toHaveLength(2);
   });
 
+  test('dragging the confidence slider keeps the page and sets the label', async ({ page }) => {
+    await open(page);
+    const slider = row(page, 'alpha-one').locator('[data-field="confidence"]');
+    await slider.fill('0.8');
+    // Regression: the page used to disappear (unhandled error in the change handler).
+    await expect(row(page, 'alpha-one').locator('output')).toHaveText('0.80');
+    await expect(page.getByTestId('track-row')).toHaveCount(5);
+    await slider.press('ArrowRight');
+    await expect(row(page, 'alpha-one').locator('output')).toHaveText('0.85');
+    await row(page, 'alpha-one')
+      .getByRole('button', { name: /Approve/ })
+      .click();
+    await expect(row(page, 'alpha-one')).toHaveAttribute('data-status', 'approved');
+    expect(file('deep-house')).toMatch(/confidence: 0\.85\n {8}source: curator/);
+  });
+
   test('the confidence slider (and [ ] keys) set the curator label', async ({ page }) => {
     await open(page);
     await page.keyboard.press('[');
