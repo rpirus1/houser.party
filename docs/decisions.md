@@ -88,3 +88,9 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
 ## D17 — Game eligibility rule (26 Nov 2026)
 
 - **Decision:** a track is game-eligible only if a `curator` label has confidence ≥ 0.8 and no conflicting curator label exists. Discogs disagreement flags it for review.
+
+## D18 — HeroUI v3 measured and kept; its CSS is scoped to island pages (26 Nov 2026)
+
+- **Context:** C14 asked for a measured HeroUI island cost, with a stop-and-ask threshold of 50 KB gz.
+- **Decision:** HeroUI 3.2.8 (`@heroui/react` + `@heroui/styles`). A `client:visible` Button island measures **29.9 KB gz** for the HeroUI chunk (React runtime chunks are shared by any island: +69 KB gz), under the 50 KB threshold, so it stays. Its stylesheet (~40 KB gz) is imported by the island itself (`src/styles/heroui.css`), so only pages that render an island download it. Content pages keep ~3.5 KB gz of CSS and 0 KB JS. HeroUI's CSS variables are mapped onto Houser tokens in `heroui.css`; `tokens.css` remains the one place to re-skin.
+- **Consequences:** the tokens use `@theme` names; HeroUI variable overrides are unlayered (HeroUI's own sit in `@layer base`, which beats `@layer theme`). Watch the combined JS (~99 KB gz for the probe page) against the 200 KB budget as islands are added. Use per-component imports from `@heroui/react` only (tree-shaken, `sideEffects: false`).
