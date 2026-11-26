@@ -183,7 +183,17 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - `migrations/0001_init.sql` is applied to the local and remote databases. Later schema changes go in new migrations.
 - **Consequences:** the jurisdiction is fixed at creation, so another jurisdiction would mean a new database. No runtime code uses `DB` yet (Phase 1). The Phase 2 `sync-db` script (out of scope here) will write to it.
 
-> > > > > > > origin/main
+## D26 — Candidate tracks come from anchor artists' Deezer top lists, not label search (26 Nov 2026)
+
+- **Context:** W1-10. The card says to search Deezer with the front-matter anchor artists and labels. Probing the live API showed: `/search/track?q=artist:"Black Coffee"` is fuzzy and returns unrelated artists ("Bossa Nova Musician Artist"); `label:` search matches album titles, not labels (`label:"Defected"` returns "Mis Defectos"); `/search/artist` plus `/artist/{id}/top` returns the right artist's tracks in one or two calls. Deezer's `bpm` field is `0` for most tracks.
+- **Decision:**
+  - Each `anchors.artists` name is resolved to a Deezer artist by exact normalised name (most fans wins; no lookalike guesses), then `/artist/{id}/top?limit=50` gives the pool. Anchor `labels` are not searched; they stay a curation hint in the front-matter. `content/tracks/_artist-overrides.yaml` (`{name: deezer_id}`, optional) fixes a wrong match.
+  - The pool drops tracks without a preview, DJ mixes / remix packs / "(Mixed)" cuts, and durations outside 2–10 min, and collapses re-releases of one song (`Drive`, `Drive (Edit)`). Artists are interleaved round-robin so one prolific artist cannot dominate. `/track/{id}` (BPM, ISRC) is fetched only for tracks that could be added.
+  - `--limit N` (default 30) is the target number of **non-rejected** entries per file, not a number to add. Existing entries (candidate, approved, rejected) are never touched, rejected ones are never re-added, and nothing is written when nothing is added, so re-runs are idempotent. Rejecting a track and re-running tops the file back up.
+  - A song is listed under one subgenre only: dedupe by Deezer id, ISRC, track id and (artist, title) across all `content/tracks/*.yaml`. Subgenres are processed in file-name order, so earlier ones win shared tracks (e.g. Larry Heard is in both chicago-house and deep-house).
+  - Track ids are `<artist>-<title>` slugs (`-<deezer id>` on a clash). Only Deezer ids and metadata are stored: never audio or preview URLs (those expire and are resolved at play time).
+  - Throttle 40 req / 5 s (limit is 50), backoff on 429/5xx and on Deezer's quota error (HTTP 200, code 4), responses cached 7 days in `.cache/deezer/`.
+- **Consequences:** a Deezer BPM is stored when Deezer has one (about a quarter of tracks) and a note flags values far outside the subgenre range; the rest stay empty for the curator or a later source. Artists with no usable Deezer catalogue (Alfredo, DJ EZ, Raresh) contribute nothing, so those subgenres lean on their other anchors. `src/lib/deezer.ts` is reused only for its `FetchLike` contract and constants: its provider returns just the preview, so the script calls `/track/{id}` itself.
 
 ## D27 — Global audio controller: one engine, one fade switch (26 Nov 2026)
 
@@ -197,3 +207,19 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   6. **Keys:** Space toggles and ←/→ seek ±5 s, only once a track has been chosen. Focused buttons, links, inputs, sliders, text fields and menus keep their own keys; buttons do not use the arrows, so ←/→ work while a PlayButton has focus.
   7. **Attribution (D12):** `MiniPlayer` shows "30 s preview via Deezer / Apple Music" and, for iTunes-sourced previews, the Apple Music link.
 - **Consequences:** `PlayButton` + store + engine is about 5.5 KB gz on top of React (see the PR). `MiniPlayer` must be mounted by pages that have play buttons (W1-12 and later); it is deliberately not in `BaseLayout`, which would put JS on every content page. `/dev/audio-spike` stays until the iPhone results for W1-03 are in, then delete it (D24 said "once W1-11 ships").
+
+## D28 — Daily game generator rules (26 Nov 2026)
+
+- **Context:** W2-04. The card and D5, D8 and D17 describe the game's shape. The generator still needed concrete numbers and edge-case rules.
+- **Decision:**
+  - **Randomness:** FNV-1a with a murmur3 finaliser seeds mulberry32 (`src/core/seed.ts`). The seed is `houser-daily:v<GAME_VERSION>:<date>`. `src/core` never calls `Math.random`.
+  - **Eligibility inside the generator:** `generateDay` runs D17 itself (`gameEligibility`), and the answer must be one of the subgenres passed in. The script passes `approved` tracks only.
+  - **Selection:** the generator picks the answer subgenre first and then one of its tracks, so a subgenre with many tracks is not asked more often. Constraints, from most to least important: no repeated answer on a day, no track reused within 14 days, the weekly balance. When supply runs short they give way in reverse order, and each one that gives way is reported as a warning (`balance-relaxed`, `repeat-window-relaxed`, `duplicate-answer`). The only errors are fewer than 5 eligible tracks or fewer than 4 subgenres.
+  - **Balance cap:** "no more than twice a week, if supply allows" means a rolling 7-day window (the day and the 6 before it) with cap `max(2, ceil(35 / answerable subgenres))`. With 17 subgenres the cap is 3, because 17 × 2 = 34 slots cannot hold 35 rounds. The property test also checks that at most one subgenre reaches 3 in any window. The cap drops to 2 at 18 or more answerable subgenres.
+  - **Distractors:** distance is `1 − dnaSimilarity` (cosine on centred DNA, `core/match`). "Unrelated" means no `related` or `often_confused` link in either direction. Easy rounds take 3 random subgenres from the farther half of the unrelated ones. The medium round takes 1 random `related` subgenre (or the nearest `often_confused` one if there is none) plus 2 random unrelated ones. Hard rounds take up to 3 random `often_confused` subgenres and fill any gap with the nearest DNA. The hint is one seeded cue text, or `null` if the subgenre has no cues.
+  - **History anchor:** `generateRange` always starts generating at `GAME_EPOCH` (2026-11-01) and passes each day's game into the next day's history. Day N therefore depends only on the input, never on the day the build ran. The script writes 60 days starting yesterday (UTC), so every local date from UTC−12 to UTC+14 is covered (D8).
+  - **Output:** each round also carries `title` and `artist`, which the card did not list, for the reveal after an answer and for iTunes fallback lookups. `index.json` is `{ version, dates }`. A file is compact JSON with a trailing newline.
+  - **Build hook:** `prebuild` runs `scripts/build-daily-games.ts`. It first removes earlier outputs (`YYYY-MM-DD.json`, `index.json`). With fewer than 5 eligible tracks it writes nothing and exits 0 with a warning. Fixture tracks are used only with `--fixtures`, and they have no provider ids.
+- **Consequences:** every approved or removed track changes the history chain, so the upcoming days change. If a redeploy lands mid-day, that day's game can change too. This is acceptable while no progress is stored. Once W2-07 stores progress, deploy at a quiet hour or pin already-published days. Bumping `GAME_VERSION` reseeds every day. `src/core/fixtures/subgenres.ts` is a snapshot of the draft graph and may drift from `content/`, which is fine because only the tests use it.
+
+> > > > > > > origin/main
