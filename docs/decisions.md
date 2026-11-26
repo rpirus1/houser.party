@@ -184,3 +184,16 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
 - **Consequences:** the jurisdiction is fixed at creation, so another jurisdiction would mean a new database. No runtime code uses `DB` yet (Phase 1). The Phase 2 `sync-db` script (out of scope here) will write to it.
 
 > > > > > > > origin/main
+
+## D27 — Global audio controller: one engine, one fade switch (26 Nov 2026)
+
+- **Context:** W1-11. D24 settled the fade path on Android (Web Audio `GainNode`, CORS allowed by both CDNs); iPhone is not tested yet. The controller had to stay cheap on the JS budget and be easy to flip if iOS disagrees.
+- **Decision:**
+  1. **Nanostores, no `@nanostores/react`.** `src/lib/audio/store.ts` holds module-level atoms (`current`, `state`, `position`, `duration`, `attribution`, `error`, `fade`). Islands read them through a 10-line `useSyncExternalStore` hook. Every island and inline script imports the same module instance, so they share one engine. The engine (`createController`) takes its dependencies as arguments, so it is unit-tested with fake `Audio`/`AudioContext`.
+  2. **One fade switch:** `DEFAULT_FADE` in `src/lib/audio/config.ts` (`gain` | `volume` | `cut`). `?fade=…` on any page overrides it for that visit, so Ruslan can compare strategies on the phone without a deploy. At runtime it can only degrade: no `AudioContext` or a failed graph → `volume`; `volume` that reads back unchanged (iOS) → `cut`; an element that fails twice with `crossOrigin` on → `volume` without CORS; an AudioContext that is not running 400 ms after playback starts (an element in a graph is silent then) → rebuilt as `volume`. If the iPhone test shows `gain` is silent or glitchy, set `DEFAULT_FADE = 'cut'` (one line) and amend D24.
+  3. **One `<audio>` element per track, up to 3 kept paused**, each with its own gain node, so `switchTo(ref, { keepOffset })` (the W2-03 A/B toggle) restarts without a refetch. Fades are 120 ms in, 200 ms out. A new `play()` fades the old track out immediately, even while the new URL is still resolving.
+  4. **Expiry and errors:** a resolved URL with under 20 s left is re-resolved. An element error is retried once with a forced re-resolve (expired link), then once without Web Audio, then reported. `NotAllowedError` (a start outside a tap, e.g. after an async URL lookup on iOS) leaves the track paused with "Tap play to start."; the URL is cached so the next tap starts at once.
+  5. **Prefetch:** `PlayButton` asks for its URL when scrolled into view; asks within 50 ms are merged into one `/api/previews` call (max 10 ids per call).
+  6. **Keys:** Space toggles and ←/→ seek ±5 s, only once a track has been chosen. Focused buttons, links, inputs, sliders, text fields and menus keep their own keys; buttons do not use the arrows, so ←/→ work while a PlayButton has focus.
+  7. **Attribution (D12):** `MiniPlayer` shows "30 s preview via Deezer / Apple Music" and, for iTunes-sourced previews, the Apple Music link.
+- **Consequences:** `PlayButton` + store + engine is about 5.5 KB gz on top of React (see the PR). `MiniPlayer` must be mounted by pages that have play buttons (W1-12 and later); it is deliberately not in `BaseLayout`, which would put JS on every content page. `/dev/audio-spike` stays until the iPhone results for W1-03 are in, then delete it (D24 said "once W1-11 ships").
