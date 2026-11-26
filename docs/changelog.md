@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ### Added
 
+- W1-03: `GET /api/previews` (batched preview URLs, max 10 ids, memory + Cache API, Deezer primary with iTunes fallback, `PreviewProvider` in `src/lib/`), the phone audio spike `/dev/audio-spike?spike=1`, findings in D24 and the Deezer email draft `docs/deezer-email-draft.md`.
 - W1-08: draft content for the 17 launch styles (`content/subgenres/*.md`, all `status: draft`), the relation graph and Ruslan's review checklist in `docs/content-review.md`.
 - W1-02: Cloudflare deploy and CI. `@astrojs/cloudflare` + `wrangler.jsonc` (Worker `houser`, static assets), `ci.yml` (check, test, build, Playwright chromium) and `deploy.yml` (`wrangler deploy` on main, `versions upload` + PR preview comment on PRs). Decision D22.
 - W1-07: `DnaChart.astro` (radar and bars, sm/md/lg, 1–2 series told apart by dash, hatch and marker, `role="img"` + hidden data table, 0 KB JS) and the dev-only showcase `/dev/dna` (D21).

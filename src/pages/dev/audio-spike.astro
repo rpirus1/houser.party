@@ -1,0 +1,744 @@
+---
+/**
+ * Dev-only audio spike (W1-03, decision D24). Never part of the product.
+ *
+ * Open it on a phone to test how 30 s previews behave: playback, fades (Web Audio GainNode vs
+ * `audio.volume`), the provider CDNs' CORS, the Media Session lock-screen controls and preview
+ * URL expiry. It plays audio straight from Deezer/Apple; nothing is proxied or stored.
+ *
+ * Reachable at `/dev/audio-spike?spike=1` on any deploy (including the PR preview), and without the
+ * flag under `astro dev` or with HOUSER_DEV_PAGES=1. Without it the route is a 404. The page is
+ * server-rendered so the flag is checked per request, and it is never indexed.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export const prerender = false;
+
+const enabled =
+  import.meta.env.DEV ||
+  (typeof process !== 'undefined' && process.env.HOUSER_DEV_PAGES === '1') ||
+  Astro.url.searchParams.get('spike') === '1';
+
+if (!enabled) return new Response(null, { status: 404, statusText: 'Not Found' });
+
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+Astro.response.headers.set('Cache-Control', 'no-store');
+
+// Real house tracks (Deezer ids) plus one iTunes id, for the default id list.
+const defaultIds = [
+  'dz:63413893', // Kerri Chandler - Rain
+  'dz:126419475', // Black Coffee - Superman
+  'dz:574823082', // Fisher - Losing It
+  'dz:2410031405', // Dennis Ferrer - Hey Hey
+  'dz:3156094611', // Honey Dijon - Downtown
+  'it:1408454985', // Fisher - Losing It (iTunes)
+].join(',');
+
+const btn =
+  'inline-flex min-h-11 items-center rounded-md bg-accent px-4 py-2 font-semibold text-on-accent disabled:opacity-50';
+const btn2 =
+  'inline-flex min-h-11 items-center rounded-md border border-text-muted px-4 py-2 font-semibold';
+---
+
+<BaseLayout
+  title="Audio spike"
+  description="Dev only: preview playback, fades, CORS and Media Session tests."
+  noindex
+>
+  <h1 class="text-3xl font-bold">Audio spike</h1>
+  <p class="mt-2 text-text-muted">
+    Dev only. Run the steps top to bottom on your phone, then tap <strong>Copy results</strong> at
+    the bottom and paste them to Claude. Turn the volume up. Plays 30 s previews straight from the
+    provider CDNs.
+  </p>
+
+  <section class="mt-8 rounded-lg bg-surface-raised p-5" aria-labelledby="s-env">
+    <h2 id="s-env" class="text-xl font-semibold">
+      0. This device
+    </h2>
+    <pre id="env" class="mt-3 whitespace-pre-wrap text-sm"></pre>
+  </section>
+
+  <section class="mt-6 rounded-lg bg-surface-raised p-5" aria-labelledby="s-resolve">
+    <h2 id="s-resolve" class="text-xl font-semibold">
+      1. Resolve previews
+    </h2>
+    <p class="mt-1 text-sm text-text-muted">
+      Calls <code>/api/previews</code> (one request for all ids), twice, to see the cache.
+    </p>
+    <label class="mt-3 block text-sm" for="ids">
+      Ids (max 10)
+    </label>
+    <input
+      id="ids"
+      value={defaultIds}
+      class="mt-1 w-full rounded-md border border-text-muted bg-surface px-3 py-2 text-sm"
+    />
+    <div class="mt-3 flex flex-wrap gap-3">
+      <button id="btn-resolve" class={btn}>
+        Resolve (twice)
+      </button>
+    </div>
+    <label class="mt-4 block text-sm" for="track">
+      Track to test with
+    </label>
+    <select
+      id="track"
+      class="mt-1 w-full rounded-md border border-text-muted bg-surface px-3 py-2"
+    ></select>
+    <p id="expiry" class="mt-3 text-sm" aria-live="polite"></p>
+  </section>
+
+  <section class="mt-6 rounded-lg bg-surface-raised p-5" aria-labelledby="s-play">
+    <h2 id="s-play" class="text-xl font-semibold">
+      2. Plain playback
+    </h2>
+    <p class="mt-1 text-sm text-text-muted">
+      A normal <code>&lt;audio&gt;</code> element, no <code>crossOrigin</code>.
+    </p>
+    <div class="mt-3 flex flex-wrap gap-3">
+      <button id="btn-play" class={btn}>
+        Play
+      </button>
+      <button id="btn-stop" class={btn2}>
+        Stop
+      </button>
+    </div>
+    <p id="play-status" class="mt-3 text-sm" aria-live="polite"></p>
+  </section>
+
+  <section class="mt-6 rounded-lg bg-surface-raised p-5" aria-labelledby="s-cors">
+    <h2 id="s-cors" class="text-xl font-semibold">
+      3. CORS and Web Audio
+    </h2>
+    <p class="mt-1 text-sm text-text-muted">
+      Does the CDN allow <code>crossOrigin="anonymous"</code> and a real signal in a Web Audio graph
+      (needed for GainNode fades)? Plays the track and measures its level.
+    </p>
+    <div class="mt-3 flex flex-wrap gap-3">
+      <button id="btn-cors" class={btn}>
+        Run CORS test
+      </button>
+    </div>
+  </section>
+
+  <section class="mt-6 rounded-lg bg-surface-raised p-5" aria-labelledby="s-fade">
+    <h2 id="s-fade" class="text-xl font-semibold">
+      4. Fades
+    </h2>
+    <p class="mt-1 text-sm text-text-muted">
+      Each test plays about 6 s: 1.5 s full volume, 3 s fade out, then silence. After each, tell us
+      what you heard.
+    </p>
+    <div class="mt-3 flex flex-wrap gap-3">
+      <button id="btn-fade-volume" class={btn}>
+        Fade with audio.volume
+      </button>
+      <button id="btn-fade-gain" class={btn}>
+        Fade with GainNode
+      </button>
+    </div>
+    <div id="ask" class="mt-4 hidden rounded-md border border-text-muted p-4" role="group">
+      <p id="ask-q" class="font-semibold"></p>
+      <div class="mt-3 flex flex-wrap gap-3">
+        <button data-answer="smooth fade" class={btn}>
+          Smooth fade
+        </button>
+        <button data-answer="abrupt cut" class={btn2}>
+          Abrupt cut
+        </button>
+        <button data-answer="no fade, kept playing loud" class={btn2}>
+          No fade at all
+        </button>
+        <button data-answer="no sound" class={btn2}>
+          No sound
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-6 rounded-lg bg-surface-raised p-5" aria-labelledby="s-ms">
+    <h2 id="s-ms" class="text-xl font-semibold">
+      5. Media Session and silent switch
+    </h2>
+    <p class="mt-1 text-sm text-text-muted">
+      Start playback, then lock the screen or open the control centre / notification shade: do you
+      see title, artist, play/pause and next/previous? Try the buttons there; the log shows which
+      actions arrived.
+    </p>
+    <div class="mt-3 flex flex-wrap gap-3">
+      <button id="btn-ms" class={btn}>
+        Play with Media Session
+      </button>
+      <button id="btn-as" class={btn2}>
+        Set audioSession = playback
+      </button>
+    </div>
+    <p class="mt-3 text-sm text-text-muted">
+      iPhone: flip the ring/silent switch to silent, then run test 2 (plain) and test 4 (GainNode)
+      again and note which still make sound.
+    </p>
+  </section>
+
+  <section class="mt-6 rounded-lg bg-surface-raised p-5" aria-labelledby="s-ab">
+    <h2 id="s-ab" class="text-xl font-semibold">
+      6. A/B switch (D15)
+    </h2>
+    <p class="mt-1 text-sm text-text-muted">
+      Two preloaded elements (first two tracks). Tap to switch at the same position, or run an
+      automatic switch without taps to see whether the second element stays "unlocked".
+    </p>
+    <div class="mt-3 flex flex-wrap gap-3">
+      <button id="btn-ab-start" class={btn}>
+        Start A
+      </button>
+      <button id="btn-ab-switch" class={btn2}>
+        Switch A/B (tap)
+      </button>
+      <button id="btn-ab-auto" class={btn2}>
+        Auto-switch 4× (no taps)
+      </button>
+    </div>
+  </section>
+
+  <section class="mt-6 rounded-lg bg-surface-raised p-5" aria-labelledby="s-exp">
+    <h2 id="s-exp" class="text-xl font-semibold">
+      7. URL expiry
+    </h2>
+    <p class="mt-1 text-sm text-text-muted">
+      Deezer URLs are signed. This checks the URL now (a 2-byte range request) and automatically
+      once more after the stated expiry if you keep the page open.
+    </p>
+    <div class="mt-3 flex flex-wrap gap-3">
+      <button id="btn-exp" class={btn}>
+        Check URL now
+      </button>
+    </div>
+  </section>
+
+  <section class="mt-6 rounded-lg bg-surface-raised p-5" aria-labelledby="s-log">
+    <h2 id="s-log" class="text-xl font-semibold">
+      Log
+    </h2>
+    <ol id="log" class="mt-3 max-h-96 space-y-1 overflow-auto text-sm" aria-live="polite"></ol>
+    <div class="mt-4 flex flex-wrap gap-3">
+      <button id="btn-copy" class={btn}>
+        Copy results
+      </button>
+      <button id="btn-clear" class={btn2}>
+        Clear
+      </button>
+    </div>
+    <label class="mt-4 block text-sm" for="out">
+      Results (JSON)
+    </label>
+    <textarea
+      id="out"
+      readonly
+      rows="6"
+      class="mt-1 w-full rounded-md border border-text-muted bg-surface p-2 font-mono text-xs"
+    ></textarea>
+  </section>
+</BaseLayout>
+
+<script>
+  type Verdict = 'pass' | 'fail' | 'info';
+  interface Row {
+    t: string;
+    test: string;
+    verdict: Verdict;
+    detail: string;
+  }
+  interface Preview {
+    url: string;
+    expiresAt: number;
+    duration: number;
+    source: string;
+    link?: string;
+  }
+  interface Track {
+    key: string;
+    preview: Preview;
+  }
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const results: Row[] = [];
+  let tracks: Track[] = [];
+  let expiryTimer: number | undefined;
+
+  const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+  function log(test: string, verdict: Verdict, detail: string) {
+    const row: Row = { t: new Date().toISOString().slice(11, 23), test, verdict, detail };
+    results.push(row);
+    const li = document.createElement('li');
+    const mark = verdict === 'pass' ? 'PASS' : verdict === 'fail' ? 'FAIL' : 'info';
+    li.textContent = `${row.t} [${mark}] ${test}: ${detail}`;
+    $('log').append(li);
+    $('log').scrollTop = $('log').scrollHeight;
+    $<HTMLTextAreaElement>('out').value = JSON.stringify({ env: envInfo(), results }, null, 1);
+  }
+
+  function envInfo() {
+    const w = window as unknown as Record<string, unknown>;
+    const nav = navigator as Navigator & { audioSession?: { type: string } };
+    return {
+      ua: navigator.userAgent,
+      platform: navigator.platform,
+      AudioContext: 'AudioContext' in w || 'webkitAudioContext' in w,
+      mediaSession: 'mediaSession' in navigator,
+      audioSession: nav.audioSession ? nav.audioSession.type : null,
+      standalone: (navigator as Navigator & { standalone?: boolean }).standalone ?? null,
+    };
+  }
+  $('env').textContent = JSON.stringify(envInfo(), null, 1);
+
+  function current(): Track {
+    const sel = $<HTMLSelectElement>('track');
+    const t = tracks[Number(sel.value)];
+    if (!t) throw new Error('Resolve previews first (step 1)');
+    return t;
+  }
+
+  async function guard(test: string, fn: () => Promise<void>) {
+    try {
+      await fn();
+    } catch (e) {
+      log(test, 'fail', e instanceof Error ? `${e.name}: ${e.message}` : String(e));
+    }
+  }
+
+  function once(el: EventTarget, name: string, ms: number): Promise<boolean> {
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => resolve(false), ms);
+      el.addEventListener(
+        name,
+        () => {
+          clearTimeout(timer);
+          resolve(true);
+        },
+        { once: true },
+      );
+    });
+  }
+
+  // ------------------------------------------------------------------ 1. resolve
+  function showExpiry() {
+    window.clearInterval(expiryTimer);
+    expiryTimer = window.setInterval(() => {
+      const t = tracks[Number($<HTMLSelectElement>('track').value)];
+      if (!t) return;
+      const left = Math.round((t.preview.expiresAt - Date.now()) / 1000);
+      $('expiry').textContent =
+        left > 0 ? `Selected URL expires in ${left} s` : `Selected URL expired ${-left} s ago`;
+    }, 1000);
+  }
+
+  $('btn-resolve').addEventListener('click', () =>
+    guard('resolve', async () => {
+      const ids = $<HTMLInputElement>('ids').value.trim();
+      const url = `/api/previews?ids=${encodeURIComponent(ids)}`;
+      let body: { previews: Record<string, Preview>; missing: string[]; cached: string[] } | null =
+        null;
+      for (const label of ['first call', 'second call']) {
+        const t0 = performance.now();
+        const res = await fetch(url);
+        body = await res.json();
+        const ms = Math.round(performance.now() - t0);
+        log(
+          'resolve',
+          res.ok ? 'pass' : 'fail',
+          `${label}: HTTP ${res.status} in ${ms} ms, ${Object.keys(body?.previews ?? {}).length} previews, ` +
+            `cached=${body?.cached.length ?? 0}, missing=${body?.missing.join(' ') || 'none'}, ` +
+            `X-Previews-Cache=${res.headers.get('X-Previews-Cache')}`,
+        );
+        if (!res.ok) return;
+      }
+      tracks = Object.entries(body?.previews ?? {}).map(([key, preview]) => ({ key, preview }));
+      const sel = $<HTMLSelectElement>('track');
+      sel.replaceChildren(
+        ...tracks.map((t, i) => {
+          const o = document.createElement('option');
+          o.value = String(i);
+          o.textContent = `${t.key} (${t.preview.source})`;
+          return o;
+        }),
+      );
+      const first = tracks[0];
+      if (first) {
+        log(
+          'resolve',
+          'info',
+          `sample URL host=${new URL(first.preview.url).host}, expires in ${Math.round((first.preview.expiresAt - Date.now()) / 1000)} s`,
+        );
+      }
+      showExpiry();
+    }),
+  );
+
+  // ------------------------------------------------------------------ 2. plain playback
+  let plain: HTMLAudioElement | null = null;
+
+  function wireEvents(el: HTMLAudioElement, test: string) {
+    el.addEventListener('error', () =>
+      log(test, 'fail', `media error code ${el.error?.code} ${el.error?.message ?? ''}`),
+    );
+    el.addEventListener('stalled', () => log(test, 'info', 'stalled'));
+  }
+
+  $('btn-play').addEventListener('click', () =>
+    guard('plain playback', async () => {
+      plain?.pause();
+      const el = new Audio();
+      plain = el;
+      wireEvents(el, 'plain playback');
+      el.preload = 'auto';
+      el.src = current().preview.url;
+      const t0 = performance.now();
+      const playing = once(el, 'playing', 8000);
+      await el.play();
+      const ok = await playing;
+      const ms = Math.round(performance.now() - t0);
+      $('play-status').textContent = ok ? `Playing (started in ${ms} ms)` : 'Did not start';
+      log(
+        'plain playback',
+        ok ? 'pass' : 'fail',
+        ok
+          ? `started in ${ms} ms, duration=${el.duration.toFixed(1)} s, readyState=${el.readyState}`
+          : 'no playing event within 8 s',
+      );
+      el.addEventListener('ended', () => log('plain playback', 'info', 'ended'));
+    }),
+  );
+  $('btn-stop').addEventListener('click', () => {
+    plain?.pause();
+    $('play-status').textContent = 'Stopped';
+  });
+
+  // ------------------------------------------------------------------ Web Audio helpers
+  interface Graph {
+    el: HTMLAudioElement;
+    ctx: AudioContext;
+    gain: GainNode;
+    analyser: AnalyserNode;
+  }
+  const graphs = new Map<string, Graph>();
+
+  function rms(analyser: AnalyserNode): number {
+    const buf = new Float32Array(analyser.fftSize);
+    analyser.getFloatTimeDomainData(buf);
+    let sum = 0;
+    for (const v of buf) sum += v * v;
+    return Math.sqrt(sum / buf.length);
+  }
+
+  async function makeGraph(test: string, url: string): Promise<Graph> {
+    const Ctor =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const ctx = new Ctor();
+    await ctx.resume();
+    const el = new Audio();
+    el.crossOrigin = 'anonymous';
+    wireEvents(el, test);
+    el.src = url;
+    const src = ctx.createMediaElementSource(el);
+    const gain = ctx.createGain();
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 2048;
+    src.connect(gain).connect(analyser).connect(ctx.destination);
+    return { el, ctx, gain, analyser };
+  }
+
+  async function getGraph(test: string): Promise<Graph> {
+    const url = current().preview.url;
+    let g = graphs.get(url);
+    if (!g) {
+      g = await makeGraph(test, url);
+      graphs.set(url, g);
+    }
+    g.gain.gain.cancelScheduledValues(0);
+    g.gain.gain.value = 1;
+    g.el.currentTime = 0;
+    return g;
+  }
+
+  // ------------------------------------------------------------------ 3. CORS
+  $('btn-cors').addEventListener('click', () =>
+    guard('cors', async () => {
+      const { url } = current().preview;
+      try {
+        const res = await fetch(url, { headers: { Range: 'bytes=0-1' } });
+        log(
+          'cors',
+          res.ok ? 'pass' : 'fail',
+          `fetch() with Range (cross-origin, so the CDN allows it): HTTP ${res.status}, ` +
+            `content-type=${res.headers.get('content-type')}`,
+        );
+      } catch (e) {
+        log('cors', 'fail', `fetch() blocked: ${e instanceof Error ? e.message : String(e)}`);
+      }
+      const g = await getGraph('cors');
+      const playing = once(g.el, 'playing', 8000);
+      await g.el.play();
+      if (!(await playing)) return log('cors', 'fail', 'crossOrigin audio did not start');
+      await sleep(1500);
+      const level = rms(g.analyser);
+      log(
+        'cors',
+        level > 0.001 ? 'pass' : 'fail',
+        `crossOrigin=anonymous element in Web Audio graph: RMS=${level.toFixed(4)} ` +
+          `(${level > 0.001 ? 'real samples reach the graph' : 'silent: CORS-tainted or not routed'}), ctx.state=${g.ctx.state}`,
+      );
+      g.el.pause();
+    }),
+  );
+
+  // ------------------------------------------------------------------ 4. fades
+  const ask = $('ask');
+  function askHeard(test: string): Promise<string> {
+    $('ask-q').textContent = `${test}: what did you hear?`;
+    ask.classList.remove('hidden');
+    return new Promise((resolve) => {
+      const onClick = (e: Event) => {
+        const b = (e.target as HTMLElement).closest('button[data-answer]');
+        if (!b) return;
+        ask.removeEventListener('click', onClick);
+        ask.classList.add('hidden');
+        resolve(b.getAttribute('data-answer') ?? '');
+      };
+      ask.addEventListener('click', onClick);
+    });
+  }
+
+  $('btn-fade-volume').addEventListener('click', () =>
+    guard('fade volume', async () => {
+      const el = new Audio();
+      wireEvents(el, 'fade volume');
+      el.src = current().preview.url;
+      await el.play();
+      el.volume = 0.3;
+      const readBack = el.volume;
+      log(
+        'fade volume',
+        readBack === 0.3 ? 'pass' : 'fail',
+        `set volume=0.3, read back ${readBack} (${readBack === 0.3 ? 'settable' : 'ignored, as on iOS'})`,
+      );
+      el.volume = 1;
+      await sleep(1500);
+      const steps = 30;
+      for (let i = 1; i <= steps; i++) {
+        el.volume = Math.max(0, 1 - i / steps);
+        await sleep(100);
+      }
+      await sleep(1000);
+      el.pause();
+      const heard = await askHeard('audio.volume fade');
+      log('fade volume', heard === 'smooth fade' ? 'pass' : 'fail', `heard: ${heard}`);
+    }),
+  );
+
+  $('btn-fade-gain').addEventListener('click', () =>
+    guard('fade gain', async () => {
+      const g = await getGraph('fade gain');
+      const playing = once(g.el, 'playing', 8000);
+      await g.el.play();
+      if (!(await playing)) return log('fade gain', 'fail', 'did not start');
+      await sleep(1500);
+      const before = rms(g.analyser);
+      const t = g.ctx.currentTime;
+      g.gain.gain.setValueAtTime(1, t);
+      g.gain.gain.linearRampToValueAtTime(0, t + 3);
+      await sleep(1500);
+      const mid = rms(g.analyser);
+      await sleep(2000);
+      const after = rms(g.analyser);
+      g.el.pause();
+      const monotonic = before > mid && mid > after && after < before * 0.05;
+      log(
+        'fade gain',
+        monotonic ? 'pass' : 'fail',
+        `RMS full=${before.toFixed(4)} mid=${mid.toFixed(4)} end=${after.toFixed(4)} ctx=${g.ctx.state}`,
+      );
+      const heard = await askHeard('GainNode fade');
+      log('fade gain', heard === 'smooth fade' ? 'pass' : 'fail', `heard: ${heard}`);
+    }),
+  );
+
+  // ------------------------------------------------------------------ 5. Media Session
+  $('btn-ms').addEventListener('click', () =>
+    guard('media session', async () => {
+      if (!('mediaSession' in navigator)) return log('media session', 'fail', 'not supported');
+      const t = current();
+      const el = new Audio();
+      wireEvents(el, 'media session');
+      plain?.pause();
+      plain = el;
+      el.src = t.preview.url;
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: 'Spike test track',
+        artist: 'Houser',
+        album: t.key,
+        artwork: [{ src: '/favicon.svg', sizes: '512x512', type: 'image/svg+xml' }],
+      });
+      const actions: MediaSessionAction[] = [
+        'play',
+        'pause',
+        'stop',
+        'seekto',
+        'seekbackward',
+        'seekforward',
+        'previoustrack',
+        'nexttrack',
+      ];
+      const unsupported: string[] = [];
+      for (const a of actions) {
+        try {
+          navigator.mediaSession.setActionHandler(a, (d) => {
+            log(
+              'media session',
+              'pass',
+              `action received: ${a}${d.seekTime != null ? ` ${d.seekTime}` : ''}`,
+            );
+            if (a === 'play') void el.play();
+            if (a === 'pause') el.pause();
+            if (a === 'seekto' && d.seekTime != null) el.currentTime = d.seekTime;
+            if (a === 'seekbackward') el.currentTime = Math.max(0, el.currentTime - 5);
+            if (a === 'seekforward') el.currentTime += 5;
+            if (a === 'stop') el.pause();
+          });
+        } catch {
+          unsupported.push(a);
+        }
+      }
+      el.addEventListener('timeupdate', () => {
+        try {
+          navigator.mediaSession.setPositionState({
+            duration: el.duration || 30,
+            position: el.currentTime,
+            playbackRate: 1,
+          });
+        } catch {
+          /* position state unsupported */
+        }
+      });
+      await el.play();
+      log(
+        'media session',
+        'info',
+        `playing; handlers unsupported: ${unsupported.join(', ') || 'none'}. Lock the screen / open the control centre and use the controls.`,
+      );
+    }),
+  );
+
+  $('btn-as').addEventListener('click', () =>
+    guard('audioSession', async () => {
+      const nav = navigator as Navigator & { audioSession?: { type: string } };
+      if (!nav.audioSession)
+        return log('audioSession', 'info', 'navigator.audioSession not supported');
+      nav.audioSession.type = 'playback';
+      log(
+        'audioSession',
+        'info',
+        `type is now "${nav.audioSession.type}". Re-run tests 2 and 4 with the silent switch on.`,
+      );
+    }),
+  );
+
+  // ------------------------------------------------------------------ 6. A/B switch
+  let ab: { a: HTMLAudioElement; b: HTMLAudioElement; active: 'a' | 'b' } | null = null;
+
+  async function abSwitch(label: string): Promise<number> {
+    if (!ab) throw new Error('Start A first');
+    const from = ab[ab.active];
+    const to = ab[ab.active === 'a' ? 'b' : 'a'];
+    to.currentTime = from.currentTime;
+    const t0 = performance.now();
+    const playing = once(to, 'playing', 4000);
+    from.pause();
+    await to.play();
+    const ok = await playing;
+    const ms = Math.round(performance.now() - t0);
+    ab.active = ab.active === 'a' ? 'b' : 'a';
+    log(
+      'A/B switch',
+      ok ? 'pass' : 'fail',
+      `${label}: switched to ${ab.active.toUpperCase()} in ${ms} ms`,
+    );
+    return ms;
+  }
+
+  $('btn-ab-start').addEventListener('click', () =>
+    guard('A/B switch', async () => {
+      if (tracks.length < 2) throw new Error('Need at least 2 resolved tracks');
+      ab?.a.pause();
+      ab?.b.pause();
+      const a = new Audio(tracks[0]?.preview.url);
+      const b = new Audio(tracks[1]?.preview.url);
+      a.preload = b.preload = 'auto';
+      wireEvents(a, 'A/B switch');
+      wireEvents(b, 'A/B switch');
+      ab = { a, b, active: 'a' };
+      // Unlock B inside this tap (iOS wants each element started by a gesture).
+      await b.play();
+      b.pause();
+      b.currentTime = 0;
+      await a.play();
+      log('A/B switch', 'info', 'A playing, B preloaded and unlocked');
+    }),
+  );
+  $('btn-ab-switch').addEventListener('click', () =>
+    guard('A/B switch', async () => void (await abSwitch('tap'))),
+  );
+  $('btn-ab-auto').addEventListener('click', () =>
+    guard('A/B switch', async () => {
+      for (let i = 0; i < 4; i++) {
+        await sleep(1500);
+        await abSwitch(`auto #${i + 1} (no tap)`);
+      }
+    }),
+  );
+
+  // ------------------------------------------------------------------ 7. expiry
+  async function checkUrl(label: string) {
+    const t = current();
+    try {
+      const res = await fetch(t.preview.url, { headers: { Range: 'bytes=0-1' } });
+      const left = Math.round((t.preview.expiresAt - Date.now()) / 1000);
+      log(
+        'expiry',
+        res.ok ? 'pass' : 'fail',
+        `${label}: HTTP ${res.status} (${left >= 0 ? `${left} s before` : `${-left} s after`} stated expiry)`,
+      );
+    } catch (e) {
+      log('expiry', 'fail', `${label}: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  let expiryCheck: number | undefined;
+  $('btn-exp').addEventListener('click', () =>
+    guard('expiry', async () => {
+      await checkUrl('now');
+      window.clearTimeout(expiryCheck);
+      const wait = Math.max(0, current().preview.expiresAt - Date.now()) + 5000;
+      expiryCheck = window.setTimeout(() => void checkUrl('after expiry'), wait);
+      log('expiry', 'info', `will re-check in ${Math.round(wait / 1000)} s; keep this page open`);
+    }),
+  );
+
+  // ------------------------------------------------------------------ log buttons
+  $('btn-copy').addEventListener('click', async () => {
+    const text = $<HTMLTextAreaElement>('out').value;
+    try {
+      await navigator.clipboard.writeText(text);
+      log('copy', 'info', 'copied to clipboard');
+    } catch {
+      $<HTMLTextAreaElement>('out').select();
+      log('copy', 'info', 'clipboard blocked: select the Results box and copy manually');
+    }
+  });
+  $('btn-clear').addEventListener('click', () => {
+    results.length = 0;
+    $('log').replaceChildren();
+    $<HTMLTextAreaElement>('out').value = '';
+  });
+</script>
