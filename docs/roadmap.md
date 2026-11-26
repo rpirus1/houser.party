@@ -24,9 +24,9 @@ Owner: **CC** = Claude Code session, **R** = Ruslan. Model = suggested session m
 | W1-09 | Subgenre pages + index + /learn                    | CC               | Sonnet | W1-07, W1-08    | done                            | PR #8        |
 | W1-10 | `find-candidates` script                           | CC               | Sonnet | W1-03, W1-08    | done                            | PR #12       |
 | W1-11 | Global audio controller                            | CC               | Sonnet | W1-03, W1-04    | done (iPhone test pending)      | PR #13       |
-| W1-12 | Dev-only curation UI                               | CC               | Sonnet | W1-10, W1-11    | wip                             | w1-12-curate |
+| W1-12 | Dev-only curation UI                               | CC               | Sonnet | W1-10, W1-11    | done                            | PR #14       |
 | W1-13 | Create D1 (EU) + apply migration                   | CC               | Haiku  | W1-02           | done                            | PR #9        |
-| W1-R  | Curation round 1, DNA seed review, buy domain      | R                | —      | W1-12           | todo                            |              |
+| W1-R  | Curation round 1, DNA seed review, buy domain      | R                | —      | W1-12           | ready: curate in /dev/curate    |              |
 
 ## Week 2
 
