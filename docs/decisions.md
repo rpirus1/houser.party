@@ -94,6 +94,7 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
 - **Context:** W1-05 card leaves some schema details open.
 - **Decision:** zod comes from `astro/zod` (no extra dependency); schemas and graph checks live in `src/core/content-schema.ts`, shared by `content.config.ts` and `scripts/validate-content.ts` (which adds `yaml` as a devDependency for parsing). Subgenres need 3–5 cues and ≥ 2 sources (per `content/CLAUDE.md`). A track file is `tracks: [...]` in `content/tracks/<slug>.yaml`. A comparison file is `<a>-vs-<b>.md` with `subgenre_a`, `subgenre_b`, `title`, `summary`, `cues[]` (`side: a|b|both`), optional `track_a`/`track_b` track ids. `related` and `often_confused` must be symmetric; `evolved_from` is directed. `publishedOnly(entries, includeDrafts = false)` defaults to production behaviour; pages pass `import.meta.env.DEV`. Examples live in `content/_example/{valid,broken}/` (ignored by the collections, used by the tests).
 - **Consequences:** `pnpm check` runs `validate-content` first. Schema changes are made in `src/core/content-schema.ts`.
+
 ## D20 — DNA math parameters (26 Nov 2026)
 
 - **Context:** W1-06 needed concrete numbers where BRIEF §8, D14 and D17 give only the shape. (Numbered D20 because two open PRs both claim D18. Renumber on merge if needed.)
