@@ -1,0 +1,146 @@
+---
+import { DIMENSIONS, clampDna } from '../../core/types';
+import DnaDefs from './DnaDefs.astro';
+import {
+  DIMENSION_FILL_CLASS,
+  DIMENSION_LABELS,
+  DIMENSION_SHORT_LABELS,
+  RINGS,
+  SIZES,
+  labelPlacement,
+  radarPoint,
+  radarPolygon,
+  ringPolygon,
+  type DnaSeries,
+  type DnaSize,
+} from './geometry';
+
+interface Props {
+  id: string;
+  title: string;
+  series: readonly DnaSeries[];
+  size: DnaSize;
+}
+
+const { id, title, series, size } = Astro.props;
+const s = SIZES[size];
+const dotR = s.marker + 1.5;
+const height = Math.round(2 * (s.radius + dotR + 6 + s.font * 1.8));
+const centre = { x: s.box / 2, y: height / 2 };
+const labels = s.short ? DIMENSION_SHORT_LABELS : DIMENSION_LABELS;
+const ordered = [...series].sort((x, y) => (x.style === y.style ? 0 : x.style === 'a' ? -1 : 1));
+const showRingNumbers = size !== 'sm';
+---
+
+<svg
+  role="img"
+  aria-labelledby={`${id}-title`}
+  viewBox={`0 0 ${s.box} ${height}`}
+  width={s.box}
+  height={height}
+  class="dna-svg block h-auto max-w-full overflow-visible"
+  data-dna-variant="radar"
+  data-dna-size={size}
+>
+  <title id={`${id}-title`}>{title}</title>
+  <DnaDefs id={id} />
+
+  <!-- grid -->
+  <g fill="none" style="stroke:var(--color-border)" stroke-width="1">
+    {RINGS.map((v) => (
+      <polygon
+        points={ringPolygon(v, s.radius, centre)}
+        stroke-width={v === 10 ? 1.5 : 1}
+      ></polygon>
+    ))}
+    {DIMENSIONS.map((_, i) => {
+      const p = radarPoint(i, 10, s.radius, centre);
+      return <line x1={centre.x} y1={centre.y} x2={p.x} y2={p.y}></line>;
+    })}
+  </g>
+  {showRingNumbers && (
+    <g
+      aria-hidden="true"
+      style="fill:var(--color-text-muted)"
+      font-size={s.font * 0.75}
+      text-anchor="start"
+    >
+      {[5, 10].map((v) => {
+        const p = radarPoint(0, v, s.radius, centre);
+        return (
+          <text x={p.x + 3} y={p.y + (v === 10 ? 10 : 0)}>
+            {v}
+          </text>
+        );
+      })}
+    </g>
+  )}
+
+  <!-- series: a first (solid, filled), b on top (dashed, hatched) -->
+  {ordered.map((item) => {
+    const dna = clampDna(item.dna);
+    const isB = item.style === 'b';
+    return (
+      <g data-series={item.style}>
+        <polygon
+          points={radarPolygon(item.dna, s.radius, centre)}
+          fill={isB ? `url(#${id}-hatch)` : undefined}
+          style={isB ? undefined : 'fill:var(--color-accent);fill-opacity:0.3'}
+        ></polygon>
+        <polygon
+          points={radarPolygon(item.dna, s.radius, centre)}
+          fill="none"
+          style={`stroke:${isB ? 'var(--color-text)' : 'var(--color-accent)'}`}
+          stroke-width={s.stroke}
+          stroke-dasharray={isB ? `${s.stroke * 2.5} ${s.stroke * 1.8}` : undefined}
+          stroke-linejoin="round"
+        ></polygon>
+        {DIMENSIONS.map((dim, i) => {
+          const p = radarPoint(i, dna[dim], s.radius, centre);
+          return isB ? (
+            <rect
+              x={p.x - s.marker}
+              y={p.y - s.marker}
+              width={s.marker * 2}
+              height={s.marker * 2}
+              transform={`rotate(45 ${p.x} ${p.y})`}
+              style="fill:var(--color-surface);stroke:var(--color-text)"
+              stroke-width={s.stroke * 0.7}
+            ></rect>
+          ) : (
+            <circle
+              cx={p.x}
+              cy={p.y}
+              r={s.marker}
+              style="fill:var(--color-accent);stroke:var(--color-surface)"
+              stroke-width="1"
+            ></circle>
+          );
+        })}
+      </g>
+    );
+  })}
+
+  <!-- axis ends: dimension colour + pattern, then the label -->
+  {DIMENSIONS.map((dim, i) => {
+    const end = radarPoint(i, 10, s.radius, centre);
+    const place = labelPlacement(i, s.radius, centre, dotR + 6);
+    return (
+      <g data-dimension={dim}>
+        <circle cx={end.x} cy={end.y} r={dotR} class={DIMENSION_FILL_CLASS[dim]}></circle>
+        <circle cx={end.x} cy={end.y} r={dotR} fill={`url(#${id}-p-${dim})`}></circle>
+        <text
+          x={place.x}
+          y={place.y}
+          text-anchor={place.anchor}
+          dominant-baseline={place.baseline}
+          font-size={s.font}
+          font-weight="600"
+          style="fill:var(--color-text)"
+        >
+          {labels[dim]}
+        </text>
+      </g>
+    );
+  })}
+</svg>

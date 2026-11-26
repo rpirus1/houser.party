@@ -111,3 +111,12 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - D17 "conflicting curator label" = another curator label on a different subgenre with confidence ≥ 0.5, so a tie counts as one. "Discogs disagreement" = Discogs has labels and none is the curator answer. It flags for review and doesn't block.
   - No rounding inside `src/core`. Only `score` (integer) and reason texts (1 decimal) are rounded, and `roundDna` is for storage and display.
 - **Consequences:** all are named constants in `src/core`. Retune them after real data arrives (W2 curation).
+
+## D21 — DNA chart: series styling and the dev-only showcase (26 Nov 2026)
+
+- **Context:** W1-07. Two overlaid series must differ without colour, and the showcase page must not ship.
+- **Decision:**
+  - Series `a` = solid accent outline, flat fill, round markers. Series `b` = dashed light outline, diagonal hatch, diamond markers. Each dimension keeps its token colour plus an SVG twin of its `--pattern-*` token. Two series must have different styles (the component throws otherwise).
+  - DNA colours are applied with Tailwind `fill-dna-*` classes (listed literally in `src/components/dna/geometry.ts`). Tailwind v4 only emits `--color-dna-*` when a utility uses it, so a bare `var(--color-dna-tempo)` resolved to nothing (black).
+  - `src/pages/dev/dna.astro` returns 404 unless `astro dev` or `HOUSER_DEV_PAGES=1` at build. The Playwright webServer sets it so e2e can reach the page; deploy builds do not.
+- **Consequences:** a production build still emits `/dev/dna/index.html` containing a 404 body (Astro writes a file for a static route even when it returns 404). For a truly absent route, add an Astro integration that injects `/dev/*` routes only for `astro dev` (needs `astro.config.mjs`; not in this card).
