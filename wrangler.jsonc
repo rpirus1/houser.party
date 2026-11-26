@@ -8,6 +8,14 @@
     "directory": "./dist",
     "binding": "ASSETS",
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "houser",
+      "database_id": "e03daced-3a4e-40d6-92a3-47cbbe3bbb4f",
+      "migrations_dir": "migrations",
+    },
+  ],
   "observability": {
     "enabled": true,
   },
