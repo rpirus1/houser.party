@@ -11,22 +11,22 @@ Owner: **CC** = Claude Code session, **R** = Ruslan. Model = suggested session m
 
 ## Week 1
 
-| ID    | Task                                               | Owner            | Model  | Deps            | Status                          | Session / PR |
-| ----- | -------------------------------------------------- | ---------------- | ------ | --------------- | ------------------------------- | ------------ |
-| W1-01 | Bootstrap repo, tooling, docs, Claude setup        | CC (coordinator) | Opus   | —               | done                            | PR #1        |
-| W1-02 | Cloudflare deploy + CI                             | CC               | Sonnet | W1-01, R tokens | done                            | PR #7        |
-| W1-03 | Spike: previews, iOS audio, terms; `/api/previews` | CC + R           | Sonnet | W1-02           | review (iPhone test pending)    | PR #10       |
-| W1-04 | Design tokens + base layout + HeroUI measure       | CC               | Sonnet | W1-01           | done                            | PR #2        |
-| W1-05 | Content schemas + `validate-content`               | CC               | Sonnet | W1-01           | done                            | PR #3        |
-| W1-06 | `src/core` DNA math (test-first)                   | CC               | Opus   | W1-01           | done                            | PR #4        |
-| W1-07 | DNA visual component                               | CC               | Sonnet | W1-04, W1-06    | done                            | PR #6        |
-| W1-08 | Draft 17 subgenre files                            | CC → R           | Sonnet | W1-05           | done (drafts; R review pending) | PR #5        |
-| W1-09 | Subgenre pages + index + /learn                    | CC               | Sonnet | W1-07, W1-08    | done                            | PR #8        |
-| W1-10 | `find-candidates` script                           | CC               | Sonnet | W1-03, W1-08    | todo                            |              |
-| W1-11 | Global audio controller                            | CC               | Sonnet | W1-03, W1-04    | ready after #10                 |              |
-| W1-12 | Dev-only curation UI                               | CC               | Sonnet | W1-10, W1-11    | todo                            |              |
-| W1-13 | Create D1 (EU) + apply migration                   | CC               | Haiku  | W1-02           | done                            | PR #9        |
-| W1-R  | Curation round 1, DNA seed review, buy domain      | R                | —      | W1-12           | todo                            |              |
+| ID    | Task                                               | Owner            | Model  | Deps            | Status                          | Session / PR     |
+| ----- | -------------------------------------------------- | ---------------- | ------ | --------------- | ------------------------------- | ---------------- |
+| W1-01 | Bootstrap repo, tooling, docs, Claude setup        | CC (coordinator) | Opus   | —               | done                            | PR #1            |
+| W1-02 | Cloudflare deploy + CI                             | CC               | Sonnet | W1-01, R tokens | done                            | PR #7            |
+| W1-03 | Spike: previews, iOS audio, terms; `/api/previews` | CC + R           | Sonnet | W1-02           | done (iPhone test pending)      | PR #10           |
+| W1-04 | Design tokens + base layout + HeroUI measure       | CC               | Sonnet | W1-01           | done                            | PR #2            |
+| W1-05 | Content schemas + `validate-content`               | CC               | Sonnet | W1-01           | done                            | PR #3            |
+| W1-06 | `src/core` DNA math (test-first)                   | CC               | Opus   | W1-01           | done                            | PR #4            |
+| W1-07 | DNA visual component                               | CC               | Sonnet | W1-04, W1-06    | done                            | PR #6            |
+| W1-08 | Draft 17 subgenre files                            | CC → R           | Sonnet | W1-05           | done (drafts; R review pending) | PR #5            |
+| W1-09 | Subgenre pages + index + /learn                    | CC               | Sonnet | W1-07, W1-08    | done                            | PR #8            |
+| W1-10 | `find-candidates` script                           | CC               | Sonnet | W1-03, W1-08    | wip                             | w1-10-candidates |
+| W1-11 | Global audio controller                            | CC               | Sonnet | W1-03, W1-04    | wip                             | w1-11-audio      |
+| W1-12 | Dev-only curation UI                               | CC               | Sonnet | W1-10, W1-11    | todo                            |                  |
+| W1-13 | Create D1 (EU) + apply migration                   | CC               | Haiku  | W1-02           | done                            | PR #9            |
+| W1-R  | Curation round 1, DNA seed review, buy domain      | R                | —      | W1-12           | todo                            |                  |
 
 ## Week 2
 
@@ -37,7 +37,7 @@ Task cards for Week 2 are written by the coordinator just-in-time (end of Week 1
 | W2-01 | Content review + curation to 8–10/subgenre   | R (CC fixes) | —      | W1-R                   | todo   |              |
 | W2-02 | 10 comparison drafts                         | CC → R       | Sonnet | W1-08                  | todo   |              |
 | W2-03 | Compare page (A/B toggle)                    | CC           | Sonnet | W1-11, W2-02           | todo   |              |
-| W2-04 | Game generator + `build-daily-games`         | CC           | Opus   | W1-06, W2-01 (partial) | todo   |              |
+| W2-04 | Game generator + `build-daily-games`         | CC           | Opus   | W1-06, W2-01 (partial) | wip    | w2-04-game   |
 | W2-05 | Daily game UI                                | CC           | Sonnet | W2-04, W1-11, W1-07    | todo   |              |
 | W2-06 | Result + share + score OG pages              | CC           | Sonnet | W2-05                  | todo   |              |
 | W2-07 | Guest progress, /me, practice mode           | CC           | Sonnet | W2-05, W1-06           | todo   |              |
