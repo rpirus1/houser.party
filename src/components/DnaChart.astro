@@ -1,0 +1,111 @@
+---
+/**
+ * The one DNA chart (BRIEF §6.2, §8, §13). Server-rendered SVG, 0 KB JS.
+ *
+ * - `series`: 1–2 entries. Series `a` is a solid, filled line with round markers; series `b` is
+ *   dashed, hatched, with diamond markers, so two overlays differ without colour.
+ * - `variant`: `radar` (default) or `bars` (small spaces).
+ * - `size`: `sm` | `md` | `lg`; the SVG still shrinks to its container.
+ * - Accessibility: `role="img"` with a `<title>`, a visually hidden table with every value, and a
+ *   legend that names each series by line style as well as by text.
+ */
+import DnaBars from './dna/DnaBars.astro';
+import DnaRadar from './dna/DnaRadar.astro';
+import DnaTable from './dna/DnaTable.astro';
+import {
+  assertSeries,
+  nextChartId,
+  type DnaSeries,
+  type DnaSize,
+  type DnaVariant,
+} from './dna/geometry';
+
+interface Props {
+  series: readonly DnaSeries[];
+  variant?: DnaVariant;
+  size?: DnaSize;
+  /** Accessible name. Defaults to "Sound DNA radar: A vs B". */
+  title?: string;
+  class?: string;
+}
+
+const { series, variant = 'radar', size = 'md', title: titleProp, class: className } = Astro.props;
+assertSeries(series);
+
+const id = nextChartId();
+const title =
+  titleProp ??
+  `Sound DNA ${variant === 'radar' ? 'radar' : 'bars'}: ${series.map((x) => x.label).join(' vs ')}`;
+const legendSeries = [...series].sort((x, y) =>
+  x.style === y.style ? 0 : x.style === 'a' ? -1 : 1,
+);
+const swatchW = 28;
+---
+
+<figure
+  class:list={['dna-chart m-0 inline-flex flex-col items-start gap-2', className]}
+  data-testid="dna-chart"
+  data-variant={variant}
+  data-size={size}
+  style="max-width:100%"
+>
+  {variant === 'radar' ? (
+    <DnaRadar id={id} title={title} series={series} size={size} />
+  ) : (
+    <DnaBars id={id} title={title} series={series} size={size} />
+  )}
+
+  <figcaption class="w-full" aria-hidden="true">
+    <ul class="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-xs text-text-muted">
+      {legendSeries.map((item) => (
+        <li class="flex items-center gap-2" data-legend={item.style}>
+          <svg
+            width={swatchW}
+            height="12"
+            viewBox={`0 0 ${swatchW} 12`}
+            aria-hidden="true"
+            class="shrink-0"
+          >
+            {item.style === 'a' ? (
+              <>
+                <line
+                  x1="2"
+                  y1="6"
+                  x2={swatchW - 2}
+                  y2="6"
+                  stroke-width="2.5"
+                  style="stroke:var(--color-accent)"
+                ></line>
+                <circle cx={swatchW / 2} cy="6" r="3.5" style="fill:var(--color-accent)"></circle>
+              </>
+            ) : (
+              <>
+                <line
+                  x1="2"
+                  y1="6"
+                  x2={swatchW - 2}
+                  y2="6"
+                  stroke-width="2.5"
+                  stroke-dasharray="6 4"
+                  style="stroke:var(--color-text)"
+                ></line>
+                <rect
+                  x={swatchW / 2 - 3}
+                  y="3"
+                  width="6"
+                  height="6"
+                  transform={`rotate(45 ${swatchW / 2} 6)`}
+                  style="fill:var(--color-surface);stroke:var(--color-text)"
+                  stroke-width="1.8"
+                ></rect>
+              </>
+            )}
+          </svg>
+          <span>{item.label}</span>
+        </li>
+      ))}
+    </ul>
+  </figcaption>
+
+  <DnaTable title={title} series={series} />
+</figure>
