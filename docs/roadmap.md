@@ -13,7 +13,7 @@ Owner: **CC** = Claude Code session, **R** = Ruslan. Model = suggested session m
 | W1-04 | Design tokens + base layout + HeroUI measure       | CC               | Sonnet | W1-01           | done                            | PR #2        |
 | W1-05 | Content schemas + `validate-content`               | CC               | Sonnet | W1-01           | done                            | PR #3        |
 | W1-06 | `src/core` DNA math (test-first)                   | CC               | Opus   | W1-01           | done                            | PR #4        |
-| W1-07 | DNA visual component                               | CC               | Sonnet | W1-04, W1-06    | review                          | PR #6        |
+| W1-07 | DNA visual component                               | CC               | Sonnet | W1-04, W1-06    | done                            | PR #6        |
 | W1-08 | Draft 17 subgenre files                            | CC → R           | Sonnet | W1-05           | review (needs R content review) | PR #5        |
 | W1-09 | Subgenre pages + index + /learn                    | CC               | Sonnet | W1-07, W1-08    | todo                            |              |
 | W1-10 | `find-candidates` script                           | CC               | Sonnet | W1-03, W1-08    | todo                            |              |
