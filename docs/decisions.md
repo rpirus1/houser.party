@@ -95,6 +95,12 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
 - **Decision:** zod comes from `astro/zod` (no extra dependency); schemas and graph checks live in `src/core/content-schema.ts`, shared by `content.config.ts` and `scripts/validate-content.ts` (which adds `yaml` as a devDependency for parsing). Subgenres need 3–5 cues and ≥ 2 sources (per `content/CLAUDE.md`). A track file is `tracks: [...]` in `content/tracks/<slug>.yaml`. A comparison file is `<a>-vs-<b>.md` with `subgenre_a`, `subgenre_b`, `title`, `summary`, `cues[]` (`side: a|b|both`), optional `track_a`/`track_b` track ids. `related` and `often_confused` must be symmetric; `evolved_from` is directed. `publishedOnly(entries, includeDrafts = false)` defaults to production behaviour; pages pass `import.meta.env.DEV`. Examples live in `content/_example/{valid,broken}/` (ignored by the collections, used by the tests).
 - **Consequences:** `pnpm check` runs `validate-content` first. Schema changes are made in `src/core/content-schema.ts`.
 
+## D19 — HeroUI v3 measured and kept; its CSS is scoped to island pages (26 Nov 2026)
+
+- **Context:** C14 asked for a measured HeroUI island cost, with a stop-and-ask threshold of 50 KB gz.
+- **Decision:** HeroUI 3.2.8 (`@heroui/react` + `@heroui/styles`). A `client:visible` Button island measures **29.9 KB gz** for the HeroUI chunk (React runtime chunks are shared by any island: +69 KB gz), under the 50 KB threshold, so it stays. Its stylesheet (~40 KB gz) is imported by the island itself (`src/styles/heroui.css`), so only pages that render an island download it. Content pages keep ~3.5 KB gz of CSS and 0 KB JS. HeroUI's CSS variables are mapped onto Houser tokens in `heroui.css`; `tokens.css` remains the one place to re-skin.
+- **Consequences:** the tokens use `@theme` names; HeroUI variable overrides are unlayered (HeroUI's own sit in `@layer base`, which beats `@layer theme`). Watch the combined JS (~99 KB gz for the probe page) against the 200 KB budget as islands are added. Use per-component imports from `@heroui/react` only (tree-shaken, `sideEffects: false`).
+
 ## D20 — DNA math parameters (26 Nov 2026)
 
 - **Context:** W1-06 needed concrete numbers where BRIEF §8, D14 and D17 give only the shape. (Numbered D20 because two open PRs both claim D18. Renumber on merge if needed.)

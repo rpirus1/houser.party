@@ -25,6 +25,8 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
+    "@heroui/react": "^3.2.8",
+    "@heroui/styles": "^3.2.8",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

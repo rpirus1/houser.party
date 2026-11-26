@@ -1,0 +1,28 @@
+---
+const sources = [
+  { href: 'https://www.discogs.com', label: 'Discogs' },
+  { href: 'https://musicbrainz.org', label: 'MusicBrainz' },
+  { href: 'https://www.deezer.com', label: 'Deezer' },
+  { href: 'https://www.apple.com/itunes/', label: 'Apple' },
+];
+---
+
+<footer class="mt-16 border-t border-border bg-surface-raised">
+  <div class="mx-auto flex max-w-page flex-col gap-2 px-4 py-6 text-sm text-text-muted sm:flex-row sm:items-center sm:justify-between">
+    <p>
+      Data from{' '}
+      {sources.map(({ href, label }, i) => (
+        <>
+          <a href={href} rel="noopener">
+            {label}
+          </a>
+          {i < sources.length - 2 ? ', ' : i === sources.length - 2 ? ' / ' : ''}
+        </>
+      ))}
+      .
+    </p>
+    <p>
+      <a href="/about">About</a>
+    </p>
+  </div>
+</footer>
