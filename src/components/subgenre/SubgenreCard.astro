@@ -1,0 +1,36 @@
+---
+import DnaChart from '../DnaChart.astro';
+import { bpmLabel, firstSentence, subgenrePath } from '../../lib/seo';
+import type { SubgenreEntry } from '../../pages/subgenres/_data';
+import DraftBadge from './DraftBadge.astro';
+
+interface Props {
+  entry: SubgenreEntry;
+}
+const { entry } = Astro.props;
+const { id, data } = entry;
+---
+
+<article
+  class="flex h-full flex-col gap-3 rounded-lg border border-border bg-surface-raised p-4"
+  data-testid="subgenre-card"
+  data-slug={id}
+>
+  <div class="flex flex-wrap items-start justify-between gap-2">
+    <h3 class="m-0 text-lg font-semibold">
+      <a href={subgenrePath(id)} class="no-underline hover:underline">
+        {data.name}
+      </a>
+    </h3>
+    {data.status === 'draft' && <DraftBadge />}
+  </div>
+  <p class="m-0 text-sm text-text-muted">
+    {bpmLabel(data)} BPM · {data.era}
+  </p>
+  <DnaChart
+    series={[{ label: data.name, dna: data.dna, style: 'a' }]}
+    size="sm"
+    class="self-center"
+  />
+  <p class="m-0 text-sm">{firstSentence(data.summary)}</p>
+</article>

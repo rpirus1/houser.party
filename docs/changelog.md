@@ -7,6 +7,8 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 ### Added
 
 - W1-03: `GET /api/previews` (batched preview URLs, max 10 ids, memory + Cache API, Deezer primary with iTunes fallback, `PreviewProvider` in `src/lib/`), the phone audio spike `/dev/audio-spike?spike=1`, findings in D24 and the Deezer email draft `docs/deezer-email-draft.md`.
+- W1-13: D1 database `houser` in the EU jurisdiction (D25), `DB` binding in `wrangler.jsonc` with `migrations_dir`, typed in `src/env.d.ts`. `0001_init.sql` applied locally and remotely (11 tables).
+- W1-09: `/subgenres/[slug]` (17 drafts: answer-first summary, DNA chart, BPM/era, cues, reference-track placeholder, anchors, related, sources), `/subgenres` index (house vs neighbours, mini DNA charts), `/learn` hub, JSON-LD (DefinedTerm/Set, FAQPage, BreadcrumbList), `src/lib/seo.ts`. Drafts show on workers.dev with a badge and `noindex` while `SHOW_DRAFTS` is on (D23; W2-12 turns it off). 0 KB JS.
 - W1-08: draft content for the 17 launch styles (`content/subgenres/*.md`, all `status: draft`), the relation graph and Ruslan's review checklist in `docs/content-review.md`.
 - W1-02: Cloudflare deploy and CI. `@astrojs/cloudflare` + `wrangler.jsonc` (Worker `houser`, static assets), `ci.yml` (check, test, build, Playwright chromium) and `deploy.yml` (`wrangler deploy` on main, `versions upload` + PR preview comment on PRs). Decision D22.
 - W1-07: `DnaChart.astro` (radar and bars, sm/md/lg, 1–2 series told apart by dash, hatch and marker, `role="img"` + hidden data table, 0 KB JS) and the dev-only showcase `/dev/dna` (D21).
