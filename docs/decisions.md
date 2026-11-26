@@ -88,3 +88,14 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
 ## D17 — Game eligibility rule (26 Nov 2026)
 
 - **Decision:** a track is game-eligible only if a `curator` label has confidence ≥ 0.8 and no conflicting curator label exists. Discogs disagreement flags it for review.
+
+## D20 — DNA math parameters (26 Nov 2026)
+
+- **Context:** W1-06 needed concrete numbers where BRIEF §8, D14 and D17 give only the shape. (Numbered D20 because two open PRs both claim D18. Renumber on merge if needed.)
+- **Decision:**
+  - Match score = `round(100 · (0.6 · dnaScore + 0.4 · mixOverlap))`, where `dnaScore = (cos + 1) / 2` on DNA centred at 5. DNA only when either side has no mix (taste DNA).
+  - Track DNA: a subgenre labelled by several sources counts once, at its highest confidence. A BPM alone never yields a DNA.
+  - Taste DNA: decayed running mean, decay 0.9 per signal, like and "I'd go" weighted 1:1 (tunable constants).
+  - D17 "conflicting curator label" = another curator label on a different subgenre with confidence ≥ 0.5, so a tie counts as one. "Discogs disagreement" = Discogs has labels and none is the curator answer. It flags for review and doesn't block.
+  - No rounding inside `src/core`. Only `score` (integer) and reason texts (1 decimal) are rounded, and `roundDna` is for storage and display.
+- **Consequences:** all are named constants in `src/core`. Retune them after real data arrives (W2 curation).

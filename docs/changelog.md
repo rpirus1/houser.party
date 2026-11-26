@@ -6,4 +6,5 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ### Added
 
+- W1-06: `src/core` DNA math. DNA types, BPM → tempo, track/mix/average DNA, match score (centred cosine + Σ min mix overlap) with deterministic reasons, taste DNA (decayed mean) and ear profile kept separate (D14), game eligibility (D17). Rounding only at API boundaries (`src/core/README.md`).
 - W1-01: repo bootstrap. Astro 7 + React islands + Tailwind v4, TypeScript strict (6.0), ESLint, Prettier, Vitest, Playwright smoke test. Docs (brief, plan, decision log D1–D17, roadmap, task cards). D1 schema migration `0001_init.sql` (not applied yet). Claude Code project setup (CLAUDE.md, `/task` and `/draft-subgenre` skills, `qa` and `content-reviewer` agents).
