@@ -1,0 +1,90 @@
+# Decision log (ADR-lite)
+
+Format: **context → decision → consequences**. Newest at the bottom. Never edit an accepted decision. Supersede it with a new entry that says so.
+
+---
+
+## D1 — Name and domain (26 Nov 2026)
+
+- **Context:** need a short, memorable brand. houser.party was available and cheap.
+- **Decision:** product name **Houser**, domain **houser.party**. Buy it in Week 1 (moved up from Week 2, see PLAN §2).
+- **Consequences:** a generic TLD has no SEO penalty, and titles carry the keywords. The .party TLD has a spam history, so Phase 3 email must come from a subdomain with SPF/DKIM/DMARC.
+
+## D2 — Launch subgenres (26 Nov 2026)
+
+- **Decision:** 14 house subgenres: deep, tech, afro, organic, melodic, progressive, minimal/deep tech, lo-fi, soulful, jackin', disco/nu-disco, Chicago (classic), electro house, bass house.
+
+## D3 — Adjacent styles (26 Nov 2026)
+
+- **Decision:** at most 2–3. Launch with **UK garage, amapiano, Italo/Balearic**, tagged "neighbour of house" (`family: neighbour`). They get full pages and appear in the game. Melodic techno etc. stay out.
+
+## D4 — Hosting (26 Nov 2026)
+
+- **Decision:** **Cloudflare** (existing account): Workers + static assets, DNS, registrar.
+
+## D5 — Game format (26 Nov 2026)
+
+- **Decision:** **"Name this subgenre"**: one 30 s preview, pick its subgenre from 4 options. Distractors come from `often_confused` first, and difficulty ramps across the 5 daily rounds.
+
+## D6 — Astro instead of Next.js on OpenNext (26 Nov 2026)
+
+- **Context:** the Workers Free plan caps a Worker at 3 MiB compressed and 10 ms CPU per request, and dynamic requests are limited to 100k/day. Next.js via OpenNext often hits the size cap and makes every SSR page a billable request. The site is about 90% static content with a few interactive widgets. Cloudflare acquired Astro in Jan 2026.
+- **Decision:** **Astro** (static-first, latest major) + **React islands** for interactive parts, deployed with `@astrojs/cloudflare`. Only `/api/*` runs as Worker code.
+- **Consequences:** static pages are free and unlimited, and the JS budget is easy to meet. `next/og` is replaced by build-time OG images (D10). Less "Next.js" signal in the portfolio, which the case study frames as a deliberate cost call.
+
+## D7 — Cloudflare D1 instead of Supabase (26 Nov 2026)
+
+- **Context:** Phase 1 needs no runtime DB (content and games are static). Phase 2 needs artist lookup and fuzzy name matching. Supabase free pauses after 7 days idle and adds an external hop from Workers.
+- **Decision:** **D1** (SQLite, EU location) for Phase 2 data. Fuzzy name matching runs in the Worker over a prebuilt index, with D1 doing exact alias lookups. Schema: `migrations/0001_init.sql`.
+- **Consequences:** an all-Cloudflare stack on free tiers (5 GB, 5M rows read/day). No Postgres trigram search. Phase 3 auth must be re-decided (likely Better Auth on D1).
+
+## D8 — Daily games built statically (26 Nov 2026)
+
+- **Context:** the brief had a `daily_game` table + Cron Trigger.
+- **Decision:** generate games **at build time** (deterministic seed, 60 days ahead) into `public/daily/*.json`. A weekly scheduled GitHub Action rebuilds and redeploys.
+- **Consequences:** no cron, DB or midnight failure mode. Answers are visible in client JSON, as with Wordle, which is acceptable for an MVP. The day boundary uses the user's local date.
+
+## D9 — Analytics: Cloudflare Web Analytics + Workers Analytics Engine (26 Nov 2026)
+
+- **Context:** Plausible costs money; self-hosted Umami needs a server and a DB.
+- **Decision:** CF Web Analytics for pageviews + `/api/e` writing funnel events to **Workers Analytics Engine** (free: 100k events/day).
+- **Consequences:** cookieless, no new third party, $0. Funnels are SQL queries kept in docs.
+
+## D10 — Build-time OG images (26 Nov 2026)
+
+- **Decision:** satori + resvg in Node at build. The game share uses 6 static score pages (`/daily/share/0…5`).
+- **Consequences:** zero runtime cost, nothing to hit Worker size limits. There are no per-user OG images, which is fine for an MVP.
+
+## D11 — Dev-only curation UI (26 Nov 2026)
+
+- **Decision:** `/dev/curate` exists only in `astro dev` and writes `content/tracks/*.yaml`. Never deployed.
+- **Consequences:** no admin auth needed. Git history is the curation audit trail.
+
+## D12 — Preview providers: Deezer primary, iTunes Search API fallback (26 Nov 2026)
+
+- **Context:** all audio depends on Deezer, and its terms don't clearly cover commercial or game use. Ruslan approved the iTunes Search API as a fallback.
+- **Decision:** all preview access goes through a `PreviewProvider` interface. Deezer is primary, iTunes Search API is the fallback. Resolve preview URLs at play time via a batched `/api/previews` route + Cache API. Never rehost audio.
+- **Consequences:** the footer and about page credit both, and the Apple Music badge or link is required next to iTunes-sourced previews. Track records may carry `itunes_id` (added with the provider work).
+
+## D13 — Discogs dump import moves to Week 3; MusicBrainz out of Phase 1 (26 Nov 2026)
+
+- **Decision:** Phase 1 uses hand-curated anchor artists/labels and a `discogs_styles` mapping in front-matter. The dump import serves Phase 2 artist DNA. ISRC lookups go directly via Deezer.
+- **Consequences:** Week 1 is de-risked. Artist pages wait for Phase 2, as planned.
+
+## D14 — Taste DNA and ear profile are separate (26 Nov 2026)
+
+- **Context:** being good at recognising a style is not the same as liking it.
+- **Decision:** **Taste DNA** comes from likes and "I'd go" reactions. The **ear profile** is game accuracy per subgenre. The Phase 2 match score uses taste; its explanation may cite the ear profile.
+
+## D15 — A/B toggle instead of synced dual playback (26 Nov 2026)
+
+- **Decision:** compare pages use one transport that switches between track A and B at the same offset.
+
+## D16 — Toolchain pins (26 Nov 2026)
+
+- **Decision:** TypeScript **6.0.x**, because `@astrojs/check` and `typescript-eslint` don't support TS 7 yet. pnpm 12. Node ≥ 22.12 (local: 24). Single package, no monorepo. `src/core` is shared by the app and `scripts/`.
+- **Consequences:** revisit TS 7 when both tools support it.
+
+## D17 — Game eligibility rule (26 Nov 2026)
+
+- **Decision:** a track is game-eligible only if a `curator` label has confidence ≥ 0.8 and no conflicting curator label exists. Discogs disagreement flags it for review.
