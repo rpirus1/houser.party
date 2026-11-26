@@ -7,6 +7,9 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { planAction, summarize, type CurateAction, type CurateSummary } from '../../core/curate';
 import type { Track } from '../../core/content-schema';
+import { KnownTracks } from '../../../scripts/lib/candidates';
+import { AddTrackError, buildAddedTrack, type SearchHit, type SearchResponse } from './add-track';
+import type { DeezerLookup } from './deezer-lookup';
 import {
   YamlEditError,
   appendTrack,
@@ -45,6 +48,14 @@ export interface CurateStore {
   overview(): Promise<SubgenreOverview[]>;
   snapshot(slug: string): Promise<Snapshot>;
   act(slug: string, id: string, action: CurateAction): Promise<Snapshot>;
+  /** Deezer search for "Add a track"; each hit is marked if a track file already has the song. */
+  search(input: string): Promise<SearchResponse>;
+  /** Adds a Deezer track to the `slug` file; `added` in the result is the new track's id. */
+  addTrack(
+    slug: string,
+    deezerId: number,
+    opts: { approve?: boolean; confidence?: number },
+  ): Promise<Snapshot & { added: string }>;
 }
 
 export interface StoreOptions {
@@ -52,6 +63,8 @@ export interface StoreOptions {
   tracksDir: string;
   /** Directory holding `subgenres/<slug>.md`, for display names. Optional. */
   contentDir?: string;
+  /** Deezer access for "Add a track". Without it those calls answer 501. */
+  lookup?: DeezerLookup;
 }
 
 export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -62,7 +75,7 @@ const titleize = (slug: string) =>
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ');
 
-export function createCurateStore({ tracksDir, contentDir }: StoreOptions): CurateStore {
+export function createCurateStore({ tracksDir, contentDir, lookup }: StoreOptions): CurateStore {
   const fileOf = (slug: string) => path.join(tracksDir, `${slug}.yaml`);
 
   async function slugs(): Promise<string[]> {
@@ -128,6 +141,49 @@ export function createCurateStore({ tracksDir, contentDir }: StoreOptions): Cura
     };
   }
 
+  /** Where a song already is (by Deezer id, ISRC or artist + title, in any file), if anywhere. */
+  async function findExisting(probe: {
+    deezerId?: number | undefined;
+    isrc?: string | undefined;
+    artist: string;
+    title: string;
+  }): Promise<{ slug: string; status: string } | undefined> {
+    const asTrack = {
+      id: '',
+      title: probe.title,
+      artist_display: probe.artist,
+      providers: {
+        ...(probe.deezerId !== undefined ? { deezer_id: probe.deezerId } : {}),
+        ...(probe.isrc ? { isrc: probe.isrc } : {}),
+      },
+      labels: [],
+      status: 'candidate',
+    } as Track;
+    for (const slug of await slugs()) {
+      const known = new KnownTracks();
+      const tracks = readTracks((await load(slug)).doc);
+      for (const t of tracks) known.add(t);
+      if (!known.has(asTrack)) continue;
+      const hit = tracks.find(
+        (t) =>
+          (probe.deezerId !== undefined && t.providers.deezer_id === probe.deezerId) ||
+          (probe.isrc && t.providers.isrc === probe.isrc) ||
+          (t.title === probe.title && t.artist_display === probe.artist),
+      );
+      return { slug, status: hit?.status ?? 'candidate' };
+    }
+    return undefined;
+  }
+
+  const needLookup = (): DeezerLookup => {
+    if (!lookup) throw new CurateError(501, 'Deezer lookup is not configured');
+    return lookup;
+  };
+  const deezerError = (e: unknown) =>
+    e instanceof CurateError
+      ? e
+      : new CurateError(502, `Deezer: ${e instanceof Error ? e.message : String(e)}`);
+
   // Edits are serialised: two quick key presses must not read the same file state.
   let chain: Promise<unknown> = Promise.resolve();
   const serial = <T>(fn: () => Promise<T>): Promise<T> => {
@@ -153,6 +209,57 @@ export function createCurateStore({ tracksDir, contentDir }: StoreOptions): Cura
     },
 
     snapshot,
+
+    async search(input) {
+      let res: SearchResponse;
+      try {
+        res = await needLookup().search(input);
+      } catch (e) {
+        throw deezerError(e);
+      }
+      const hits: SearchHit[] = [];
+      for (const h of res.hits) {
+        const already = await findExisting({ deezerId: h.id, artist: h.artist, title: h.title });
+        hits.push(already ? { ...h, already } : h);
+      }
+      return { ...res, hits };
+    },
+
+    addTrack: (slug, deezerId, opts) =>
+      serial(async () => {
+        await requireSlug(slug);
+        let detail;
+        try {
+          detail = await needLookup().detail(deezerId);
+        } catch (e) {
+          throw deezerError(e);
+        }
+        if (!detail) throw new CurateError(404, `No Deezer track ${deezerId}`);
+
+        const taken = new Set<string>();
+        for (const s of await slugs()) {
+          for (const t of readTracks((await load(s)).doc)) taken.add(t.id);
+        }
+        let track;
+        try {
+          track = buildAddedTrack(detail, { slug, taken, ...opts });
+        } catch (e) {
+          if (e instanceof AddTrackError) throw new CurateError(e.status, e.message);
+          throw e;
+        }
+        const dup = await findExisting({
+          deezerId: track.providers.deezer_id,
+          isrc: track.providers.isrc,
+          artist: track.artist_display,
+          title: track.title,
+        });
+        if (dup) throw new CurateError(409, `Already in ${dup.slug}.yaml (${dup.status})`);
+
+        const target = await load(slug);
+        appendTrack(target.doc, track as unknown as Record<string, unknown>);
+        await write(slug, target.text, target.doc);
+        return { ...(await snapshot(slug)), added: track.id };
+      }),
 
     act: (slug, id, action) =>
       serial(async () => {

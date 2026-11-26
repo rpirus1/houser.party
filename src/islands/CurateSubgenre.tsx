@@ -9,6 +9,7 @@ import {
   type CurateSummary,
 } from '../core/curate';
 import { current as playing, play, toggle } from '../lib/audio';
+import CurateAddTrack from './CurateAddTrack';
 import PlayButton from './PlayButton';
 
 interface SubgenreInfo {
@@ -103,6 +104,7 @@ function CurateList({ slug }: { slug: string }) {
     typeof localStorage === 'undefined' ? true : localStorage.getItem(AUTOPLAY_KEY) !== '0',
   );
   const [confs, setConfs] = useState<Record<string, number>>({});
+  const [addOpen, setAddOpen] = useState(false);
   const queue = useRef<Promise<void>>(Promise.resolve());
 
   const tracks = snap?.tracks ?? [];
@@ -274,6 +276,11 @@ function CurateList({ slug }: { slug: string }) {
           field?.focus();
           return handled();
         }
+        case '/':
+          setAddOpen(true);
+          // The field exists once the panel is open: focus it on the next tick.
+          setTimeout(() => document.getElementById('curate-add-input')?.focus(), 0);
+          return handled();
       }
     };
     // Capture phase: runs before the audio controller's own Space handler, which skips keys
@@ -358,7 +365,8 @@ function CurateList({ slug }: { slug: string }) {
           <p className="text-sm text-text-muted">
             <kbd>J</kbd>/<kbd>K</kbd> move · <kbd>Space</kbd> play · <kbd>A</kbd> approve ·{' '}
             <kbd>R</kbd> reject · <kbd>U</kbd> undo · <kbd>[</kbd>/<kbd>]</kbd> confidence ·{' '}
-            <kbd>N</kbd> notes · <kbd>M</kbd> belongs to · <kbd>Esc</kbd> leave field
+            <kbd>N</kbd> notes · <kbd>M</kbd> belongs to · <kbd>/</kbd> add a track · <kbd>Esc</kbd>{' '}
+            leave field
           </p>
         </div>
         {error ? (
@@ -367,6 +375,17 @@ function CurateList({ slug }: { slug: string }) {
           </p>
         ) : null}
       </div>
+
+      <CurateAddTrack
+        slug={slug}
+        open={addOpen}
+        onOpenChange={setAddOpen}
+        onAdded={(snapshot, trackId) => {
+          setSnap(snapshot as Snapshot);
+          setFilter('all');
+          setSelectedId(trackId);
+        }}
+      />
 
       {visible.length === 0 ? (
         <p className="mt-6 text-text-muted">Nothing to show for this filter.</p>
