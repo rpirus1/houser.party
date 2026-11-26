@@ -1,0 +1,168 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DnaChart from '../../components/DnaChart.astro';
+import Breadcrumbs from '../../components/subgenre/Breadcrumbs.astro';
+import DraftBadge from '../../components/subgenre/DraftBadge.astro';
+import JsonLd from '../../components/subgenre/JsonLd.astro';
+import ReferenceTracksPlaceholder from '../../components/subgenre/ReferenceTracksPlaceholder.astro';
+import RelatedLinks from '../../components/subgenre/RelatedLinks.astro';
+import {
+  SUBGENRE_INDEX,
+  bpmLabel,
+  breadcrumbList,
+  definedTerm,
+  faqPage,
+  subgenreDescription,
+  subgenrePageTitle,
+  subgenrePath,
+} from '../../lib/seo';
+import { loadSubgenreEntries, loadSubgenres } from './_data';
+
+export async function getStaticPaths() {
+  return (await loadSubgenreEntries()).map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const slug = entry.id;
+const sg = entry.data;
+const { Content } = await render(entry);
+
+const available = new Map((await loadSubgenres()).map((e) => [e.id, e]));
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Subgenres', path: SUBGENRE_INDEX.path },
+  { name: sg.name, path: subgenrePath(slug) },
+];
+const jsonLd = [definedTerm(slug, sg, Astro.site), faqPage(sg), breadcrumbList(crumbs, Astro.site)];
+const links = [
+  { label: 'Related styles', slugs: sg.relations.related },
+  { label: 'Often confused with', slugs: sg.relations.often_confused },
+  { label: 'Evolved from', slugs: sg.relations.evolved_from },
+].filter((g) => g.slugs.some((s) => available.has(s)));
+---
+
+<BaseLayout
+  title={subgenrePageTitle(sg)}
+  description={subgenreDescription(sg)}
+  canonical={subgenrePath(slug)}
+  noindex={sg.status === 'draft'}
+>
+  <JsonLd slot="head" data={jsonLd} />
+
+  <article class="mx-auto flex max-w-3xl flex-col gap-10">
+    <header class="flex flex-col gap-4">
+      <Breadcrumbs crumbs={crumbs} />
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="m-0 text-4xl font-bold tracking-tight">{sg.name}</h1>
+        {sg.status === 'draft' && <DraftBadge />}
+      </div>
+      <p class="m-0 text-lg" data-testid="summary">
+        {sg.summary}
+      </p>
+    </header>
+
+    <section aria-labelledby="dna-h" class="grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center">
+      <div>
+        <h2 id="dna-h" class="mb-3 text-2xl font-semibold">
+          Sound DNA
+        </h2>
+        <DnaChart series={[{ label: sg.name, dna: sg.dna, style: 'a' }]} size="md" />
+      </div>
+      <dl class="m-0 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3" data-testid="facts">
+        <dt class="text-text-muted">Typical BPM</dt>
+        <dd class="m-0 font-semibold">{bpmLabel(sg)}</dd>
+        <dt class="text-text-muted">Era</dt>
+        <dd class="m-0 font-semibold">{sg.era}</dd>
+        <dt class="text-text-muted">Family</dt>
+        <dd class="m-0 font-semibold">
+          {sg.family === 'house' ? 'House subgenre' : 'Neighbouring style'}
+        </dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="cues-h" data-testid="cues">
+      <h2 id="cues-h" class="text-2xl font-semibold">
+        How to recognise {sg.name}
+      </h2>
+      <ol class="mt-3 flex list-decimal flex-col gap-2 pl-6">
+        {sg.cues.map((c) => (
+          <li>{c.text}</li>
+        ))}
+      </ol>
+    </section>
+
+    <section
+      class="flex flex-col gap-3 [&_h2]:mt-4 [&_h2]:text-2xl [&_h2]:font-semibold [&_li]:ml-5 [&_li]:list-disc [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2"
+      data-testid="body"
+    >
+      <Content />
+    </section>
+
+    <ReferenceTracksPlaceholder name={sg.name} />
+
+    {(sg.anchors.artists.length > 0 || sg.anchors.labels.length > 0) && (
+      <section aria-labelledby="anchors-h" data-testid="anchors">
+        <h2 id="anchors-h" class="text-2xl font-semibold">
+          Artists and labels to start with
+        </h2>
+        <div class="mt-3 grid gap-6 sm:grid-cols-2">
+          {sg.anchors.artists.length > 0 && (
+            <div>
+              <h3 class="m-0 text-base font-semibold">Artists</h3>
+              <ul class="mt-2 flex list-disc flex-col gap-1 pl-5">
+                {sg.anchors.artists.map((a) => (
+                  <li>{a}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {sg.anchors.labels.length > 0 && (
+            <div>
+              <h3 class="m-0 text-base font-semibold">Labels</h3>
+              <ul class="mt-2 flex list-disc flex-col gap-1 pl-5">
+                {sg.anchors.labels.map((l) => (
+                  <li>{l}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    {links.length > 0 && (
+      <section aria-labelledby="related-h" data-testid="related">
+        <h2 id="related-h" class="text-2xl font-semibold">
+          Explore related styles
+        </h2>
+        <div class="mt-3 flex flex-col gap-4">
+          {links.map((g) => (
+            <div>
+              <h3 class="m-0 mb-2 text-base font-semibold">{g.label}</h3>
+              <RelatedLinks slugs={g.slugs} available={available} />
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section aria-labelledby="sources-h" data-testid="sources">
+      <h2 id="sources-h" class="text-2xl font-semibold">
+        Sources
+      </h2>
+      <ul class="mt-3 flex list-disc flex-col gap-1 pl-5">
+        {sg.sources.map((s) => (
+          <li>
+            <a href={s.url} rel="noopener">
+              {s.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+</BaseLayout>

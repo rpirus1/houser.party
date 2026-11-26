@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/subgenre/Breadcrumbs.astro';
+import JsonLd from '../components/subgenre/JsonLd.astro';
+import { DIMENSION_LABELS } from '../components/dna/geometry';
+import { DIMENSIONS, type Dimension } from '../core/types';
+import {
+  LEARN,
+  SUBGENRE_INDEX,
+  bpmLabel,
+  breadcrumbList,
+  firstSentence,
+  subgenrePath,
+} from '../lib/seo';
+import { hasDraft, loadSubgenres } from './subgenres/_data';
+
+const entries = await loadSubgenres();
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Learn', path: LEARN.path },
+];
+
+const dimensionHelp: Record<Dimension, string> = {
+  tempo: 'How fast it is, from about 110 BPM (0) to 135 BPM (10).',
+  groove: 'How the rhythm moves: straight and rigid (0) to swung, shuffled or broken (10).',
+  percussion:
+    'What the drums are made of: drum machine (0) to hand drums and live percussion (10).',
+  melody: 'How much tune there is: loop-based and minimal (0) to chord-led and melodic (10).',
+  vocals: 'How much singing: none (0) to vocal-led (10).',
+  energy: 'The mood on the floor: laid-back (0) to peak-time (10).',
+};
+const steps = [
+  {
+    title: 'Find the pulse',
+    text: 'Most house has a kick drum on every beat, called four-on-the-floor. Tap along and count roughly how many beats per minute (BPM) you feel: slow is closer to 118, fast closer to 130.',
+  },
+  {
+    title: 'Listen for the groove',
+    text: 'Is the rhythm rigid and mechanical, or does it swing and shuffle? Hi-hats, shakers and hand drums usually give it away.',
+  },
+  {
+    title: 'Follow the bass and chords',
+    text: 'Does a warm bassline lead, or are there big chords and a memorable melody? Melody is what separates, for example, deep house from melodic house.',
+  },
+  {
+    title: 'Notice the voice',
+    text: 'No vocals, a chopped-up sample, or a full song? Vocal style narrows the field quickly.',
+  },
+];
+---
+
+<BaseLayout
+  title={LEARN.title}
+  description={LEARN.description}
+  canonical={LEARN.path}
+  noindex={hasDraft(entries)}
+>
+  <JsonLd slot="head" data={breadcrumbList(crumbs, Astro.site)} />
+
+  <div class="mx-auto flex max-w-3xl flex-col gap-12">
+    <header class="flex flex-col gap-4">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1 class="m-0 text-4xl font-bold tracking-tight">Learn to hear house music</h1>
+      <p class="m-0 text-lg text-text-muted">
+        House is a family of dozens of styles that all share a steady beat. You do not need to be a
+        DJ to tell them apart: you need to know what to listen for. Start here, then open a subgenre
+        to hear the details.
+      </p>
+    </header>
+
+    <section aria-labelledby="steps-h" data-testid="steps">
+      <h2 id="steps-h" class="text-2xl font-semibold">
+        Four things to listen for
+      </h2>
+      <ol class="mt-4 flex list-decimal flex-col gap-4 pl-6">
+        {steps.map((s) => (
+          <li>
+            <strong>{s.title}.</strong> {s.text}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="dna-h" data-testid="dna-explainer">
+      <h2 id="dna-h" class="text-2xl font-semibold">
+        Sound DNA: six dimensions
+      </h2>
+      <p class="mt-2 text-text-muted">
+        Every style on Houser is described on the same six dimensions, each scored 0–10. The scores
+        are Houser's take on typical sound, not hard rules.
+      </p>
+      <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
+        {DIMENSIONS.map((d) => (
+          <>
+            <dt class="font-semibold">{DIMENSION_LABELS[d]}</dt>
+            <dd class="m-0 text-text-muted">{dimensionHelp[d]}</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+
+    <section aria-labelledby="styles-h" data-testid="style-list">
+      <h2 id="styles-h" class="text-2xl font-semibold">
+        Pick a style to explore
+      </h2>
+      {entries.length === 0 ? (
+        <p class="mt-3 text-text-muted">Subgenre pages are on their way.</p>
+      ) : (
+        <ul class="mt-4 flex list-none flex-col gap-3 p-0">
+          {entries.map((e) => (
+            <li>
+              <a href={subgenrePath(e.id)} class="font-semibold">
+                {e.data.name}
+              </a>
+              <span class="text-text-muted">
+                {' '}
+                · {bpmLabel(e.data)} BPM · {firstSentence(e.data.summary)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p class="mt-6">
+        <a href={SUBGENRE_INDEX.path}>See all subgenres side by side →</a>
+      </p>
+    </section>
+  </div>
+</BaseLayout>
