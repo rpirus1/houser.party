@@ -235,4 +235,13 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - **Add a track by hand** (`/`). Input is a deezer.com track link, a Deezer id, an ISRC (Spotify shows no ISRC, but most stores and Discogs do) or free text "artist – title". The dev server calls Deezer's public API with no account or key (the same endpoints as `find-candidates`, D12/D26, through its throttled client). The entry gets `status: candidate` (or `approved` with a curator label via "Add & approve"), `notes: Added by hand`, and is appended at the end of the file. It is refused when the song is already in any track file (Deezer id, ISRC or artist + title, so a re-release is caught), or when Deezer has no 30 s preview. **Spotify links are refused on purpose**: reading them means calling Spotify, which D12 and BRIEF §7/§11 do not list; Spotify's own preview URLs are also gone for new apps. Tests set `HOUSER_CURATE_DEEZER_FIXTURE` to a JSON list of fake tracks, so e2e never calls Deezer.
 - **Consequences:** the dev server needs no extra dependency. The islands load with `client:only`, so no SSR of dev pages. A track moved by hand in an editor while the page is open is picked up on the next action, since each action re-reads the file. `playwright.config.ts` gained a second webServer (`astro dev` on port 4333, `E2E_CURATE_PORT`) and `E2E_PORT` for the preview port.
 
+## D30 — Comparison drafts: pair selection and no sources of their own (27 Nov 2026)
+
+- **Context:** W2-02 (D15, D18). `comparisonSchema` has no `sources` field, but `content/CLAUDE.md` wants every factual claim backed by a source.
+- **Decision:**
+  - **Facts come from the subgenre files only.** A comparison restates BPM ranges, relations, cues and origins that are already in the two subgenre files (which carry the `sources`) and adds none of its own. The comparison's own content is the contrast: which listening cue separates the two, and what overlaps. A new fact must go into a subgenre file with a source first.
+  - **Pairs:** taken from `often_confused` (one `related` pair, deep vs tech house, because it is the most searched). Chosen so all 17 subgenres appear at least once in 10 pairs, with near-duplicates avoided (no second pair of the same two families). Slugs are alphabetical, `<a>-vs-<b>`. The pair table with alternates is in the W2-02 PR.
+  - **Cues:** 5–6 per file (the card says 4–6), each tagged `a`, `b` or `both`, with no `at` and no `track_a` / `track_b` until curation approves tracks.
+- **Consequences:** if Ruslan swaps a pair, the new file must follow the same rules. A source field on comparisons can be added later (a schema change) if the compare page needs to show citations.
+
 > > > > > > > origin/main

@@ -220,3 +220,44 @@ Left for you:
 - `minimal-deep-tech` describes minimal / microhouse; "deep tech" has no source yet.
 - Wikipedia lists the Moodymann / Theo Parrish pair under Detroit deep house: both remain as anchors on deep-house.
 - Anchor and label lists are still from search results and memory, not Discogs style counts.
+
+---
+
+# Comparison drafts (W2-02)
+
+For Ruslan. Everything in `content/comparisons/` is `status: draft`. These files have no `track_a` / `track_b` and no `at` timestamps yet: both wait for approved tracks from curation (W1-12). Review a file, fix what you disagree with, then flip `status: reviewed` yourself.
+
+## How to review a comparison
+
+1. Read `content/comparisons/<a>-vs-<b>.md` next to the two subgenre files it compares.
+2. **Pair ok?** Is this a mix-up listeners really make? (Swap candidates are in "Alternates" below.)
+3. **Summary ok?** The first sentence must name the single most audible difference. ≤ 60 words.
+4. **Cues ok?** Each cue is one listenable contrast, tagged `a`, `b` or `both` correctly. Play two anchor tracks per side and check you can hear it.
+5. **Consistent?** Nothing contradicts either subgenre file or its DNA seed (tempo, groove, percussion, melody, vocals, energy). BPM figures match the subgenre files.
+6. **Body ok?** "How to tell them apart", "Where they overlap" and a "Quick test" you can do in the first 10 seconds.
+7. **No unsourced claims.** Comparisons have no `sources` field (D30), so every fact must already be in a subgenre file. If you spot a new one, cut it or add it to the subgenre file with a source first.
+8. `pnpm validate-content` must still pass.
+
+## Checklist
+
+| Comparison                                                                                         | Pair ok? | Summary ok? | Cues ok? | Consistent? | Body ok? |
+| -------------------------------------------------------------------------------------------------- | -------- | ----------- | -------- | ----------- | -------- |
+| [afro-house-vs-amapiano](../content/comparisons/afro-house-vs-amapiano.md)                         | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
+| [bass-house-vs-electro-house](../content/comparisons/bass-house-vs-electro-house.md)               | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
+| [chicago-house-vs-jackin-house](../content/comparisons/chicago-house-vs-jackin-house.md)           | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
+| [chicago-house-vs-lo-fi-house](../content/comparisons/chicago-house-vs-lo-fi-house.md)             | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
+| [deep-house-vs-minimal-deep-tech](../content/comparisons/deep-house-vs-minimal-deep-tech.md)       | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
+| [deep-house-vs-tech-house](../content/comparisons/deep-house-vs-tech-house.md)                     | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
+| [italo-balearic-vs-nu-disco](../content/comparisons/italo-balearic-vs-nu-disco.md)                 | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
+| [melodic-house-vs-organic-house](../content/comparisons/melodic-house-vs-organic-house.md)         | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
+| [melodic-house-vs-progressive-house](../content/comparisons/melodic-house-vs-progressive-house.md) | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
+| [soulful-house-vs-uk-garage](../content/comparisons/soulful-house-vs-uk-garage.md)                 | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
+
+## After curation
+
+- Add `track_a` / `track_b` (approved track ids) only when both sides have a track you are happy with.
+- Add `at` (seconds into the 30 s preview, loose) to a cue only after listening to that exact preview.
+
+## Alternates
+
+If you want to swap a pair: `deep-house-vs-soulful-house` (the voice as texture vs the voice as the song), `bass-house-vs-tech-house` (growl vs roll), `afro-house-vs-organic-house` (drums-first vs floating). All three are `often_confused` in the graph; the PR description has the reasons.
