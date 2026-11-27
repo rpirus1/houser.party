@@ -25,10 +25,7 @@ export interface Session {
 }
 
 export type Action =
-  | { type: 'start' }
-  | { type: 'hint' }
-  | { type: 'pick'; slug: string }
-  | { type: 'next' };
+  { type: 'start' } | { type: 'hint' } | { type: 'pick'; slug: string } | { type: 'next' };
 
 export const initialSession: Session = { phase: 'intro', index: 0, hintShown: false, results: [] };
 
