@@ -29,7 +29,12 @@ const astroBin = path.join(
 const child = spawn(process.execPath, [astroBin, 'dev', '--port', port, '--host', 'localhost'], {
   cwd: root,
   stdio: 'inherit',
-  env: { ...process.env, HOUSER_CURATE_DIR: CURATE_E2E_DIR },
+  env: {
+    ...process.env,
+    HOUSER_CURATE_DIR: CURATE_E2E_DIR,
+    // Fake Deezer for "Add a track": the e2e never calls the real API.
+    HOUSER_CURATE_DEEZER_FIXTURE: path.join(root, 'tests/fixtures/deezer-tracks.json'),
+  },
 });
 
 const stop = () => child.kill();

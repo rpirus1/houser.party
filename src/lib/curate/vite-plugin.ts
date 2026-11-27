@@ -8,6 +8,8 @@
 import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { CURATE_API, createCurateHandler } from './handler';
+import { readFileSync } from 'node:fs';
+import { createFixtureLookup, createLiveDeezerLookup } from './deezer-lookup';
 import { createCurateStore } from './store';
 
 /** The slice of Vite's dev server this plugin uses (the vite package is not a direct dependency). */
@@ -35,6 +37,12 @@ export function curateDevPlugin() {
         // The e2e points this at a temp copy of a fixture; normally it is the real content.
         tracksDir: process.env['HOUSER_CURATE_DIR'] ?? path.join(root, 'content', 'tracks'),
         contentDir: path.join(root, 'content'),
+        // The e2e points this at a JSON list of fake Deezer tracks so it never calls Deezer.
+        lookup: process.env['HOUSER_CURATE_DEEZER_FIXTURE']
+          ? createFixtureLookup(
+              JSON.parse(readFileSync(process.env['HOUSER_CURATE_DEEZER_FIXTURE'], 'utf8')),
+            )
+          : createLiveDeezerLookup(process.env['HOUSER_USER_AGENT'] || undefined),
       });
       const handle = createCurateHandler(store, { prod: process.env['NODE_ENV'] === 'production' });
 
@@ -46,6 +54,7 @@ export function curateDevPlugin() {
           handle({
             method: req.method ?? 'GET',
             pathname: url.pathname,
+            search: url.search.slice(1),
             headers: req.headers as Record<string, string | undefined>,
             body: Buffer.concat(chunks).toString('utf8'),
           }).then(

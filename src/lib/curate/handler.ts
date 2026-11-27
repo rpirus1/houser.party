@@ -5,6 +5,8 @@
  *   GET  /api/dev/curate           → { subgenres: [{ slug, name, summary }], target }
  *   GET  /api/dev/curate/<slug>    → snapshot (tracks, summary, subgenre list)
  *   POST /api/dev/curate/<slug>    → body { id, action } → the new snapshot
+ *   GET  /api/dev/curate/_search?q=…   → Deezer hits for "Add a track" (link, ISRC, id or text)
+ *   POST /api/dev/curate/<slug>/tracks → body { deezer_id, approve?, confidence? } → snapshot + added
  *
  * Guards: `prod` makes every call a 404 (belt and braces: the middleware is not even registered
  * outside `astro dev`); writes need `Content-Type: application/json` (a cross-site form cannot
@@ -19,6 +21,8 @@ export const CURATE_API = '/api/dev/curate';
 export interface ApiRequest {
   method: string;
   pathname: string;
+  /** Raw query string without the `?`. */
+  search?: string;
   headers: Readonly<Record<string, string | undefined>>;
   body: string;
 }
@@ -87,6 +91,10 @@ export function createCurateHandler(store: CurateStore, opts: { prod: boolean })
 
     try {
       if (req.method === 'GET') {
+        if (rest === '_search') {
+          const q = new URLSearchParams(req.search ?? '').get('q') ?? '';
+          return respond(200, await store.search(q));
+        }
         if (rest === '') {
           return respond(200, { subgenres: await store.overview(), target: TARGET_APPROVED });
         }
@@ -107,9 +115,30 @@ export function createCurateHandler(store: CurateStore, opts: { prod: boolean })
         } catch {
           return fail(400, 'invalid JSON');
         }
+        const [slug, sub, ...extra] = rest.split('/');
+        if (slug === undefined || extra.length > 0) return fail(404, 'Not found');
+        if (sub === 'tracks') {
+          const b = (json ?? {}) as Record<string, unknown>;
+          const id = b['deezer_id'];
+          if (typeof id !== 'number' || !Number.isInteger(id) || id <= 0) {
+            return fail(400, 'deezer_id must be a positive integer');
+          }
+          const c = b['confidence'];
+          if (c !== undefined && (typeof c !== 'number' || !(c >= 0 && c <= 1))) {
+            return fail(400, 'confidence must be a number from 0 to 1');
+          }
+          return respond(
+            200,
+            await store.addTrack(slug, id, {
+              approve: b['approve'] === true,
+              ...(c === undefined ? {} : { confidence: c }),
+            }),
+          );
+        }
+        if (sub !== undefined) return fail(404, 'Not found');
         const { id, action } = (json ?? {}) as { id?: unknown; action?: unknown };
         if (typeof id !== 'string' || id === '') return fail(400, 'id is required');
-        return respond(200, await store.act(rest, id, parseAction(action)));
+        return respond(200, await store.act(slug, id, parseAction(action)));
       }
 
       return fail(405, 'method not allowed');

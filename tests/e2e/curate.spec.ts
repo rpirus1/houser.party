@@ -107,6 +107,22 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
     expect(after.slice(after.indexOf('tracks:')).match(/status: rejected/g)).toHaveLength(2);
   });
 
+  test('dragging the confidence slider keeps the page and sets the label', async ({ page }) => {
+    await open(page);
+    const slider = row(page, 'alpha-one').locator('[data-field="confidence"]');
+    await slider.fill('0.8');
+    // Regression: the page used to disappear (unhandled error in the change handler).
+    await expect(row(page, 'alpha-one').locator('output')).toHaveText('0.80');
+    await expect(page.getByTestId('track-row')).toHaveCount(5);
+    await slider.press('ArrowRight');
+    await expect(row(page, 'alpha-one').locator('output')).toHaveText('0.85');
+    await row(page, 'alpha-one')
+      .getByRole('button', { name: /Approve/ })
+      .click();
+    await expect(row(page, 'alpha-one')).toHaveAttribute('data-status', 'approved');
+    expect(file('deep-house')).toMatch(/confidence: 0\.85\n {8}source: curator/);
+  });
+
   test('the confidence slider (and [ ] keys) set the curator label', async ({ page }) => {
     await open(page);
     await page.keyboard.press('[');
@@ -189,6 +205,78 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
     await expect.poll(() => asked).toContain('dz:1002');
   });
 
+  test('"/" opens Add a track; a search hit is added as a candidate and selected', async ({
+    page,
+  }) => {
+    await open(page);
+    await page.keyboard.press('/');
+    const input = page.locator('#curate-add-input');
+    await expect(input).toBeFocused();
+    await input.fill('Artist H - handpicked');
+    await page.keyboard.press('Enter');
+
+    const hit = page.locator('[data-testid="add-hit"][data-deezer-id="7001"]');
+    await expect(hit).toContainText('Handpicked Groove');
+    await expect(hit).toContainText('Fixture LP');
+    await expect(hit.getByRole('button', { name: /Play preview/ })).toBeVisible();
+    await hit.getByRole('button', { name: 'Add as candidate' }).click();
+
+    await expect(hit).toContainText('Already in deep-house (candidate)');
+    const added = row(page, 'artist-h-handpicked-groove');
+    await expect(added).toHaveAttribute('data-status', 'candidate');
+    await expect(added).toHaveAttribute('aria-current', 'true');
+    await expect(added.getByTestId('bpm')).toHaveText('120.5 BPM');
+    await expect(page.getByTestId('track-row')).toHaveCount(6);
+    const text = file('deep-house');
+    expect(text).toContain('id: artist-h-handpicked-groove');
+    expect(text).toContain('notes: Added by hand');
+    // Appended after the existing entries, which are untouched.
+    expect(text.startsWith(readFileSync(path.join(FIXTURES, 'deep-house.yaml'), 'utf8'))).toBe(
+      true,
+    );
+  });
+
+  test('Add & approve from a Deezer link writes a curator label', async ({ page }) => {
+    await open(page);
+    await page.keyboard.press('/');
+    await page.locator('#curate-add-input').fill('https://www.deezer.com/en/track/7001');
+    await page.keyboard.press('Enter');
+    await page.getByRole('button', { name: /Add & approve/ }).click();
+
+    await expect(row(page, 'artist-h-handpicked-groove')).toHaveAttribute(
+      'data-status',
+      'approved',
+    );
+    await expect(page.getByTestId('curate-approved')).toHaveText('Approved 2/10');
+    await expect(page.getByTestId('curate-eligible')).toHaveText('Game-eligible 2');
+    expect(file('deep-house')).toMatch(
+      /subgenre: deep-house\n {8}confidence: 0\.9\n {8}source: curator/,
+    );
+  });
+
+  test('Add a track refuses duplicates, previewless tracks and Spotify links', async ({ page }) => {
+    await open(page);
+    await page.keyboard.press('/');
+    const input = page.locator('#curate-add-input');
+
+    await input.fill('alpha one');
+    await page.keyboard.press('Enter');
+    const dup = page.locator('[data-testid="add-hit"][data-deezer-id="1001"]');
+    await expect(dup).toContainText('Already in deep-house (candidate)');
+    await expect(dup.getByRole('button', { name: /Add/ })).toHaveCount(0);
+
+    await input.fill('GBKQU2380702');
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId('add-hit')).toContainText('No preview: cannot be added');
+
+    await input.fill('https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC');
+    await page.keyboard.press('Enter');
+    await expect(
+      page.getByRole('status').filter({ hasText: 'Spotify links cannot be read' }),
+    ).toBeVisible();
+    expect(file('deep-house')).toBe(readFileSync(path.join(FIXTURES, 'deep-house.yaml'), 'utf8'));
+  });
+
   test('dev API: rejects other origins and non-JSON without writing', async ({ request }) => {
     const before = file('deep-house');
     const body = { id: 'alpha-one', action: { type: 'reject' } };
@@ -197,6 +285,11 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
       headers: { Origin: 'https://evil.example' },
     });
     expect(evil.status()).toBe(403);
+    const evilAdd = await request.post(`${DEV}/api/dev/curate/deep-house/tracks`, {
+      data: { deezer_id: 7001 },
+      headers: { Origin: 'https://evil.example' },
+    });
+    expect(evilAdd.status()).toBe(403);
     const text = await request.post(`${DEV}/api/dev/curate/deep-house`, {
       data: JSON.stringify(body),
       headers: { 'Content-Type': 'text/plain' },

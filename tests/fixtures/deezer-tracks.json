@@ -1,0 +1,38 @@
+[
+  {
+    "id": 7001,
+    "title": "Handpicked Groove",
+    "isrc": "GBKQU2380701",
+    "duration": 301,
+    "preview": "https://cdn.example/7001.mp3",
+    "readable": true,
+    "bpm": 120.5,
+    "artist": { "name": "Artist H" },
+    "contributors": [{ "name": "Artist H" }],
+    "album": { "title": "Fixture LP" }
+  },
+  {
+    "id": 7002,
+    "title": "Silent Track",
+    "isrc": "GBKQU2380702",
+    "duration": 280,
+    "preview": "",
+    "readable": false,
+    "bpm": 0,
+    "artist": { "name": "Artist S" },
+    "contributors": [{ "name": "Artist S" }],
+    "album": { "title": "Fixture LP" }
+  },
+  {
+    "id": 1001,
+    "title": "Alpha One",
+    "isrc": "GBKQU2380001",
+    "duration": 300,
+    "preview": "https://cdn.example/1001.mp3",
+    "readable": true,
+    "bpm": 119.5,
+    "artist": { "name": "Artist A" },
+    "contributors": [{ "name": "Artist A" }],
+    "album": { "title": "Fixture LP" }
+  }
+]

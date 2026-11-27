@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Track } from '../core/content-schema';
 import {
   DEFAULT_CONFIDENCE,
@@ -9,6 +9,7 @@ import {
   type CurateSummary,
 } from '../core/curate';
 import { current as playing, play, toggle } from '../lib/audio';
+import CurateAddTrack from './CurateAddTrack';
 import PlayButton from './PlayButton';
 
 interface SubgenreInfo {
@@ -64,7 +65,37 @@ function isTyping(el: EventTarget | null): boolean {
 const takesSpace = (el: EventTarget | null) =>
   el instanceof HTMLElement && ['BUTTON', 'A', 'INPUT', 'SELECT', 'TEXTAREA'].includes(el.tagName);
 
+/** Shows the error instead of a blank page if the list ever throws while rendering. */
+class CrashGuard extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null };
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+  render() {
+    if (!this.state.error) return this.props.children;
+    return (
+      <div role="alert" className="text-danger">
+        <p className="font-semibold">The curation list crashed: {this.state.error.message}</p>
+        <p className="mt-2">
+          Your decisions so far are saved in the YAML.{' '}
+          <button type="button" className="underline" onClick={() => location.reload()}>
+            Reload the page
+          </button>
+        </p>
+      </div>
+    );
+  }
+}
+
 export default function CurateSubgenre({ slug }: { slug: string }) {
+  return (
+    <CrashGuard>
+      <CurateList slug={slug} />
+    </CrashGuard>
+  );
+}
+
+function CurateList({ slug }: { slug: string }) {
   const [snap, setSnap] = useState<Snapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>('all');
@@ -73,6 +104,7 @@ export default function CurateSubgenre({ slug }: { slug: string }) {
     typeof localStorage === 'undefined' ? true : localStorage.getItem(AUTOPLAY_KEY) !== '0',
   );
   const [confs, setConfs] = useState<Record<string, number>>({});
+  const [addOpen, setAddOpen] = useState(false);
   const queue = useRef<Promise<void>>(Promise.resolve());
 
   const tracks = snap?.tracks ?? [];
@@ -244,6 +276,11 @@ export default function CurateSubgenre({ slug }: { slug: string }) {
           field?.focus();
           return handled();
         }
+        case '/':
+          setAddOpen(true);
+          // The field exists once the panel is open: focus it on the next tick.
+          setTimeout(() => document.getElementById('curate-add-input')?.focus(), 0);
+          return handled();
       }
     };
     // Capture phase: runs before the audio controller's own Space handler, which skips keys
@@ -328,7 +365,8 @@ export default function CurateSubgenre({ slug }: { slug: string }) {
           <p className="text-sm text-text-muted">
             <kbd>J</kbd>/<kbd>K</kbd> move · <kbd>Space</kbd> play · <kbd>A</kbd> approve ·{' '}
             <kbd>R</kbd> reject · <kbd>U</kbd> undo · <kbd>[</kbd>/<kbd>]</kbd> confidence ·{' '}
-            <kbd>N</kbd> notes · <kbd>M</kbd> belongs to · <kbd>Esc</kbd> leave field
+            <kbd>N</kbd> notes · <kbd>M</kbd> belongs to · <kbd>/</kbd> add a track · <kbd>Esc</kbd>{' '}
+            leave field
           </p>
         </div>
         {error ? (
@@ -337,6 +375,17 @@ export default function CurateSubgenre({ slug }: { slug: string }) {
           </p>
         ) : null}
       </div>
+
+      <CurateAddTrack
+        slug={slug}
+        open={addOpen}
+        onOpenChange={setAddOpen}
+        onAdded={(snapshot, trackId) => {
+          setSnap(snapshot as Snapshot);
+          setFilter('all');
+          setSelectedId(trackId);
+        }}
+      />
 
       {visible.length === 0 ? (
         <p className="mt-6 text-text-muted">Nothing to show for this filter.</p>
@@ -420,9 +469,11 @@ export default function CurateSubgenre({ slug }: { slug: string }) {
                         step={STEP}
                         value={Math.min(1, Math.max(0.5, conf))}
                         className="min-h-11 w-44 accent-[var(--color-accent)]"
-                        onChange={(e) =>
-                          setConfs((c) => ({ ...c, [t.id]: Number(e.currentTarget.value) }))
-                        }
+                        onChange={(e) => {
+                          // Read it now: React clears `currentTarget` before a state updater runs.
+                          const value = Number(e.currentTarget.value);
+                          setConfs((c) => ({ ...c, [t.id]: value }));
+                        }}
                       />
                     </label>
                     <button
