@@ -10,7 +10,7 @@ tracks:
       isrc: US23A1501074
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: MJ Cole'
   - id: artful-dodger-romina-johnson-moving-too-fast-radio-edit
     title: Moving Too Fast (Radio Edit)
@@ -20,7 +20,7 @@ tracks:
       isrc: GBHGA0400113
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: Artful Dodger'
   - id: jammer-zed-bias-zoe-kypri-move-mountains
     title: Move Mountains
@@ -30,7 +30,7 @@ tracks:
       isrc: QM7282667551
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: Zed Bias'
   - id: mant-todd-edwards-provenance
     title: Provenance
@@ -40,7 +40,7 @@ tracks:
       isrc: GBLV62215991
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: Todd Edwards'
   - id: tion-wayne-leostaytrill-mj-cole-crazy-love
     title: Crazy Love
@@ -50,7 +50,7 @@ tracks:
       isrc: GXD7G2582648
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: MJ Cole'
   - id: artful-dodger-craig-david-re-rewind-the-crowd-say-bo-selecta
     title: Re-Rewind (The Crowd Say Bo Selecta) (feat. Craig David) (Radio Edit)
@@ -60,7 +60,7 @@ tracks:
       isrc: GBCEN0800321
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: Artful Dodger'
   - id: zed-bias-neighbourhood-radio-mix
     title: Neighbourhood (Radio Mix)
@@ -70,7 +70,7 @@ tracks:
       isrc: GBBKS0000059
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: Zed Bias'
   - id: ampersounds-fred-falke-zen-freeman-todd-edwards-flashing-lig
     title: Flashing Lights (feat. Todd Edwards)
@@ -80,7 +80,7 @@ tracks:
       isrc: NLQ8X1700311
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: Todd Edwards'
   - id: mj-cole-nova-caspar-jay-dee-sincere-re-cue-d
     title: Sincere (Re-Cue'D)
@@ -90,11 +90,8 @@ tracks:
       isrc: GBF080000103
     bpm: 132.5
     preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
+    labels: []
+    status: candidate
     notes: 'Anchor artist: MJ Cole'
   - id: artful-dodger-michelle-escoffery-think-about-me-feat-michell
     title: Think About Me (feat. Michelle Escoffery)
@@ -103,11 +100,8 @@ tracks:
       deezer_id: 1785913227
       isrc: GBAMY0000170
     preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.75
-        source: curator
-    status: approved
+    labels: []
+    status: candidate
     notes: 'Anchor artist: Artful Dodger'
   - id: zed-bias-shumba-youth-juiceman-london-town-juiceman-jungle-r
     title: London Town (Juiceman Jungle Remix)
@@ -117,7 +111,7 @@ tracks:
       isrc: GB8KE2607735
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: Zed Bias'
   - id: todd-edwards-mph-thank-you-mph-remix
     title: Thank You (MPH Remix)
@@ -126,11 +120,8 @@ tracks:
       deezer_id: 3156177311
       isrc: GBCPZ2322424
     preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
+    labels: []
+    status: candidate
     notes: 'Anchor artist: Todd Edwards'
   - id: sammy-virji-mj-cole-doctor
     title: Doctor
@@ -139,11 +130,8 @@ tracks:
       deezer_id: 3552790471
       isrc: GBUM72501974
     preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
+    labels: []
+    status: candidate
     notes: 'Anchor artist: MJ Cole'
   - id: artful-dodger-melanie-blatt-twentyfourseven-feat-melanie-bla
     title: Twentyfourseven (feat. Melanie Blatt) (Radio Version)
@@ -153,7 +141,7 @@ tracks:
       isrc: GBAAP0100421
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: Artful Dodger'
   - id: omar-zed-bias-fox-dancing-radio-edit
     title: Dancing (Radio Edit)
@@ -164,7 +152,7 @@ tracks:
     bpm: 128
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: Zed Bias'
   - id: todd-edwards-the-chant
     title: The Chant
@@ -174,7 +162,7 @@ tracks:
       isrc: ZZOPM2104887
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: Todd Edwards'
   - id: mj-cole-90-miles
     title: 90 Miles
@@ -184,7 +172,7 @@ tracks:
       isrc: GBUM71906076
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: MJ Cole'
   - id: artful-dodger-mc-alistair-r-u-ready-feat-mc-alistair
     title: R U Ready (feat. Mc. Alistair)
@@ -194,7 +182,7 @@ tracks:
       isrc: GBAMY0000174
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: Artful Dodger'
   - id: donnjayy-yung-saber-zed-bias-ratbat-zed-bias-clean-remix
     title: RATBAT (Zed Bias Clean Remix)
@@ -204,7 +192,7 @@ tracks:
       isrc: GBKQU2455647
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: Zed Bias'
   - id: todd-edwards-is-it-wrong-todd-edwards-dub
     title: Is It Wrong (Todd Edwards Dub)
@@ -213,11 +201,8 @@ tracks:
       deezer_id: 1866095567
       isrc: GBKPL1802099
     preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
+    labels: []
+    status: candidate
     notes: 'Anchor artist: Todd Edwards'
   - id: mj-cole-alcatraz
     title: Alcatraz
@@ -228,7 +213,7 @@ tracks:
     bpm: 124.2
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: MJ Cole'
   - id: artful-dodger-lifford-disclosure-please-don-t-turn-me-on-dis
     title: Please Don't Turn Me On (Disclosure Remix)
@@ -237,11 +222,8 @@ tracks:
       deezer_id: 2103385527
       isrc: UK2371300001
     preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
+    labels: []
+    status: candidate
     notes: 'Anchor artist: Artful Dodger'
   - id: woody-cook-zed-bias-jonny-dutch-aloka-afters
     title: Afters
@@ -251,7 +233,7 @@ tracks:
       isrc: AUXN22629949
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: Zed Bias'
   - id: daft-punk-todd-edwards-the-writing-of-fragments-of-time-feat
     title: The Writing of Fragments of Time (feat. Todd Edwards)
@@ -261,7 +243,7 @@ tracks:
       isrc: GBDUW2300070
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: Todd Edwards'
   - id: mj-cole-elisabeth-troy-tired-games
     title: Tired Games
@@ -270,11 +252,8 @@ tracks:
       deezer_id: 579927172
       isrc: GBF080000066
     preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
+    labels: []
+    status: candidate
     notes: 'Anchor artist: MJ Cole'
   - id: artful-dodger-romina-johnson-movin-too-fast-feat-romina-john
     title: Movin’ Too Fast (feat. Romina Johnson)
@@ -283,11 +262,8 @@ tracks:
       deezer_id: 1785913277
       isrc: GBAMY0000189
     preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
+    labels: []
+    status: candidate
     notes: 'Anchor artist: Artful Dodger'
   - id: zed-bias-bill-brewster-mdcl-toddla-t-koolade
     title: Koolade
@@ -297,7 +273,7 @@ tracks:
       isrc: GBEUE1002148
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: Zed Bias'
   - id: todd-edwards-shermanology-rudimental-rain
     title: Rain
@@ -306,11 +282,8 @@ tracks:
       deezer_id: 3156190311
       isrc: GBCPZ2423084
     preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
+    labels: []
+    status: candidate
     notes: 'Anchor artist: Todd Edwards'
   - id: mj-cole-cathedral
     title: Cathedral
@@ -320,7 +293,7 @@ tracks:
       isrc: GBUM71906077
     preview_duration: 30
     labels: []
-    status: rejected
+    status: candidate
     notes: 'Anchor artist: MJ Cole'
   - id: artful-dodger-robbie-craig-craig-david-woman-trouble-full-le
     title: Woman Trouble (Full Length Version)
@@ -329,164 +302,6 @@ tracks:
       deezer_id: 3247647131
       isrc: GBAMY0000062
     preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
+    labels: []
+    status: candidate
     notes: 'Anchor artist: Artful Dodger'
-  - id: double-99-ripgroove-radio-edit
-    title: Ripgroove (Radio Edit)
-    artist_display: Double 99
-    providers:
-      deezer_id: 74523223
-      isrc: GBESM1100040
-    bpm: 128
-    preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: roy-davis-jr-peven-everett-gabriel-live-garage-mix
-    title: Gabriel (Live Garage Mix)
-    artist_display: Roy Davis Jr., Peven Everett
-    providers:
-      deezer_id: 943368042
-      isrc: US2259601901
-    preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: craig-david-rewind
-    title: Rewind
-    artist_display: Craig David
-    providers:
-      deezer_id: 143169134
-      isrc: GBAWV9902021
-    bpm: 130
-    preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: mj-cole-nova-caspar-jaydee-sincere-remaster
-    title: Sincere (Remaster)
-    artist_display: MJ Cole, Nova Caspar, Jaydee
-    providers:
-      deezer_id: 3722163792
-      isrc: US23A9062089
-    preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: sweet-female-attitude-sunship-flowers-sunship-edit
-    title: Flowers (Sunship Edit)
-    artist_display: Sweet Female Attitude, Sunship
-    providers:
-      deezer_id: 106807216
-      isrc: GBCMH0000026
-    bpm: 131.7
-    preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: tina-moore-kelly-g-never-gonna-let-you-go-kelly-g-bump-n-go
-    title: Never Gonna Let You Go (Kelly G. Bump-N-Go Vocal Mix)
-    artist_display: Tina Moore, Kelly G.
-    providers:
-      deezer_id: 1023801172
-      isrc: USRC12002289
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: Added by hand
-  - id: so-solid-crew-21-seconds
-    title: 21 Seconds
-    artist_display: So Solid Crew
-    providers:
-      deezer_id: 657204592
-      isrc: GBEBM0100011
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: Added by hand
-  - id: mosca-bax
-    title: Bax
-    artist_display: Mosca
-    providers:
-      deezer_id: 359342971
-      isrc: GB7CH1100014
-    bpm: 133.8
-    preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: nu-birth-anytime
-    title: Anytime
-    artist_display: Nu Birth
-    providers:
-      deezer_id: 360815911
-      isrc: QM6MZ1718980
-    bpm: 127.2
-    preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: todd-edwards-wishing-i-were-home
-    title: Wishing I Were Home
-    artist_display: Todd Edwards
-    providers:
-      deezer_id: 3156100481
-      isrc: GBCPZ0120772
-    preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: logic-blues-for-you-hard-dub
-    title: Blues For You (Hard Dub)
-    artist_display: Logic
-    providers:
-      deezer_id: 3703737292
-      isrc: USSR39423203
-    preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: riordan-stanton-warriors-bring-me-down
-    title: Bring Me Down
-    artist_display: Riordan, Stanton Warriors
-    providers:
-      deezer_id: 3157820201
-      isrc: NL8RL2426145
-    preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
