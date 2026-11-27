@@ -44,8 +44,11 @@ async function expectNoJs(page: Page, url: string) {
   await page.goto(url);
   expect(scripts, `${url} requested scripts`).toEqual([]);
   expect(await page.locator('astro-island').count()).toBe(0);
-  // Inline JSON-LD is data, not JS; anything else would be a script.
-  expect(await page.locator('script:not([type="application/ld+json"])').count()).toBe(0);
+  // Inline JSON-LD is data, not JS. The one script allowed is the 100-byte service worker
+  // registration (D31); anything else would be a script.
+  const inline = await page.locator('script:not([type="application/ld+json"])').allTextContents();
+  expect(inline.filter((t) => !t.includes("register('/sw.js')"))).toEqual([]);
+  expect(await page.locator('script[src]').count()).toBe(0);
 }
 
 test.describe('subgenre pages', () => {
