@@ -22,7 +22,7 @@ status: draft
 
 ## How to tell them apart
 
-Ask whether the groove sounds played or programmed. Nu-disco brings back the feel-good sound of late-1970s disco with modern drums: a moving, live-style bass, glittering strings or guitar and sparkling synth arpeggios (notes played in a repeating pattern). Italo and Balearic are more synth-driven and retro. Simple synth melodies sit on a gentle electronic beat with a dreamy vocal, and the mood is more atmosphere than power.
+Ask whether the bass sounds live or synthetic. Nu-disco brings back the feel-good sound of late-1970s disco with modern drums: a moving, live-style bass, glittering strings or guitar and sparkling synth arpeggios (notes played in a repeating pattern). Italo and Balearic are more synth-driven and retro. Simple synth melodies sit on a gentle electronic beat with a dreamy vocal, and the mood is more atmosphere than power.
 
 Tempo is a soft clue. Italo / Balearic reaches lower, down to about 105 BPM, while nu-disco usually stays at 115-125.
 

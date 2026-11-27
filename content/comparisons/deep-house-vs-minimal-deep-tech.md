@@ -15,7 +15,7 @@ cues:
     side: a
   - text: A deep, bouncy bassline gives a swinging, slightly off-grid groove.
     side: b
-  - text: Both are bass-first, with a deep bass doing much of the work, and what sits on top is the difference.
+  - text: A deep bass is the anchor in both.
     side: both
 status: draft
 ---
@@ -28,7 +28,7 @@ Tempo is a modest clue. Minimal / deep tech is usually 122-128 BPM, a little fas
 
 ## Where they overlap
 
-Both are bass-led and relaxed in a late-night way, and their tempo ranges meet at 122-124 BPM. Both are also quieter and less hook-driven than tech house, and the shared word "deep" in the names adds to the mix-up.
+Both are bass-led and late-night in mood, and their tempo ranges meet at 122-124 BPM. They are listed as often confused, and a track with a deep bass and few other sounds can sit on the border.
 
 ## Quick test
 

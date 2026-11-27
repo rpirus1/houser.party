@@ -15,8 +15,8 @@ cues:
     side: b
   - text: The kick and bass stay clean, steady and unfussy, supporting the tune.
     side: a
-  - text: Vocals are rare in both and used as texture, short and soft in melodic house, wordless or whispered in organic house.
-    side: both
+  - text: Vocals, when present, are wordless or whispered.
+    side: b
 status: draft
 ---
 

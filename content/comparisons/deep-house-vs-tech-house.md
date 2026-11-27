@@ -26,8 +26,8 @@ The mood differs too. Deep house is relaxed and a little late-night. Tech house 
 
 ## Where they overlap
 
-The two are related styles. Both keep a steady four-on-the-floor kick (one kick on every beat), their tempo ranges meet at 124 BPM, and both use short, repeated vocal phrases rather than full songs.
+The two are related styles. Both lean on a steady kick, their tempo ranges meet at 124 BPM, and both use short, repeated vocal phrases rather than full songs.
 
 ## Quick test
 
-In the first 10 seconds, listen for a chord. If a soft, jazzy one is hanging in the air, it is deep house. If you only hear a bouncy bass riff and busy percussion, it is tech house.
+In the first 10 seconds, listen for a chord. If a soft, jazzy one is hanging in the air, it is deep house. If you only hear a firm kick, a bouncy bass riff and busy percussion with no chord, it is tech house.

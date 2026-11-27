@@ -3,9 +3,9 @@ subgenre_a: chicago-house
 subgenre_b: lo-fi-house
 title: Chicago house vs lo-fi house
 summary: >-
-  The key difference is texture: lo-fi house is deliberately hazy, muffled and tape-like, with drums and samples slightly off the grid, while classic Chicago house is dry, boxy and sharp, with a straight, steady beat. Chicago house is the 1980s original; lo-fi house is a mid-2010s style that copies its rough sound on purpose.
+  The key difference is texture: lo-fi house is deliberately hazy, muffled and tape-like, with drums slightly off the grid and samples slightly out of tune, while classic Chicago house is dry, boxy and sharp, with a straight, steady beat. Chicago house is the 1980s original; lo-fi house is a mid-2010s style that copies its rough sound on purpose.
 cues:
-  - text: Dry, boxy drum-machine kicks, claps and hi-hats play a steady four-on-the-floor beat.
+  - text: Dry, boxy drum-machine kicks, claps and hi-hats play a steady beat with a kick on every beat (four-on-the-floor).
     side: a
   - text: The whole track sounds fuzzy and dusty, like an old cassette.
     side: b

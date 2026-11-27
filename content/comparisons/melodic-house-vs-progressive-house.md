@@ -3,7 +3,7 @@ subgenre_a: melodic-house
 subgenre_b: progressive-house
 title: Melodic house vs progressive house
 summary: >-
-  The main difference is how the tune arrives: melodic house leads with a memorable, song-like synth hook and emotional lifts, while progressive house adds layers slowly over many minutes and builds hypnotically toward a late peak. Both start around 120 BPM; progressive house runs up to 128, melodic house to 124.
+  The main difference is how the tune arrives: melodic house leads with a memorable, song-like synth hook and emotional lifts, while progressive house adds layers slowly over many minutes and builds hypnotically toward big peaks. Both start around 120 BPM; progressive house runs up to 128, melodic house to 124.
 cues:
   - text: A memorable synth melody repeats and develops, like the hook of a song.
     side: a
@@ -11,7 +11,7 @@ cues:
     side: b
   - text: Pads and chords swell into an emotional lift, shaped like a song's chorus.
     side: a
-  - text: A breakdown, where the beat drops out, leads to a big, emotional return.
+  - text: A breakdown, where the beat drops out, makes you wait for the main melody to return.
     side: b
   - text: A rolling, driving bassline keeps momentum without a heavy drop.
     side: b
@@ -32,4 +32,4 @@ Melodic house grew from progressive house (and deep house), so they share a lot:
 
 ## Quick test
 
-In the first 10 seconds, ask whether a tune is already playing. If a hooky synth line is there at once, it is probably melodic house. If you only hear a bass pulse and a pad and the tune is clearly still to come, it is progressive house.
+In the first 10 seconds, ask whether a tune is already playing. If a hooky synth line is there at once, it is probably melodic house. If you only hear a bass pulse and a pad and the tune is clearly still to come, it is usually progressive house.

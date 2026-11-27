@@ -3,9 +3,9 @@ subgenre_a: chicago-house
 subgenre_b: jackin-house
 title: Chicago house vs jackin' house
 summary: >-
-  The easiest tell is the bounce: jackin' house has a springy, swinging bassline and chopped vocal samples re-cut like a drum pattern, while classic Chicago house is a rawer, straighter four-on-the-floor beat. Chicago house is the 1980s original; jackin' house is its punchier modern revival, usually 122-128 BPM against 118-126.
+  The easiest tell is the bounce: jackin' house has a springy, swinging bassline and chopped vocal samples re-cut like a drum pattern, while classic Chicago house is rawer, with a thin, boxy drum-machine beat and a simple looping hook. Chicago house is the 1980s original; jackin' house is its punchier modern revival, usually 122-128 BPM against 118-126.
 cues:
-  - text: Dry, boxy drum-machine kicks, claps and hi-hats play a steady four-on-the-floor beat.
+  - text: Boxy, thin drum-machine kicks, claps and hi-hats play a steady beat with a kick on every beat.
     side: a
   - text: The bassline bounces and swings, with a slightly funky, springy feel.
     side: b

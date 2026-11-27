@@ -3,7 +3,7 @@ subgenre_a: soulful-house
 subgenre_b: uk-garage
 title: Soulful house vs UK garage
 summary: >-
-  The most audible difference is the kick: soulful house keeps a steady thump on every beat, while UK garage skips and shuffles with no steady kick. UK garage is faster, usually 130-135 BPM against 118-126, and has a bouncy sub-bass where soulful house has warm piano and organ chords.
+  The most audible difference is the kick: soulful house keeps a steady thump on every beat, while UK garage skips and shuffles with no steady kick. UK garage is faster, usually 130-135 BPM against 118-126, and has a bouncy sub-bass, while soulful house leans on warm piano and organ chords.
 cues:
   - text: The kick lands steadily on every beat (four-on-the-floor), so the groove feels even and steady.
     side: a
@@ -15,7 +15,7 @@ cues:
     side: b
   - text: Warm piano or organ chords play the harmony.
     side: a
-  - text: A bouncy, wobbly sub-bass bounces between the kicks.
+  - text: A wobbly sub-bass bounces between the kicks.
     side: b
 status: draft
 ---

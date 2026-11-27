@@ -261,3 +261,15 @@ For Ruslan. Everything in `content/comparisons/` is `status: draft`. These files
 ## Alternates
 
 If you want to swap a pair: `deep-house-vs-soulful-house` (the voice as texture vs the voice as the song), `bass-house-vs-tech-house` (growl vs roll), `afro-house-vs-organic-house` (drums-first vs floating). All three are `often_confused` in the graph; the PR description has the reasons.
+
+## Reviewer pass (comparisons) and findings in the subgenre files
+
+One `content-reviewer` pass ran over the 10 comparisons. Fixed afterwards: an unexplained "four-on-the-floor" (Chicago pairs), an overstated "samples off the grid" (lo-fi), one claim that contradicted the deep vs tech comparison (deep vs minimal), a quick test that did not match the amapiano file, "long" build-ups and "late peak" wording that the subgenre files do not support, and several weak or repeated cues.
+
+Found in the **subgenre files** (not edited here, since W2-02 may not touch them; for you to decide):
+
+- `jackin-house`: the anchors list Cajmere and Green Velvet as two artists, but they are reportedly the same person (Curtis Jones). Mark Farina's Discogs tags are probably House / Deep House rather than a jackin' style. Check both on Discogs.
+- `afro-house`: the label "Spinnin' Deep" is a deep house label and may not belong under Afro house.
+- `lo-fi-house`: the labels "Ninja Tune" and "Coastal Haze" look weakly tied to the style.
+- `nu-disco`: `vocals: 5` sits oddly next to "vocals rarely dominate" (Chicago and Afro house are also 5). 3–4 may fit better.
+- `minimal-deep-tech`: `energy: 5` sits oddly next to the tech house file calling it "quiet and subtle". 4 may fit better.
