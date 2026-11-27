@@ -11,6 +11,7 @@
     "dev": "astro dev",
     "prebuild": "tsx scripts/build-daily-games.ts",
     "build": "astro build",
+    "build:e2e": "tsx scripts/build-daily-games.ts --fixtures && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "typecheck": "astro check",

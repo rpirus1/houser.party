@@ -20,7 +20,8 @@ export default defineConfig({
     ? undefined
     : [
         {
-          command: `pnpm build && pnpm preview --port ${PORT}`,
+          // build:e2e = build with fixture daily games (never used by deploys), so /daily is playable.
+          command: `pnpm build:e2e && pnpm preview --port ${PORT}`,
           url: baseURL,
           // Builds the dev-only showcase pages (src/pages/dev/*) so e2e can reach them.
           env: { HOUSER_DEV_PAGES: '1' },

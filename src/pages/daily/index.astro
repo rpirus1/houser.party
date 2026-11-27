@@ -1,0 +1,45 @@
+---
+/**
+ * `/daily`: today's "Name this subgenre" game (W2-05). The page is static; the island picks the
+ * day's file (`/daily/<local date>.json`) in the browser. Only the data the island needs is passed
+ * as props: subgenre slug, name and DNA, plus the compare pages that exist at build time.
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DailyGame from '../../islands/DailyGame';
+import { publishedOnly } from '../../core/content-schema';
+import { SHOW_DRAFTS } from '../../lib/site-config';
+import { loadSubgenres } from '../subgenres/_data';
+
+const subgenres = (await loadSubgenres()).map((e) => ({
+  slug: e.id,
+  name: e.data.name,
+  dna: e.data.dna,
+}));
+
+// Compare pages arrive with W2-03 as `/compare/<a>-vs-<b>`. Link only to those that exist.
+const comparisons = publishedOnly(await getCollection('comparisons').catch(() => []), SHOW_DRAFTS);
+const compare = Object.fromEntries(
+  comparisons.map((c) => [
+    [c.data.subgenre_a, c.data.subgenre_b].sort().join('|'),
+    `/compare/${c.id}`,
+  ]),
+);
+---
+
+<BaseLayout
+  title="Daily game: name this subgenre | Houser"
+  description="Five 30-second house-music previews a day. Name the subgenre by ear, then see how its sound DNA differs from your guess."
+  canonical="/daily"
+>
+  <div class="mx-auto flex max-w-prose flex-col gap-6">
+    <header class="flex flex-col gap-2">
+      <h1 class="m-0 text-3xl font-bold tracking-tight">Name this subgenre</h1>
+      <p class="m-0 text-text-muted">A new set of five previews every day.</p>
+    </header>
+    <DailyGame client:load subgenres={subgenres} compare={compare} />
+    <noscript>
+      <p>The daily game needs JavaScript to play audio and keep score.</p>
+    </noscript>
+  </div>
+</BaseLayout>
