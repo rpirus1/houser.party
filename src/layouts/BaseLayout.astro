@@ -13,7 +13,7 @@ interface Props {
 
 const { title, description, canonical, noindex } = Astro.props;
 
-// The one inline script on content pages (D30, ~100 B): registers the service worker once the page
+// The one inline script on content pages (D31, ~100 B): registers the service worker once the page
 // has loaded. Production builds only; `astro dev` never has a worker.
 const swRegister =
   "'serviceWorker'in navigator&&addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'))";

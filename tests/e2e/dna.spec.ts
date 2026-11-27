@@ -11,7 +11,7 @@ test.describe('DnaChart showcase', () => {
     await page.goto('/dev/dna');
     await expect(page.getByTestId('dna-chart').first()).toBeVisible();
     expect(scripts).toEqual([]);
-    // The one allowed script is the 100-byte service worker registration (D30).
+    // The one allowed script is the 100-byte service worker registration (D31).
     const inline = await page.locator('script').allTextContents();
     expect(inline.filter((t) => !t.includes("register('/sw.js')"))).toEqual([]);
     expect(await page.locator('script[src]').count()).toBe(0);

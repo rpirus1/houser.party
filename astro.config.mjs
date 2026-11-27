@@ -35,7 +35,7 @@ function curateDev() {
 }
 
 /**
- * PWA (W2-09, D30). Workbox generateSW via @vite-pwa/astro. The registration snippet is inlined
+ * PWA (W2-09, D31). Workbox generateSW via @vite-pwa/astro. The registration snippet is inlined
  * in BaseLayout (injectRegister: false), so no workbox-window ships to the client.
  *
  * What is cached: the built HTML of public pages, CSS/JS, icons. What never is: `/api/*`, audio
@@ -87,7 +87,7 @@ const pwaIntegration = AstroPWAIntegration({
     navigateFallback: null,
     // Cloudflare serves a page at `/learn/` and 307-redirects `/learn` there, and the site's own
     // links have no trailing slash. Precache the slash form and let the slashless request
-    // find it (D30).
+    // find it (D31).
     manifestTransforms: [
       (entries) => ({
         manifest: entries.map((e) =>

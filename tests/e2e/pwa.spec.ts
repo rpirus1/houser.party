@@ -1,7 +1,7 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 
 /**
- * PWA (W2-09, D30): manifest, service worker control, offline fallback, and what must never be
+ * PWA (W2-09, D31): manifest, service worker control, offline fallback, and what must never be
  * cached. Service workers are tested in Chromium (the desktop and Pixel projects both are).
  */
 test.skip(({ browserName }) => browserName !== 'chromium', 'chromium only');
