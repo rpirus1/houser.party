@@ -235,7 +235,7 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - **Add a track by hand** (`/`). Input is a deezer.com track link, a Deezer id, an ISRC (Spotify shows no ISRC, but most stores and Discogs do) or free text "artist – title". The dev server calls Deezer's public API with no account or key (the same endpoints as `find-candidates`, D12/D26, through its throttled client). The entry gets `status: candidate` (or `approved` with a curator label via "Add & approve"), `notes: Added by hand`, and is appended at the end of the file. It is refused when the song is already in any track file (Deezer id, ISRC or artist + title, so a re-release is caught), or when Deezer has no 30 s preview. **Spotify links are refused on purpose**: reading them means calling Spotify, which D12 and BRIEF §7/§11 do not list; Spotify's own preview URLs are also gone for new apps. Tests set `HOUSER_CURATE_DEEZER_FIXTURE` to a JSON list of fake tracks, so e2e never calls Deezer.
 - **Consequences:** the dev server needs no extra dependency. The islands load with `client:only`, so no SSR of dev pages. A track moved by hand in an editor while the page is open is picked up on the next action, since each action re-reads the file. `playwright.config.ts` gained a second webServer (`astro dev` on port 4333, `E2E_CURATE_PORT`) and `E2E_PORT` for the preview port.
 
-## D30 — Comparison drafts: pair selection and no sources of their own (27 Nov 2026)
+## D32 — Comparison drafts: pair selection and no sources of their own (27 Nov 2026)
 
 - **Context:** W2-02 (D15, D18). `comparisonSchema` has no `sources` field, but `content/CLAUDE.md` wants every factual claim backed by a source.
 - **Decision:**

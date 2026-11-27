@@ -235,7 +235,7 @@ For Ruslan. Everything in `content/comparisons/` is `status: draft`. These files
 4. **Cues ok?** Each cue is one listenable contrast, tagged `a`, `b` or `both` correctly. Play two anchor tracks per side and check you can hear it.
 5. **Consistent?** Nothing contradicts either subgenre file or its DNA seed (tempo, groove, percussion, melody, vocals, energy). BPM figures match the subgenre files.
 6. **Body ok?** "How to tell them apart", "Where they overlap" and a "Quick test" you can do in the first 10 seconds.
-7. **No unsourced claims.** Comparisons have no `sources` field (D30), so every fact must already be in a subgenre file. If you spot a new one, cut it or add it to the subgenre file with a source first.
+7. **No unsourced claims.** Comparisons have no `sources` field (D32), so every fact must already be in a subgenre file. If you spot a new one, cut it or add it to the subgenre file with a source first.
 8. `pnpm validate-content` must still pass.
 
 ## Checklist
