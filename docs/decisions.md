@@ -264,3 +264,12 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - **Headers.** `public/_headers` (merged by the adapter with its `/_astro/*` rule; verified in `pnpm preview`): `/sw.js` and `/manifest.webmanifest` `Cache-Control: no-cache`; the hashed `workbox-*.js` is immutable.
   - **Icons.** 192, 512, maskable 512 and apple-touch-icon 180 PNGs, rendered by `scripts/build-icons.ts` (Playwright's Chromium, no new dependency) from the current favicon mark in the accent colour on the surface colour. A placeholder until the brand is final: re-run the script after replacing `public/favicon.svg`. iOS status bar style is `black` (content does not run under it).
 - **Consequences:** a deploy is picked up on the next navigation after the new worker activates; there is no "update available" toast (out of scope). A page visited online keeps loading offline from the precache even if it changed on the server, until the next release. Real-device install is unverified (Android Chrome, iPhone Safari): Ruslan checks it on the preview URL. If the precache grows (W2-02 comparison pages, W2-05 daily page), watch the number the build prints (`precache N entries`).
+
+## D32 — Comparison drafts: pair selection and no sources of their own (27 Nov 2026)
+
+- **Context:** W2-02 (D15, D18). `comparisonSchema` has no `sources` field, but `content/CLAUDE.md` wants every factual claim backed by a source.
+- **Decision:**
+  - **Facts come from the subgenre files only.** A comparison restates BPM ranges, relations, cues and origins that are already in the two subgenre files (which carry the `sources`) and adds none of its own. The comparison's own content is the contrast: which listening cue separates the two, and what overlaps. A new fact must go into a subgenre file with a source first.
+  - **Pairs:** taken from `often_confused` (one `related` pair, deep vs tech house, because it is the most searched). Chosen so all 17 subgenres appear at least once in 10 pairs, with near-duplicates avoided (no second pair of the same two families). Slugs are alphabetical, `<a>-vs-<b>`. The pair table with alternates is in the W2-02 PR.
+  - **Cues:** 5–6 per file (the card says 4–6), each tagged `a`, `b` or `both`, with no `at` and no `track_a` / `track_b` until curation approves tracks.
+- **Consequences:** if Ruslan swaps a pair, the new file must follow the same rules. A source field on comparisons can be added later (a schema change) if the compare page needs to show citations.
