@@ -12,6 +12,11 @@ interface Props {
 }
 
 const { title, description, canonical, noindex } = Astro.props;
+
+// The one inline script on content pages (D30, ~100 B): registers the service worker once the page
+// has loaded. Production builds only; `astro dev` never has a worker.
+const swRegister =
+  "'serviceWorker'in navigator&&addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'))";
 ---
 
 <!doctype html>
@@ -22,6 +27,12 @@ const { title, description, canonical, noindex } = Astro.props;
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0b0b10" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Houser" />
     <Seo title={title} description={description} canonical={canonical} noindex={noindex} />
     <slot name="head" />
   </head>
@@ -37,5 +48,6 @@ const { title, description, canonical, noindex } = Astro.props;
       <slot />
     </main>
     <Footer />
+    {import.meta.env.PROD && <script is:inline set:html={swRegister} />}
   </body>
 </html>

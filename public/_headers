@@ -1,0 +1,8 @@
+# Cloudflare Workers static assets (W2-09). The service worker and the manifest must always be
+# revalidated, or a stale sw.js delays updates.
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+/workbox-*.js
+  Cache-Control: public, max-age=31536000, immutable
