@@ -10,7 +10,7 @@ tracks:
       isrc: USNRS2343216
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Louie Vega'
   - id: osunlade-hotel-costes-idiosyncracy
     title: Idiosyncracy
@@ -20,7 +20,7 @@ tracks:
       isrc: ITK141100144
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Osunlade'
   - id: dennis-ferrer-hey-hey
     title: Hey Hey
@@ -30,7 +30,7 @@ tracks:
       isrc: GBCPZ1004170
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Dennis Ferrer'
   - id: joe-claussell-spiritual-insurrection
     title: Spiritual Insurrection
@@ -40,7 +40,7 @@ tracks:
       isrc: GBHCD1713344
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Joe Claussell'
   - id: blaze-lovelee-dae
     title: Lovelee Dae
@@ -51,7 +51,7 @@ tracks:
     bpm: 124.2
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Blaze'
   - id: louie-vega-the-martinez-brothers-marc-e-bassy-let-it-go
     title: Let It Go
@@ -60,8 +60,11 @@ tracks:
       deezer_id: 3156075461
       isrc: QMZQ41626002
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Louie Vega'
   - id: osunlade-envision-ame-remix-dixon-edit
     title: Envision (Âme Remix; Dixon Edit)
@@ -72,7 +75,7 @@ tracks:
     bpm: 122
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Osunlade'
   - id: dennis-ferrer-danil-wright-church-lady
     title: Church Lady
@@ -81,8 +84,11 @@ tracks:
       deezer_id: 2688289732
       isrc: NL8FJ2300059
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Dennis Ferrer'
   - id: incognito-louie-vega-joe-claussell-wake-me-louie-vega-and-jo
     title: Wake Me (Louie Vega & Joe Claussell Remix)
@@ -91,8 +97,11 @@ tracks:
       deezer_id: 1037709662
       isrc: GBKQU2082203
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Joe Claussell'
   - id: blaze-udaufl-barbara-tucker-dennis-ferrer-most-precious-love
     title: Most Precious Love (DF's Future 3000 Mix)
@@ -101,8 +110,11 @@ tracks:
       deezer_id: 2389907475
       isrc: NL8FJ2300121
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Blaze'
   - id: osunlade-jimpster-momma-s-groove-jimpster-s-hip-replacement
     title: Momma's Groove (Jimpster's Hip Replacement Mix)
@@ -111,8 +123,11 @@ tracks:
       deezer_id: 3703433732
       isrc: GBDVG0865302
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Osunlade'
   - id: dennis-ferrer-sinfonia-della-notte
     title: Sinfonia Della Notte
@@ -122,7 +137,7 @@ tracks:
       isrc: GBDVG0967701
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Dennis Ferrer'
   - id: joe-claussell-trip-do-agora-e-seu-tempo
     title: Agora e Seu Tempo
@@ -133,7 +148,7 @@ tracks:
     bpm: 120
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Joe Claussell'
   - id: blaze-palmer-brown-my-beat
     title: My Beat
@@ -143,7 +158,7 @@ tracks:
       isrc: GBBGH9736101
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Blaze'
   - id: louie-vega-rick-wilhite-vince-montana-tribute-lv-and-rick-wi
     title: Vince Montana Tribute (LV & Rick Wilhite ReWork)
@@ -152,8 +167,11 @@ tracks:
       deezer_id: 904907902
       isrc: USNRS2039324
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Louie Vega'
   - id: osunlade-auto-machine
     title: Auto Machine
@@ -163,7 +181,7 @@ tracks:
       isrc: QZK462000044
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Osunlade'
   - id: girls-of-the-internet-anelisa-lamola-dennis-ferrer-affirmati
     title: Affirmations (Dennis Ferrer Remix)
@@ -172,8 +190,11 @@ tracks:
       deezer_id: 3445562641
       isrc: GBCPZ2524656
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.75
+        source: curator
+    status: approved
     notes: 'Anchor artist: Dennis Ferrer'
   - id: blaze-alexander-hope-danny-krivit-how-deep-is-your-love-dann
     title: How Deep Is Your Love (Danny Krivit Re-Edit)
@@ -182,8 +203,11 @@ tracks:
       deezer_id: 3156041611
       isrc: GBCPZ1104980
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Blaze'
   - id: brian-jackson-kenny-dope-louie-vega-omar-the-bottle
     title: The Bottle
@@ -193,7 +217,7 @@ tracks:
       isrc: GBEQT2400228
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Louie Vega'
   - id: osunlade-tom-s-bar
     title: Tom's Bar
@@ -203,7 +227,7 @@ tracks:
       isrc: QZK462000056
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Osunlade'
   - id: dennis-ferrer-p-2-da-j
     title: P 2 Da J
@@ -213,7 +237,7 @@ tracks:
       isrc: NL8FJ2300063
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Dennis Ferrer'
   - id: blaze-take-a-stand-blaze-shelter-mix
     title: Take a Stand (Blaze Shelter Mix)
@@ -223,8 +247,11 @@ tracks:
       isrc: USJV90703004
     bpm: 118.1
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Blaze'
   - id: rochelle-jordan-louie-vega-josh-milan-2soulfusion-the-boy-lo
     title: The Boy (Louie Vega, Josh Milan, 2SoulFusion Dub Remix)
@@ -234,7 +261,7 @@ tracks:
       isrc: USUYG1844270
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Louie Vega'
   - id: osunlade-dionne
     title: Dionne
@@ -244,8 +271,11 @@ tracks:
       isrc: ITK141301134
     bpm: 119.8
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Osunlade'
   - id: dennis-ferrer-mia-tuttavilla-imanol-molina-touched-the-sky-i
     title: Touched The Sky (Imanol Molina Remix)
@@ -255,7 +285,7 @@ tracks:
       isrc: USA672100050
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Dennis Ferrer'
   - id: blaze-sapporo
     title: Sapporo
@@ -265,7 +295,7 @@ tracks:
       isrc: GBFNE0410018
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Blaze'
   - id: louie-vega-monique-bingham-elevator-going-up-feat-monique-bi
     title: Elevator (Going Up) [feat. Monique Bingham] (Louie Vega Mix)
@@ -274,8 +304,11 @@ tracks:
       deezer_id: 3661277092
       isrc: US25T1500013
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Louie Vega'
   - id: osunlade-carlos-mena-los-tambores-te-llaman-original-mix
     title: Los Tambores Te Llaman (Original Mix)
@@ -285,7 +318,7 @@ tracks:
       isrc: USHL20718134
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Osunlade'
   - id: dennis-ferrer-sagine-bubbletop-df-s-bubble-wrapped-mix
     title: Bubbletop (DF's Bubble Wrapped Mix)
@@ -295,7 +328,7 @@ tracks:
       isrc: GBCPZ1610094
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Dennis Ferrer'
   - id: blaze-palmer-brown-bob-sinclar-do-you-remember-house-bob-sin
     title: Do You Remember House? (Bob Sinclar Club Mix)
@@ -304,6 +337,99 @@ tracks:
       deezer_id: 3155866301
       isrc: GBBGH0235106
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Blaze'
+  - id: sounds-of-blackness-the-pressure-pt-1-album-version
+    title: The Pressure Pt. 1 (Album Version)
+    artist_display: Sounds of Blackness
+    providers:
+      deezer_id: 4686569
+      isrc: USPR19104478
+    preview_duration: 30
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: masters-at-work-la-india-to-be-in-love
+    title: To Be In Love
+    artist_display: Masters at Work, La India
+    providers:
+      deezer_id: 3387028191
+      isrc: FR8GV2525410
+    preview_duration: 30
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: river-ocean-la-india-david-penn-rober-gaez-love-and-happines
+    title: Love & Happiness (David Penn Remix - Rober Gaez Re-Edit)
+    artist_display: River Ocean, La India, David Penn, Rober Gaez
+    providers:
+      deezer_id: 1362311512
+      isrc: GBDVG0968304
+    preview_duration: 30
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: jasper-street-co-a-feelin
+    title: A Feelin'
+    artist_display: Jasper Street Co.
+    providers:
+      deezer_id: 76942058
+      isrc: USHM80520137
+    bpm: 123
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: Added by hand
+  - id: sophie-lloyd-dames-brown-calling-out
+    title: Calling Out
+    artist_display: Sophie Lloyd, Dames Brown
+    providers:
+      deezer_id: 3229394961
+      isrc: GBCPZ1713391
+    preview_duration: 30
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: miguel-migs-so-far
+    title: So Far
+    artist_display: Miguel Migs
+    providers:
+      deezer_id: 6458969
+      isrc: USATE0725201
+    bpm: 119.8
+    preview_duration: 30
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: incognito-masters-at-work-nights-over-egypt-maw-mix
+    title: Nights Over Egypt (Maw Mix)
+    artist_display: Incognito, Masters at Work
+    providers:
+      deezer_id: 2133889727
+      isrc: GBF089800724
+    preview_duration: 30
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
