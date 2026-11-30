@@ -1,16 +1,38 @@
 ---
+import { siteUrl } from '../lib/site-config';
+
 interface Props {
   title: string;
   description: string;
   /** Path (e.g. "/learn") or absolute URL. Defaults to the current page. */
   canonical?: string;
   noindex?: boolean;
+  /**
+   * Share image: a path (e.g. "/og/daily-score-4.png") or an absolute URL. Paths become absolute
+   * against the site URL (`siteUrl()`), because social crawlers need absolute `og:image` URLs.
+   * Without it the page has no image and keeps the small `summary` Twitter card.
+   */
+  image?: string;
+  /** Alt text for the image. Required in practice: defaults to the title. */
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
 }
 
-const { title, description, canonical, noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  canonical,
+  noindex = false,
+  image,
+  imageAlt,
+  imageWidth = 1200,
+  imageHeight = 630,
+} = Astro.props;
 const canonicalUrl = Astro.site
   ? new URL(canonical ?? Astro.url.pathname, Astro.site).href
   : undefined;
+const imageUrl = image ? new URL(image, `${siteUrl()}/`).href : undefined;
 ---
 
 <title>{title}</title>
@@ -21,4 +43,10 @@ const canonicalUrl = Astro.site
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
-<meta name="twitter:card" content="summary" />
+{imageUrl && <meta property="og:image" content={imageUrl} />}
+{imageUrl && <meta property="og:image:width" content={String(imageWidth)} />}
+{imageUrl && <meta property="og:image:height" content={String(imageHeight)} />}
+{imageUrl && <meta property="og:image:alt" content={imageAlt ?? title} />}
+<meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+{imageUrl && <meta name="twitter:image" content={imageUrl} />}
+{imageUrl && <meta name="twitter:image:alt" content={imageAlt ?? title} />}
