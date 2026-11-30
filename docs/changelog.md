@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 ### Added
 
 - W2-14b: nu-disco is now `often_confused` with Chicago house (moved from `related`), replacing the nu-disco ↔ deep-house pair. Ruslan's pick; amends D33.
+- W2-10: cookieless analytics. `POST /api/e` (strict allowlist, same-origin, ≤ 1 KB, 204) writes data points to Workers Analytics Engine (`EVENTS` → `houser_events`, a no-op without the binding). The inline script in `BaseLayout` (100 → 188 B) also sends one `page_view`, and the daily game sends `game_start`, `game_round` and `game_complete` through a fire-and-forget `track()`. No device storage, no ids. Setup and 6 saved SQL queries in `docs/analytics.md`. Decision D35.
 - W2-15: reference tracks on subgenre pages. Top 10 approved tracks per subgenre in file order (`topReferenceTracks`), each with a play button (global audio controller, previews resolved on first play only), BPM, Deezer/Apple Music attribution, an empty state, and an `ItemList` in the page JSON-LD. The daily game still uses all approved tracks (tested). Subgenre pages now ship about 77 KB gz of JS. Decision D34.
 - W2-14: amapiano and italo-balearic parked (`_` prefix on their subgenre, track and comparison files), so the site launches with 15 subgenres. Relations and prose cleaned, comparisons `afro-house-vs-organic-house` and `deep-house-vs-soulful-house` replace the two parked ones (still 10). e2e counts 17 → 15. Decision D33.
 

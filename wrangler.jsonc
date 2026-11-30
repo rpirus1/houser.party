@@ -16,6 +16,12 @@
       "migrations_dir": "migrations",
     },
   ],
+  "analytics_engine_datasets": [
+    {
+      "binding": "EVENTS",
+      "dataset": "houser_events",
+    },
+  ],
   "observability": {
     "enabled": true,
   },
