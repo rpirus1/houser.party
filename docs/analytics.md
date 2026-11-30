@@ -292,4 +292,4 @@ are free and do not count.
   storage (a unit test asserts it); the date, the progress document and any id never leave the
   device, and the server refuses any other value (`src/core/analytics-event.ts`). The bucket is a
   cohort, not an identifier: it cannot tell two visitors apart or follow one across days. This is our
-  reading of ePrivacy art. 5(3), not legal advice; Ruslan owns the call (D35, D39).
+  reading of ePrivacy art. 5(3), not legal advice; Ruslan owns the call (D35, D41).
