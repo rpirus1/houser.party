@@ -2,7 +2,11 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { buildCards, dailyScoreJobs, renderCard } from './build-og';
+import { fileURLToPath } from 'node:url';
+import { buildCards, dailyScoreJobs, pageJobs, renderCard, renderCardImage } from './build-og';
+import { loadOgContent } from './lib/og-content';
+import { compareCard } from './og/compare';
+import { subgenreCard } from './og/subgenre';
 import { OG_SIZE, STORY_SIZE, loadBrand } from './og/card';
 import { dailyScore } from './og/daily-score';
 
@@ -65,5 +69,137 @@ describe('buildCards', () => {
       expect(pngSize(card)).toEqual(OG_SIZE);
       expect(pngSize(story)).toEqual(STORY_SIZE);
     }
+  });
+});
+
+// ------------------------------------------------------------------------------ W2-08 page cards
+
+const CONTENT = fileURLToPath(new URL('../content', import.meta.url));
+const content = loadOgContent(CONTENT, true);
+const brand = loadBrand();
+
+type Img = Awaited<ReturnType<typeof renderCardImage>>;
+
+/**
+ * True when every pixel in the rectangle is the card background. Text that overflowed its column
+ * (into the kicker above, the host line below or the canvas edge) would leave ink here.
+ * `px` is the RGBA buffer, read once: `img.pixels` copies 3 MB on every access.
+ */
+function blank(px: Buffer, width: number, x0: number, y0: number, x1: number, y1: number) {
+  const bg = Buffer.from(brand.surface.slice(1), 'hex');
+  for (let y = y0; y < y1; y++)
+    for (let x = x0; x < x1; x++) {
+      const i = (y * width + x) * 4;
+      if (!px.subarray(i, i + 3).equals(bg)) return false;
+    }
+  return true;
+}
+
+/** Guard bands that real content never touches: edge margins, and the gaps around the text column. */
+function expectNoOverflow(img: Img) {
+  const px = img.pixels;
+  const free = (x0: number, y0: number, x1: number, y1: number) =>
+    blank(px, img.width, x0, y0, x1, y1);
+  expect(free(0, 0, 1200, 24)).toBe(true); // top margin
+  expect(free(0, 606, 1200, 630)).toBe(true); // bottom margin
+  expect(free(0, 0, 24, 630)).toBe(true); // left margin
+  expect(free(1176, 0, 1200, 630)).toBe(true); // right margin
+  expect(free(0, 100, 620, 112)).toBe(true); // between kicker and text
+  expect(free(0, 522, 620, 536)).toBe(true); // between text and host line
+}
+
+const pageJobsFor = (host: string) => pageJobs(content, host);
+
+describe('page cards (W2-08)', () => {
+  it('registers the site card, one per subgenre and one per comparison, named for the pages', () => {
+    const names = pageJobsFor('houser.test').map((j) => j.name);
+    expect(names).toContain('og/site');
+    expect(content.subgenres.length).toBeGreaterThanOrEqual(15);
+    expect(content.comparisons.length).toBeGreaterThanOrEqual(10);
+    for (const s of content.subgenres) expect(names).toContain(`og/subgenre-${s.slug}`);
+    for (const c of content.comparisons) expect(names).toContain(`og/compare-${c.slug}`);
+    expect(new Set(names).size).toBe(names.length);
+    expect(names).toHaveLength(1 + content.subgenres.length + content.comparisons.length);
+  });
+
+  it('skips `_` parked files and, without drafts, anything not reviewed', () => {
+    expect(content.comparisons.some((c) => c.slug.startsWith('_'))).toBe(false);
+    const reviewedOnly = loadOgContent(CONTENT, false);
+    expect(reviewedOnly.subgenres.length).toBeLessThanOrEqual(content.subgenres.length);
+    expect(reviewedOnly.comparisons.length).toBeLessThanOrEqual(content.comparisons.length);
+  });
+
+  it('renders 1200×630 PNGs, byte-identical on a second run', async () => {
+    const jobs = pageJobsFor('houser.test').filter((j) =>
+      ['og/site', 'og/subgenre-deep-house', 'og/compare-deep-house-vs-tech-house'].includes(j.name),
+    );
+    expect(jobs).toHaveLength(3);
+    for (const j of jobs) {
+      const a = await j.render();
+      const b = await j.render();
+      expect(pngSize(a)).toEqual(OG_SIZE);
+      expect(Buffer.from(a).equals(Buffer.from(b))).toBe(true);
+    }
+  });
+
+  it('draws different cards for different subgenres', async () => {
+    const [x, y] = content.subgenres;
+    if (!x || !y) throw new Error('need two subgenres');
+    const render = (s: typeof x) => renderCard(subgenreCard, { ...s, host: 'h' }, OG_SIZE);
+    expect(Buffer.from(await render(x)).equals(Buffer.from(await render(y)))).toBe(false);
+  });
+
+  it('keeps every real subgenre card inside its guard bands', async () => {
+    for (const s of content.subgenres) {
+      expectNoOverflow(await renderCardImage(subgenreCard, { ...s, host: 'houser.test' }, OG_SIZE));
+    }
+  });
+
+  it('keeps every real comparison card inside its guard bands', async () => {
+    for (const c of content.comparisons) {
+      expectNoOverflow(
+        await renderCardImage(
+          compareCard,
+          {
+            nameA: c.a.name,
+            nameB: c.b.name,
+            dnaA: c.a.dna,
+            dnaB: c.b.dna,
+            summary: c.summary,
+            host: 'houser.test',
+          },
+          OG_SIZE,
+        ),
+      );
+    }
+  });
+
+  it('copes with far longer names and summaries than the real content has', async () => {
+    const long = 'Extraordinarily Long Subgenre Name With (Several) Qualifiers Attached';
+    const summary = 'Word '.repeat(60).trim() + '.';
+    const dna = content.subgenres[0]?.dna;
+    if (!dna) throw new Error('need a subgenre');
+    expectNoOverflow(
+      await renderCardImage(
+        subgenreCard,
+        {
+          name: long,
+          dna,
+          bpm_min: 100,
+          bpm_max: 140,
+          era: '1980s onward, then again',
+          summary,
+          host: 'houser.test',
+        },
+        OG_SIZE,
+      ),
+    );
+    expectNoOverflow(
+      await renderCardImage(
+        compareCard,
+        { nameA: long, nameB: long, dnaA: dna, dnaB: dna, summary, host: 'houser.test' },
+        OG_SIZE,
+      ),
+    );
   });
 });
