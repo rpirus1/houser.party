@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CompareCard from '../../components/compare/CompareCard.astro';
 import Breadcrumbs from '../../components/subgenre/Breadcrumbs.astro';
 import JsonLd from '../../components/subgenre/JsonLd.astro';
-import { SITE_NAME, breadcrumbList } from '../../lib/seo';
+import { breadcrumbList } from '../../lib/seo';
 import { loadComparisons } from './_data';
 
 const items = await loadComparisons();
@@ -30,8 +30,8 @@ const crumbs = [
 ---
 
 <BaseLayout
-  title={`Compare house subgenres by ear: A/B listening pairs | ${SITE_NAME}`}
-  description="Pairs of house subgenres people mix up, with an A/B player, a sound DNA overlay and the cues that tell them apart."
+  title="Compare house subgenres by ear: A/B listening pairs"
+  description="Pairs of house subgenres people mix up, with an A/B player, a sound DNA overlay and the listening cues that tell them apart by ear."
   canonical={PATH}
   noindex={items.some((i) => i.data.status === 'draft')}
 >

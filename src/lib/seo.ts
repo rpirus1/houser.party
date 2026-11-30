@@ -191,8 +191,7 @@ const LLMS_INTRO =
  */
 export function llmsTxt(input: LlmsInput): string {
   const url = (path: string) => canonicalUrl(path, input.siteUrl);
-  const link = (name: string, path: string, text: string) =>
-    `- [${name}](${url(path)}): ${text}`;
+  const link = (name: string, path: string, text: string) => `- [${name}](${url(path)}): ${text}`;
   const sections = [
     '# Houser',
     `> ${LLMS_INTRO}`,

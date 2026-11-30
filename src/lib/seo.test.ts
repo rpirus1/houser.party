@@ -84,9 +84,9 @@ describe('titles and descriptions', () => {
     const t = subgenrePageTitle({ ...sg, name: 'Progressive House (Classic Era Edition)' });
     expect(t.length).toBeLessThanOrEqual(TITLE_MAX);
     expect(t.endsWith(' · Houser')).toBe(true);
-    expect(comparisonPageTitle('Minimal / Deep Tech', 'Progressive House').length).toBeLessThanOrEqual(
-      TITLE_MAX,
-    );
+    expect(
+      comparisonPageTitle('Minimal / Deep Tech', 'Progressive House').length,
+    ).toBeLessThanOrEqual(TITLE_MAX);
   });
 });
 

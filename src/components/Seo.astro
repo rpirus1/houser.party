@@ -1,5 +1,6 @@
 ---
-import { siteUrl } from '../lib/site-config';
+import { canonicalUrl, pageTitle } from '../lib/seo';
+import { seoAudit, siteUrl } from '../lib/site-config';
 
 interface Props {
   title: string;
@@ -29,20 +30,27 @@ const {
   imageWidth = 1200,
   imageHeight = 630,
 } = Astro.props;
-const canonicalUrl = Astro.site
-  ? new URL(canonical ?? Astro.url.pathname, Astro.site).href
-  : undefined;
-const imageUrl = image ? new URL(image, `${siteUrl()}/`).href : undefined;
+// Absolute, slash form, from the one site URL (D39). `Astro.site` is the same value, but only the
+// helper is used here so a missing `site` can never drop the tag.
+const base = `${siteUrl()}/`;
+const canonicalHref =
+  canonical && /^https?:\/\//.test(canonical)
+    ? canonical
+    : canonicalUrl(canonical ?? Astro.url.pathname, base);
+// The Lighthouse build (HOUSER_SEO_AUDIT=1) is audited as published: drafts lose their noindex.
+const hideFromSearch = noindex && !seoAudit();
+const fullTitle = pageTitle(title);
+const imageUrl = image ? new URL(image, base).href : undefined;
 ---
 
-<title>{title}</title>
+<title>{fullTitle}</title>
 <meta name="description" content={description} />
-{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-{noindex && <meta name="robots" content="noindex" />}
+<link rel="canonical" href={canonicalHref} />
+{hideFromSearch && <meta name="robots" content="noindex" />}
 <meta property="og:type" content="website" />
-<meta property="og:title" content={title} />
+<meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
-{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+<meta property="og:url" content={canonicalHref} />
 {imageUrl && <meta property="og:image" content={imageUrl} />}
 {imageUrl && <meta property="og:image:width" content={String(imageWidth)} />}
 {imageUrl && <meta property="og:image:height" content={String(imageHeight)} />}

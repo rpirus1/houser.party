@@ -1,0 +1,126 @@
+---
+/**
+ * `/about` (W2-11): what Houser is, how sound DNA works (short), data attribution (BRIEF §7) and
+ * how content is reviewed. Static, 0 KB JS. Indexable: it reads the same on every host.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/subgenre/Breadcrumbs.astro';
+import JsonLd from '../components/subgenre/JsonLd.astro';
+import { DIMENSION_LABELS } from '../components/dna/geometry';
+import { DIMENSIONS } from '../core/types';
+import { breadcrumbList } from '../lib/seo';
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'About', path: '/about' },
+];
+const sources = [
+  {
+    name: 'Discogs',
+    href: 'https://www.discogs.com',
+    text: 'The vocabulary of house styles and how they relate to each other. Its data is released under CC0.',
+  },
+  {
+    name: 'MusicBrainz',
+    href: 'https://musicbrainz.org',
+    text: 'Reference data for artists and recordings, where we use it. Its core data is released under CC0.',
+  },
+  {
+    name: 'Deezer',
+    href: 'https://www.deezer.com',
+    text: 'The 30-second previews you hear, streamed from Deezer when you press play.',
+  },
+  {
+    name: 'iTunes Search API / Apple Music',
+    href: 'https://www.apple.com/itunes/',
+    text: 'The fallback for tracks Deezer cannot play. These previews link to Apple Music.',
+  },
+];
+---
+
+<BaseLayout
+  title="About Houser: learn house subgenres by ear"
+  description="What Houser is, how the six-dimension sound DNA works, where the data and previews come from, and how every page is checked before it is published."
+  canonical="/about"
+>
+  <JsonLd slot="head" data={breadcrumbList(crumbs, Astro.site)} />
+
+  <div class="mx-auto flex max-w-3xl flex-col gap-12">
+    <header class="flex flex-col gap-4">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1 class="m-0 text-4xl font-bold tracking-tight">About Houser</h1>
+      <p class="m-0 text-lg text-text-muted">
+        Houser teaches you to hear the difference between house-music subgenres. Each style has a
+        short plain-language summary, a sound DNA chart, listening cues and reference tracks you can
+        play. There is no account and no sign-up.
+      </p>
+    </header>
+
+    <section aria-labelledby="what-h">
+      <h2 id="what-h" class="text-2xl font-semibold">
+        What you can do here
+      </h2>
+      <ul class="mt-4 flex list-disc flex-col gap-2 pl-6">
+        <li>
+          <a href="/learn/">Learn</a>: a four-step guide to what to listen for.
+        </li>
+        <li>
+          <a href="/compare/">Compare</a>: pairs of styles people mix up, with an A/B player.
+        </li>
+        <li>
+          <a href="/daily/">Daily game</a>: five previews a day, name the subgenre by ear.
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="dna-h">
+      <h2 id="dna-h" class="text-2xl font-semibold">
+        How sound DNA works
+      </h2>
+      <p class="mt-2 text-text-muted">
+        Every style is scored 0–10 on the same six dimensions:{' '}
+        {DIMENSIONS.map((d) => DIMENSION_LABELS[d].toLowerCase()).join(', ')}. The chart makes two
+        styles easy to compare at a glance: a bigger shape on one axis means more of it. The scores
+        are our reading of a style&rsquo;s typical sound, not hard rules, and a track can sit
+        anywhere inside a style. The <a href="/learn/">Learn page</a> explains each dimension.
+      </p>
+    </section>
+
+    <section aria-labelledby="data-h">
+      <h2 id="data-h" class="text-2xl font-semibold">
+        Where the data comes from
+      </h2>
+      <ul class="mt-4 flex list-none flex-col gap-3 p-0">
+        {sources.map((s) => (
+          <li>
+            <a href={s.href} rel="noopener" class="font-semibold">
+              {s.name}
+            </a>
+            <span class="text-text-muted"> · {s.text}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 text-text-muted">
+        Previews are played from the services&rsquo; own servers when you press play. Houser never
+        downloads, stores or re-hosts audio. Names and logos belong to their owners; Houser is not
+        affiliated with any of these services.
+      </p>
+    </section>
+
+    <section aria-labelledby="review-h">
+      <h2 id="review-h" class="text-2xl font-semibold">
+        How content is checked
+      </h2>
+      <p class="mt-2 text-text-muted">
+        Subgenre and comparison pages are drafted from at least two cited sources, then read and
+        edited by a person before they are published. Until a page has been reviewed it carries a
+        &ldquo;Draft — not published&rdquo; badge and is hidden from search engines. Spotted a
+        mistake? A correction is welcome.
+      </p>
+    </section>
+
+    <p class="m-0">
+      <a href="/privacy/">How Houser handles data →</a>
+    </p>
+  </div>
+</BaseLayout>
