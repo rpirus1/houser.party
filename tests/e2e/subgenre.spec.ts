@@ -114,7 +114,7 @@ test.describe('subgenre pages', () => {
       // `site` is not configured yet, so Seo emits no <link rel=canonical>; when it is, it must match.
       const link = page.locator('link[rel="canonical"]');
       if ((await link.count()) > 0) {
-        expect(await link.getAttribute('href')).toMatch(new RegExp(`/subgenres/${slug}$`));
+        expect(await link.getAttribute('href')).toMatch(new RegExp(`/subgenres/${slug}/$`));
       }
     }
     expect(titles.size).toBe(SLUGS.length);

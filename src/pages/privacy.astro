@@ -1,0 +1,109 @@
+---
+/**
+ * `/privacy` (W2-11): plain-language, matches BRIEF §14 and the data flows of D12, D24, D31, D35
+ * and W2-07 (progress in localStorage). Static, 0 KB JS. Not legal advice: Ruslan owns the wording.
+ *
+ * TODO(Ruslan): add the name of whoever runs Houser and a contact address. GDPR expects the
+ * controller to be identifiable; nothing here invents one.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/subgenre/Breadcrumbs.astro';
+import JsonLd from '../components/subgenre/JsonLd.astro';
+import { breadcrumbList } from '../lib/seo';
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Privacy', path: '/privacy' },
+];
+---
+
+<BaseLayout
+  title="Privacy: what Houser does and does not collect"
+  description="Houser has no accounts, no cookies and no tracking pixels. Here is what is stored on your device, what the site counts, and which services see a request."
+  canonical="/privacy"
+>
+  <JsonLd slot="head" data={breadcrumbList(crumbs, Astro.site)} />
+
+  <div class="mx-auto flex max-w-3xl flex-col gap-10">
+    <header class="flex flex-col gap-4">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1 class="m-0 text-4xl font-bold tracking-tight">Privacy</h1>
+      <p class="m-0 text-lg text-text-muted">
+        Houser does not ask who you are. There are no accounts, no cookies, no ads and no tracking
+        pixels, so there is no consent banner. This page says what still happens, in full.
+      </p>
+    </header>
+
+    <section aria-labelledby="device-h">
+      <h2 id="device-h" class="text-2xl font-semibold">
+        On your device
+      </h2>
+      <p class="mt-2 text-text-muted">
+        Your progress in the daily game (for example your streak and past scores) is saved in your
+        browser&rsquo;s local storage. It stays on your device and is never sent to Houser. Clearing
+        the site&rsquo;s data in your browser deletes it. The site also keeps a copy of its pages
+        and files in your browser (a service worker) so it opens offline. Music previews are never
+        stored.
+      </p>
+    </section>
+
+    <section aria-labelledby="counts-h">
+      <h2 id="counts-h" class="text-2xl font-semibold">
+        What the site counts
+      </h2>
+      <p class="mt-2 text-text-muted">
+        To see which pages are used and where the game is too hard, each page view and each game
+        action (start, round answered, finished, share tapped) sends one small message to
+        Houser&rsquo;s own server. It holds the page path and the action&rsquo;s details, such as
+        the round number or the subgenre asked. It does not hold your IP address, a name, an email
+        or any identifier, and nothing is stored on your device to recognise you later. The server
+        keeps only a rough country and device type. It is not shared with anyone else and is not
+        used for advertising.
+      </p>
+    </section>
+
+    <section aria-labelledby="third-h">
+      <h2 id="third-h" class="text-2xl font-semibold">
+        Other services involved
+      </h2>
+      <ul class="mt-4 flex list-disc flex-col gap-3 pl-6 text-text-muted">
+        <li>
+          <strong class="text-text">Cloudflare</strong> hosts Houser. Like any host, it receives
+          your IP address and the usual request details to deliver the page and keep the site
+          running.
+        </li>
+        <li>
+          <strong class="text-text">Deezer and Apple (iTunes / Apple Music)</strong> provide the
+          30-second previews. When you press play, Houser asks them for a preview link, and your
+          browser then loads the audio from their servers, so they see your IP address and request
+          as they would for any other visit to their content. Houser sends them no account or
+          personal data.
+        </li>
+        <li>
+          Links to Discogs, MusicBrainz, Deezer and Apple Music leave Houser; their own privacy
+          policies apply from there.
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="not-h">
+      <h2 id="not-h" class="text-2xl font-semibold">
+        What Houser does not do
+      </h2>
+      <ul class="mt-4 flex list-disc flex-col gap-2 pl-6 text-text-muted">
+        <li>No accounts or logins, and no email addresses collected.</li>
+        <li>No cookies, and no third-party trackers, pixels or ad networks.</li>
+        <li>No selling or sharing of data.</li>
+        <li>No downloading or re-hosting of audio.</li>
+      </ul>
+      <p class="mt-4 text-text-muted">
+        If that ever changes (for example with optional accounts), this page will change first and
+        say so.
+      </p>
+    </section>
+
+    <p class="m-0">
+      <a href="/about/">About Houser →</a>
+    </p>
+  </div>
+</BaseLayout>

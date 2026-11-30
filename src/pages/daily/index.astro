@@ -8,6 +8,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DailyGame from '../../islands/DailyGame';
 import { publishedOnly } from '../../core/content-schema';
+import { SITE_CARD_ALT, SITE_CARD_PATH } from '../../lib/og';
 import { SHOW_DRAFTS, siteUrl } from '../../lib/site-config';
 import { loadSubgenres } from '../subgenres/_data';
 
@@ -28,9 +29,11 @@ const compare = Object.fromEntries(
 ---
 
 <BaseLayout
-  title="Daily game: name this subgenre | Houser"
+  title="Daily game: name this subgenre"
   description="Five 30-second house-music previews a day. Name the subgenre by ear, then see how its sound DNA differs from your guess."
   canonical="/daily"
+  image={SITE_CARD_PATH}
+  imageAlt={SITE_CARD_ALT}
 >
   <div class="mx-auto flex max-w-prose flex-col gap-6">
     <header class="flex flex-col gap-2">
