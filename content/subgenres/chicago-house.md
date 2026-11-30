@@ -19,7 +19,7 @@ cues:
   - text: Soulful or chanted vocals sit over a stripped-back arrangement.
   - text: Records often sound thin and raw, as if made on cheap gear.
 relations:
-  related: [deep-house, nu-disco, italo-balearic]
+  related: [deep-house, nu-disco]
   often_confused: [soulful-house, jackin-house, lo-fi-house]
   evolved_from: []
 anchors:

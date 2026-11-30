@@ -274,6 +274,28 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - **Cues:** 5–6 per file (the card says 4–6), each tagged `a`, `b` or `both`, with no `at` and no `track_a` / `track_b` until curation approves tracks.
 - **Consequences:** if Ruslan swaps a pair, the new file must follow the same rules. A source field on comparisons can be added later (a schema change) if the compare page needs to show citations.
 
+## D33 — Park amapiano and italo-balearic: 15 launch subgenres (30 Nov 2026)
+
+- **Context:** after curation round 1 (W1-R) Ruslan decided to drop amapiano and italo-balearic "for now" (no curated tracks for either). This amends D2 (and the adjacent-styles line of D3, which listed both).
+- **Decision:**
+  - Launch with **15 subgenres**. The two styles are **parked, not deleted**: their files carry a `_` prefix (`content/subgenres/_amapiano.md`, `_italo-balearic.md`, `content/tracks/_amapiano.yaml`, `_italo-balearic.yaml`, and the two comparisons that used them, `_afro-house-vs-amapiano.md` and `_italo-balearic-vs-nu-disco.md`). The Astro glob (`[^_]*`), `scripts/validate-content.ts` and `build-daily-games` already skip `_` files, so no code changed.
+  - Every relation to the two slugs was removed from the remaining files (graph stays symmetric, every style keeps ≥ 2 `often_confused`). Nu-disco dropped to one partner, so `nu-disco ↔ deep-house` was added (pending Ruslan's confirmation in the W2-14 PR).
+  - The two comparisons were replaced by the W2-02 alternates `afro-house-vs-organic-house` and `deep-house-vs-soulful-house` (still 10 comparisons, all drafts, D32 rules).
+- **Bring a style back:** (1) `git mv` its subgenre, tracks and comparison files to drop the `_`; (2) re-add its `often_confused` / `related` links in the partner files, symmetric, and the "How to tell it apart" bullets; (3) curate its tracks (`/dev/curate/<slug>`); (4) restore the counts in e2e tests and docs; (5) decide whether the replacement comparisons stay.
+- **Left in place on purpose:** `src/core/fixtures/subgenres.ts` (independent 17-style test data, used by `src/core` tests only), the amapiano / italo notes in `docs/content-review.md`, and ADR / BRIEF / changelog history.
+
+## D34 — Reference tracks on subgenre pages: top 10 by file order, previews resolved on play (30 Nov 2026)
+
+- **Context:** W2-15. After curation round 1 each subgenre has 13–27 approved tracks, but a page should show a short, ranked list. The game must keep using all of them (D17).
+- **Decision:**
+  - **Rank contract** (shared with W2-16): rank = position among the `status: approved` entries of `content/tracks/<slug>.yaml`, from 1. Other statuses take no rank. A page shows the first 10 (`PUBLISHED_REFERENCE_TRACKS`). An approved track with no provider id has nothing to play, so it is skipped and does not take a rank; a repeated id keeps its first entry. All of this lives in `topReferenceTracks` (`src/core/reference-tracks.ts`).
+  - **The game is not touched.** The top 10 is a view of the file, not a filter on the pool. `scripts/build-daily-games.all-approved.test.ts` runs the real `content/` and checks that the catalogue holds every approved track and that generated games use tracks no page lists.
+  - **Audio budget.** The 10 `PlayButton`s use `prefetchWhenVisible={false}`: no `/api/previews` call happens until someone presses play, then the controller resolves that one track (D27). Islands hydrate on `client:load` (`client:idle` left the buttons dead for seconds on a busy CI runner, and a tap before hydration does nothing); one `MiniPlayer` per page shows the source and the Apple Music link for iTunes previews (D12). `client:visible` does not suit `MiniPlayer`, which renders nothing until a track is chosen and so has no box to observe.
+  - **Accessible name** is `PlayButton`'s "Play preview: Title – Artist" (track and artist both in it, state in `aria-pressed`, icon swaps play for pause). The card's example wording "Play Track by Artist" was not followed to the letter because `PlayButton` is shared and outside this card's files.
+  - **Preview key** (`dz:…|it:…`) is built in core (`previewKeyFor`), a four-line twin of `previewKey` in `src/lib/game/loader.ts`, because core may not import from `lib`. Change both together.
+  - **JSON-LD:** an `ItemList` of `MusicRecording` (`name`, `byArtist` as a `MusicGroup` named with the display string, since the YAML has one free-text artist field) is added to the page's graph, and omitted when the list is empty.
+- **Consequences:** subgenre pages are no longer 0 KB of JS: about 77 KB gzipped (React, the audio store and engine, the two islands), measured in `tests/e2e/reference-tracks.spec.ts`, against the 200 KB budget; no HeroUI. `/subgenres` and `/learn` stay at 0 KB. Reordering approved entries in the file reorders the page, which is what W2-16 builds. Amapiano and italo-balearic show an empty state until they have approved tracks (or are parked by W2-14).
+
 ## D35 — Analytics: first-party events to Analytics Engine, page views from the inline script, no device storage (28 Nov 2026)
 
 - **Context:** W2-10. D9 chose Cloudflare Web Analytics for page views plus `/api/e` for funnel events. The custom domain does not exist until W2-12, and the card says not to hand-add Cloudflare's beacon script.

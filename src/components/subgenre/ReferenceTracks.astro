@@ -1,0 +1,75 @@
+---
+import MiniPlayer from '../../islands/MiniPlayer';
+import PlayButton from '../../islands/PlayButton';
+import type { ReferenceTrack } from '../../core/reference-tracks';
+
+interface Props {
+  name: string;
+  tracks: readonly ReferenceTrack[];
+}
+const { name, tracks } = Astro.props;
+---
+
+<section aria-labelledby="tracks-h" data-testid="reference-tracks">
+  <h2 id="tracks-h" class="text-2xl font-semibold">
+    Reference tracks
+  </h2>
+  {tracks.length === 0 ? (
+    <div
+      class="mt-3 rounded-lg border border-dashed border-border bg-surface-raised p-5"
+      data-testid="reference-tracks-empty"
+    >
+      <p class="m-0 font-medium">No reference tracks yet</p>
+      <p class="mt-1 text-sm text-text-muted">
+        We are still choosing typical {name} tracks to play here.
+      </p>
+    </div>
+  ) : (
+    <>
+      <p class="mt-2 text-sm text-text-muted">
+        Typical {name} tracks, most representative first. Press play to hear a 30-second preview.
+      </p>
+      <ol class="mt-3 flex list-none flex-col gap-2 p-0" data-testid="reference-track-list">
+        {tracks.map((t) => (
+          <li
+            class="flex items-center gap-3 rounded-lg border border-border bg-surface-raised p-3"
+            data-testid="reference-track"
+            data-rank={t.rank}
+          >
+            <span class="w-6 shrink-0 text-right font-semibold tabular-nums text-text-muted">
+              {t.rank}
+            </span>
+            <div class="min-w-0 flex-1">
+              <p class="m-0 truncate font-semibold" data-testid="reference-track-title">
+                {t.title}
+              </p>
+              <p class="m-0 truncate text-sm text-text-muted">
+                <span data-testid="reference-track-artist">{t.artist}</span>
+                {t.bpm !== undefined && <span> · {Math.round(t.bpm)} BPM</span>}
+              </p>
+            </div>
+            <PlayButton
+              client:load
+              trackId={t.previewKey}
+              title={t.title}
+              artist={t.artist}
+              prefetchWhenVisible={false}
+            />
+          </li>
+        ))}
+      </ol>
+      <p class="mt-3 text-sm text-text-muted" data-testid="reference-tracks-attribution">
+        30-second previews provided by{' '}
+        <a href="https://www.deezer.com" rel="noopener">
+          Deezer
+        </a>{' '}
+        or{' '}
+        <a href="https://music.apple.com" rel="noopener">
+          Apple Music
+        </a>
+        .
+      </p>
+      <MiniPlayer client:load />
+    </>
+  )}
+</section>

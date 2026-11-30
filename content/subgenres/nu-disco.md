@@ -20,7 +20,7 @@ cues:
   - text: Drums sit between disco and house, with open hi-hats and lively fills.
 relations:
   related: [chicago-house]
-  often_confused: [italo-balearic, soulful-house]
+  often_confused: [soulful-house, deep-house]
   evolved_from: []
 anchors:
   artists: [Todd Terje, Lindstrøm, Prins Thomas, Joey Negro, Aeroplane]
@@ -46,5 +46,5 @@ It rose to popularity in the early 2000s, reviving late-1970s disco and the synt
 
 ## How to tell it apart
 
-- **Italo / Balearic:** more synth-heavy and retro, often slower and dreamier. Nu-disco has a stronger live-bass-and-strings disco feel.
+- **Deep house:** smoother and more laid-back, with a round bassline and soft chords. Nu-disco is sunnier, with a funky live-style bass, disco strings and sparkling synths.
 - **Soulful house:** built around a gospel-style singer. Nu-disco is built around groove and instruments.

@@ -1,4 +1,4 @@
-# Content review: 17 subgenre drafts (W1-08)
+# Content review: 15 subgenre drafts (W1-08, parked styles W2-14)
 
 For Ruslan. Everything in `content/subgenres/` is `status: draft`. Review a file, fix what you disagree with, then flip `status: reviewed` yourself. Nothing is published until you do.
 
@@ -28,12 +28,10 @@ For Ruslan. Everything in `content/subgenres/` is `status: draft`. Review a file
 | [electro-house](../content/subgenres/electro-house.md)         | [ ]     | [ ]         | [ ]      | [ ]      | [ ]           |
 | [bass-house](../content/subgenres/bass-house.md)               | [ ]     | [ ]         | [ ]      | [ ]      | [ ]           |
 | [uk-garage](../content/subgenres/uk-garage.md)                 | [ ]     | [ ]         | [ ]      | [ ]      | [ ]           |
-| [amapiano](../content/subgenres/amapiano.md)                   | [ ]     | [ ]         | [ ]      | [ ]      | [ ]           |
-| [italo-balearic](../content/subgenres/italo-balearic.md)       | [ ]     | [ ]         | [ ]      | [ ]      | [ ]           |
 
 "Sources open?" is there because Discogs blocks automated checks (see below): click each Discogs link once.
 
-## DNA table (Houser's take, relative across the 17)
+## DNA table (Houser's take, relative across the 15 launch styles)
 
 Tempo is mapped from the middle of the BPM range (110 BPM = 0, 135 BPM = 10). The other five are judgement calls: please challenge them.
 
@@ -54,38 +52,34 @@ Tempo is mapped from the middle of the BPM range (110 BPM = 0, 135 BPM = 10). Th
 | electro-house     | 126–132 | 8     | 2      | 1          | 6      | 2      | 9      |
 | bass-house        | 126–130 | 7     | 4      | 1          | 2      | 3      | 9      |
 | uk-garage         | 130–135 | 9     | 9      | 3          | 6      | 8      | 6      |
-| amapiano          | 108–115 | 1     | 8      | 7          | 6      | 6      | 4      |
-| italo-balearic    | 105–125 | 2     | 4      | 4          | 8      | 5      | 4      |
 
 ## Relation graph
 
 Drafted before the files, as one graph. `often_confused` feeds the game's distractors; `related` is a looser "next to this"; `evolved_from` points one way. `pnpm validate-content` checks that `often_confused` and `related` are symmetric and that every style has ≥ 2 `often_confused`.
 
-**often_confused** (23 pairs):
+**often_confused** (22 pairs):
 
 | Style             | Often confused with                                           |
 | ----------------- | ------------------------------------------------------------- |
-| deep-house        | soulful, melodic, minimal-deep-tech, lo-fi, organic, amapiano |
+| deep-house        | soulful, melodic, minimal-deep-tech, lo-fi, organic, nu-disco |
 | tech-house        | minimal-deep-tech, jackin, bass-house, progressive            |
-| afro-house        | organic, amapiano, melodic                                    |
-| organic-house     | afro, melodic, deep, italo-balearic                           |
+| afro-house        | organic, melodic                                              |
+| organic-house     | afro, melodic, deep                                           |
 | melodic-house     | deep, afro, organic, progressive                              |
 | progressive-house | melodic, tech, electro                                        |
 | minimal-deep-tech | deep, tech                                                    |
 | lo-fi-house       | deep, chicago                                                 |
 | soulful-house     | deep, chicago, nu-disco, uk-garage                            |
 | jackin-house      | tech, chicago                                                 |
-| nu-disco          | italo-balearic, soulful                                       |
+| nu-disco          | soulful, deep                                                 |
 | chicago-house     | soulful, jackin, lo-fi                                        |
 | electro-house     | bass, progressive                                             |
 | bass-house        | tech, electro, uk-garage                                      |
 | uk-garage         | bass, soulful                                                 |
-| amapiano          | afro, deep                                                    |
-| italo-balearic    | nu-disco, organic                                             |
 
-**related**: deep ↔ tech, deep ↔ chicago, deep ↔ afro, deep ↔ uk-garage, tech ↔ electro, nu-disco ↔ chicago, italo-balearic ↔ chicago.
+**related**: deep ↔ tech, deep ↔ chicago, deep ↔ afro, deep ↔ uk-garage, tech ↔ electro, nu-disco ↔ chicago.
 
-**evolved_from**: deep ← chicago; tech ← chicago; afro ← deep; organic ← deep, melodic; melodic ← progressive, deep; progressive ← chicago; lo-fi ← chicago, deep; soulful ← chicago; jackin ← chicago; amapiano ← deep. (Chicago, nu-disco, electro house, bass house, UK garage, minimal / deep tech and Italo / Balearic have none: their roots are outside this set, or the sources did not support a link.)
+**evolved_from**: deep ← chicago; tech ← chicago; afro ← deep; organic ← deep, melodic; melodic ← progressive, deep; progressive ← chicago; lo-fi ← chicago, deep; soulful ← chicago; jackin ← chicago. (Chicago, nu-disco, electro house, bass house, UK garage and minimal / deep tech have none: their roots are outside this set, or the sources did not support a link.)
 
 Things to decide: deep house has 6 `often_confused` partners, which is a lot. The game would still work, but you may want to trim it.
 
@@ -192,15 +186,15 @@ Things to decide: deep house has 6 `often_confused` partners, which is a lot. Th
 
 - "Mid-1990s London, from New York garage house and jungle / pirate radio": Wikipedia and Red Bull via search. 130–135 BPM is typical; speed garage is faster.
 - Todd Edwards is American; I list him because Locked On released him and he shaped the sound.
-- `evolved_from` is empty on purpose: US garage house is the real ancestor and is not one of the 17.
+- `evolved_from` is empty on purpose: US garage house is the real ancestor and is not one of the 15.
 
-### amapiano
+### amapiano (parked, W2-14: file is `_amapiano.md`, notes kept for when it returns)
 
 - "Gauteng, 2010s, house + kwaito + jazz": from Wikipedia's summary and Mixmag via search; I did not read either in full. Check the origin date.
 - Labels: Piano Hub is attributed to Kabza De Small by one source, and the name is also used by another business; New Money Gang is DJ Maphorisa's; Major League Music is listed by a search result as a home for amapiano. All from search results only. Ace of Spades was dropped (unverified).
 - Kelvin Momo leans more toward "private school" amapiano than the main sound.
 
-### italo-balearic
+### italo-balearic (parked, W2-14: file is `_italo-balearic.md`, notes kept for when it returns)
 
 - Two styles in one slug (D3). The BPM range 105–125 is wide for that reason.
 - Alfredo: credited as the "father of the Balearic beat" at Amnesia (search results).
@@ -242,13 +236,13 @@ For Ruslan. Everything in `content/comparisons/` is `status: draft`. These files
 
 | Comparison                                                                                         | Pair ok? | Summary ok? | Cues ok? | Consistent? | Body ok? |
 | -------------------------------------------------------------------------------------------------- | -------- | ----------- | -------- | ----------- | -------- |
-| [afro-house-vs-amapiano](../content/comparisons/afro-house-vs-amapiano.md)                         | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
+| [afro-house-vs-organic-house](../content/comparisons/afro-house-vs-organic-house.md)               | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
 | [bass-house-vs-electro-house](../content/comparisons/bass-house-vs-electro-house.md)               | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
 | [chicago-house-vs-jackin-house](../content/comparisons/chicago-house-vs-jackin-house.md)           | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
 | [chicago-house-vs-lo-fi-house](../content/comparisons/chicago-house-vs-lo-fi-house.md)             | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
 | [deep-house-vs-minimal-deep-tech](../content/comparisons/deep-house-vs-minimal-deep-tech.md)       | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
 | [deep-house-vs-tech-house](../content/comparisons/deep-house-vs-tech-house.md)                     | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
-| [italo-balearic-vs-nu-disco](../content/comparisons/italo-balearic-vs-nu-disco.md)                 | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
+| [deep-house-vs-soulful-house](../content/comparisons/deep-house-vs-soulful-house.md)               | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
 | [melodic-house-vs-organic-house](../content/comparisons/melodic-house-vs-organic-house.md)         | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
 | [melodic-house-vs-progressive-house](../content/comparisons/melodic-house-vs-progressive-house.md) | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
 | [soulful-house-vs-uk-garage](../content/comparisons/soulful-house-vs-uk-garage.md)                 | [ ]      | [ ]         | [ ]      | [ ]         | [ ]      |
@@ -260,7 +254,7 @@ For Ruslan. Everything in `content/comparisons/` is `status: draft`. These files
 
 ## Alternates
 
-If you want to swap a pair: `deep-house-vs-soulful-house` (the voice as texture vs the voice as the song), `bass-house-vs-tech-house` (growl vs roll), `afro-house-vs-organic-house` (drums-first vs floating). All three are `often_confused` in the graph; the PR description has the reasons.
+W2-14 swapped in two of the three alternates, `afro-house-vs-organic-house` (drums-first vs floating) and `deep-house-vs-soulful-house` (the voice as texture vs the voice as the song), when amapiano and italo-balearic were parked. One alternate is left if you want to swap a pair: `bass-house-vs-tech-house` (growl vs roll). It is `often_confused` in the graph.
 
 ## Reviewer pass (comparisons) and findings in the subgenre files
 
@@ -273,3 +267,9 @@ Found in the **subgenre files** (not edited here, since W2-02 may not touch them
 - `lo-fi-house`: the labels "Ninja Tune" and "Coastal Haze" look weakly tied to the style.
 - `nu-disco`: `vocals: 5` sits oddly next to "vocals rarely dominate" (Chicago and Afro house are also 5). 3–4 may fit better.
 - `minimal-deep-tech`: `energy: 5` sits oddly next to the tech house file calling it "quiet and subtle". 4 may fit better.
+
+## Parked styles (W2-14)
+
+Amapiano and italo-balearic are out of the launch build (ADR D33). Their files are kept with a `_` prefix (`content/subgenres/_amapiano.md`, `_italo-balearic.md`, `content/tracks/_*.yaml`, `content/comparisons/_afro-house-vs-amapiano.md`, `_italo-balearic-vs-nu-disco.md`) and no longer count towards the checklists above. The review notes for the two files stay above in "Unsure claims".
+
+**New `often_confused` pair, for you to confirm:** `nu-disco ↔ deep-house`. Nu-disco lost its Italo / Balearic partner and had only soulful house left. Deep house is the most plausible stand-in (both are warm, groove-led and chord- or bass-friendly). Added symmetrically, with a "How to tell it apart" bullet on both files.

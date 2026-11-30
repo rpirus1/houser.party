@@ -20,7 +20,7 @@ cues:
   - text: A deep, warm bassline underneath keeps the track danceable.
 relations:
   related: [deep-house]
-  often_confused: [organic-house, amapiano, melodic-house]
+  often_confused: [organic-house, melodic-house]
   evolved_from: [deep-house]
 anchors:
   artists: [Black Coffee, Da Capo, Culoe De Song, Shimza, Black Motion]
@@ -49,5 +49,4 @@ It developed mainly in South Africa from the 1990s, mixing house with local danc
 ## How to tell it apart
 
 - **Organic house:** slower and more atmospheric, with acoustic instruments and a floating feel. Afro house is more rhythmic and direct.
-- **Amapiano:** slower (about 110 BPM), with a bouncing "log drum" bass and piano riffs.
 - **Melodic house:** the tune and synth chords lead. In Afro house, the drums do.
