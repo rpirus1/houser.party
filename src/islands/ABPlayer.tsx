@@ -59,7 +59,10 @@ export default function ABPlayer({ slug, a, b }: Props) {
   const { current, state, position, duration, attribution, error } = useAudio();
   const [side, setSide] = useState<Side>('a');
   const [announcement, setAnnouncement] = useState('');
-  const [metrics, setMetrics] = useState<{ first?: number; switch?: number }>({});
+  const [metrics, setMetrics] = useState<{ first?: number; switch?: number; switches: number }>({
+    switches: 0,
+  });
+  const [ready, setReady] = useState(false);
   const started = useRef(false);
   const pending = useRef<Pending | null>(null);
   const announced = useRef<string | null>(null);
@@ -123,7 +126,9 @@ export default function ABPlayer({ slug, a, b }: Props) {
         pending.current = null;
         const ms = Math.round(performance.now() - p.t0);
         if (p.kind === 'first') setMetrics((m) => ({ ...m, first: ms }));
-        else if (p.kind === 'switch') setMetrics((m) => ({ ...m, switch: ms }));
+        else if (p.kind === 'switch') {
+          setMetrics((m) => ({ ...m, switch: ms, switches: m.switches + 1 }));
+        }
       }
       if (announced.current !== cur.id) {
         announced.current = cur.id;
@@ -169,6 +174,9 @@ export default function ABPlayer({ slug, a, b }: Props) {
     return () => document.removeEventListener('click', onClick);
   }, []);
 
+  // Declared last, so when this is true the listeners above are attached (e2e waits for it).
+  useEffect(() => setReady(true), []);
+
   if (!a || !b) {
     return (
       <section
@@ -196,7 +204,9 @@ export default function ABPlayer({ slug, a, b }: Props) {
       aria-label="A/B player"
       data-testid="ab-player"
       data-side={active}
+      data-ready={ready}
       data-switch-ms={metrics.switch}
+      data-switch-count={metrics.switches}
       data-first-play-ms={metrics.first}
       className="flex flex-col gap-4 rounded-lg border border-border bg-surface-raised p-4"
     >
