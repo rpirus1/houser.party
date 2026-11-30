@@ -248,7 +248,7 @@ test.describe('share pages', () => {
     }) => {
       await page.goto(`/daily/share/${score}`);
       await expect(page.getByRole('heading', { level: 1 })).toContainText(
-        `Someone scored ${score}/5 on today’s Houser Daily.`,
+        `I scored ${score}/5 on today’s Houser Daily.`,
       );
       await expect(page.getByText('Can you name the subgenre?')).toBeVisible();
       const play = page.getByRole('link', { name: 'Play today’s game' });

@@ -20,7 +20,7 @@ const total = ROUNDS_PER_DAY;
 ---
 
 <BaseLayout
-  title={`Someone scored ${score}/${total} on Houser Daily`}
+  title={`I scored ${score}/${total} on Houser Daily`}
   description="Five 30-second house-music previews a day. Can you name the subgenre by ear?"
   noindex
   image={`/og/daily-score-${score}.png`}
@@ -29,7 +29,7 @@ const total = ROUNDS_PER_DAY;
   <div class="mx-auto flex max-w-prose flex-col items-start gap-6 py-6">
     <p class="m-0 text-sm font-bold uppercase tracking-widest text-accent">Houser Daily</p>
     <h1 class="m-0 text-4xl font-bold tracking-tight">
-      Someone scored{' '}
+      I scored{' '}
       <span data-testid="share-score">
         {score}/{total}
       </span>{' '}
