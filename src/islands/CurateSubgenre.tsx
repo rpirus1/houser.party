@@ -122,6 +122,8 @@ function CurateList({ slug }: { slug: string }) {
   const [moved, setMoved] = useState<ActResult['moved'] | null>(null);
   const [announcement, setAnnouncement] = useState('');
   const [drag, setDrag] = useState<{ id: string; overId?: string; after?: boolean } | null>(null);
+  /** Id of the row being dragged; a ref so drag events never wait for a re-render. */
+  const dragging = useRef<string | null>(null);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const version = useRef('');
 
@@ -523,35 +525,33 @@ function CurateList({ slug }: { slug: string }) {
                   drag?.id === t.id ? 'opacity-40' : ''
                 }`}
                 style={dropShadow ? { boxShadow: dropShadow } : undefined}
-                onDragOver={
-                  drag && ranked
-                    ? (e) => {
-                        // A drop target: only approved (ranked) rows while a rank drag runs.
-                        e.preventDefault();
-                        e.dataTransfer.dropEffect = 'move';
-                        const after = isLowerHalf(e);
-                        setDrag((d) =>
-                          d && (d.overId !== t.id || d.after !== after)
-                            ? { id: d.id, overId: t.id, after }
-                            : d,
-                        );
-                      }
-                    : undefined
-                }
-                onDrop={
-                  drag && ranked
-                    ? (e) => {
-                        e.preventDefault();
-                        const toRank = dropRank(rankedIds, drag.id, t.id, isLowerHalf(e));
-                        const dragged = tracks.find((x) => x.id === drag.id);
-                        setDrag(null);
-                        if (toRank !== undefined && dragged) {
-                          setSelectedId(dragged.id);
-                          rank(dragged, { type: 'reorder', toRank });
-                        }
-                      }
-                    : undefined
-                }
+                // Always attached and driven by a ref: the first dragover can arrive before React
+                // has re-rendered after dragstart, and a missed preventDefault cancels the drop.
+                onDragOver={(e) => {
+                  const dragId = dragging.current;
+                  if (!dragId || !ranked) return;
+                  e.preventDefault();
+                  e.dataTransfer.dropEffect = 'move';
+                  const after = isLowerHalf(e);
+                  setDrag((d) =>
+                    d && d.id === dragId && (d.overId !== t.id || d.after !== after)
+                      ? { id: dragId, overId: t.id, after }
+                      : d,
+                  );
+                }}
+                onDrop={(e) => {
+                  const dragId = dragging.current;
+                  if (!dragId || !ranked) return;
+                  e.preventDefault();
+                  dragging.current = null;
+                  setDrag(null);
+                  const toRank = dropRank(rankedIds, dragId, t.id, isLowerHalf(e));
+                  const dragged = tracks.find((x) => x.id === dragId);
+                  if (toRank !== undefined && dragged) {
+                    setSelectedId(dragged.id);
+                    rank(dragged, { type: 'reorder', toRank });
+                  }
+                }}
               >
                 <div className="flex flex-wrap items-center gap-3">
                   {ranked ? (
@@ -566,9 +566,13 @@ function CurateList({ slug }: { slug: string }) {
                         e.dataTransfer.setData('text/plain', t.id);
                         const rowEl = e.currentTarget.closest('li');
                         if (rowEl) e.dataTransfer.setDragImage(rowEl, 16, 16);
+                        dragging.current = t.id;
                         setDrag({ id: t.id });
                       }}
-                      onDragEnd={() => setDrag(null)}
+                      onDragEnd={() => {
+                        dragging.current = null;
+                        setDrag(null);
+                      }}
                     >
                       ⠿
                     </span>
