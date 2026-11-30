@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ## [Unreleased]
 
+### Changed
+
+- W2-06b: the default site URL (share text, `og:image`, card footer) is `https://houser.ruslan-pirus.workers.dev` until the custom domain; W2-12 flips it to `https://houser.party`. `HOUSER_SITE_URL` still overrides it. Amends D37.
+
 ### Added
 
 - W2-06: result screen after round 5 (score, emoji row with a screen-reader text, per-round answers and links, Share via Web Share or the clipboard with a "Copied" confirmation, Save story image, local-time countdown to tomorrow). Six static, JS-free `/daily/share/0…5` pages (`noindex`) with score cards as `og:image`. `scripts/build-og.ts` renders 6 cards at 1200×630 and 6 stories at 1080×1920 with satori + resvg at build (`prebuild`, ~0.5 s; generic `renderCard(template, data, size)` for W2-08). `Seo.astro` takes `image`/`imageAlt`. `share_tap` now carries `method`. Decision D37.

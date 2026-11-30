@@ -4,7 +4,7 @@
  *
  *   Houser Daily #12 · 4/5
  *   🟩🟨🟥🟩🟩
- *   https://houser.party/daily/share/4
+ *   https://<site>/daily/share/4
  *
  * No spoilers: the function never receives a subgenre or track name, so none can leak. The link is
  * one of the 6 static share pages (`/daily/share/0…5`), not a per-result page.
