@@ -1,7 +1,11 @@
 /**
- * Curation rules (W1-12). Pure: given a track and an action, say what the track becomes. The dev
- * server turns the plan into minimal YAML edits (`src/lib/curate/`); the island uses the same
- * helpers to show counts. D17 decides which approved tracks the game may use.
+ * Curation rules (W1-12, W2-16). Pure: given a track and an action, say what the track becomes.
+ * The dev server turns the plan into minimal YAML edits (`src/lib/curate/`); the island uses the
+ * same helpers to show counts and ranks. D17 decides which approved tracks the game may use.
+ *
+ * Rank contract (W2-15): the rank of a track is its position among the `approved` entries of
+ * `content/tracks/<slug>.yaml`; the first approved entry is #1. The file layout is approved
+ * (in rank order), then candidates, then rejected: `normalizeOrder` enforces it.
  */
 import type { SubgenreLabel } from './dna';
 import { gameEligibility } from './eligibility';
@@ -12,6 +16,8 @@ export const CURATOR_SOURCE = 'curator';
 export const DEFAULT_CONFIDENCE = 0.9;
 /** Approved reference tracks wanted per subgenre. */
 export const TARGET_APPROVED = 10;
+/** How many of the ranked tracks are published on the subgenre page (ranks 1..10). */
+export const PUBLISHED_COUNT = 10;
 
 export type CurateStatus = 'candidate' | 'approved' | 'rejected';
 
@@ -30,13 +36,18 @@ export interface CurateTrack {
   notes?: string | undefined;
 }
 
+/** Changes the rank of an approved track. `toRank` is 1-based and clamped to the approved list. */
+export type ReorderAction =
+  { type: 'reorder'; toRank: number } | { type: 'up' } | { type: 'down' } | { type: 'top' };
+
 export type CurateAction =
+  | ReorderAction
   | { type: 'approve'; confidence?: number }
   | { type: 'reject' }
   /** Back to `candidate`, dropping this subgenre's curator label. */
   | { type: 'reset' }
   | { type: 'note'; notes: string }
-  /** The track belongs to another subgenre: it moves to that file as a candidate. */
+  /** The track belongs to another subgenre: it moves to that file, keeping status and data. */
   | { type: 'move'; to: string };
 
 export interface CuratePlan {
@@ -79,9 +90,12 @@ function withCurator(labels: readonly TrackLabel[], subgenre: string, confidence
  * - reject: status `rejected`, labels untouched.
  * - reset: status `candidate`, this subgenre's curator label removed.
  * - note: only the notes change; blank text removes them.
- * - move: the copy for the target file is a `candidate` with a curator label for the target
- *   (the judgement "this is X"); approving it there is a separate decision. Its curator label
- *   for `slug` is dropped.
+ * - move: the copy for the target file keeps the status and every other field; its curator label
+ *   for `slug` becomes a label for the target with the same confidence (the default when there
+ *   was none). Where it lands in the target's order is `normalizeOrder`'s job (approved: the end
+ *   of the approved block).
+ * - reorder / up / down / top: fields do not change; the store reorders the file
+ *   (`reorderTracks`).
  */
 export function planAction(track: CurateTrack, slug: string, action: CurateAction): CuratePlan {
   const labels = track.labels.map((l) => ({ ...l }));
@@ -105,17 +119,99 @@ export function planAction(track: CurateTrack, slug: string, action: CurateActio
       return { status: track.status, labels, notes: text === '' ? undefined : text };
     }
     case 'move': {
-      const kept = labels.filter((l) => !isCurator(l, slug));
-      return {
-        status: 'candidate',
-        labels: curatorLabel(kept, action.to)
-          ? kept
-          : withCurator(kept, action.to, DEFAULT_CONFIDENCE),
-        notes: track.notes,
-        moveTo: action.to,
-      };
+      const own = curatorLabel(labels, slug);
+      let next: TrackLabel[];
+      if (curatorLabel(labels, action.to)) next = labels.filter((l) => !isCurator(l, slug));
+      else if (own) {
+        next = labels.map((l) => (isCurator(l, slug) ? { ...l, subgenre: action.to } : l));
+      } else next = withCurator(labels, action.to, DEFAULT_CONFIDENCE);
+      return { status: track.status, labels: next, notes: track.notes, moveTo: action.to };
     }
+    case 'reorder':
+    case 'up':
+    case 'down':
+    case 'top':
+      return { status: track.status, labels, notes: track.notes };
   }
+}
+
+export const isReorder = (a: CurateAction): a is ReorderAction =>
+  a.type === 'reorder' || a.type === 'up' || a.type === 'down' || a.type === 'top';
+
+const STATUS_ORDER: Record<CurateStatus, number> = { approved: 0, candidate: 1, rejected: 2 };
+
+/**
+ * The file layout: approved tracks first (rank order), then candidates, then rejected. A stable
+ * partition: the relative order inside each group is kept, so ranks never change. A track whose
+ * status just changed lands at the end of its new group (a newly approved track: rank last).
+ */
+export function normalizeOrder<T extends { status: CurateStatus }>(tracks: readonly T[]): T[] {
+  return tracks
+    .map((t, i) => ({ t, i }))
+    .sort((x, y) => STATUS_ORDER[x.t.status] - STATUS_ORDER[y.t.status] || x.i - y.i)
+    .map((x) => x.t);
+}
+
+/** 1-based rank of `id` among the approved tracks (in list order), or `undefined`. */
+export function rankOf(
+  tracks: readonly { id: string; status: CurateStatus }[],
+  id: string,
+): number | undefined {
+  let rank = 0;
+  for (const t of tracks) {
+    if (t.status !== 'approved') continue;
+    rank += 1;
+    if (t.id === id) return rank;
+  }
+  return undefined;
+}
+
+export interface ReorderResult<T> {
+  /** The whole list, normalized, with the track at its new rank. */
+  tracks: T[];
+  /** Rank before and after (1-based). Equal when nothing moved. */
+  from: number;
+  to: number;
+}
+
+/**
+ * Moves an approved track to a new rank. `reorder` takes the final 1-based rank (clamped to
+ * 1..approved count), `up`/`down` move one place (stopping at the ends), `top` goes to #1.
+ * Returns `undefined` when `id` is not an approved track.
+ */
+export function reorderTracks<T extends { id: string; status: CurateStatus }>(
+  tracks: readonly T[],
+  id: string,
+  action: ReorderAction,
+): ReorderResult<T> | undefined {
+  const ordered = normalizeOrder(tracks);
+  const approved = ordered.filter((t) => t.status === 'approved');
+  const index = approved.findIndex((t) => t.id === id);
+  if (index < 0) return undefined;
+  let target: number;
+  switch (action.type) {
+    case 'up':
+      target = index - 1;
+      break;
+    case 'down':
+      target = index + 1;
+      break;
+    case 'top':
+      target = 0;
+      break;
+    case 'reorder':
+      target = Number.isFinite(action.toRank) ? Math.trunc(action.toRank) - 1 : index;
+      break;
+  }
+  target = Math.min(approved.length - 1, Math.max(0, target));
+  const moving = approved[index] as T;
+  const rest = approved.filter((_, i) => i !== index);
+  rest.splice(target, 0, moving);
+  return {
+    tracks: [...rest, ...ordered.filter((t) => t.status !== 'approved')],
+    from: index + 1,
+    to: target + 1,
+  };
 }
 
 export interface CurateSummary {
