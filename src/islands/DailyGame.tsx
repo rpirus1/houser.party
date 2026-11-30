@@ -12,6 +12,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import type { DailyGame as Game } from '../core/game';
 import type { Dna } from '../core/types';
+import { track } from '../lib/analytics';
 import { prefetch, play, stop } from '../lib/audio';
 import { localDate, isValidDate } from '../lib/game/date';
 import { loadDailyGame, previewKey, type LoadResult } from '../lib/game/loader';
@@ -210,6 +211,34 @@ function Playing({
     if (s.phase === 'intro') startRef.current?.focus();
     else headingRef.current?.focus();
   }, [s.phase, s.index]);
+
+  // Analytics (W2-10, D33). Derived from state in effects, so a double click or a re-render cannot
+  // send an event twice, and fire-and-forget: `track` never throws or waits, so a failing endpoint
+  // cannot affect the game. Ids and storage are never involved.
+  const sent = useRef({ start: false, rounds: 0, complete: false });
+  useEffect(() => {
+    const done = sent.current;
+    if (s.phase !== 'intro' && !done.start) {
+      done.start = true;
+      track('game_start');
+    }
+    for (; done.rounds < s.results.length; done.rounds++) {
+      const result = s.results[done.rounds];
+      const played = game.rounds[done.rounds];
+      if (!result || !played) continue;
+      track('game_round', {
+        round: done.rounds + 1,
+        difficulty: played.difficulty,
+        correct: result.correct,
+        hint_used: result.hintUsed,
+        subgenre: played.answer,
+      });
+    }
+    if (s.phase === 'done' && !done.complete) {
+      done.complete = true;
+      track('game_complete', { score: score(s.results), hints: hintsUsed(s.results) });
+    }
+  }, [s.phase, s.results, game.rounds]);
 
   // Live announcement, derived from state so it can never get out of step with the screen.
   const last = s.results[s.results.length - 1];
