@@ -19,8 +19,8 @@ cues:
   - text: Synth arpeggios (notes played in a repeating pattern) sparkle on top.
   - text: Drums sit between disco and house, with open hi-hats and lively fills.
 relations:
-  related: [chicago-house]
-  often_confused: [soulful-house, deep-house]
+  related: []
+  often_confused: [soulful-house, chicago-house]
   evolved_from: []
 anchors:
   artists: [Todd Terje, Lindstrøm, Prins Thomas, Joey Negro, Aeroplane]
@@ -46,5 +46,5 @@ It rose to popularity in the early 2000s, reviving late-1970s disco and the synt
 
 ## How to tell it apart
 
-- **Deep house:** smoother and more laid-back, with a round bassline and soft chords. Nu-disco is sunnier, with a funky live-style bass, disco strings and sparkling synths.
+- **Chicago house:** 1980s, raw and drum-machine-driven with a simple looping bassline. Nu-disco came later, reviving disco, with a funky live-style bass, shimmering strings and synth sparkle.
 - **Soulful house:** built around a gospel-style singer. Nu-disco is built around groove and instruments.

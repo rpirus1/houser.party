@@ -20,8 +20,7 @@ cues:
   - text: Vocals, when present, are smooth, repeated phrases that sit low in the mix.
 relations:
   related: [tech-house, chicago-house, afro-house, uk-garage]
-  often_confused:
-    [soulful-house, melodic-house, minimal-deep-tech, lo-fi-house, organic-house, nu-disco]
+  often_confused: [soulful-house, melodic-house, minimal-deep-tech, lo-fi-house, organic-house]
   evolved_from: [chicago-house]
 anchors:
   artists: [Larry Heard, Kerri Chandler, Moodymann, Ron Trent, Theo Parrish]
@@ -52,4 +51,3 @@ It took shape in the 1980s as early Chicago house slowed down and picked up soul
 - **Minimal / deep tech:** drier and sparser, with clicky percussion and almost no chords.
 - **Lo-fi house:** sounds deliberately rough, dusty and wonky. Deep house is smooth and clean.
 - **Organic house:** adds hand drums and acoustic instruments. Deep house stays on synthesizers and drum machines.
-- **Nu-disco:** sunnier and more energetic, with a funky live-style bass, disco strings and sparkling synths. Deep house is smoother and more laid-back.
