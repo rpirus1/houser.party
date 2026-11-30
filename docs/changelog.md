@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ### Added
 
+- W2-10: cookieless analytics. `POST /api/e` (strict allowlist, same-origin, ≤ 1 KB, 204) writes data points to Workers Analytics Engine (`EVENTS` → `houser_events`, a no-op without the binding). The inline script in `BaseLayout` (100 → 188 B) also sends one `page_view`, and the daily game sends `game_start`, `game_round` and `game_complete` through a fire-and-forget `track()`. No device storage, no ids. Setup and 6 saved SQL queries in `docs/analytics.md`. Decision D33.
 - W1-R: curation round 1 by Ruslan. 303 approved reference tracks across 15 subgenres (13–27 each; amapiano and italo-balearic not curated). Daily games are now generated from real tracks. `build-daily-games` tests use an empty track list instead of assuming none are approved.
 - W2-02: 10 comparison drafts (`content/comparisons/*.md`, all `status: draft`, no `at`, no tracks yet) covering all 17 subgenres, and a comparisons checklist in `docs/content-review.md`. Decision D32.
 - W2-09: PWA. Web manifest, 192/512/maskable and apple-touch icons (placeholder mark, `scripts/build-icons.ts`), iOS head tags, and a Workbox service worker (`@vite-pwa/astro`): static pages and assets precached, `/offline` page for uncached routes, `/api/*` network-only, `/daily/*.json` network-first, audio never cached. One 100-byte inline registration script is the only JS added to content pages. `/sw.js` and the manifest are `no-cache` via `public/_headers`. Decision D31.
