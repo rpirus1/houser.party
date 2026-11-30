@@ -396,28 +396,50 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
     );
   });
 
+  /**
+   * Drags one row's handle onto another row with the real drag events (dragstart, dragover, drop,
+   * dragend) dispatched by hand: Playwright's pointer-driven drag does not start reliably in
+   * headless Chromium on Linux CI, and the handlers only need the events and a DataTransfer.
+   */
+  async function dragRow(page: Page, fromId: string, toId: string, half: 'upper' | 'lower') {
+    const data = await page.evaluateHandle(() => new DataTransfer());
+    const handle = row(page, fromId).getByTestId('drag-handle');
+    const target = row(page, toId);
+    await handle.dispatchEvent('dragstart', { dataTransfer: data });
+    const box = await target.boundingBox();
+    if (!box) throw new Error('target row not rendered');
+    const at = {
+      dataTransfer: data,
+      clientX: box.x + 40,
+      clientY: half === 'upper' ? box.y + 4 : box.y + box.height - 6,
+    };
+    await target.dispatchEvent('dragover', at);
+    await target.dispatchEvent('drop', at);
+    await handle.dispatchEvent('dragend', { dataTransfer: data });
+  }
+
   test('dragging a row by its handle changes the rank', async ({ page }) => {
-    // Tall viewport: the selected row's controls make the list long, and Playwright's drag does
-    // not auto-scroll while the button is held.
-    await page.setViewportSize({ width: 1280, height: 1800 });
     await openRanked(page);
-    const handle = row(page, 'tech-04').getByTestId('drag-handle');
     // Drop on the upper half of #1: before it.
-    await handle.dragTo(row(page, 'tech-01'), { targetPosition: { x: 40, y: 4 } });
+    await dragRow(page, 'tech-04', 'tech-01', 'upper');
     await expect(row(page, 'tech-04')).toHaveAttribute('data-rank', '1');
     await expect(live(page)).toHaveText(/^Moved to #1/);
     await expect.poll(() => idsIn(file('tech-house')).slice(0, 5)).toEqual(tech(4, 1, 2, 3, 5));
 
     // Drop on the lower half of #6: after it.
-    const target = row(page, 'tech-06');
-    const box = await target.boundingBox();
-    await row(page, 'tech-04')
-      .getByTestId('drag-handle')
-      .dragTo(target, { targetPosition: { x: 40, y: (box?.height ?? 100) - 6 } });
+    await dragRow(page, 'tech-04', 'tech-06', 'lower');
     await expect(row(page, 'tech-04')).toHaveAttribute('data-rank', '6');
     await expect
       .poll(() => idsIn(file('tech-house')).slice(0, 7))
       .toEqual(tech(1, 2, 3, 5, 6, 4, 7));
+
+    // Dropping on itself or on a to-hear row changes nothing.
+    const before = file('tech-house');
+    await dragRow(page, 'tech-04', 'tech-04', 'upper');
+    await page.getByLabel('Show').selectOption('all');
+    await dragRow(page, 'tech-04', 'tech-candidate', 'upper');
+    await expect(row(page, 'tech-04')).toHaveAttribute('data-rank', '6');
+    expect(file('tech-house')).toBe(before);
   });
 
   test('approving a to-hear track puts it at the end of the approved block; undo removes it', async ({
