@@ -54,9 +54,12 @@ Cloudflare keeps Analytics Engine rows for 3 months.
 
 ## Setup (Ruslan)
 
-1. **Deploy.** The `analytics_engine_datasets` binding is in `wrangler.jsonc`. The first deploy
-   creates the dataset on the first write; there is nothing to create by hand. Analytics Engine is
-   available on the Workers Free plan.
+1. **Enable Analytics Engine once, before any deploy with this binding.** Cloudflare dashboard →
+   Workers & Pages → Analytics Engine (`https://dash.cloudflare.com/<account id>/workers/analytics-engine`)
+   → enable. Without it, `wrangler deploy` and `wrangler versions upload` fail with
+   `You need to enable Analytics Engine [code: 10089]` (this is what the PR preview job showed on
+   the W2-10 PR). Then deploy: the dataset is created on the first write, there is nothing else to
+   create by hand. It is available on the Workers Free plan.
 2. **API token** (to query it yourself): Cloudflare dashboard → My Profile → API Tokens → Create
    Token → Custom token → permission **Account · Account Analytics · Read**, restricted to your
    account. The Worker itself needs no token: the binding is the write path.
