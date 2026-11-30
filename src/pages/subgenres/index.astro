@@ -4,6 +4,7 @@ import Breadcrumbs from '../../components/subgenre/Breadcrumbs.astro';
 import JsonLd from '../../components/subgenre/JsonLd.astro';
 import SubgenreCard from '../../components/subgenre/SubgenreCard.astro';
 import { SUBGENRE_INDEX, breadcrumbList, definedTermSet } from '../../lib/seo';
+import { SITE_CARD_ALT, SITE_CARD_PATH } from '../../lib/og';
 import { hasDraft, loadSubgenres } from './_data';
 
 const entries = await loadSubgenres();
@@ -35,6 +36,8 @@ const jsonLd = [...(set ? [set] : []), breadcrumbList(crumbs, Astro.site)];
   description={SUBGENRE_INDEX.description}
   canonical={SUBGENRE_INDEX.path}
   noindex={hasDraft(entries)}
+  image={SITE_CARD_PATH}
+  imageAlt={SITE_CARD_ALT}
 >
   <JsonLd slot="head" data={jsonLd} />
 

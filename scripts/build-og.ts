@@ -17,6 +17,8 @@ import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import { siteHost } from '../src/lib/site-config';
 import { ROUNDS_PER_DAY } from '../src/core/game';
+import { SITE_CARD_NAME, compareCardName, subgenreCardName } from '../src/lib/og';
+import { loadOgContent, type OgContent } from './lib/og-content';
 import {
   OG_SIZE,
   STORY_SIZE,
@@ -26,10 +28,27 @@ import {
   type CardSize,
   type Template,
 } from './og/card';
+import { compareCard } from './og/compare';
 import { dailyScore } from './og/daily-score';
+import { siteCard } from './og/site';
+import { subgenreCard } from './og/subgenre';
 
 let shared: { brand: Brand; fonts: ReturnType<typeof loadFonts> } | undefined;
 const assets = () => (shared ??= { brand: loadBrand(), fonts: loadFonts() });
+
+/** Render one card to a resvg image (PNG bytes via `asPng()`, RGBA via `pixels`). */
+export async function renderCardImage<D>(template: Template<D>, data: D, size: CardSize) {
+  const { brand, fonts } = assets();
+  const svg = await satori(template(data, size, brand), {
+    width: size.width,
+    height: size.height,
+    fonts,
+  });
+  return new Resvg(svg, {
+    fitTo: { mode: 'width', value: size.width },
+    font: { loadSystemFonts: false },
+  }).render();
+}
 
 /** Render one card to PNG bytes. */
 export async function renderCard<D>(
@@ -37,17 +56,7 @@ export async function renderCard<D>(
   data: D,
   size: CardSize,
 ): Promise<Uint8Array> {
-  const { brand, fonts } = assets();
-  const svg = await satori(template(data, size, brand), {
-    width: size.width,
-    height: size.height,
-    fonts,
-  });
-  const png = new Resvg(svg, {
-    fitTo: { mode: 'width', value: size.width },
-    font: { loadSystemFonts: false },
-  }).render();
-  return png.asPng();
+  return (await renderCardImage(template, data, size)).asPng();
 }
 
 /** One output file: `<name>.png` rendered from a template. */
@@ -70,7 +79,37 @@ export function dailyScoreJobs(host: string): CardJob[] {
   ]).flat();
 }
 
-export const defaultJobs = (): CardJob[] => dailyScoreJobs(siteHost());
+/** The default site card, one card per subgenre page and one per comparison page (W2-08). */
+export function pageJobs(content: OgContent, host: string): CardJob[] {
+  return [
+    job(SITE_CARD_NAME, siteCard, { host }, OG_SIZE),
+    ...content.subgenres.map((s) =>
+      job(subgenreCardName(s.slug), subgenreCard, { ...s, host }, OG_SIZE),
+    ),
+    ...content.comparisons.map((c) =>
+      job(
+        compareCardName(c.slug),
+        compareCard,
+        {
+          nameA: c.a.name,
+          nameB: c.b.name,
+          dnaA: c.a.dna,
+          dnaB: c.b.dna,
+          summary: c.summary,
+          host,
+        },
+        OG_SIZE,
+      ),
+    ),
+  ];
+}
+
+const CONTENT_DIR = fileURLToPath(new URL('../content', import.meta.url));
+
+export const defaultJobs = (): CardJob[] => [
+  ...dailyScoreJobs(siteHost()),
+  ...pageJobs(loadOgContent(CONTENT_DIR), siteHost()),
+];
 
 /** Render every job into `publicDir/<name>.png`. Returns the files written. */
 export async function buildCards(publicDir: string, jobs: CardJob[] = defaultJobs()) {

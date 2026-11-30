@@ -12,6 +12,7 @@ import {
   firstSentence,
   subgenrePath,
 } from '../lib/seo';
+import { SITE_CARD_ALT, SITE_CARD_PATH } from '../lib/og';
 import { hasDraft, loadSubgenres } from './subgenres/_data';
 
 const entries = await loadSubgenres();
@@ -54,6 +55,8 @@ const steps = [
   description={LEARN.description}
   canonical={LEARN.path}
   noindex={hasDraft(entries)}
+  image={SITE_CARD_PATH}
+  imageAlt={SITE_CARD_ALT}
 >
   <JsonLd slot="head" data={breadcrumbList(crumbs, Astro.site)} />
 

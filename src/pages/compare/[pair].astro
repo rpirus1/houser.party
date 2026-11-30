@@ -8,6 +8,7 @@ import DraftBadge from '../../components/subgenre/DraftBadge.astro';
 import JsonLd from '../../components/subgenre/JsonLd.astro';
 import ABPlayer from '../../islands/ABPlayer';
 import { bodySections, comparisonFaqPage } from '../../core/compare';
+import { compareCardAlt, compareCardPath } from '../../lib/og';
 import { DESCRIPTION_MAX, SITE_NAME, breadcrumbList, subgenrePath, truncate } from '../../lib/seo';
 import { loadComparisons } from './_data';
 
@@ -48,6 +49,8 @@ const side = (t: typeof tracks.a, name: string) =>
   description={truncate(data.summary, DESCRIPTION_MAX)}
   canonical={path}
   noindex={data.status === 'draft'}
+  image={compareCardPath(id)}
+  imageAlt={compareCardAlt(nameA, nameB)}
 >
   <JsonLd slot="head" data={jsonLd} />
 
