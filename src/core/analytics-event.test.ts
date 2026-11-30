@@ -32,7 +32,7 @@ describe('valid events', () => {
       ok: true,
       point: {
         indexes: ['page_view'],
-        blobs: ['/subgenres/deep-house', '', '', 'NL', 'desktop'],
+        blobs: ['/subgenres/deep-house', '', '', 'NL', 'desktop', ''],
         doubles: [0, 0, 0, 0],
       },
     });
@@ -41,6 +41,64 @@ describe('valid events', () => {
   it('game_start with and without a path', () => {
     expect(ok({ e: 'game_start', path: '/daily' })).toMatchObject({ ok: true });
     expect(ok({ e: 'game_start' })).toMatchObject({ ok: true });
+  });
+
+  it('game_start carries only a coarse first-play bucket in the sixth blob (W2-07, D35)', () => {
+    for (const bucket of ['0', '1', '2-6', '7-29', '30+']) {
+      expect(ok({ e: 'game_start', path: '/daily', days_since_first_play: bucket })).toMatchObject({
+        ok: true,
+        point: { blobs: ['/daily', '', '', 'NL', 'desktop', bucket], doubles: [0, 0, 0, 0] },
+      });
+    }
+  });
+
+  it('game_start refuses anything but a bucket: no exact day count, no date, no id', () => {
+    for (const bad of ['3', 3, '2026-11-30', 'abc123', '30', '', '7-30', null]) {
+      expect(ok({ e: 'game_start', days_since_first_play: bad })).toMatchObject({ ok: false });
+    }
+    expect(ok({ e: 'game_start', first_played: '2026-11-30' })).toMatchObject({ ok: false });
+    expect(
+      ok({
+        e: 'game_round',
+        round: 1,
+        difficulty: 'easy',
+        correct: true,
+        hint_used: false,
+        subgenre: 'deep-house',
+        days_since_first_play: '0',
+      }),
+    ).toMatchObject({ ok: false });
+  });
+
+  it('practice_round fills subgenre, correct and hint_used, and nothing else', () => {
+    expect(
+      ok({
+        e: 'practice_round',
+        path: '/practice',
+        correct: true,
+        hint_used: false,
+        subgenre: 'deep-house',
+      }),
+    ).toMatchObject({
+      ok: true,
+      point: {
+        indexes: ['practice_round'],
+        blobs: ['/practice', 'deep-house', '', 'NL', 'desktop', ''],
+        doubles: [0, 1, 0, 0],
+      },
+    });
+    expect(
+      ok({ e: 'practice_round', correct: false, hint_used: true, subgenre: 'x' }),
+    ).toMatchObject({
+      ok: true,
+      point: { doubles: [0, 0, 0, 1] },
+    });
+    for (const extra of [{ trackId: 'abc' }, { round: 1 }, { difficulty: 'easy' }, { uid: 'z' }]) {
+      expect(
+        ok({ e: 'practice_round', correct: true, hint_used: false, subgenre: 'x', ...extra }),
+      ).toMatchObject({ ok: false });
+    }
+    expect(ok({ e: 'practice_round', correct: true, subgenre: 'x' })).toMatchObject({ ok: false });
   });
 
   it('game_round fills subgenre, difficulty, round, correct and hint_used', () => {
@@ -58,7 +116,7 @@ describe('valid events', () => {
       ok: true,
       point: {
         indexes: ['game_round'],
-        blobs: ['/daily', 'afro-house', 'medium', 'NL', 'desktop'],
+        blobs: ['/daily', 'afro-house', 'medium', 'NL', 'desktop', ''],
         doubles: [3, 0, 0, 1],
       },
     });
@@ -69,7 +127,7 @@ describe('valid events', () => {
       ok: true,
       point: {
         indexes: ['game_complete'],
-        blobs: ['/daily', '', '', 'NL', 'desktop'],
+        blobs: ['/daily', '', '', 'NL', 'desktop', ''],
         doubles: [0, 0, 4, 2],
       },
     });
@@ -87,14 +145,14 @@ describe('valid events', () => {
     for (const method of ['web_share', 'clipboard', 'story']) {
       expect(ok({ e: 'share_tap', score: 4, method })).toMatchObject({
         ok: true,
-        point: { blobs: ['', '', method, 'NL', 'desktop'], doubles: [0, 0, 4, 0] },
+        point: { blobs: ['', '', method, 'NL', 'desktop', ''], doubles: [0, 0, 4, 0] },
       });
     }
     expect(ok({ e: 'share_tap', method: 'carrier-pigeon' })).toMatchObject({ ok: false });
   });
 
   it('every allowlisted event name has a schema', () => {
-    expect(EVENT_NAMES).toHaveLength(6);
+    expect(EVENT_NAMES).toHaveLength(7);
   });
 
   it('numbers are clamped and rounded, not rejected', () => {
@@ -114,7 +172,7 @@ describe('valid events', () => {
   it('a query string or fragment on the path is cut off, never stored', () => {
     expect(ok({ e: 'page_view', path: '/daily?date=2026-11-30&utm=x#top' })).toMatchObject({
       ok: true,
-      point: { blobs: ['/daily', '', '', 'NL', 'desktop'] },
+      point: { blobs: ['/daily', '', '', 'NL', 'desktop', ''] },
     });
   });
 });
@@ -196,9 +254,9 @@ describe('what is stored', () => {
     expect(r.status).toBe(204);
     if (r.status !== 204) return;
     expect(Object.keys(r.point).sort()).toEqual(['blobs', 'doubles', 'indexes']);
-    expect(r.point.blobs).toHaveLength(5);
+    expect(r.point.blobs).toHaveLength(6);
     expect(r.point.doubles).toHaveLength(4);
-    expect(r.point.blobs).toEqual(['/learn', '', '', 'SE', 'mobile']);
+    expect(r.point.blobs).toEqual(['/learn', '', '', 'SE', 'mobile', '']);
     const flat = JSON.stringify(r.point);
     expect(flat).not.toContain('UNIQUE-UA-TOKEN');
     expect(flat).not.toContain('Mozilla');
