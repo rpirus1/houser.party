@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ### Added
 
+- W2-15: reference tracks on subgenre pages. Top 10 approved tracks per subgenre in file order (`topReferenceTracks`), each with a play button (global audio controller, previews resolved on first play only), BPM, Deezer/Apple Music attribution, an empty state, and an `ItemList` in the page JSON-LD. The daily game still uses all approved tracks (tested). Subgenre pages now ship about 77 KB gz of JS. Decision D34.
 - W2-14: amapiano and italo-balearic parked (`_` prefix on their subgenre, track and comparison files), so the site launches with 15 subgenres. Relations and prose cleaned, new `nu-disco ↔ deep-house` pair, comparisons `afro-house-vs-organic-house` and `deep-house-vs-soulful-house` replace the two parked ones (still 10). e2e counts 17 → 15. Decision D33.
 
 - W1-R: curation round 1 by Ruslan. 303 approved reference tracks across 15 subgenres (13–27 each; amapiano and italo-balearic not curated). Daily games are now generated from real tracks. `build-daily-games` tests use an empty track list instead of assuming none are approved.

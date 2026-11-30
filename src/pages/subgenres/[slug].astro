@@ -5,7 +5,7 @@ import DnaChart from '../../components/DnaChart.astro';
 import Breadcrumbs from '../../components/subgenre/Breadcrumbs.astro';
 import DraftBadge from '../../components/subgenre/DraftBadge.astro';
 import JsonLd from '../../components/subgenre/JsonLd.astro';
-import ReferenceTracksPlaceholder from '../../components/subgenre/ReferenceTracksPlaceholder.astro';
+import ReferenceTracks from '../../components/subgenre/ReferenceTracks.astro';
 import RelatedLinks from '../../components/subgenre/RelatedLinks.astro';
 import {
   SUBGENRE_INDEX,
@@ -17,7 +17,8 @@ import {
   subgenrePageTitle,
   subgenrePath,
 } from '../../lib/seo';
-import { loadSubgenreEntries, loadSubgenres } from './_data';
+import { referenceTracksItemList } from '../../core/reference-tracks';
+import { loadReferenceTracks, loadSubgenreEntries, loadSubgenres } from './_data';
 
 export async function getStaticPaths() {
   return (await loadSubgenreEntries()).map((entry) => ({
@@ -37,7 +38,14 @@ const crumbs = [
   { name: 'Subgenres', path: SUBGENRE_INDEX.path },
   { name: sg.name, path: subgenrePath(slug) },
 ];
-const jsonLd = [definedTerm(slug, sg, Astro.site), faqPage(sg), breadcrumbList(crumbs, Astro.site)];
+const referenceTracks = await loadReferenceTracks(slug);
+const trackList = referenceTracksItemList(sg.name, referenceTracks);
+const jsonLd = [
+  definedTerm(slug, sg, Astro.site),
+  faqPage(sg),
+  breadcrumbList(crumbs, Astro.site),
+  ...(trackList ? [trackList] : []),
+];
 const links = [
   { label: 'Related styles', slugs: sg.relations.related },
   { label: 'Often confused with', slugs: sg.relations.often_confused },
@@ -102,7 +110,7 @@ const links = [
       <Content />
     </section>
 
-    <ReferenceTracksPlaceholder name={sg.name} />
+    <ReferenceTracks name={sg.name} tracks={referenceTracks} />
 
     {(sg.anchors.artists.length > 0 || sg.anchors.labels.length > 0) && (
       <section aria-labelledby="anchors-h" data-testid="anchors">
