@@ -1,0 +1,53 @@
+---
+/**
+ * "What to listen for", grouped by side. Static HTML: a cue without `at` is plain text; a cue with
+ * `at` is a button carrying `data-cue-at` / `data-cue-side`, which the A/B player island picks up
+ * with one delegated click handler (so this list ships no JS of its own).
+ */
+import { formatCueTime, groupCues, type Cue } from '../../core/compare';
+
+interface Props {
+  cues: readonly Cue[];
+  nameA: string;
+  nameB: string;
+}
+const { cues, nameA, nameB } = Astro.props;
+const grouped = groupCues(cues);
+const groups = [
+  { key: 'a', letter: 'A', title: nameA, items: grouped.a },
+  { key: 'b', letter: 'B', title: nameB, items: grouped.b },
+  { key: 'both', letter: '', title: 'Both', items: grouped.both },
+].filter((g) => g.items.length > 0);
+---
+
+<div class="grid gap-6 sm:grid-cols-2" data-testid="cues">
+  {groups.map((g) => (
+    <section aria-labelledby={`cues-${g.key}-h`} data-cue-group={g.key}>
+      <h3 id={`cues-${g.key}-h`} class="m-0 text-lg font-semibold">
+        {g.letter ? `${g.letter}: ` : ''}
+        {g.title}
+      </h3>
+      <ul class="mt-2 flex list-disc flex-col gap-2 pl-5">
+        {g.items.map((c) => (
+          <li data-testid="cue">
+            {c.at === undefined ? (
+              c.text
+            ) : (
+              <>
+                {c.text}{' '}
+                <button
+                  type="button"
+                  data-cue-at={c.at}
+                  data-cue-side={c.side}
+                  class="inline-flex min-h-11 items-center rounded-md border border-border px-2 text-sm font-semibold text-accent hover:border-accent"
+                >
+                  Hear it ({formatCueTime(c.at)})
+                </button>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>

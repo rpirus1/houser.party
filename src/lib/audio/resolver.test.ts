@@ -69,6 +69,41 @@ describe('createResolver', () => {
     expect(f.calls[0]).toBe('dz:1,dz:2');
   });
 
+  it('two immediate get()s on queued ids still make one request (A/B first play)', async () => {
+    const f = fakeFetch();
+    const r = createResolver({ fetch: f.fn, now: () => NOW });
+    r.prefetch(['dz:1', 'dz:2']);
+    const both = Promise.all([r.get('dz:1'), r.get('dz:2')]);
+    await both;
+    expect(f.fn).toHaveBeenCalledTimes(1);
+    expect(f.calls[0]).toBe('dz:1,dz:2');
+  });
+
+  it('an id already on its way is not sent again by a later flush', async () => {
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((res) => (release = res));
+    const calls: string[] = [];
+    const slow = async (input: string) => {
+      calls.push(decodeURIComponent(input.split('ids=')[1] ?? ''));
+      await gate;
+      const ids = decodeURIComponent(input.split('ids=')[1] ?? '').split(',');
+      return new Response(
+        JSON.stringify({
+          previews: Object.fromEntries(ids.map((id) => [id, preview(id)])),
+          missing: [],
+          cached: [],
+        }),
+      );
+    };
+    const r = createResolver({ fetch: slow, now: () => NOW });
+    const first = r.get('dz:1'); // request 1 is in flight
+    await Promise.resolve();
+    const second = r.get('dz:2'); // flushes again while dz:1 is still waiting
+    release();
+    await Promise.all([first, second]);
+    expect(calls).toEqual(['dz:1', 'dz:2']);
+  });
+
   it('re-resolves an entry that is about to expire, and on force', async () => {
     const f = fakeFetch({ expiresIn: 10_000 }); // under the 20 s margin: never fresh
     const r = createResolver({ fetch: f.fn, now: () => NOW });

@@ -17,6 +17,8 @@ cues:
     side: b
   - text: Both put hand percussion up front, so a drum alone will not settle it.
     side: both
+track_a: and-me-black-coffee-the-rapture-pt-iii
+track_b: moblack-bedouin-feki-station-salif-keita-mandjou
 status: draft
 ---
 

@@ -236,6 +236,18 @@ describe('switchTo', () => {
     expect(audios[1]?.paused).toBe(false);
   });
 
+  it('keepOffset uses the live playhead, not the last timeupdate', async () => {
+    const { c, audios } = setup();
+    await c.play('dz:1');
+    await settle();
+    nth(audios, 0).currentTime = 4;
+    nth(audios, 0).dispatchEvent(new Event('timeupdate'));
+    nth(audios, 0).currentTime = 4.2; // moved on, no event yet
+    await c.switchTo('dz:2', { keepOffset: true });
+    await settle();
+    expect(audios[1]?.currentTime).toBe(4.2);
+  });
+
   it('without keepOffset the new track starts at 0', async () => {
     const { c, audios } = setup();
     await c.play('dz:1');

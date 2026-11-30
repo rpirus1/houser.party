@@ -17,6 +17,8 @@ cues:
     side: b
   - text: Both are loud and hit hard at about 126-130 BPM, so volume alone will not tell them apart.
     side: both
+track_a: ac-slater-beat-control
+track_b: benny-benassi-the-biz-satisfaction-isak-original-extended
 status: draft
 ---
 
