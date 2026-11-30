@@ -44,6 +44,8 @@ export function createResolver(opts: ResolverOptions = {}) {
   const cache = new Map<string, Preview>();
   const inflight = new Map<string, Promise<Preview | null>>();
   const waiters = new Map<string, Waiter>();
+  /** Ids queued but not yet sent. */
+  const unsent = new Set<string>();
   let timer: ReturnType<typeof setTimeout> | undefined;
 
   const fresh = (p: Preview | undefined): p is Preview => !!p && p.expiresAt - now() > margin;
@@ -73,7 +75,10 @@ export function createResolver(opts: ResolverOptions = {}) {
 
   function flush() {
     timer = undefined;
-    const ids = [...waiters.keys()];
+    // Only ids not sent yet: `waiters` keeps an id until its response arrives, so a second flush
+    // in the same tick (or while a request is in flight) must not send it again.
+    const ids = [...unsent];
+    unsent.clear();
     for (let i = 0; i < ids.length; i += MAX_BATCH) void send(ids.slice(i, i + MAX_BATCH));
   }
 
@@ -96,6 +101,7 @@ export function createResolver(opts: ResolverOptions = {}) {
     const p = new Promise<Preview | null>((resolve, reject) =>
       waiters.set(id, { resolve, reject }),
     );
+    unsent.add(id);
     const clear = () => inflight.delete(id);
     p.then(clear, clear);
     inflight.set(id, p);

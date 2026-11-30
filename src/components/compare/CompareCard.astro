@@ -1,0 +1,28 @@
+---
+import DraftBadge from '../subgenre/DraftBadge.astro';
+import type { ComparisonView } from '../../pages/compare/_data';
+import { firstSentence } from '../../lib/seo';
+
+interface Props {
+  item: ComparisonView;
+}
+const { item } = Astro.props;
+const { id, data, a, b } = item;
+---
+
+<article
+  class="flex h-full flex-col gap-3 rounded-lg border border-border bg-surface-raised p-4"
+  data-testid="compare-card"
+  data-slug={id}
+>
+  <div class="flex flex-wrap items-start justify-between gap-2">
+    <h3 class="m-0 text-lg font-semibold">
+      <a href={`/compare/${id}`} class="no-underline hover:underline">
+        {a.data.name} <span class="font-normal text-text-muted">vs</span>
+        {b.data.name}
+      </a>
+    </h3>
+    {data.status === 'draft' && <DraftBadge />}
+  </div>
+  <p class="m-0 text-sm">{firstSentence(data.summary)}</p>
+</article>

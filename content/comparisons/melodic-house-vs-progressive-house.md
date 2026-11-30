@@ -17,6 +17,8 @@ cues:
     side: b
   - text: The beat underneath is steady and straight in both, so the difference is the tune and the build, not the groove.
     side: both
+track_a: lane-8-kasbo-bjoern-world-is-mine
+track_b: bedrock-john-digweed-nick-muir-marsh-heaven-scent-marsh-remi
 status: draft
 ---
 

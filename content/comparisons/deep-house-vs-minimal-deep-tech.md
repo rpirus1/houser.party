@@ -17,6 +17,8 @@ cues:
     side: b
   - text: A deep bass is the anchor in both.
     side: both
+track_a: kerri-chandler-dennis-quin-troy-denari-you-are-in-my-system
+track_b: rhadoo-slagare-digital-edit
 status: draft
 ---
 

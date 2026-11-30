@@ -15,6 +15,8 @@ cues:
     side: b
   - text: Vocals in both are short, repeated phrases, smooth and low in deep house, chopped and rhythmic in tech house.
     side: both
+track_a: kerri-chandler-dennis-quin-troy-denari-you-are-in-my-system
+track_b: wade-patrick-topping-rule-number-1
 status: draft
 ---
 

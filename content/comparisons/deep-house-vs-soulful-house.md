@@ -17,6 +17,8 @@ cues:
     side: b
   - text: Both are warm and chord-led over a steady kick, so the mood alone will not settle it.
     side: both
+track_a: kerri-chandler-dennis-quin-troy-denari-you-are-in-my-system
+track_b: louie-vega-the-martinez-brothers-marc-e-bassy-let-it-go
 status: draft
 ---
 
