@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CompareCard from '../../components/compare/CompareCard.astro';
+import Breadcrumbs from '../../components/subgenre/Breadcrumbs.astro';
+import JsonLd from '../../components/subgenre/JsonLd.astro';
+import { SITE_NAME, breadcrumbList } from '../../lib/seo';
+import { loadComparisons } from './_data';
+
+const items = await loadComparisons();
+const groups = [
+  {
+    id: 'house',
+    title: 'Close cousins inside house',
+    intro: 'Two house styles that are easy to mix up. Hear what separates them.',
+    items: items.filter((i) => i.a.data.family === 'house' && i.b.data.family === 'house'),
+  },
+  {
+    id: 'neighbours',
+    title: 'House against a neighbouring style',
+    intro: 'A house style next to a style that shares part of its sound.',
+    items: items.filter((i) => i.a.data.family !== 'house' || i.b.data.family !== 'house'),
+  },
+].filter((g) => g.items.length > 0);
+
+const PATH = '/compare';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Compare', path: PATH },
+];
+---
+
+<BaseLayout
+  title={`Compare house subgenres by ear: A/B listening pairs | ${SITE_NAME}`}
+  description="Pairs of house subgenres people mix up, with an A/B player, a sound DNA overlay and the cues that tell them apart."
+  canonical={PATH}
+  noindex={items.some((i) => i.data.status === 'draft')}
+>
+  <JsonLd slot="head" data={breadcrumbList(crumbs, Astro.site)} />
+
+  <div class="flex flex-col gap-10">
+    <header class="flex flex-col gap-4">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1 class="m-0 text-4xl font-bold tracking-tight">Compare two styles</h1>
+      <p class="m-0 max-w-prose text-lg text-text-muted">
+        Pick a pair, play one track, then switch to the other at the same moment. The cues and the
+        sound DNA overlay show what changed.
+      </p>
+    </header>
+
+    {groups.length === 0 && (
+      <p data-testid="empty">No comparisons are published yet. Check back soon.</p>
+    )}
+
+    {groups.map((g) => (
+      <section aria-labelledby={`${g.id}-h`} data-testid={`group-${g.id}`}>
+        <h2 id={`${g.id}-h`} class="text-2xl font-semibold">
+          {g.title}
+        </h2>
+        <p class="mt-1 text-text-muted">{g.intro}</p>
+        <ul class="mt-5 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
+          {g.items.map((i) => (
+            <li>
+              <CompareCard item={i} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

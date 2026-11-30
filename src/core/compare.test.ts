@@ -76,7 +76,12 @@ describe('resolveComparisonTracks', () => {
 
   it('uses the tracks the comparison names', () => {
     const r = resolveComparisonTracks(comparison({ track_a: 'dh2', track_b: 'th2' }), files);
-    expect(r.a).toMatchObject({ id: 'dh2', chosen: true, title: 'Title dh2', artist: 'Artist dh2' });
+    expect(r.a).toMatchObject({
+      id: 'dh2',
+      chosen: true,
+      title: 'Title dh2',
+      artist: 'Artist dh2',
+    });
     expect(r.b).toMatchObject({ id: 'th2', chosen: true });
     expect(r.a?.previewKey).toMatch(/^dz:\d+$/);
   });
@@ -222,7 +227,11 @@ describe('comparisonFaqPage', () => {
   }) as {
     '@context': string;
     '@type': string;
-    mainEntity: { '@type': string; name: string; acceptedAnswer: { '@type': string; text: string } }[];
+    mainEntity: {
+      '@type': string;
+      name: string;
+      acceptedAnswer: { '@type': string; text: string };
+    }[];
   };
 
   it('is a schema.org FAQPage of Question / Answer pairs', () => {

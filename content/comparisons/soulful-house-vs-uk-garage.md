@@ -17,6 +17,8 @@ cues:
     side: a
   - text: A wobbly sub-bass bounces between the kicks.
     side: b
+track_a: louie-vega-the-martinez-brothers-marc-e-bassy-let-it-go
+track_b: mj-cole-nova-caspar-jay-dee-sincere-re-cue-d
 status: draft
 ---
 

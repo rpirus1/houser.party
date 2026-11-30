@@ -17,6 +17,8 @@ cues:
     side: a
   - text: Both stay simple, with a short looping hook repeating all the way through.
     side: both
+track_a: frankie-knuckles-your-love
+track_b: cajmere-dajae-marco-lys-brighter-days-marco-lys-remix
 status: draft
 ---
 

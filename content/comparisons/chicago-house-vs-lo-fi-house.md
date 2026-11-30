@@ -15,6 +15,8 @@ cues:
     side: a
   - text: Short, looped samples or simple chords repeat, often slightly out of tune.
     side: b
+track_a: frankie-knuckles-your-love
+track_b: ross-from-friends-gettin-it-done
 status: draft
 ---
 
