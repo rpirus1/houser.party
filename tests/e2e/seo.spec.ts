@@ -1,5 +1,5 @@
 /**
- * SEO basics (W2-11, D39): a scan of the built site (`dist/client`, which `build:e2e` has just
+ * SEO basics (W2-11, D40): a scan of the built site (`dist/client`, which `build:e2e` has just
  * written) plus a few requests to the preview server. The scan covers every page the build
  * emits: unique titles ≤ 60 characters, a description, an absolute slash-form canonical, JSON-LD
  * URLs that match real canonical pages, and a sitemap that lists exactly the indexable pages.

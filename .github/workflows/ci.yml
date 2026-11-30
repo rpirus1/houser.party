@@ -54,7 +54,7 @@ jobs:
             test-results/
           retention-days: 7
 
-  # Lighthouse budgets (W2-11, D39): mobile preset, performance >= 90, accessibility >= 95,
+  # Lighthouse budgets (W2-11, D40): mobile preset, performance >= 90, accessibility >= 95,
   # SEO >= 95, LCP < 2.5 s, CLS < 0.1, JS < 200 KB (see lighthouserc.json). The build is the
   # "audit build": HOUSER_SEO_AUDIT=1 audits the draft content pages as if published (drafts are
   # noindex, which fails Lighthouse's crawlable check), and the site URL is localhost so the

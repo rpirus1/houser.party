@@ -151,7 +151,7 @@ const pwa = {
 };
 
 /**
- * Sitemap (W2-11, D39). The filter reads the built HTML and drops every page that carries
+ * Sitemap (W2-11, D40). The filter reads the built HTML and drops every page that carries
  * `<meta name="robots" content="noindex">`, so the sitemap can never list a draft, a share page,
  * the offline page, the 404 or a dev page, whatever decides a page's `noindex` (the page's own
  * prop, today draft status): one source of truth, no mirrored rule. The HTML is read from the
@@ -190,7 +190,7 @@ export default defineConfig({
   // The one site URL (src/lib/site-config.ts): canonicals, sitemap and JSON-LD URLs are absolute
   // against it. W2-12 changes it there, not here.
   site: siteUrl(),
-  // Cloudflare serves `/learn/` and 307-redirects `/learn` to it (D31, D39). The slash form is the
+  // Cloudflare serves `/learn/` and 307-redirects `/learn` to it (D31, D40). The slash form is the
   // canonical one (`canonicalPath()` in src/lib/seo.ts). `'always'` would match it, but Astro's dev
   // server then answers 404 to every slashless link (the header nav, `/dev/curate`), so the
   // setting stays `'ignore'`: pages are built as `<path>/index.html`, which is what Cloudflare

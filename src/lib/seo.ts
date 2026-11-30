@@ -2,7 +2,7 @@
  * SEO / GEO helpers: titles, descriptions, canonical URLs, robots.txt, llms.txt and JSON-LD
  * (BRIEF §12). Pure: no I/O, no framework imports, so it is unit-testable.
  *
- * URLs: the canonical form has a trailing slash, which is what Cloudflare serves (D39). Pass
+ * URLs: the canonical form has a trailing slash, which is what Cloudflare serves (D40). Pass
  * `site` (`Astro.site`) to get absolute URLs; without it paths stay root-relative.
  */
 import type { Subgenre } from '../core/content-schema';
@@ -28,7 +28,7 @@ export function absoluteUrl(path: string, site?: URL | string): string {
 /**
  * The one URL form of a page: leading and trailing slash, no query, no hash. File-like paths
  * (`/robots.txt`, `/og/x.png`) get no slash. Cloudflare serves `/learn/` and 307-redirects
- * `/learn` to it, so the slash form is what canonicals, the sitemap and JSON-LD use (D39).
+ * `/learn` to it, so the slash form is what canonicals, the sitemap and JSON-LD use (D40).
  */
 export function canonicalPath(path: string): string {
   const segments = (path.split(/[?#]/)[0] ?? '').split('/').filter(Boolean);

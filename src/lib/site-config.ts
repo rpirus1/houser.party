@@ -38,7 +38,7 @@ export const siteHost = (): string => new URL(siteUrl()).host;
  * The custom domain's host (W2-11). One switch for crawlers: when `siteUrl()` is this host the
  * site may be indexed (`robots.txt` allows it and lists the sitemap); on any other origin
  * (workers.dev, localhost) `robots.txt` disallows everything. W2-12 flips it by setting `SITE_URL`
- * above; nothing else changes. See decision D39.
+ * above; nothing else changes. See decision D40.
  */
 export const PRODUCTION_HOST = 'houser.party';
 
