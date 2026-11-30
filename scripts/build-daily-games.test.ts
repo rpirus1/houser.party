@@ -126,7 +126,14 @@ describe('with the real subgenres and no approved tracks', () => {
 });
 
 describe('with approved tracks in content', () => {
-  const slugs = ['deep-house', 'tech-house', 'afro-house', 'uk-garage', 'amapiano', 'nu-disco'];
+  const slugs = [
+    'deep-house',
+    'tech-house',
+    'afro-house',
+    'uk-garage',
+    'organic-house',
+    'nu-disco',
+  ];
 
   it('uses approved, eligible tracks only and copies their metadata', () => {
     const yaml = `tracks:${slugs.map((s) => trackYaml(`t-${s}`, s)).join('')}${trackYaml(
@@ -171,7 +178,7 @@ describe('with approved tracks in content', () => {
     writeFileSync(path.join(root, 'subgenres', 'bad-schema.md'), '---\nname: x\n---\n');
     const cat = loadCatalogue(root, true);
     expect(cat.problems).toHaveLength(2);
-    expect(cat.subgenres).toHaveLength(17);
+    expect(cat.subgenres).toHaveLength(15);
   });
 });
 
