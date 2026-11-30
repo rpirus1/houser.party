@@ -10,8 +10,11 @@ tracks:
       isrc: UKA2G1608005
     bpm: 126.8
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Ross From Friends'
   - id: dj-seinfeld-peter-xan-modern-dystopia
     title: Modern Dystopia
@@ -20,19 +23,12 @@ tracks:
       deezer_id: 4387985131
       isrc: GBCFB2600815
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: DJ Seinfeld'
-  - id: dj-boring-luuk-van-dijk-precious-diamond
-    title: Precious Diamond
-    artist_display: DJ Boring, Luuk Van Dijk
-    providers:
-      deezer_id: 4244742201
-      isrc: GBAHS2600530
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: DJ Boring'
   - id: milky-mall-grab-just-the-way-you-are
     title: Just The Way You Are
     artist_display: Milky, Mall Grab
@@ -40,8 +36,11 @@ tracks:
       deezer_id: 3810497712
       isrc: ITC332600002
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Mall Grab'
   - id: anthony-naples-bbt
     title: BBT
@@ -51,7 +50,7 @@ tracks:
       isrc: DEG932604537
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Anthony Naples'
   - id: ross-from-friends-xxx-olympiad
     title: XXX Olympiad
@@ -61,7 +60,7 @@ tracks:
       isrc: GBCFB2100489
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Ross From Friends'
   - id: dj-seinfeld-confidence-man-now-u-do
     title: Now U Do
@@ -71,28 +70,8 @@ tracks:
       isrc: GBCFB2300142
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: DJ Seinfeld'
-  - id: dj-boring-tension
-    title: Tension
-    artist_display: DJ Boring
-    providers:
-      deezer_id: 4345570602
-      isrc: GBAHS2600886
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: DJ Boring'
-  - id: effy-mall-grab-iluv
-    title: iluv
-    artist_display: Effy, Mall Grab
-    providers:
-      deezer_id: 4047622181
-      isrc: USZXT2453475
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: Mall Grab'
   - id: anthony-naples-strobe
     title: Strobe
     artist_display: Anthony Naples
@@ -101,7 +80,7 @@ tracks:
       isrc: USYBL2300046
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Anthony Naples'
   - id: ross-from-friends-bootman
     title: Bootman
@@ -112,7 +91,7 @@ tracks:
     bpm: 114.8
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Ross From Friends'
   - id: dj-seinfeld-hopecore
     title: Hopecore
@@ -121,8 +100,11 @@ tracks:
       deezer_id: 3041744371
       isrc: GBCFB2401258
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: DJ Seinfeld'
   - id: dj-boring-miso-extra-waste-another-day-feat-miso-extra
     title: Waste Another Day (feat. Miso Extra)
@@ -132,7 +114,7 @@ tracks:
       isrc: GBAHS2600991
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: DJ Boring'
   - id: mall-grab-liverpool-street-in-the-rain
     title: Liverpool Street In The Rain
@@ -141,8 +123,11 @@ tracks:
       deezer_id: 4051773751
       isrc: GBJX31839001
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Mall Grab'
   - id: anthony-naples-seven
     title: Seven
@@ -151,8 +136,11 @@ tracks:
       deezer_id: 4258683441
       isrc: DEG932604538
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Anthony Naples'
   - id: ross-from-friends-high-energy
     title: High Energy
@@ -162,8 +150,11 @@ tracks:
       isrc: DELG71401030
     bpm: 128.8
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Ross From Friends'
   - id: dj-seinfeld-ary-of-joy
     title: Of Joy
@@ -173,7 +164,7 @@ tracks:
       isrc: GBCFB2500499
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: DJ Seinfeld'
   - id: dj-boring-winona
     title: Winona
@@ -182,8 +173,11 @@ tracks:
       deezer_id: 627049672
       isrc: USQY51621229
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: DJ Boring'
   - id: false-persona-mall-grab-crazy
     title: Crazy
@@ -193,7 +187,7 @@ tracks:
       isrc: QM4TW2599618
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Mall Grab'
   - id: anthony-naples-morph
     title: Morph
@@ -203,7 +197,7 @@ tracks:
       isrc: USYBL2300040
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Anthony Naples'
   - id: ross-from-friends-morning-sun-in-a-dusty-room
     title: Morning Sun In A Dusty Room
@@ -213,7 +207,7 @@ tracks:
       isrc: GBCFB2100492
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Ross From Friends'
   - id: dj-seinfeld-lost-island
     title: Lost Island
@@ -222,8 +216,11 @@ tracks:
       deezer_id: 1759906707
       isrc: GBCFB2200335
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: DJ Seinfeld'
   - id: confidence-man-dj-boring-malugi-forever-2-crush-mix-malugi-r
     title: Forever 2 (Crush Mix) (Malugi Remix)
@@ -233,7 +230,7 @@ tracks:
       isrc: GBUM72402036
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: DJ Boring'
   - id: mall-grab-the-way-i-m-feeling
     title: The Way I'm Feeling
@@ -242,8 +239,11 @@ tracks:
       deezer_id: 3617063102
       isrc: QMFME2593939
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Mall Grab'
   - id: anthony-naples-dj-python-entoure
     title: Entouré
@@ -253,7 +253,7 @@ tracks:
       isrc: USYBL2201075
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Anthony Naples'
   - id: ross-from-friends-donny-blew-it
     title: Donny Blew It
@@ -263,8 +263,11 @@ tracks:
       isrc: UKA2G1703008
     bpm: 124.9
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Ross From Friends'
   - id: dj-seinfeld-these-things-will-come-to-be
     title: These Things Will Come To Be
@@ -273,8 +276,11 @@ tracks:
       deezer_id: 1399386272
       isrc: GBCFB2100390
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: DJ Seinfeld'
   - id: atrip-dj-boring-bella-claxton-keep-up-bella-claxton-remix
     title: Keep Up (Bella Claxton Remix)
@@ -284,7 +290,7 @@ tracks:
       isrc: QMDA62609260
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: DJ Boring'
   - id: mall-grab-love-reigns
     title: Love Reigns
@@ -293,8 +299,11 @@ tracks:
       deezer_id: 4047622271
       isrc: GB2DY2100481
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Mall Grab'
   - id: anthony-naples-tito
     title: Tito
@@ -304,5 +313,111 @@ tracks:
       isrc: USYBL2300047
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Anthony Naples'
+  - id: ross-from-friends-talk-to-me-you-ll-understand
+    title: Talk To Me You'll Understand
+    artist_display: Ross from Friends
+    providers:
+      deezer_id: 466214272
+      isrc: UKA2G1608004
+    bpm: 126.1
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: mall-grab-feel-you
+    title: Feel You
+    artist_display: Mall Grab
+    providers:
+      deezer_id: 4049960811
+      isrc: USCGH2230193
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: dj-seinfeld-u
+    title: U
+    artist_display: DJ Seinfeld
+    providers:
+      deezer_id: 420021742
+      isrc: UKA2G1616018
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: computer-data-healing
+    title: Healing
+    artist_display: COMPUTER DATA
+    providers:
+      deezer_id: 4005802931
+      isrc: USA2P1884110
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: baltra-fade-away-vocal
+    title: Fade Away (Vocal)
+    artist_display: Baltra
+    providers:
+      deezer_id: 1359826412
+      isrc: NLL561606656
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: loz-goddard-juicy-lucy
+    title: Juicy Lucy
+    artist_display: Loz Goddard
+    providers:
+      deezer_id: 3042179171
+      isrc: QMXZD1100170
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: harrison-bdp-decompression
+    title: Decompression
+    artist_display: Harrison BDP
+    providers:
+      deezer_id: 3758677432
+      isrc: FR10S1954597
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: chaos-in-the-cbd-isaac-aesili-midnight-in-peckham
+    title: Midnight in Peckham
+    artist_display: Chaos In the CBD, Isaac Aesili
+    providers:
+      deezer_id: 496553962
+      isrc: UKB8U1500016
+    bpm: 118.1
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand

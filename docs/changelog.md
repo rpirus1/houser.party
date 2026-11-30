@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ### Added
 
+- W1-R: curation round 1 by Ruslan. 303 approved reference tracks across 15 subgenres (13–27 each; amapiano and italo-balearic not curated). Daily games are now generated from real tracks. `build-daily-games` tests use an empty track list instead of assuming none are approved.
 - W2-02: 10 comparison drafts (`content/comparisons/*.md`, all `status: draft`, no `at`, no tracks yet) covering all 17 subgenres, and a comparisons checklist in `docs/content-review.md`. Decision D32.
 - W2-09: PWA. Web manifest, 192/512/maskable and apple-touch icons (placeholder mark, `scripts/build-icons.ts`), iOS head tags, and a Workbox service worker (`@vite-pwa/astro`): static pages and assets precached, `/offline` page for uncached routes, `/api/*` network-only, `/daily/*.json` network-first, audio never cached. One 100-byte inline registration script is the only JS added to content pages. `/sw.js` and the manifest are `no-cache` via `public/_headers`. Decision D31.
 - W2-05: `/daily` game UI. Loads today's static game by the device's local date, plays 5 rounds (preview via the global audio controller, one `/api/previews` batch per game, optional hint, 4 options, reveal with a DNA overlay of your pick vs the answer, subgenre and compare links), then a score screen. Keyboard-only (1–4, H, Enter, Space), `aria-live` reveal, empty state while no games are published. `pnpm build:e2e` builds fixture games for Playwright. Decision D30.

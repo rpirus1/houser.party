@@ -9,8 +9,11 @@ tracks:
       deezer_id: 1855675487
       isrc: NOSTS1219010
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Todd Terje'
   - id: lindstrom-i-feel-space
     title: I Feel Space
@@ -21,7 +24,7 @@ tracks:
     bpm: 122
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Lindstrøm'
   - id: prins-thomas-apne-slusa-margot-remix
     title: APNE SLUSA (Margot Remix)
@@ -32,7 +35,7 @@ tracks:
     bpm: 124.2
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Prins Thomas'
   - id: raven-maize-joey-negro-dave-lee-the-real-life-radio-edit
     title: The Real Life (Radio Edit)
@@ -42,7 +45,7 @@ tracks:
       isrc: GBPKF2000173
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Joey Negro'
   - id: aeroplane-purple-disco-machine-sambal
     title: Sambal
@@ -52,8 +55,11 @@ tracks:
       isrc: NLZ541600456
     bpm: 118.1
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Aeroplane'
   - id: todd-terje-delorean-dynamite-disco-mix
     title: Delorean Dynamite (Disco Mix)
@@ -63,7 +69,7 @@ tracks:
       isrc: NOOLS1401063
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Todd Terje'
   - id: lindstrom-really-deep-snow
     title: Really Deep Snow
@@ -73,7 +79,7 @@ tracks:
       isrc: NOSTS1946020
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Lindstrøm'
   - id: prins-thomas-a1
     title: A1
@@ -83,7 +89,7 @@ tracks:
       isrc: NOSTS1669010
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Prins Thomas'
   - id: joey-negro-dave-lee-make-a-move-on-me
     title: Make A Move On Me
@@ -92,8 +98,11 @@ tracks:
       deezer_id: 85508318
       isrc: GBPKF0600007
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Joey Negro'
   - id: aeroplane-kathy-diamond-whispers-original-mix
     title: Whispers (Original Mix)
@@ -103,7 +112,7 @@ tracks:
       isrc: BEN580700451
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Aeroplane'
   - id: todd-terje-bryan-ferry-johnny-and-mary
     title: Johnny and Mary
@@ -113,7 +122,7 @@ tracks:
       isrc: NOOLS1401070
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Todd Terje'
   - id: lindstrom-prins-thomas-boney-m-down
     title: Boney M Down
@@ -123,7 +132,7 @@ tracks:
       isrc: NOCHQ0501030
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Lindstrøm'
   - id: prins-thomas-feel-the-love-diskomiks
     title: Feel The Love (Diskomiks)
@@ -133,7 +142,7 @@ tracks:
       isrc: NOSTS1944031
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Prins Thomas'
   - id: joey-negro-dave-lee-the-sunburst-band-hot-toddy-taste-the-gr
     title: Taste the Groove (Hot Toddy Radio Edit)
@@ -143,7 +152,7 @@ tracks:
       isrc: GBPKF1400042
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Joey Negro'
   - id: aeroplane-we-can-t-fly-radio-edit
     title: We Can't Fly (Radio Edit)
@@ -153,8 +162,11 @@ tracks:
       isrc: BEN581000203
     bpm: 99.9
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: "Anchor artist: Aeroplane; Deezer BPM 99.9 is outside this style's 115–125 (possibly a half/double-time or detection error)"
   - id: todd-terje-strandbar
     title: Strandbar
@@ -164,7 +176,7 @@ tracks:
       isrc: NOOLS1401050
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Todd Terje'
   - id: lindstrom-not-the-end-of-it-all
     title: Not The End Of It All
@@ -174,7 +186,7 @@ tracks:
       isrc: NOFEE2602010
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Lindstrøm'
   - id: prins-thomas-e
     title: E
@@ -184,7 +196,7 @@ tracks:
       isrc: NOSTS1669060
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Prins Thomas'
   - id: joey-negro-horse-meat-disco-angela-johnson-dancing-into-the
     title: Dancing Into The Stars
@@ -194,8 +206,11 @@ tracks:
       isrc: GBPKF1700032
     bpm: 119.8
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Joey Negro'
   - id: aeroplane-purple-disco-machine-aloe-blacc-counting-on-me-fea
     title: Counting On Me (feat. Aloe Blacc)
@@ -205,8 +220,11 @@ tracks:
       isrc: NLZ541601319
     bpm: 119.8
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Aeroplane'
   - id: todd-terje-ragysh
     title: Ragysh
@@ -216,7 +234,7 @@ tracks:
       isrc: DECY51101781
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Todd Terje'
   - id: lindstrom-prins-thomas-harmonia
     title: Harmonia
@@ -226,7 +244,7 @@ tracks:
       isrc: NOSTS2077050
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Lindstrøm'
   - id: dave-lee-joey-negro-the-sunburst-band-the-reflex-the-secret
     title: The Secret Life of Us (The Reflex Revision)
@@ -235,8 +253,11 @@ tracks:
       deezer_id: 1415894852
       isrc: GBPKF1500025
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Joey Negro'
   - id: ben-westbeech-rahh-aeroplane-whatever-is-missing-in-you-aero
     title: Whatever Is Missing In You (Aeroplane Motion Mix)
@@ -245,8 +266,11 @@ tracks:
       deezer_id: 3390121771
       isrc: GBCPZ2524487
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Aeroplane'
   - id: todd-terje-preben-goes-to-acapulco
     title: Preben Goes to Acapulco
@@ -256,7 +280,7 @@ tracks:
       isrc: NOOLS1401030
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Todd Terje'
   - id: lindstrom-closing-shot
     title: Closing Shot
@@ -267,7 +291,7 @@ tracks:
     bpm: 123.1
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Lindstrøm'
   - id: fsq-moniquea-xl-middleton-prins-thomas-feeling-wide-prins-th
     title: Feeling Wide (Prins Thomas Diskodub)
@@ -277,7 +301,7 @@ tracks:
       isrc: USUYG1797196
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Prins Thomas'
   - id: joey-negro-diane-charlemagne-prove-that-you-re-feeling-me
     title: Prove That You're Feeling Me
@@ -287,8 +311,11 @@ tracks:
       isrc: GBPKF1700043
     bpm: 113.9
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Joey Negro'
   - id: aeroplane-breakbot-without-lies-breakbot-remix
     title: Without Lies (Breakbot Remix)
@@ -298,7 +325,7 @@ tracks:
       isrc: BEN581000470
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Aeroplane'
   - id: todd-terje-oh-joy-disco-mix
     title: Oh Joy (Disco Mix)
@@ -308,5 +335,187 @@ tracks:
       isrc: NOOLS1401113
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Todd Terje'
+  - id: pete-heller-s-big-love-big-love
+    title: Big Love
+    artist_display: Pete Heller's Big Love
+    providers:
+      deezer_id: 3155963371
+      isrc: GBAMY9900002
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: stardust-benjamin-diamond-alan-braxe-thomas-bangalter-music
+    title: Music Sounds Better With You
+    artist_display: Stardust, Benjamin Diamond, Alan Braxe, Thomas Bangalter
+    providers:
+      deezer_id: 695110932
+      isrc: FR11Q9800000
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: spiller-sophie-ellis-bextor-groovejet-if-this-ain-t-love
+    title: Groovejet (If This Ain't Love)
+    artist_display: Spiller, Sophie Ellis-Bextor
+    providers:
+      deezer_id: 3156066381
+      isrc: GBCPZ0019728
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: duck-sauce-a-trak-armand-van-helden-anyway
+    title: aNYway
+    artist_display: Duck Sauce, A-Trak, Armand van Helden
+    providers:
+      deezer_id: 3157769311
+      isrc: QMSDU2000007
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: purple-disco-machine-sophie-and-the-giants-hypnotized
+    title: Hypnotized
+    artist_display: Purple Disco Machine, Sophie and the Giants
+    providers:
+      deezer_id: 914108092
+      isrc: AUDCB1701555
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: mark-lower-fleur-de-mur-burn-for-love-extended-mix
+    title: Burn For Love (Extended Mix)
+    artist_display: Mark Lower, Fleur De Mur
+    providers:
+      deezer_id: 2151573317
+      isrc: GBCPZ2221563
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: the-absence-push-that-song
+    title: Push That Song
+    artist_display: The Absence
+    providers:
+      deezer_id: 4107544051
+      isrc: QT2VB2695659
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: blazing-funk-golden-light
+    title: Golden Light
+    artist_display: Blazing Funk
+    providers:
+      deezer_id: 4019228041
+      isrc: FRX202602803
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: blazing-funk-stripped-my-soul
+    title: Stripped My Soul
+    artist_display: Blazing Funk
+    providers:
+      deezer_id: 3820606371
+      isrc: FR2X42600300
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: baccus-out-of-my-mind-radio-edit
+    title: Out Of My Mind (Radio Edit)
+    artist_display: Baccus
+    providers:
+      deezer_id: 3958079741
+      isrc: FR96X2612479
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: kate-wild-crazibiza-house-of-prayers-finally-it-happened-to
+    title: Finally It Happened to Me (Original Mix)
+    artist_display: Kate Wild, Crazibiza, House of Prayers
+    providers:
+      deezer_id: 3782519402
+      isrc: HUA480902445
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: ivan-pica-the-night
+    title: The Night
+    artist_display: Ivan Pica
+    providers:
+      deezer_id: 3457131421
+      isrc: QZ5FN2304101
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: jessie-ware-freak-me-now
+    title: Freak Me Now
+    artist_display: Jessie Ware
+    providers:
+      deezer_id: 2248708597
+      isrc: GBUM72300627
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: dua-lipa-purple-disco-machine-don-t-start-now-purple-disco-m
+    title: Don't Start Now (Purple Disco Machine Remix)
+    artist_display: Dua Lipa, Purple Disco Machine
+    providers:
+      deezer_id: 803342822
+      isrc: GBAHT1901159
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
