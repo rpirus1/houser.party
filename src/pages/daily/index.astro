@@ -8,7 +8,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DailyGame from '../../islands/DailyGame';
 import { publishedOnly } from '../../core/content-schema';
-import { SHOW_DRAFTS } from '../../lib/site-config';
+import { SHOW_DRAFTS, siteUrl } from '../../lib/site-config';
 import { loadSubgenres } from '../subgenres/_data';
 
 const subgenres = (await loadSubgenres()).map((e) => ({
@@ -37,7 +37,7 @@ const compare = Object.fromEntries(
       <h1 class="m-0 text-3xl font-bold tracking-tight">Name this subgenre</h1>
       <p class="m-0 text-text-muted">A new set of five previews every day.</p>
     </header>
-    <DailyGame client:load subgenres={subgenres} compare={compare} />
+    <DailyGame client:load subgenres={subgenres} compare={compare} siteUrl={siteUrl()} />
     <noscript>
       <p>The daily game needs JavaScript to play audio and keep score.</p>
     </noscript>

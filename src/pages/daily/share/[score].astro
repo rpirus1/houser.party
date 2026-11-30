@@ -1,0 +1,50 @@
+---
+/**
+ * `/daily/share/0…5`: the page a shared result links to (W2-06, D10, PLAN C11). Six static pages,
+ * one per possible score, not one per player: the OG image is the score card built by
+ * `scripts/build-og.ts`. No JS and no redirect; the big link starts today's game. `noindex`
+ * (and kept out of the sitemap, W2-11): these are landing pages for a shared link, not content.
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { ROUNDS_PER_DAY } from '../../../core/game';
+
+export const getStaticPaths = (() =>
+  Array.from({ length: ROUNDS_PER_DAY + 1 }, (_, n) => ({
+    params: { score: String(n) },
+    props: { score: n },
+  }))) satisfies GetStaticPaths;
+
+const { score } = Astro.props;
+const total = ROUNDS_PER_DAY;
+---
+
+<BaseLayout
+  title={`Someone scored ${score}/${total} on Houser Daily`}
+  description="Five 30-second house-music previews a day. Can you name the subgenre by ear?"
+  noindex
+  image={`/og/daily-score-${score}.png`}
+  imageAlt={`Houser Daily score card: ${score} out of ${total}.`}
+>
+  <div class="mx-auto flex max-w-prose flex-col items-start gap-6 py-6">
+    <p class="m-0 text-sm font-bold uppercase tracking-widest text-accent">Houser Daily</p>
+    <h1 class="m-0 text-4xl font-bold tracking-tight">
+      Someone scored{' '}
+      <span data-testid="share-score">
+        {score}/{total}
+      </span>{' '}
+      on today&rsquo;s Houser Daily.
+    </h1>
+    <p class="m-0 text-xl text-text-muted">Can you name the subgenre?</p>
+    <p class="m-0 text-text-muted">
+      Five 30-second previews, a new set every day. Listen, pick the subgenre, see how its sound
+      differs from your guess.
+    </p>
+    <a
+      href="/daily"
+      class="inline-flex min-h-14 items-center justify-center rounded-full bg-accent px-8 text-xl font-bold text-on-accent no-underline transition-colors hover:bg-accent-hover"
+    >
+      Play today&rsquo;s game
+    </a>
+  </div>
+</BaseLayout>

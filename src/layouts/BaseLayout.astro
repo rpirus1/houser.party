@@ -9,9 +9,12 @@ interface Props {
   description: string;
   canonical?: string;
   noindex?: boolean;
+  /** Share image, see Seo.astro. */
+  image?: string;
+  imageAlt?: string;
 }
 
-const { title, description, canonical, noindex } = Astro.props;
+const { title, description, canonical, noindex, image, imageAlt } = Astro.props;
 
 // The one inline script on content pages (D31, D35; must stay well under 1 KB, pwa.spec.ts checks):
 // registers the service worker once the page has loaded, and sends one `page_view` beacon (path
@@ -36,7 +39,14 @@ const inline =
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="apple-mobile-web-app-title" content="Houser" />
-    <Seo title={title} description={description} canonical={canonical} noindex={noindex} />
+    <Seo
+      title={title}
+      description={description}
+      canonical={canonical}
+      noindex={noindex}
+      image={image}
+      imageAlt={imageAlt}
+    />
     <slot name="head" />
   </head>
   <body class="flex min-h-dvh flex-col bg-surface text-text">

@@ -11,14 +11,14 @@ visitor's device, and nothing in a data point can identify a visitor: no IP, no 
 
 ## What is sent
 
-| Event           | Sent by                                      | Props (all strict, anything else is a 400)                                                       |
-| --------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `page_view`     | inline script in `BaseLayout`, once per load | `path`                                                                                           |
-| `game_start`    | `DailyGame` when the player presses Start    | `path`                                                                                           |
-| `game_round`    | `DailyGame` after each answer                | `path`, `round` 1–20, `difficulty`, `correct`, `hint_used`, `subgenre` (the right answer's slug) |
-| `game_complete` | `DailyGame` when the score screen appears    | `path`, `score` 0–20, `hints` 0–20                                                               |
-| `compare_play`  | **not wired yet** (W2-03)                    | `path`, `subgenre` (comparison slug)                                                             |
-| `share_tap`     | **not wired yet** (W2-06)                    | `path`, optional `score`                                                                         |
+| Event           | Sent by                                        | Props (all strict, anything else is a 400)                                                       |
+| --------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `page_view`     | inline script in `BaseLayout`, once per load   | `path`                                                                                           |
+| `game_start`    | `DailyGame` when the player presses Start      | `path`                                                                                           |
+| `game_round`    | `DailyGame` after each answer                  | `path`, `round` 1–20, `difficulty`, `correct`, `hint_used`, `subgenre` (the right answer's slug) |
+| `game_complete` | `DailyGame` when the score screen appears      | `path`, `score` 0–20, `hints` 0–20                                                               |
+| `compare_play`  | **not wired yet** (W2-03)                      | `path`, `subgenre` (comparison slug)                                                             |
+| `share_tap`     | the result screen (W2-06): Share or Save story | `path`, optional `score`, optional `method` (`web_share` / `clipboard` / `story`)                |
 
 `path` is the page path with no query string or fragment and no trailing slash (`/daily`, not
 `/daily/?date=…`). The server cuts a query or fragment off if a client ever sends one.
@@ -33,18 +33,18 @@ client ignores every answer.
 One data point per event. Columns in SQL are `index1`, `blob1…blob5`, `double1…double4`, plus
 Cloudflare's own `timestamp` and `_sample_interval`.
 
-| Column    | Field      | Meaning                                                                               |
-| --------- | ---------- | ------------------------------------------------------------------------------------- |
-| `index1`  | event name | `page_view`, `game_start`, `game_round`, `game_complete`, `compare_play`, `share_tap` |
-| `blob1`   | path       | page path (see above)                                                                 |
-| `blob2`   | subgenre   | `game_round`: the round's right answer. `compare_play`: comparison slug. Else `''`    |
-| `blob3`   | difficulty | `easy` / `medium` / `hard` for `game_round`, else `''`                                |
-| `blob4`   | country    | two-character code from `request.cf.country` (`NL`, `T1` for Tor…), `''` if unknown   |
-| `blob5`   | device     | `mobile` or `desktop`, from the user agent, which is then dropped                     |
-| `double1` | round      | 1–5 in `game_round`, else 0                                                           |
-| `double2` | correct    | 1 / 0 in `game_round`, else 0                                                         |
-| `double3` | score      | `game_complete` and `share_tap`: 0–5, else 0                                          |
-| `double4` | hint_used  | `game_round`: 1 / 0. `game_complete`: the number of rounds that used a hint           |
+| Column    | Field      | Meaning                                                                                  |
+| --------- | ---------- | ---------------------------------------------------------------------------------------- |
+| `index1`  | event name | `page_view`, `game_start`, `game_round`, `game_complete`, `compare_play`, `share_tap`    |
+| `blob1`   | path       | page path (see above)                                                                    |
+| `blob2`   | subgenre   | `game_round`: the round's right answer. `compare_play`: comparison slug. Else `''`       |
+| `blob3`   | difficulty | `easy` / `medium` / `hard` for `game_round`; the share method for `share_tap`; else `''` |
+| `blob4`   | country    | two-character code from `request.cf.country` (`NL`, `T1` for Tor…), `''` if unknown      |
+| `blob5`   | device     | `mobile` or `desktop`, from the user agent, which is then dropped                        |
+| `double1` | round      | 1–5 in `game_round`, else 0                                                              |
+| `double2` | correct    | 1 / 0 in `game_round`, else 0                                                            |
+| `double3` | score      | `game_complete` and `share_tap`: 0–5, else 0                                             |
+| `double4` | hint_used  | `game_round`: 1 / 0. `game_complete`: the number of rounds that used a hint              |
 
 Always use `SUM(_sample_interval)` instead of `COUNT()`, and weight averages by it: Analytics Engine
 may sample at high volume. The layout is fixed in `src/core/analytics-event.ts`; changing it means
