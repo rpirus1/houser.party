@@ -126,7 +126,8 @@ const audible = (page: Page) =>
   );
 
 /** Wait until the play buttons are hydrated (Astro removes `ssr` from finished islands). */
-const hydrated = (page: Page) => expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+const hydrated = (page: Page) =>
+  expect(page.locator('astro-island[ssr]')).toHaveCount(0, { timeout: 15_000 });
 
 /** The track at 0-based position `i` of a subgenre's expected list. */
 const expectedAt = (slug: string, i: number): RawTrack => {

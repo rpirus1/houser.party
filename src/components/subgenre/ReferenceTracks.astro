@@ -49,7 +49,7 @@ const { name, tracks } = Astro.props;
               </p>
             </div>
             <PlayButton
-              client:idle
+              client:load
               trackId={t.previewKey}
               title={t.title}
               artist={t.artist}
@@ -69,7 +69,7 @@ const { name, tracks } = Astro.props;
         </a>
         .
       </p>
-      <MiniPlayer client:idle />
+      <MiniPlayer client:load />
     </>
   )}
 </section>
