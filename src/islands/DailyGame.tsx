@@ -212,7 +212,7 @@ function Playing({
     else headingRef.current?.focus();
   }, [s.phase, s.index]);
 
-  // Analytics (W2-10, D33). Derived from state in effects, so a double click or a re-render cannot
+  // Analytics (W2-10, D35). Derived from state in effects, so a double click or a re-render cannot
   // send an event twice, and fire-and-forget: `track` never throws or waits, so a failing endpoint
   // cannot affect the game. Ids and storage are never involved.
   const sent = useRef({ start: false, rounds: 0, complete: false });

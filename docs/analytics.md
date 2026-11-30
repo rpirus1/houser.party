@@ -1,4 +1,4 @@
-# Analytics (W2-10, decisions D9 and D33)
+# Analytics (W2-10, decisions D9 and D35)
 
 Cookieless, identifier-free product analytics at $0. The browser sends one small event per action to
 `POST /api/e`; the Worker validates it and writes **one data point to Workers Analytics Engine**

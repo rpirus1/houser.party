@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Product analytics (W2-10, D33). `/api/e` is intercepted in the browser tests, so nothing here
+ * Product analytics (W2-10, D35). `/api/e` is intercepted in the browser tests, so nothing here
  * writes a data point. The game tests need the fixture daily games from the local e2e build.
  * Fixture tracks have no provider ids, so rounds have no preview and no audio is involved.
  */

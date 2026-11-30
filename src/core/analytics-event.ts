@@ -1,5 +1,5 @@
 /**
- * Product-analytics events (W2-10, D9, D33): validation and normalisation, pure.
+ * Product-analytics events (W2-10, D9, D35): validation and normalisation, pure.
  *
  * The browser POSTs one small JSON object per event to `/api/e`. This module decides whether it is
  * acceptable and turns it into a Workers Analytics Engine data point. Nothing here reads a request

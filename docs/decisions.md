@@ -274,7 +274,7 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - **Cues:** 5–6 per file (the card says 4–6), each tagged `a`, `b` or `both`, with no `at` and no `track_a` / `track_b` until curation approves tracks.
 - **Consequences:** if Ruslan swaps a pair, the new file must follow the same rules. A source field on comparisons can be added later (a schema change) if the compare page needs to show citations.
 
-## D33 — Analytics: first-party events to Analytics Engine, page views from the inline script, no device storage (28 Nov 2026)
+## D35 — Analytics: first-party events to Analytics Engine, page views from the inline script, no device storage (28 Nov 2026)
 
 - **Context:** W2-10. D9 chose Cloudflare Web Analytics for page views plus `/api/e` for funnel events. The custom domain does not exist until W2-12, and the card says not to hand-add Cloudflare's beacon script.
 - **Decision:**

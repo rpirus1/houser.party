@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import { MAX_BODY_BYTES, handleEvent } from '../../core/analytics-event';
 
-// SSR: runs in the Worker (W2-10, D33). Everything else on the site is static.
+// SSR: runs in the Worker (W2-10, D35). Everything else on the site is static.
 export const prerender = false;
 
 const reply = (status: number, error?: string) =>

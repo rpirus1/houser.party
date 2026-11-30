@@ -31,7 +31,7 @@ interface Env {
   EVENTS?: AnalyticsEngineDataset;
 }
 
-// Workers Analytics Engine (W2-10, D33). Minimal structural type, same reason as D1 above.
+// Workers Analytics Engine (W2-10, D35). Minimal structural type, same reason as D1 above.
 // `EVENTS` is optional on purpose: local dev, `astro preview` and tests run without the binding.
 interface AnalyticsEngineDataset {
   writeDataPoint(event?: {

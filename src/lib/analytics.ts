@@ -1,5 +1,5 @@
 /**
- * Client side of product analytics (W2-10, D9, D33). Fire-and-forget: `track()` never throws, never
+ * Client side of product analytics (W2-10, D9, D35). Fire-and-forget: `track()` never throws, never
  * returns anything to await and never touches the UI, so the endpoint being slow, failing or
  * blocked cannot affect the game.
  *
@@ -7,7 +7,7 @@
  * server adds a coarse country and a device class. Retention (D7) will come from W2-07's progress
  * store, which exists for the product anyway.
  * TODO(W2-07): when the progress store lands, derive "returned on day N" from it locally and send
- * at most a coarse bucket with `game_start`; do not add a visitor id to the events (ePrivacy, D33).
+ * at most a coarse bucket with `game_start`; do not add a visitor id to the events (ePrivacy, D35).
  */
 import type { EventName, EventProps } from '../core/analytics-event';
 

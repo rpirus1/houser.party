@@ -13,7 +13,7 @@ interface Props {
 
 const { title, description, canonical, noindex } = Astro.props;
 
-// The one inline script on content pages (D31, D33; must stay well under 1 KB, pwa.spec.ts checks):
+// The one inline script on content pages (D31, D35; must stay well under 1 KB, pwa.spec.ts checks):
 // registers the service worker once the page has loaded, and sends one `page_view` beacon (path
 // only, no query or hash, no cookie or storage) to /api/e. The beacon costs one Worker request per
 // page view against the 100k/day free plan. Production builds only; `astro dev` has neither.
