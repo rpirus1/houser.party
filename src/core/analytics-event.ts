@@ -27,6 +27,10 @@ export type EventName = (typeof EVENT_NAMES)[number];
 export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
 export type EventDifficulty = (typeof DIFFICULTIES)[number];
 
+/** How a result was shared (W2-06): the Web Share sheet, the clipboard, or the 9:16 story image. */
+export const SHARE_METHODS = ['web_share', 'clipboard', 'story'] as const;
+export type ShareMethod = (typeof SHARE_METHODS)[number];
+
 /** Largest body `/api/e` reads, in bytes. */
 export const MAX_BODY_BYTES = 1024;
 
@@ -52,8 +56,8 @@ export interface EventProps {
   game_complete: { path?: string; score: number; hints: number };
   /** Wired by W2-03. `subgenre` holds the comparison slug (`a-vs-b`). */
   compare_play: { path?: string; subgenre: string };
-  /** Wired by W2-06. */
-  share_tap: { path?: string; score?: number };
+  /** Wired by W2-06. `method` is stored in `blob3`. */
+  share_tap: { path?: string; score?: number; method?: ShareMethod };
 }
 
 /** The wire format: `{ e: <event name>, ...props }`. */
@@ -119,6 +123,7 @@ interface Fields {
   path?: string;
   subgenre?: string;
   difficulty?: string;
+  method?: string;
   round?: number;
   correct?: number;
   score?: number;
@@ -157,7 +162,12 @@ const SCHEMAS: Record<EventName, { required: Schema; optional: Schema }> = {
   compare_play: { required: { subgenre: slugProp }, optional: { path: pathProp } },
   share_tap: {
     required: {},
-    optional: { path: pathProp, score: (r) => clampInt(r, 0, MAX_SCORE) },
+    optional: {
+      path: pathProp,
+      score: (r) => clampInt(r, 0, MAX_SCORE),
+      method: (r) =>
+        typeof r === 'string' && (SHARE_METHODS as readonly string[]).includes(r) ? r : null,
+    },
   },
 };
 
@@ -213,7 +223,8 @@ export function parseEvent(body: string, ctx: Context): Parsed {
       blobs: [
         f.path ?? '',
         f.subgenre ?? '',
-        f.difficulty ?? '',
+        // game_round: the difficulty; share_tap: how it was shared. Never both on one event.
+        f.difficulty ?? f.method ?? '',
         normaliseCountry(ctx.country),
         ctx.device,
       ],

@@ -50,19 +50,30 @@ export const localDayNumber = (now: Date): number =>
 
 export const sharePath = (score: number): string => `/daily/share/${score}`;
 
-export function shareText(input: {
+export interface ShareMessage {
+  /** The first two lines: title and squares. Goes in `navigator.share({ text })`. */
+  readonly text: string;
+  /** The share-page link. Goes in `navigator.share({ url })`. */
+  readonly url: string;
+  /** `text` and `url` on three lines: what is copied to the clipboard. */
+  readonly full: string;
+  readonly score: number;
+}
+
+export function shareMessage(input: {
   day: number;
   rounds: readonly ShareRound[];
   siteUrl: string;
-}): string {
+}): ShareMessage {
   const score = scoreOf(input.rounds);
-  const site = input.siteUrl.replace(/\/+$/, '');
-  return [
-    `Houser Daily #${input.day} · ${score}/${ROUNDS_PER_DAY}`,
-    markerRow(input.rounds),
-    `${site}${sharePath(score)}`,
-  ].join('\n');
+  const text = `Houser Daily #${input.day} · ${score}/${ROUNDS_PER_DAY}\n${markerRow(input.rounds)}`;
+  const url = `${input.siteUrl.replace(/\/+$/, '')}${sharePath(score)}`;
+  return { text, url, full: `${text}\n${url}`, score };
 }
+
+/** The three-line message as one string. */
+export const shareText = (input: Parameters<typeof shareMessage>[0]): string =>
+  shareMessage(input).full;
 
 /** Milliseconds until the next local midnight (always > 0; DST days are 23 or 25 hours). */
 export function msUntilNextLocalDay(now: Date): number {

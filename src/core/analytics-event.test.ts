@@ -83,6 +83,16 @@ describe('valid events', () => {
     expect(ok({ e: 'share_tap' })).toMatchObject({ ok: true });
   });
 
+  it('share_tap carries how it was shared in blob3, and rejects unknown methods', () => {
+    for (const method of ['web_share', 'clipboard', 'story']) {
+      expect(ok({ e: 'share_tap', score: 4, method })).toMatchObject({
+        ok: true,
+        point: { blobs: ['', '', method, 'NL', 'desktop'], doubles: [0, 0, 4, 0] },
+      });
+    }
+    expect(ok({ e: 'share_tap', method: 'carrier-pigeon' })).toMatchObject({ ok: false });
+  });
+
   it('every allowlisted event name has a schema', () => {
     expect(EVENT_NAMES).toHaveLength(6);
   });

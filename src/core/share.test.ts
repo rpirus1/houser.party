@@ -10,6 +10,7 @@ import {
   msUntilNextLocalDay,
   scoreOf,
   sharePath,
+  shareMessage,
   shareText,
   type ShareRound,
 } from './share';
@@ -103,6 +104,14 @@ describe('share text', () => {
     // The function has no way to receive a name; the output is limited to this shape.
     const body = text.replace(/https:\/\/\S+/, '');
     expect(body).toMatch(/^Houser Daily #\d+ · \d\/\d\n[🟩🟨🟥]+\n$/u);
+  });
+
+  it('splits into text and url for navigator.share, and the full text for the clipboard', () => {
+    const m = shareMessage({ day: 12, rounds, siteUrl: 'https://houser.party' });
+    expect(m.text).toBe('Houser Daily #12 · 4/5\n🟩🟨🟥🟩🟩');
+    expect(m.url).toBe('https://houser.party/daily/share/4');
+    expect(m.full).toBe(text);
+    expect(m.score).toBe(4);
   });
 
   it('builds the share-page path', () => {
