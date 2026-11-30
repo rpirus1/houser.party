@@ -1,12 +1,18 @@
 // @ts-check
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 
 import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { AstroPWAIntegration } from '@vite-pwa/astro';
 
 import { curateDevPlugin } from './src/lib/curate/vite-plugin.ts';
+import { isNoindexHtml } from './src/lib/seo.ts';
+import { siteUrl } from './src/lib/site-config.ts';
 
 /**
  * Dev-only curation UI (W1-12, D29). The routes and the file-writing API exist only while
@@ -144,9 +150,53 @@ const pwa = {
   },
 };
 
+/**
+ * Sitemap (W2-11, D40). The filter reads the built HTML and drops every page that carries
+ * `<meta name="robots" content="noindex">`, so the sitemap can never list a draft, a share page,
+ * the offline page, the 404 or a dev page, whatever decides a page's `noindex` (the page's own
+ * prop, today draft status): one source of truth, no mirrored rule. The HTML is read from the
+ * client output directory, which exists by the time the sitemap runs (`astro:build:done`). A page
+ * whose HTML cannot be read is left out.
+ */
+/** @type {string | undefined} */
+let clientDir;
+/** @type {import('astro').AstroIntegration} */
+const sitemapSource = {
+  name: 'houser-sitemap-source',
+  hooks: {
+    'astro:config:done': ({ config }) => {
+      clientDir = fileURLToPath(config.build.client ?? config.outDir);
+    },
+  },
+};
+
+/** @param {string} page absolute URL of a page the sitemap would list */
+function isIndexablePage(page) {
+  if (!clientDir) return false;
+  try {
+    // No `new URL` here: this file also holds the service-worker code (urlManipulation), which
+    // Vite must not see an imported `URL` for (it would be renamed in the serialised function).
+    const pathname = page.replace(/^[a-z][a-z0-9+.-]*:\/\/[^/]+/i, '').split(/[?#]/)[0] ?? '';
+    // Dev showcase pages exist only in the e2e build (`HOUSER_DEV_PAGES=1`) and carry no noindex.
+    if (pathname.startsWith('/dev/')) return false;
+    return !isNoindexHtml(readFileSync(join(clientDir, pathname, 'index.html'), 'utf8'));
+  } catch {
+    return false;
+  }
+}
+
 // https://astro.build/config
 export default defineConfig({
-  integrations: [react(), curateDev(), pwa],
+  // The one site URL (src/lib/site-config.ts): canonicals, sitemap and JSON-LD URLs are absolute
+  // against it. W2-12 changes it there, not here.
+  site: siteUrl(),
+  // Cloudflare serves `/learn/` and 307-redirects `/learn` to it (D31, D40). The slash form is the
+  // canonical one (`canonicalPath()` in src/lib/seo.ts). `'always'` would match it, but Astro's dev
+  // server then answers 404 to every slashless link (the header nav, `/dev/curate`), so the
+  // setting stays `'ignore'`: pages are built as `<path>/index.html`, which is what Cloudflare
+  // serves with a slash.
+  trailingSlash: 'ignore',
+  integrations: [react(), curateDev(), pwa, sitemapSource, sitemap({ filter: isIndexablePage })],
 
   // Pages are static (prerendered). Only future `/api/*` routes opt in to SSR
   // with `export const prerender = false`; those run in the Worker.

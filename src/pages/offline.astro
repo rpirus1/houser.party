@@ -6,11 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   Shown by the service worker (W2-09) when a navigation fails offline and the page is not cached.
   Precached, so it must stay static, with no JS. It is not for search: noindex.
 -->
-<BaseLayout
-  title="You're offline · Houser"
-  description="Houser needs a connection for this page."
-  noindex
->
+<BaseLayout title="You're offline" description="Houser needs a connection for this page." noindex>
   <div class="mx-auto max-w-prose">
     <h1 class="text-3xl font-bold tracking-tight">You're offline</h1>
     <p class="mt-4 text-text-muted">
