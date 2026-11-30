@@ -1,0 +1,51 @@
+---
+/**
+ * `/practice`: unlimited "Name this subgenre" rounds (W2-07). The page is static; the island loads
+ * the build-time catalogue (`/practice/catalog.json`) and reads `?pair=<a>-vs-<b>` in the browser.
+ * Only the data the island needs is passed as props: slug, name, DNA, cues and relations of each
+ * subgenre, plus the compare pages that exist at build time.
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Practice from '../islands/Practice';
+import { publishedOnly } from '../core/content-schema';
+import { SHOW_DRAFTS } from '../lib/site-config';
+import { loadSubgenres } from './subgenres/_data';
+
+const subgenres = (await loadSubgenres()).map((e) => ({
+  slug: e.id,
+  name: e.data.name,
+  dna: e.data.dna,
+  cues: e.data.cues.map((c) => c.text),
+  related: e.data.relations.related,
+  often_confused: e.data.relations.often_confused,
+}));
+
+// Link to compare pages that exist (same map as the daily game).
+const comparisons = publishedOnly(await getCollection('comparisons').catch(() => []), SHOW_DRAFTS);
+const compare = Object.fromEntries(
+  comparisons.map((c) => [
+    [c.data.subgenre_a, c.data.subgenre_b].sort().join('|'),
+    `/compare/${c.id}`,
+  ]),
+);
+---
+
+<BaseLayout
+  title="Practice: name this subgenre | Houser"
+  description="Unlimited 30-second house-music previews. Train your ear on all subgenres or on one often-confused pair."
+  canonical="/practice"
+>
+  <div class="mx-auto flex max-w-prose flex-col gap-6">
+    <header class="flex flex-col gap-2">
+      <h1 class="m-0 text-3xl font-bold tracking-tight">Practice</h1>
+      <p class="m-0 text-text-muted">
+        Unlimited rounds. Train on everything, or on one pair you keep mixing up.
+      </p>
+    </header>
+    <Practice client:load subgenres={subgenres} compare={compare} />
+    <noscript>
+      <p>Practice needs JavaScript to play audio and keep score.</p>
+    </noscript>
+  </div>
+</BaseLayout>

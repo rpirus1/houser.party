@@ -3,7 +3,8 @@
  * each round was, Share and Save story actions, and a countdown to tomorrow's game.
  *
  * Share text and day number come from the pure `src/core/share.ts`; the browser side (Web Share,
- * clipboard, download, `share_tap`) is `src/lib/share.ts`. Nothing here is stored on the device.
+ * clipboard, download, `share_tap`) is `src/lib/share.ts`. The streak and the "progress is not
+ * saved" note come from the guest's progress (W2-07); the share text itself holds neither.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DailyGame as Game } from '../../core/game';
@@ -15,6 +16,8 @@ import {
   msUntilNextLocalDay,
   shareMessage,
 } from '../../core/share';
+import { pairId } from '../../core/practice';
+import type { Streak } from '../../core/progress';
 import { localDate } from '../../lib/game/date';
 import { hintsUsed, score as scoreOf, type RoundResult } from '../../lib/game/session';
 import {
@@ -25,6 +28,7 @@ import {
   type ShareOutcome,
 } from '../../lib/share';
 import { Icon } from './Icon';
+import { pairKey } from './info';
 import { btn, btnGhost, panel } from './styles';
 
 interface Info {
@@ -40,9 +44,11 @@ interface Props {
   compare: Readonly<Record<string, string>>;
   siteUrl: string;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
+  /** Streak including this game. */
+  streak: Streak;
+  /** Progress is being saved on this device; `false` shows a note. */
+  persistent: boolean;
 }
-
-const pairKey = (a: string, b: string): string => [a, b].sort().join('|');
 
 /** Status line for each outcome. Empty for a dismissed share sheet (nothing happened). */
 function statusText(o: ShareOutcome): string {
@@ -62,7 +68,16 @@ function statusText(o: ShareOutcome): string {
   }
 }
 
-export default function Result({ game, results, info, compare, siteUrl, headingRef }: Props) {
+export default function Result({
+  game,
+  results,
+  info,
+  compare,
+  siteUrl,
+  headingRef,
+  streak,
+  persistent,
+}: Props) {
   const total = game.rounds.length;
   const score = scoreOf(results);
   const message = useMemo(
@@ -116,6 +131,20 @@ export default function Result({ game, results, info, compare, siteUrl, headingR
       <p className="mt-2 text-text-muted" data-testid="score-hints">
         Hints used in {hintsUsed(results)} of {total} rounds.
       </p>
+      <p className="mt-2 mb-0 font-semibold" data-testid="streak">
+        {streak.current > 0
+          ? `Streak: ${streak.current} ${streak.current === 1 ? 'day' : 'days'} in a row`
+          : 'No streak yet'}
+        {streak.best > streak.current ? (
+          <span className="font-normal text-text-muted"> (best {streak.best})</span>
+        ) : null}
+      </p>
+      {!persistent ? (
+        <p className="mt-2 mb-0 text-text-muted" role="note" data-testid="not-saved">
+          Your progress won&rsquo;t be saved: this browser blocks storage on the device, so the
+          streak starts again next visit.
+        </p>
+      ) : null}
 
       <ol className="mt-5 flex list-none flex-col gap-2 p-0">
         {results.map((r, i) => {
@@ -152,6 +181,14 @@ export default function Result({ game, results, info, compare, siteUrl, headingR
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 ) : null}
+                {r.correct ? null : (
+                  <a
+                    href={`/practice?pair=${pairId(r.picked, g.answer)}`}
+                    data-testid={`practice-pair-${i + 1}`}
+                  >
+                    Practice {pick.name} vs {answer.name}
+                  </a>
+                )}
               </span>
             </li>
           );
@@ -190,11 +227,14 @@ export default function Result({ game, results, info, compare, siteUrl, headingR
       <Countdown date={game.date} />
 
       <p className="mt-6 flex flex-wrap gap-3">
-        <a href="/subgenres" className={btn}>
-          Learn the subgenres
+        <a href="/practice" className={btn}>
+          Practice more
         </a>
-        <a href="/" className={btnGhost}>
-          Home
+        <a href="/me" className={btnGhost}>
+          My progress
+        </a>
+        <a href="/subgenres" className={btnGhost}>
+          Learn the subgenres
         </a>
       </p>
     </section>

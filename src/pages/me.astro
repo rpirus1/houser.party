@@ -1,0 +1,34 @@
+---
+/**
+ * `/me`: a guest's progress, read from this device by the island (W2-07). The page is static and
+ * identical for everyone; nothing personal is rendered on the server, and `noindex` keeps this
+ * empty shell out of search results.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MyProgress from '../islands/MyProgress';
+import { loadSubgenres } from './subgenres/_data';
+
+const subgenres = (await loadSubgenres()).map((e) => ({
+  slug: e.id,
+  name: e.data.name,
+  dna: e.data.dna,
+}));
+---
+
+<BaseLayout
+  title="My progress | Houser"
+  description="Your streak, ear profile and taste DNA. Stored on this device only."
+  canonical="/me"
+  noindex
+>
+  <div class="mx-auto flex max-w-prose flex-col gap-6">
+    <header class="flex flex-col gap-2">
+      <h1 class="m-0 text-3xl font-bold tracking-tight">My progress</h1>
+      <p class="m-0 text-text-muted">Kept on this device only. No account, nothing uploaded.</p>
+    </header>
+    <MyProgress client:only="react" subgenres={subgenres} />
+    <noscript>
+      <p>Your progress needs JavaScript to be read from this device.</p>
+    </noscript>
+  </div>
+</BaseLayout>

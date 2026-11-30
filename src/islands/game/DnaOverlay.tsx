@@ -27,6 +27,8 @@ import {
 interface Props {
   /** Series `a`: the correct answer. */
   answer: { label: string; dna: Dna };
+  /** Word before the label in the legend and table ("Answer: Deep House"). `/me` uses "Taste". */
+  seriesName?: string;
   /** Series `b`: the player's wrong pick. Leave out when the pick was right. */
   pick?: { label: string; dna: Dna };
 }
@@ -81,7 +83,7 @@ function Defs({ id }: { id: string }) {
   );
 }
 
-export default function DnaOverlay({ answer, pick }: Props) {
+export default function DnaOverlay({ answer, pick, seriesName = 'Answer' }: Props) {
   // `useId` contains colons; keep the SVG ids plain so `url(#…)` always resolves.
   const id = `dna${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const s = SIZES.md;
@@ -207,7 +209,9 @@ export default function DnaOverlay({ answer, pick }: Props) {
               style={{ stroke: 'var(--color-accent)' }}
             />
           </svg>
-          <span>Answer: {answer.label}</span>
+          <span>
+            {seriesName}: {answer.label}
+          </span>
         </span>
         {pick ? (
           <span className="inline-flex items-center gap-2">
@@ -235,7 +239,9 @@ export default function DnaOverlay({ answer, pick }: Props) {
         <thead>
           <tr>
             <th scope="col">Dimension</th>
-            <th scope="col">Answer: {answer.label}</th>
+            <th scope="col">
+              {seriesName}: {answer.label}
+            </th>
             {pick ? <th scope="col">Your pick: {pick.label}</th> : null}
           </tr>
         </thead>

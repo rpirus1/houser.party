@@ -5,31 +5,35 @@
  * Audio goes through the shared controller (`src/lib/audio`, D27): this island never creates an
  * `<audio>` element. All preview URLs are resolved in one `/api/previews` request on start.
  *
- * Keys: `1`–`4` pick, `H` hint, `Enter` start / next, Space play/pause (the controller's own key
- * handler; a focused button keeps Space for itself, so focus sits on a heading, not a button,
- * during a round).
+ * Keys: `1`–`4` pick, `H` hint, `L` like, `Enter` start / next, Space play/pause (the controller's
+ * own key handler; a focused button keeps Space for itself, so focus sits on a heading, not a
+ * button, during a round).
+ *
+ * Progress (W2-07): a finished game is recorded on the device (`src/lib/progress`); a day that is
+ * already recorded opens straight on its result screen, so the daily cannot be replayed; the
+ * result shows the streak; "I like this" at each reveal is a taste signal (D14).
  */
 import { useEffect, useReducer, useRef, useState } from 'react';
 import type { DailyGame as Game } from '../core/game';
-import type { Dna } from '../core/types';
+import { daysSinceFirstPlay, firstPlayBucket, isLiked, recordDay, streak } from '../core/progress';
 import { track } from '../lib/analytics';
 import { prefetch, play, stop } from '../lib/audio';
 import { localDate, isValidDate } from '../lib/game/date';
 import { loadDailyGame, previewKey, type LoadResult } from '../lib/game/loader';
 import { hintsUsed, initialSession, reduce, score, type Session } from '../lib/game/session';
+import { useProgress } from '../lib/progress/react';
+import { progress } from '../lib/progress/store';
 import { SITE_URL } from '../lib/site-config';
 import MiniPlayer from './MiniPlayer';
-import PlayButton from './PlayButton';
-import DnaOverlay from './game/DnaOverlay';
-import { Icon } from './game/Icon';
 import Result from './game/Result';
+import Reveal from './game/Reveal';
+import RoundPanel from './game/RoundPanel';
+import { makeDnaLookup, makeInfo, type SubgenreInfo } from './game/info';
+import { restoreSession, toRecords } from './game/restore';
 import { btn, btnGhost, panel } from './game/styles';
+import { useGameKeys } from './game/useGameKeys';
 
-export interface SubgenreInfo {
-  slug: string;
-  name: string;
-  dna: Dna;
-}
+export type { SubgenreInfo } from './game/info';
 
 interface Props {
   subgenres: readonly SubgenreInfo[];
@@ -38,8 +42,6 @@ interface Props {
   /** Origin for the link in the share text; defaults to the site constant. */
   siteUrl?: string;
 }
-
-export const pairKey = (a: string, b: string): string => [a, b].sort().join('|');
 
 type LoadState = { kind: 'loading' } | LoadResult;
 
@@ -58,6 +60,8 @@ export default function DailyGame({ subgenres, compare, siteUrl = SITE_URL }: Pr
 
   useEffect(() => {
     let cancelled = false;
+    // Read the device's progress first: `Playing` decides from it whether today is already done.
+    progress().load();
     setLoad({ kind: 'loading' });
     void loadDailyGame({ today: dateToPlay(), dev: import.meta.env.DEV }).then((r) => {
       if (!cancelled) setLoad(r);
@@ -144,19 +148,18 @@ function Playing({
   compare: Readonly<Record<string, string>>;
   siteUrl: string;
 }) {
+  // A day that is already recorded opens on its result screen (no replay of the daily).
+  const restored = useRef(restoreSession(game, progress().state.get().days[game.date]));
   const [s, dispatch] = useReducer(
     (st: Session, a: Parameters<typeof reduce>[1]) => reduce(st, a, game),
-    initialSession,
+    restored.current ?? initialSession,
   );
+  const { state: saved, status } = useProgress();
   const total = game.rounds.length;
   const round = game.rounds[s.index];
   const keys = game.rounds.map((r) => previewKey(r));
-  const info = (slug: string): SubgenreInfo =>
-    subgenres.find((x) => x.slug === slug) ?? {
-      slug,
-      name: slug,
-      dna: { tempo: 5, groove: 5, percussion: 5, melody: 5, vocals: 5, energy: 5 },
-    };
+  const info = makeInfo(subgenres);
+  const dnaOf = makeDnaLookup(subgenres);
 
   const startRound = (i: number) => {
     const key = keys[i];
@@ -180,36 +183,21 @@ function Playing({
     dispatch({ type: 'next' });
   };
 
-  // Keyboard. Keep the latest handlers in a ref so the listener is bound once.
-  const latest = useRef({ s, round, onStart, onPick, onHint, onNext });
-  latest.current = { s, round, onStart, onPick, onHint, onNext };
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
-      const el = e.target instanceof HTMLElement ? e.target : null;
-      const tag = el?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el?.isContentEditable)
-        return;
-      const { s: st, round: r, ...fn } = latest.current;
-      if (e.key === 'Enter') {
-        // A focused button or link acts on Enter itself.
-        if (tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY') return;
-        if (st.phase === 'intro') fn.onStart();
-        else if (st.phase === 'reveal') fn.onNext();
-        else return;
-        e.preventDefault();
-      } else if (st.phase === 'round' && r) {
-        const n = Number(e.key);
-        const slug = Number.isInteger(n) && n >= 1 ? r.options[n - 1] : undefined;
-        if (slug) fn.onPick(slug);
-        else if ((e.key === 'h' || e.key === 'H') && r.hint) fn.onHint();
-        else return;
-        e.preventDefault();
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, []);
+  const liked = round ? isLiked(saved, round.trackId) : false;
+  const onToggleLike = () => {
+    if (round) progress().toggleLike({ trackId: round.trackId, subgenre: round.answer }, dnaOf);
+  };
+
+  useGameKeys({
+    phase: s.phase,
+    options: round?.options ?? [],
+    hasHint: Boolean(round?.hint),
+    onStart,
+    onPick,
+    onHint,
+    onNext,
+    onLike: onToggleLike,
+  });
 
   // Focus: Start button on the intro; the new heading when a round, a reveal or the score appears.
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -222,12 +210,19 @@ function Playing({
   // Analytics (W2-10, D35). Derived from state in effects, so a double click or a re-render cannot
   // send an event twice, and fire-and-forget: `track` never throws or waits, so a failing endpoint
   // cannot affect the game. Ids and storage are never involved.
-  const sent = useRef({ start: false, rounds: 0, complete: false });
+  const sent = useRef(
+    restored.current
+      ? { start: true, rounds: s.results.length, complete: true }
+      : { start: false, rounds: 0, complete: false },
+  );
   useEffect(() => {
     const done = sent.current;
     if (s.phase !== 'intro' && !done.start) {
       done.start = true;
-      track('game_start');
+      // Only a coarse bucket (0, 1, 2-6, 7-29, 30+), derived on this device from the progress
+      // store: no date, no id (D35).
+      const days = daysSinceFirstPlay(progress().state.get(), localDate());
+      track('game_start', { days_since_first_play: firstPlayBucket(days) });
     }
     for (; done.rounds < s.results.length; done.rounds++) {
       const result = s.results[done.rounds];
@@ -246,6 +241,14 @@ function Playing({
       track('game_complete', { score: score(s.results), hints: hintsUsed(s.results) });
     }
   }, [s.phase, s.results, game.rounds]);
+
+  // Record the finished game once. A restored day is already stored.
+  const recorded = useRef(restored.current !== null);
+  useEffect(() => {
+    if (s.phase !== 'done' || recorded.current) return;
+    recorded.current = true;
+    progress().recordDay(game.date, toRecords(game, s.results));
+  }, [s.phase, s.results, game]);
 
   // Live announcement, derived from state so it can never get out of step with the screen.
   const last = s.results[s.results.length - 1];
@@ -304,76 +307,16 @@ function Playing({
           </div>
 
           {s.phase === 'round' && (
-            <section className={panel} aria-labelledby="round-h" data-testid="round">
-              <h2
-                id="round-h"
-                ref={headingRef}
-                tabIndex={-1}
-                className="m-0 text-2xl font-semibold outline-none"
-              >
-                Which subgenre is this?
-              </h2>
-
-              <div className="mt-4 flex flex-wrap items-center gap-3">
-                {keys[s.index] ? (
-                  <PlayButton
-                    trackId={keys[s.index] as string}
-                    title={`Round ${s.index + 1} of ${total}`}
-                    label="Play / pause"
-                    prefetchWhenVisible={false}
-                  />
-                ) : (
-                  <p className="m-0 text-text-muted" data-testid="no-preview">
-                    No preview is available for this round. You can still guess.
-                  </p>
-                )}
-                {round.hint ? (
-                  <button
-                    type="button"
-                    className={btnGhost}
-                    aria-keyshortcuts="H"
-                    disabled={s.hintShown}
-                    onClick={onHint}
-                  >
-                    {s.hintShown ? 'Hint shown' : 'Hint'}
-                    <kbd aria-hidden="true" className="text-sm text-text-muted">
-                      H
-                    </kbd>
-                  </button>
-                ) : null}
-              </div>
-
-              {s.hintShown && round.hint ? (
-                <p className="mt-4 max-w-prose" data-testid="hint">
-                  <strong>Hint:</strong> {round.hint}
-                </p>
-              ) : null}
-
-              <div
-                role="group"
-                aria-label="Choose the subgenre"
-                className="mt-5 grid gap-3 sm:grid-cols-2"
-              >
-                {round.options.map((slug, i) => (
-                  <button
-                    key={slug}
-                    type="button"
-                    data-testid={`option-${slug}`}
-                    aria-keyshortcuts={String(i + 1)}
-                    onClick={() => onPick(slug)}
-                    className="flex min-h-14 items-center gap-3 rounded-lg border border-border bg-surface-overlay px-4 py-3 text-left text-lg font-semibold transition-colors hover:border-accent"
-                  >
-                    <kbd
-                      aria-hidden="true"
-                      className="inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-text-muted text-sm"
-                    >
-                      {i + 1}
-                    </kbd>
-                    <span>{info(slug).name}</span>
-                  </button>
-                ))}
-              </div>
-            </section>
+            <RoundPanel
+              round={round}
+              previewKey={keys[s.index] ?? null}
+              playerTitle={`Round ${s.index + 1} of ${total}`}
+              hintShown={s.hintShown}
+              info={info}
+              onPick={onPick}
+              onHint={onHint}
+              headingRef={headingRef}
+            />
           )}
 
           {s.phase === 'reveal' && last && (
@@ -382,10 +325,12 @@ function Playing({
               picked={last.picked}
               correct={last.correct}
               hintUsed={last.hintUsed}
-              isLast={s.index >= total - 1}
               info={info}
               compare={compare}
               headingRef={headingRef}
+              liked={liked}
+              onToggleLike={onToggleLike}
+              nextLabel={s.index >= total - 1 ? 'See score' : 'Next round'}
               onNext={onNext}
             />
           )}
@@ -400,6 +345,8 @@ function Playing({
           compare={compare}
           siteUrl={siteUrl}
           headingRef={headingRef}
+          streak={streak(recordDay(saved, game.date, toRecords(game, s.results)), game.date)}
+          persistent={status.persistent}
         />
       )}
 
@@ -407,102 +354,5 @@ function Playing({
       {/* Room so the fixed player never covers the last controls. */}
       <div aria-hidden="true" className="h-20" />
     </div>
-  );
-}
-
-// ------------------------------------------------------------------------------ reveal
-
-function Reveal({
-  round,
-  picked,
-  correct,
-  hintUsed,
-  isLast,
-  info,
-  compare,
-  headingRef,
-  onNext,
-}: {
-  round: Game['rounds'][number];
-  picked: string;
-  correct: boolean;
-  hintUsed: boolean;
-  isLast: boolean;
-  info: (slug: string) => SubgenreInfo;
-  compare: Readonly<Record<string, string>>;
-  headingRef: React.RefObject<HTMLHeadingElement | null>;
-  onNext: () => void;
-}) {
-  const answer = info(round.answer);
-  const pick = info(picked);
-  const compareHref = correct ? undefined : compare[pairKey(picked, round.answer)];
-  const track = [round.title, round.artist].filter(Boolean).join(' – ');
-
-  return (
-    <section
-      className={panel}
-      aria-labelledby="reveal-h"
-      data-testid="reveal"
-      data-correct={correct}
-    >
-      <h2
-        id="reveal-h"
-        ref={headingRef}
-        tabIndex={-1}
-        className={`m-0 flex items-center gap-2 text-2xl font-semibold outline-none ${
-          correct ? 'text-success' : 'text-danger'
-        }`}
-      >
-        <Icon kind={correct ? 'check' : 'cross'} size={28} />
-        <span data-testid="verdict">{correct ? 'Correct' : 'Not quite'}</span>
-      </h2>
-      <p className="mt-2 text-lg" data-testid="verdict-detail">
-        It was <strong>{answer.name}</strong>
-        {correct ? '.' : `. You picked ${pick.name}.`}
-        {hintUsed ? <span className="text-text-muted"> (hint used)</span> : null}
-      </p>
-      {track ? <p className="mt-1 text-text-muted">Track: {track}</p> : null}
-
-      <div className="mt-5">
-        <DnaOverlay
-          answer={{ label: answer.name, dna: answer.dna }}
-          {...(correct ? {} : { pick: { label: pick.name, dna: pick.dna } })}
-        />
-      </div>
-
-      <ul className="mt-5 flex list-none flex-col gap-2 p-0" data-testid="reveal-links">
-        <li>
-          <a href={`/subgenres/${answer.slug}`} target="_blank" rel="noopener">
-            Learn about {answer.name}
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        </li>
-        {!correct && (
-          <li>
-            <a href={`/subgenres/${pick.slug}`} target="_blank" rel="noopener">
-              Learn about {pick.name}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </li>
-        )}
-        {compareHref ? (
-          <li>
-            <a href={compareHref} target="_blank" rel="noopener">
-              Compare {pick.name} and {answer.name}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </li>
-        ) : null}
-      </ul>
-
-      <p className="mt-6">
-        <button type="button" className={btn} data-testid="next" onClick={onNext}>
-          {isLast ? 'See score' : 'Next round'}
-          <kbd aria-hidden="true" className="text-sm opacity-80">
-            Enter
-          </kbd>
-        </button>
-      </p>
-    </section>
   );
 }

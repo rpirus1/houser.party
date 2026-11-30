@@ -94,6 +94,14 @@ export function isLocalDate(value: unknown): value is string {
 
 const earliest = (a: string | null, b: string): string => (a === null || b < a ? b : a);
 
+/** The latest {@link MAX_DAYS} days of a record keyed by date. */
+function keepLatest<T>(days: Readonly<Record<string, T>>): Record<string, T> {
+  const keys = Object.keys(days).sort();
+  return Object.fromEntries(
+    keys.slice(Math.max(0, keys.length - MAX_DAYS)).map((k) => [k, days[k] as T]),
+  );
+}
+
 // --------------------------------------------------------------------------------- reducers
 
 /**
@@ -110,10 +118,7 @@ export function recordDay(
   let ear = state.ear;
   for (const r of rounds) ear = recordAnswer(ear, r.answer, r.correct);
 
-  const days: Record<string, DayRecord> = { ...state.days, [date]: { score, rounds: [...rounds] } };
-  const keys = Object.keys(days).sort();
-  for (const old of keys.slice(0, Math.max(0, keys.length - MAX_DAYS))) delete days[old];
-
+  const days = keepLatest({ ...state.days, [date]: { score, rounds: [...rounds] } });
   return { ...state, firstPlayed: earliest(state.firstPlayed, date), days, ear };
 }
 
@@ -257,9 +262,7 @@ function validDays(v: unknown): Record<string, DayRecord> | null {
     if (!isCount(score) || score > rounds.length) return null;
     out[date] = { score, rounds: rounds.map((r) => ({ ...r })) };
   }
-  const keys = Object.keys(out).sort();
-  for (const old of keys.slice(0, Math.max(0, keys.length - MAX_DAYS))) delete out[old];
-  return out;
+  return keepLatest(out);
 }
 
 function validEar(v: unknown): EarProfile | null {
