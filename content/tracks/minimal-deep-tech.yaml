@@ -10,7 +10,7 @@ tracks:
       isrc: DEB331021102
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Ricardo Villalobos'
   - id: bantu-nation-nu51-g-mac-des-jazeek-luciano-reezy-thizzy52-bl
     title: BLACK
@@ -20,7 +20,7 @@ tracks:
       isrc: DECE72606557
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Luciano'
   - id: zip-tul
     title: Túl
@@ -30,7 +30,7 @@ tracks:
       isrc: FRX452266872
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Zip'
   - id: rhadoo-slagare-digital-edit
     title: Slagare (Digital Edit)
@@ -39,8 +39,11 @@ tracks:
       deezer_id: 2822249682
       isrc: CH4480800004
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Rhadoo'
   - id: ricardo-villalobos-what-you-say-is-more-than-i-can-say
     title: What You Say Is More Than I Can Say
@@ -50,8 +53,11 @@ tracks:
       isrc: DEU670900661
     bpm: 125.3
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Ricardo Villalobos'
   - id: luciano-aitch-bia-bamba
     title: Bamba
@@ -61,7 +67,7 @@ tracks:
       isrc: DECE72202389
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Luciano'
   - id: rhadoo-baisbe-alt-bass-digital-edit
     title: Baisbe Alt Bass (Digital Edit)
@@ -70,8 +76,11 @@ tracks:
       deezer_id: 2822249662
       isrc: CH4480800002
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Rhadoo'
   - id: ricardo-villalobos-logohitz
     title: Logohitz
@@ -81,8 +90,11 @@ tracks:
       isrc: DEBL60602569
     bpm: 136
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Ricardo Villalobos'
   - id: jazeek-luciano-money
     title: MONEY
@@ -92,7 +104,7 @@ tracks:
       isrc: DECE72602676
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Luciano'
   - id: rhadoo-bau
     title: Bau
@@ -101,8 +113,11 @@ tracks:
       deezer_id: 2822249652
       isrc: CH4480800001
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Rhadoo'
   - id: ricardo-villalobos-lazerpresent
     title: Lazerpresent
@@ -112,8 +127,11 @@ tracks:
       isrc: DEBL60602568
     bpm: 128.8
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Ricardo Villalobos'
   - id: luciano-jazeek-gimme-luv-3
     title: gimme luv <3
@@ -123,7 +141,7 @@ tracks:
       isrc: DECE72602684
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Luciano'
   - id: ricardo-villalobos-the-contempt
     title: The Contempt
@@ -134,7 +152,7 @@ tracks:
     bpm: 123
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Ricardo Villalobos'
   - id: luciano-que-rico
     title: Que Rico
@@ -144,7 +162,7 @@ tracks:
       isrc: DECE72503860
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Luciano'
   - id: ricardo-villalobos-random-factor-easy-lee-random-factor-remi
     title: Easy Lee (Random Factor Remix)
@@ -154,7 +172,7 @@ tracks:
       isrc: GBEWY2100264
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Ricardo Villalobos'
   - id: dhurata-dora-luciano-adrenalina
     title: Adrenalina
@@ -164,7 +182,7 @@ tracks:
       isrc: DEKF22200609
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Luciano'
   - id: a-mountain-of-one-ricardo-villalobos-make-my-love-grow-ricar
     title: Make My Love Grow (Ricardo Villalobos Mix Down)
@@ -174,7 +192,7 @@ tracks:
       isrc: UK9AV2301674
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Ricardo Villalobos'
   - id: jazeek-luciano-wer-bist-du-denn
     title: WER BIST DU DENN?
@@ -184,7 +202,7 @@ tracks:
       isrc: DECE72602682
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Luciano'
   - id: ricardo-villalobos-tripmastaz-tricmast-svoboda-garage-dub
     title: Svoboda (Garage Dub)
@@ -193,8 +211,11 @@ tracks:
       deezer_id: 2079894307
       isrc: GBLV62215777
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Ricardo Villalobos'
   - id: luciano-central-cee-west-connect
     title: West Connect
@@ -204,7 +225,7 @@ tracks:
       isrc: DECE72202386
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Luciano'
   - id: tiefschwarz-kollektiv-turmstrasse-seth-troxler-ricardo-villa
     title: Dead Room; Trust; Dexter
@@ -213,8 +234,11 @@ tracks:
       deezer_id: 856590302
       isrc: DEQ200900033
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Ricardo Villalobos'
   - id: luciano-omah-lay-another-vibe
     title: Another Vibe
@@ -224,7 +248,7 @@ tracks:
       isrc: DECE72400058
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Luciano'
   - id: ricardo-villalobos-unflug
     title: Unflug
@@ -234,8 +258,11 @@ tracks:
       isrc: DEBL60602567
     bpm: 131.7
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Ricardo Villalobos'
   - id: luciano-yc-fancy-shit
     title: Fancy Shit
@@ -245,7 +272,7 @@ tracks:
       isrc: DECE72502542
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Luciano'
   - id: ricardo-villalobos-max-loderbauer-retikhiy
     title: Retikhiy
@@ -255,7 +282,7 @@ tracks:
       isrc: DEB331021204
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Ricardo Villalobos'
   - id: luciano-morad-familia
     title: Familia
@@ -265,7 +292,7 @@ tracks:
       isrc: DECE72303347
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Luciano'
   - id: a-mountain-of-one-ricardo-villalobos-custard-last-stand-amo1
     title: Custard Last Stand / AMO1 Ambient Version (Ricardo Villalobos Maste
@@ -275,7 +302,7 @@ tracks:
       isrc: UK9AV2301673
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Ricardo Villalobos'
   - id: luciano-kids-from-the-block
     title: KIDS FROM THE BLOCK
@@ -285,7 +312,7 @@ tracks:
       isrc: DECE72102433
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Luciano'
   - id: tiefschwarz-seth-troxler-ricardo-villalobos-trust-dexter-aud
     title: Trust; Dexter (Audion Remix)
@@ -294,8 +321,11 @@ tracks:
       deezer_id: 856590292
       isrc: DEDW60900016
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Ricardo Villalobos'
   - id: luciano-hurts-6pm-records-sira-wonderful-life
     title: WONDERFUL LIFE
@@ -305,5 +335,70 @@ tracks:
       isrc: DEKF22301565
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Luciano'
+  - id: loco-dice-seeing-through-shadows
+    title: Seeing Through Shadows
+    artist_display: Loco Dice
+    providers:
+      deezer_id: 820964492
+      isrc: CAM260650031
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: enzo-siragusa-sagamore
+    title: Sagamore
+    artist_display: Enzo Siragusa
+    providers:
+      deezer_id: 2199747567
+      isrc: GBT9R1100026
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: io-mulen-flirt
+    title: Flirt
+    artist_display: iO (Mulen)
+    providers:
+      deezer_id: 1122567402
+      isrc: GBKQU2090148
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: chris-stassy-seeing-and-believing
+    title: Seeing & Believing
+    artist_display: CHRIS STASSY
+    providers:
+      deezer_id: 2512826461
+      isrc: DEY472085292
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: toman-subtly
+    title: Subtly
+    artist_display: Tomàn
+    providers:
+      deezer_id: 2496438471
+      isrc: DEY471815736
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand

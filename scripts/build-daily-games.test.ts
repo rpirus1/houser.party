@@ -63,9 +63,11 @@ const trackYaml = (id: string, subgenre: string, status = 'approved', confidence
 
 const readGame = (file: string): DailyGame => JSON.parse(readFileSync(file, 'utf8')) as DailyGame;
 
-describe('with the real content (no approved tracks yet)', () => {
+describe('with the real subgenres and no approved tracks', () => {
+  const noTracks = () => contentWithTracks('tracks: []\n');
+
   it('writes nothing, warns, and clears stale outputs', () => {
-    const opts = options();
+    const opts = options({ contentDir: noTracks() });
     mkdirSync(opts.outDir, { recursive: true });
     writeFileSync(path.join(opts.outDir, '2026-01-01.json'), '{}');
     writeFileSync(path.join(opts.outDir, 'index.json'), '{}');
@@ -80,7 +82,7 @@ describe('with the real content (no approved tracks yet)', () => {
   });
 
   it('with --fixtures writes 60 days plus index.json', () => {
-    const opts = options({ fixtures: true });
+    const opts = options({ contentDir: noTracks(), fixtures: true });
     const r = buildDailyGames(opts);
     expect(r.written).toBe(true);
     expect(r.source).toBe('fixtures');

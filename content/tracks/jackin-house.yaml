@@ -9,19 +9,12 @@ tracks:
       deezer_id: 2000315707
       isrc: USCEI1142801
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Cajmere'
-  - id: green-velvet-meduza-genesi-essentia-la-la-land
-    title: La La Land
-    artist_display: Green Velvet, Meduza, Genesi, ESSENTIA
-    providers:
-      deezer_id: 3978073801
-      isrc: CA5KR2649017
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: Green Velvet'
   - id: claude-vonstroke-deep-throat
     title: Deep Throat
     artist_display: Claude VonStroke
@@ -30,7 +23,7 @@ tracks:
       isrc: US75Z0600008
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Claude VonStroke'
   - id: justin-martin-the-sad-piano-charles-webster-remix
     title: The Sad Piano (Charles Webster Remix)
@@ -40,7 +33,7 @@ tracks:
       isrc: GBHCD1714253
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Justin Martin'
   - id: mark-farina-dream-machine-downtempo-mix
     title: Dream Machine (Downtempo Mix)
@@ -50,7 +43,7 @@ tracks:
       isrc: USOM80314109
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Mark Farina'
   - id: cajmere-sonny-fodera-pleasurekraft-you-re-the-one-pleasurekr
     title: You're The One (Pleasurekraft Remix)
@@ -60,7 +53,7 @@ tracks:
       isrc: USCEI1135301
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Cajmere'
   - id: adam-beyer-green-velvet-simulator
     title: Simulator
@@ -70,7 +63,7 @@ tracks:
       isrc: GBUR62000588
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Green Velvet'
   - id: claude-vonstroke-marc-houle-fly-guy
     title: Fly Guy
@@ -80,7 +73,7 @@ tracks:
       isrc: GBKQU2048327
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Claude VonStroke'
   - id: justin-martin-dalilah-tchami-stay-feat-dalilah-tchami-remix
     title: Stay (feat. Dalilah) (Tchami Remix)
@@ -90,7 +83,7 @@ tracks:
       isrc: CA5KR2070122
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Justin Martin'
   - id: mark-farina-choice37-way-back-when
     title: Way Back When
@@ -101,7 +94,7 @@ tracks:
     bpm: 99.6
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: "Anchor artist: Mark Farina; Deezer BPM 99.6 is outside this style's 122–128 (possibly a half/double-time or detection error)"
   - id: cajmere-percolator-original-mix
     title: Percolator (Original Mix)
@@ -112,7 +105,7 @@ tracks:
     bpm: 126.1
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Cajmere'
   - id: green-velvet-harvard-bass-adam-beyer-massano-lazer-beams
     title: Lazer Beams
@@ -122,7 +115,7 @@ tracks:
       isrc: GBUR62001283
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Green Velvet'
   - id: claude-vonstroke-frankie-goes-to-bollywood
     title: Frankie Goes To Bollywood
@@ -132,7 +125,7 @@ tracks:
       isrc: GBLV61924569
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Claude VonStroke'
   - id: justin-martin-dusky-don-t-go-dusky-remix
     title: Don't Go (Dusky Remix)
@@ -142,7 +135,7 @@ tracks:
       isrc: US75Z1210105
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Justin Martin'
   - id: mark-farina-homero-espinosa-detour-jazz
     title: Detour Jazz
@@ -151,8 +144,11 @@ tracks:
       deezer_id: 756005212
       isrc: FR48Z1900084
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Mark Farina'
   - id: cajmere-dajae-satisfy-original-mix
     title: Satisfy (Original Mix)
@@ -161,8 +157,11 @@ tracks:
       deezer_id: 496495872
       isrc: USCEI1135304
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Cajmere'
   - id: shermanology-green-velvet-hotter
     title: Hotter
@@ -171,8 +170,11 @@ tracks:
       deezer_id: 3398594461
       isrc: USNRS2544153
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Green Velvet'
   - id: claude-vonstroke-make-a-cake
     title: Make A Cake
@@ -182,7 +184,7 @@ tracks:
       isrc: US75Z1510022
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Claude VonStroke'
   - id: justin-martin-lenny-kiser-rude
     title: Rude
@@ -192,7 +194,7 @@ tracks:
       isrc: QM4TX2453904
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Justin Martin'
   - id: mark-farina-midnight-calling
     title: Midnight Calling
@@ -202,7 +204,7 @@ tracks:
       isrc: USOM80698808
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Mark Farina'
   - id: cajmere-dajae-i-need-u-04
     title: I Need U '04
@@ -213,7 +215,7 @@ tracks:
     bpm: 124.9
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Cajmere'
   - id: green-velvet-bigger-than-prince-hot-since-82-radio-edit
     title: Bigger Than Prince (Hot Since 82 Radio Edit)
@@ -224,7 +226,7 @@ tracks:
     bpm: 122
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Green Velvet'
   - id: claude-vonstroke-barry-drift-sugar-and-cinnamon
     title: Sugar & Cinnamon
@@ -234,7 +236,7 @@ tracks:
       isrc: US75Z1310063
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Claude VonStroke'
   - id: justin-martin-ruff-stuff
     title: Ruff Stuff
@@ -244,7 +246,7 @@ tracks:
       isrc: US75Z1210037
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Justin Martin'
   - id: mark-farina-fcf-bad-desire-fitness-version-160-bpm
     title: Bad Desire (Fitness Version 160 Bpm)
@@ -254,7 +256,7 @@ tracks:
       isrc: ITC941926212
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Mark Farina'
   - id: cajmere-terence-fm-feelin-kinda-high-94
     title: Feelin' Kinda High '94
@@ -265,7 +267,7 @@ tracks:
     bpm: 124.9
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Cajmere'
   - id: adam-beyer-layton-giordani-green-velvet-space-date
     title: Space Date
@@ -275,7 +277,7 @@ tracks:
       isrc: GBUR61700232
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Green Velvet'
   - id: claude-vonstroke-the-rain-break
     title: The Rain Break
@@ -286,7 +288,7 @@ tracks:
     bpm: 119.8
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Claude VonStroke'
   - id: justin-martin-goldie-kemistry-justin-martin-remake
     title: Kemistry (Justin Martin Remake)
@@ -296,7 +298,7 @@ tracks:
       isrc: US75Z1210036
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Justin Martin'
   - id: smooth-current-fool-s-competition
     title: Fool's Competition
@@ -307,5 +309,239 @@ tracks:
     bpm: 97.5
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: "Anchor artist: Mark Farina; Deezer BPM 97.5 is outside this style's 122–128 (possibly a half/double-time or detection error)"
+  - id: derrick-carter-where-u-at
+    title: Where U At?
+    artist_display: Derrick Carter
+    providers:
+      deezer_id: 1342733482
+      isrc: GBPUP0725141
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: dj-sneak-u-can-t-hide-from-your-bud-original-mix
+    title: U Can't Hide From Your Bud (Original Mix)
+    artist_display: DJ Sneak
+    providers:
+      deezer_id: 102443434
+      isrc: CA7KG1400031
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: paul-johnson-get-get-down
+    title: Get Get Down
+    artist_display: Paul Johnson
+    providers:
+      deezer_id: 69956741
+      isrc: QMLA71300087
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: gramophonedzie-why-don-t-you-radio-edit
+    title: Why Don't You (Radio Edit)
+    artist_display: Gramophonedzie
+    providers:
+      deezer_id: 1233569372
+      isrc: GBAAA0900967
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: junior-sanchez-da-groove
+    title: Da Groove
+    artist_display: Junior Sanchez
+    providers:
+      deezer_id: 120275972
+      isrc: USNRS1635141
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: mr-belt-and-wezol-millean-alex-hosking-and-it-felt-like
+    title: and it felt like..
+    artist_display: Mr. Belt & Wezol, Millean., Alex Hosking
+    providers:
+      deezer_id: 3466071331
+      isrc: BE5KW2500796
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: tony-romera-get-fonky
+    title: Get Fonky
+    artist_display: Tony Romera
+    providers:
+      deezer_id: 4315307092
+      isrc: ITBHZ1301251
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: kirik-touch-paradise
+    title: Touch Paradise
+    artist_display: KiRiK
+    providers:
+      deezer_id: 4350103872
+      isrc: GBLV62614297
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: pinto-nyc-studio-11211
+    title: Studio 11211
+    artist_display: Pinto (NYC)
+    providers:
+      deezer_id: 4322821942
+      isrc: PLE072624204
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: buogo-mood-child-older
+    title: Older
+    artist_display: Buogo, Mood Child
+    providers:
+      deezer_id: 4332013722
+      isrc: GBLV62611020
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: lefti-muchacho
+    title: Muchacho
+    artist_display: Lefti
+    providers:
+      deezer_id: 4096994041
+      isrc: US83Z2641280
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: matheo-velez-gimme-love
+    title: Gimme Love
+    artist_display: Matheo Velez
+    providers:
+      deezer_id: 4366967231
+      isrc: QZWDE2634060
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: pyralis-want-me
+    title: Want Me
+    artist_display: Pyralis
+    providers:
+      deezer_id: 4382334671
+      isrc: GBLV62620185
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: bastian-bux-only-u
+    title: Only U
+    artist_display: Bastian Bux
+    providers:
+      deezer_id: 3546662381
+      isrc: ES94G2500440
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: pietro-over-jack-we-re-gonna-party-edit
+    title: We're Gonna Party (Edit)
+    artist_display: Pietro Over Jack
+    providers:
+      deezer_id: 3418125181
+      isrc: GBKQU2547189
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: easttown-get-ready
+    title: Get Ready
+    artist_display: Easttown
+    providers:
+      deezer_id: 3549454271
+      isrc: GBKQU2594057
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: matteo-dentone-people-original-mix
+    title: People (Original Mix)
+    artist_display: Matteo Dentone
+    providers:
+      deezer_id: 3704810372
+      isrc: ITA061302958
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: gennaro-so-high
+    title: So High
+    artist_display: GENNARO
+    providers:
+      deezer_id: 3869705501
+      isrc: GBKQU2622174
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand

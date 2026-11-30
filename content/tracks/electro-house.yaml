@@ -10,8 +10,11 @@ tracks:
       isrc: IT00D0206401
     bpm: 130
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Benny Benassi'
   - id: wolfgang-gartner-ching-ching
     title: Ching Ching
@@ -21,8 +24,11 @@ tracks:
       isrc: USUG11800559
     bpm: 124.9
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Wolfgang Gartner'
   - id: fedde-le-grand-di-rect-where-we-belong
     title: Where We Belong
@@ -32,20 +38,12 @@ tracks:
       isrc: NLUM71300318
     bpm: 128
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Fedde Le Grand'
-  - id: kaskade-deadmau5-i-remember
-    title: I Remember
-    artist_display: Kaskade, Deadmau5
-    providers:
-      deezer_id: 3582295
-      isrc: GBTDG0900063
-    bpm: 128
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: Deadmau5'
   - id: pitbull-afrojack-ne-yo-nayer-give-me-everything-feat-nayer
     title: Give Me Everything (feat. Nayer)
     artist_display: Pitbull, Afrojack, Ne-Yo, Nayer
@@ -54,7 +52,7 @@ tracks:
       isrc: USJAY1100032
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Afrojack'
   - id: benny-benassi-the-biz-love-is-gonna-save-us
     title: Love is Gonna Save Us
@@ -64,8 +62,11 @@ tracks:
       isrc: IT00D0301701
     bpm: 132.1
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Benny Benassi'
   - id: deadmau5-wolfgang-gartner-animal-rights
     title: Animal Rights
@@ -75,8 +76,11 @@ tracks:
       isrc: GBTDG1000189
     bpm: 128
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Wolfgang Gartner'
   - id: fedde-le-grand-ida-corr-let-me-think-about-it
     title: Let Me Think About It
@@ -85,19 +89,12 @@ tracks:
       deezer_id: 4389978101
       isrc: DKUCA0700015
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Fedde Le Grand'
-  - id: deadmau5-kaskade-kx5-hayla-escape
-    title: Escape
-    artist_display: Deadmau5, Kaskade, Kx5, Hayla
-    providers:
-      deezer_id: 1899047597
-      isrc: GBTDG1302438
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: Deadmau5'
   - id: afrojack-sia-david-guetta-awake-tonight
     title: Awake Tonight
     artist_display: Afrojack, Sia, David Guetta
@@ -106,7 +103,7 @@ tracks:
       isrc: DEA622600502
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Afrojack'
   - id: benny-benassi-hypaton-sandy-chambers-illusion-feat-sandy-cha
     title: Illusion (feat. Sandy Chambers)
@@ -115,8 +112,11 @@ tracks:
       deezer_id: 4207607662
       isrc: IT00D2603001
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Benny Benassi'
   - id: wolfgang-gartner-illmerica-album-version
     title: illmerica (Album Version)
@@ -126,8 +126,11 @@ tracks:
       isrc: USUS11000954
     bpm: 128.8
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Wolfgang Gartner'
   - id: fedde-le-grand-put-your-hands-up-for-detroit-radio-edit
     title: Put Your Hands Up For Detroit (Radio Edit)
@@ -136,19 +139,12 @@ tracks:
       deezer_id: 1134280742
       isrc: GBHAD0600321
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Fedde Le Grand'
-  - id: deadmau5-benny-benassi-gary-go-bynx-the-veldt-cinema-bynx-ed
-    title: The Veldt Cinema (BYNX Edit)
-    artist_display: Deadmau5, Benny Benassi, Gary Go, Bynx
-    providers:
-      deezer_id: 2292325385
-      isrc: USUS12300254
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: Deadmau5'
   - id: afrojack-never-forget-you
     title: Never Forget You
     artist_display: Afrojack
@@ -156,8 +152,11 @@ tracks:
       deezer_id: 3606665582
       isrc: QZTGW2403799
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Afrojack'
   - id: benny-benassi-matt-sassari-dhany-every-single-day-feat-dhany
     title: Every Single Day (feat. Dhany)
@@ -166,8 +165,11 @@ tracks:
       deezer_id: 4083389061
       isrc: IT00D2600701
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Benny Benassi'
   - id: deadmau5-wolfgang-gartner-channel-42
     title: Channel 42
@@ -177,8 +179,11 @@ tracks:
       isrc: GBTDG1200491
     bpm: 128
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Wolfgang Gartner'
   - id: fedde-le-grand-1-2-step
     title: 1, 2 Step
@@ -187,20 +192,12 @@ tracks:
       deezer_id: 4088439081
       isrc: USZXT2658900
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Fedde Le Grand'
-  - id: deadmau5-chris-james-the-veldt
-    title: The Veldt
-    artist_display: Deadmau5, Chris James
-    providers:
-      deezer_id: 60437441
-      isrc: GBTDG1200438
-    bpm: 128
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: Deadmau5'
   - id: afrojack-wrabel-ten-feet-tall
     title: Ten Feet Tall
     artist_display: Afrojack, WRABEL
@@ -210,7 +207,7 @@ tracks:
     bpm: 126.8
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Afrojack'
   - id: benny-benassi-gary-go-cinema-feat-gary-go-radio-edit
     title: Cinema (feat. Gary Go) (Radio Edit)
@@ -220,8 +217,11 @@ tracks:
       isrc: USUS11000974
     bpm: 130
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Benny Benassi'
   - id: wolfgang-gartner-undertaker
     title: Undertaker
@@ -231,8 +231,11 @@ tracks:
       isrc: USUS11000694
     bpm: 128
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Wolfgang Gartner'
   - id: fedde-le-grand-put-your-hands-up-4-detroit
     title: Put Your Hands Up 4 Detroit
@@ -243,7 +246,7 @@ tracks:
     bpm: 128
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Fedde Le Grand'
   - id: deadmau5-4ware
     title: 4ware
@@ -253,18 +256,8 @@ tracks:
       isrc: GBTDG1301192
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Deadmau5'
-  - id: afrojack-david-guetta-hero
-    title: Hero
-    artist_display: Afrojack, David Guetta
-    providers:
-      deezer_id: 1327838722
-      isrc: CYA222100011
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: Afrojack'
   - id: benny-benassi-the-biz-no-matter-what-you-do
     title: No Matter What You Do
     artist_display: Benny Benassi, The Biz
@@ -273,8 +266,11 @@ tracks:
       isrc: IT00D0301501
     bpm: 130
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Benny Benassi'
   - id: skrillex-wolfgang-gartner-the-devil-s-den
     title: The Devil's Den
@@ -285,7 +281,7 @@ tracks:
     bpm: 128
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Wolfgang Gartner'
   - id: fedde-le-grand-robert-falcon-sofia-quinn-heaven-feat-sofia-q
     title: Heaven (feat. Sofia Quinn)
@@ -295,7 +291,7 @@ tracks:
       isrc: NLZ542101711
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Fedde Le Grand'
   - id: deadmau5-skylar-grey-my-heart-has-teeth-feat-skylar-grey
     title: My Heart Has Teeth (feat. Skylar Grey)
@@ -305,7 +301,7 @@ tracks:
       isrc: GBTDG1302460
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Deadmau5'
   - id: afrojack-martin-garrix-julian-jordan-turn-up-the-speakers-ju
     title: Turn Up The Speakers (Julian Jordan Remix)
@@ -314,6 +310,9 @@ tracks:
       deezer_id: 4278737402
       isrc: NLM5S2602865
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Afrojack'

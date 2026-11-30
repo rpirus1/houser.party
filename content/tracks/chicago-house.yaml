@@ -9,8 +9,11 @@ tracks:
       deezer_id: 1600906202
       isrc: GBBLG1300318
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Frankie Knuckles'
   - id: maesic-marshall-jefferson-salome-das-life-is-simple-move-you
     title: Life Is Simple (Move Your Body)
@@ -20,7 +23,7 @@ tracks:
       isrc: QZUCN2202170
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Marshall Jefferson'
   - id: larry-heard-can-you-feel-it-instrumental
     title: Can You Feel It (Instrumental)
@@ -29,8 +32,11 @@ tracks:
       deezer_id: 3118726241
       isrc: QMBZ91596448
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Larry Heard'
   - id: dj-pierre-phuture-beyun-acid-track-beyun-remix
     title: Acid Track (Beyun Remix)
@@ -39,8 +45,11 @@ tracks:
       deezer_id: 1923914867
       isrc: DEBE71900561
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Phuture'
   - id: steve-silk-hurley-jack-your-body-1986-club-mix
     title: Jack Your Body (1986 Club Mix)
@@ -51,7 +60,7 @@ tracks:
     bpm: 122.7
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Steve "Silk" Hurley'
   - id: frankie-knuckles-the-whistle-song
     title: The Whistle Song
@@ -62,7 +71,7 @@ tracks:
     bpm: 120.5
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Frankie Knuckles'
   - id: marshall-jefferson-solardo-move-your-body
     title: Move Your Body
@@ -71,8 +80,11 @@ tracks:
       deezer_id: 771050902
       isrc: USUS11900546
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Marshall Jefferson'
   - id: larry-heard-larry-heard-presents-mr-white-mr-white-the-sun-c
     title: The Sun Can't Compare (Long Version)
@@ -83,7 +95,7 @@ tracks:
     bpm: 128
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Larry Heard'
   - id: paul-van-dyk-phuture-dj-pierre-acid-traxxx
     title: ACID TRAXXX
@@ -93,7 +105,7 @@ tracks:
       isrc: DEQ692300202
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Phuture'
   - id: cece-peniston-steve-silk-hurley-he-loves-me-2-steve-silk-hur
     title: He Loves Me 2 (Steve Silk Hurley Original 12 Inch)
@@ -103,8 +115,11 @@ tracks:
       isrc: USHWH1601101
     bpm: 124.2
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Steve "Silk" Hurley'
   - id: frankie-knuckles-bad-boy
     title: Bad Boy
@@ -114,7 +129,7 @@ tracks:
       isrc: GBBLG0100335
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Frankie Knuckles'
   - id: marshall-jefferson-tobehonest-tristan-henry-rock-your-body
     title: Rock Your Body
@@ -123,8 +138,11 @@ tracks:
       deezer_id: 4380873881
       isrc: QZUCN2202933
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Marshall Jefferson'
   - id: larry-heard-larry-heard-presents-mr-white-mr-white-you-rock
     title: You Rock Me (Long Version)
@@ -135,7 +153,7 @@ tracks:
     bpm: 113.9
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Larry Heard'
   - id: phuture-your-only-friend
     title: Your Only Friend
@@ -145,7 +163,7 @@ tracks:
       isrc: GBBLG0100397
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Phuture'
   - id: michel-de-hey-steve-silk-hurley-kym-sims-a-little-bit-more-m
     title: A Little Bit More (Michel de Hey Version)
@@ -154,8 +172,11 @@ tracks:
       deezer_id: 815549622
       isrc: NLEW31900002
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Steve "Silk" Hurley'
   - id: frankie-knuckles-adeva-walkin
     title: Walkin'
@@ -166,7 +187,7 @@ tracks:
     bpm: 120.5
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Frankie Knuckles'
   - id: tim-sanders-marshall-jefferson-watch-out-now
     title: Watch Out Now
@@ -175,8 +196,11 @@ tracks:
       deezer_id: 3954071171
       isrc: QZUCN2202645
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Marshall Jefferson'
   - id: larry-heard-missing-you-jazz-cafe-mix
     title: Missing You (Jazz Cafe Mix)
@@ -187,7 +211,7 @@ tracks:
     bpm: 116.1
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Larry Heard'
   - id: phuture-we-are-phuture
     title: We Are Phuture
@@ -198,7 +222,7 @@ tracks:
     bpm: 126.8
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Phuture'
   - id: steve-silk-hurley-sharon-pass-the-word-is-love-feat-sharon-p
     title: The Word is Love feat Sharon Pass (Rubb Sound System Remix)
@@ -209,18 +233,8 @@ tracks:
     bpm: 123.1
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Steve "Silk" Hurley'
-  - id: frankie-knuckles-director-s-cut-eric-kupper-b-slade-dj-meme
-    title: You Make Me Feel (Mighty Real) (DJ Meme's Mix of Epic Proportions)
-    artist_display: Frankie Knuckles, Director's Cut, Eric Kupper, B. Slade, DJ Meme
-    providers:
-      deezer_id: 695120652
-      isrc: GBGYY1200304
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: Frankie Knuckles'
   - id: honeyluv-marshall-jefferson-rhys-from-the-sticks-high-in-ibi
     title: High In Ibiza
     artist_display: HoneyLuv, Marshall Jefferson, Rhys from the Sticks
@@ -228,8 +242,11 @@ tracks:
       deezer_id: 4208270142
       isrc: QZUCN2202815
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Marshall Jefferson'
   - id: larry-heard-praise
     title: Praise
@@ -239,7 +256,7 @@ tracks:
       isrc: US4G90400333
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Larry Heard'
   - id: phuture-rise-from-your-grave-wake-da-f-up-mix
     title: Rise from Your Grave (Wake Da F___ Up Mix)
@@ -249,7 +266,7 @@ tracks:
       isrc: USSR39207301
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Phuture'
   - id: shay-jones-steve-silk-hurley-maurice-joshua-when-love-calls
     title: When Love Calls (Maurice Joshua Horny Mix)
@@ -258,8 +275,11 @@ tracks:
       deezer_id: 1181994162
       isrc: USHWH2005505
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Steve "Silk" Hurley'
   - id: frankie-knuckles-director-s-cut-eric-kupper-sybil-let-yourse
     title: Let Yourself Go (A Director's Cut Master Dub)
@@ -269,7 +289,7 @@ tracks:
       isrc: GBGYY1300393
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Frankie Knuckles'
   - id: robotman-marshall-jefferson-richie-hawtin-dj-minx-do-da-doo
     title: Do Da Doo (DJ Minx Remix)
@@ -278,8 +298,11 @@ tracks:
       deezer_id: 4169463212
       isrc: DEBE72600434
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Marshall Jefferson'
   - id: larry-heard-summertime-breeze
     title: Summertime Breeze
@@ -289,7 +312,7 @@ tracks:
       isrc: US4G90400259
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Larry Heard'
   - id: phuture-slam
     title: Slam
@@ -300,7 +323,7 @@ tracks:
     bpm: 126.4
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Phuture'
   - id: donell-rush-steve-silk-hurley-chantay-savage-maurice-joshua
     title: Symphony (Maurice Joshua Underground Movement)
@@ -310,5 +333,41 @@ tracks:
       isrc: CA5KR2074965
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Steve "Silk" Hurley'
+  - id: j-m-silk-steve-silk-hurley-keith-nunnally-music-is-the-key-s
+    title: Music Is The Key (Steve Silk Hurley House Key)
+    artist_display: J.M. Silk, Steve Silk Hurley, Keith Nunnally
+    providers:
+      deezer_id: 1003360102
+      isrc: USHWH2002465
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: Added by hand
+  - id: chip-e-time-to-jack
+    title: Time To Jack
+    artist_display: Chip E
+    providers:
+      deezer_id: 4289749082
+      isrc: USBDP2601189
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: joe-smooth-promised-land
+    title: Promised Land
+    artist_display: Joe Smooth
+    providers:
+      deezer_id: 612459642
+      isrc: QMG9T1300034
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand

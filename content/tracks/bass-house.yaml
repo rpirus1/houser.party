@@ -10,7 +10,7 @@ tracks:
       isrc: QZGLM2496266
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Jauz'
   - id: ac-slater-beat-control
     title: Beat Control
@@ -19,8 +19,11 @@ tracks:
       deezer_id: 4199805052
       isrc: CA5KR2666921
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: AC Slater'
   - id: chris-lorenzo-chromeo-fancy-footwork
     title: Fancy Footwork
@@ -30,7 +33,7 @@ tracks:
       isrc: CBEFB2606543
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Chris Lorenzo'
   - id: joyryde-flo
     title: FLO
@@ -40,8 +43,11 @@ tracks:
       isrc: CA5KR1532951
     bpm: 124.9
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Joyryde'
   - id: stray-kids-habstrakt-ceremony-karma-version
     title: CEREMONY (KARMA Version)
@@ -50,8 +56,11 @@ tracks:
       deezer_id: 3518069501
       isrc: US5TA2500236
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Habstrakt'
   - id: jauz-netsky-higher
     title: Higher
@@ -62,7 +71,7 @@ tracks:
     bpm: 126.1
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Jauz'
   - id: ac-slater-chris-lorenzo-fly-with-us-seismic
     title: Seismic
@@ -71,8 +80,11 @@ tracks:
       deezer_id: 2449195025
       isrc: CA5KR2382831
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: AC Slater'
   - id: jazzy-chris-lorenzo-invisible
     title: Invisible
@@ -82,7 +94,7 @@ tracks:
       isrc: GBUM72602185
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Chris Lorenzo'
   - id: joyryde-the-box
     title: THE BOX
@@ -92,8 +104,11 @@ tracks:
       isrc: CA5KR1532968
     bpm: 126.1
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Joyryde'
   - id: mph-habstrakt-untouchable
     title: Untouchable
@@ -102,8 +117,11 @@ tracks:
       deezer_id: 3514003171
       isrc: GB2LD2510446
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Habstrakt'
   - id: jauz-nevve-chains
     title: Chains
@@ -113,7 +131,7 @@ tracks:
       isrc: QZMZ92420283
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Jauz'
   - id: ac-slater-jay-robinson-gabi-el-the-don-feat-gabi-el
     title: The Don (feat. Gabi'el)
@@ -122,8 +140,11 @@ tracks:
       deezer_id: 2742466191
       isrc: CA5KR2447207
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: AC Slater'
   - id: chris-lorenzo-kah-lo-in-this-bih
     title: In This Bih'
@@ -133,7 +154,7 @@ tracks:
       isrc: CBEFB2600558
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Chris Lorenzo'
   - id: joyryde-selecta-19
     title: SELECTA 19
@@ -143,7 +164,7 @@ tracks:
       isrc: CA5KR1957527
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Joyryde'
   - id: partiboi69-habstrakt-losing-control
     title: Losing Control
@@ -152,8 +173,11 @@ tracks:
       deezer_id: 4215109152
       isrc: CBEFB2605483
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Habstrakt'
   - id: zeds-dead-jauz-peekaboo-lights-go-down-peekaboo-remix
     title: Lights Go Down (Peekaboo Remix)
@@ -164,7 +188,7 @@ tracks:
     bpm: 140.2
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: "Anchor artist: Jauz; Deezer BPM 140.2 is outside this style's 126–130 (possibly a half/double-time or detection error)"
   - id: ac-slater-swingin
     title: Swingin'
@@ -173,8 +197,11 @@ tracks:
       deezer_id: 4021508221
       isrc: QT8JC2627422
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: AC Slater'
   - id: chris-lake-chris-lorenzo-kenny-beats-cake-long-jacket
     title: Long Jacket
@@ -184,7 +211,7 @@ tracks:
       isrc: CBEFB2605336
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Chris Lorenzo'
   - id: joyryde-madden
     title: MADDEN
@@ -194,7 +221,7 @@ tracks:
       isrc: CA5KR1947260
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Joyryde'
   - id: skrillex-habstrakt-chicken-soup
     title: Chicken Soup
@@ -204,8 +231,11 @@ tracks:
       isrc: USAT21701093
     bpm: 126.1
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Habstrakt'
   - id: jauz-feel-the-volume
     title: Feel The Volume
@@ -214,8 +244,11 @@ tracks:
       deezer_id: 90262929
       isrc: USZ4V1400159
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Jauz'
   - id: ac-slater-lock-n-load-blow-ya-mind-extended-mix
     title: Blow Ya Mind (Extended Mix)
@@ -225,7 +258,7 @@ tracks:
       isrc: NLF712603684
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: AC Slater'
   - id: chris-lorenzo-amo-um-hots-4-u
     title: HOTS 4 U
@@ -235,7 +268,7 @@ tracks:
       isrc: US39N2683505
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Chris Lorenzo'
   - id: joyryde-i-ware-house
     title: I WARE HOUSE
@@ -245,8 +278,11 @@ tracks:
       isrc: USAT21700582
     bpm: 124.9
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Joyryde'
   - id: habstrakt-infinite
     title: Infinite
@@ -257,7 +293,7 @@ tracks:
     bpm: 126.1
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Habstrakt'
   - id: jauz-kiiara-diamonds
     title: Diamonds
@@ -267,7 +303,7 @@ tracks:
       isrc: QM24S1815571
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Jauz'
   - id: ac-slater-lemtom-about-to-go-down
     title: About To Go Down
@@ -276,8 +312,11 @@ tracks:
       deezer_id: 4403824031
       isrc: ZZA0Z2699832
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: AC Slater'
   - id: chris-lorenzo-high-jinx-california-dreamin
     title: California Dreamin'
@@ -287,7 +326,7 @@ tracks:
       isrc: USUG12104877
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Chris Lorenzo'
   - id: joyryde-im-gone
     title: IM GONE
@@ -297,7 +336,7 @@ tracks:
       isrc: CA5KR1908647
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Joyryde'
   - id: habstrakt-samplifire-tonight-samplifire-remix
     title: Tonight (Samplifire Remix)
@@ -307,5 +346,73 @@ tracks:
       isrc: NL8RL2319761
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Habstrakt'
+  - id: ac-slater-roll-up
+    title: Roll Up
+    artist_display: AC Slater
+    providers:
+      deezer_id: 98571756
+      isrc: USQY51466855
+    bpm: 126.8
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: tchami-kaleem-taylor-promesses-feat-kaleem-taylor
+    title: Promesses (feat. Kaleem Taylor)
+    artist_display: Tchami, Kaleem Taylor
+    providers:
+      deezer_id: 463559062
+      isrc: GBCEN1401100
+    bpm: 124.2
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: ephwurd-dkay-duckface-feat-dkay
+    title: Duckface (feat. DKAY)
+    artist_display: Ephwurd, Dkay
+    providers:
+      deezer_id: 459811452
+      isrc: NLZ541500500
+    bpm: 126.1
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: valentino-khan-deep-down-low
+    title: Deep Down Low
+    artist_display: Valentino Khan
+    providers:
+      deezer_id: 2383179145
+      isrc: USAT21500666
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: knock2-dashstar
+    title: dashstar*
+    artist_display: Knock2
+    providers:
+      deezer_id: 1210098022
+      isrc: CA5KR2131835
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand

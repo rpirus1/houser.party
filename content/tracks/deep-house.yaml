@@ -9,8 +9,11 @@ tracks:
       deezer_id: 2423872485
       isrc: GBKQU2380765
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Kerri Chandler'
   - id: moodymann-wednesday-night-people
     title: Wednesday Night People
@@ -20,8 +23,11 @@ tracks:
       isrc: GBEWK0000002
     bpm: 119.5
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Moodymann'
   - id: ron-trent-khruangbin-flos-potentia-sugar-cotton-tabacco-feat
     title: Flos Potentia (Sugar, Cotton, Tabacco) (feat. Khruangbin)
@@ -30,8 +36,11 @@ tracks:
       deezer_id: 2950353961
       isrc: GB5EM2201977
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Ron Trent'
   - id: tony-allen-theo-parrish-eska-andrew-ashong-day-like-this-rew
     title: Day Like This Rework
@@ -42,7 +51,7 @@ tracks:
     bpm: 182.9
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: "Anchor artist: Theo Parrish; Deezer BPM 182.9 is outside this style's 118–124 (possibly a half/double-time or detection error)"
   - id: kerri-chandler-on-my-way
     title: On My Way
@@ -51,8 +60,11 @@ tracks:
       deezer_id: 2650826672
       isrc: NL8FJ2300143
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Kerri Chandler'
   - id: moodymann-mahogany-brown
     title: Mahogany Brown
@@ -62,8 +74,11 @@ tracks:
       isrc: GBEWK9800022
     bpm: 119.8
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Moodymann'
   - id: ron-trent-ivan-conti-lars-bartkuhn-cool-water-feat-ivan-cont
     title: Cool Water (feat. Ivan Conti & Lars Bartkuhn)
@@ -73,7 +88,7 @@ tracks:
       isrc: GB5EM2201972
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Ron Trent'
   - id: andrew-ashong-theo-parrish-flowers
     title: Flowers
@@ -83,7 +98,7 @@ tracks:
       isrc: DEZ651208250
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Theo Parrish'
   - id: kerri-chandler-lady-linn-you-get-lost-in-it-the-warehouse-pr
     title: You Get Lost In It [The Warehouse Project] (Full Vocal Main Mix)
@@ -92,8 +107,11 @@ tracks:
       deezer_id: 1710386537
       isrc: GBKQU2235827
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Kerri Chandler'
   - id: gangsta-boo-moodymann-nez-freaks
     title: Freaks
@@ -103,7 +121,7 @@ tracks:
       isrc: GBJX32257003
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Moodymann'
   - id: ron-trent-magic-is
     title: Magic Is
@@ -112,8 +130,11 @@ tracks:
       deezer_id: 4264170352
       isrc: GXBNP2631106
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Ron Trent'
   - id: theo-parrish-first-floor-metaphor
     title: First Floor Metaphor
@@ -124,18 +145,8 @@ tracks:
     bpm: 107.1
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: "Anchor artist: Theo Parrish; Deezer BPM 107.1 is outside this style's 118–124 (possibly a half/double-time or detection error)"
-  - id: kerri-chandler-abbielee-let-it-give-me-back-my-love
-    title: Let It (Give Me Back My Love)
-    artist_display: Kerri Chandler, AbbieLee
-    providers:
-      deezer_id: 2701210182
-      isrc: GBKQU2422771
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: Kerri Chandler'
   - id: brian-jackson-masters-at-work-kenny-dope-louie-vega-moodyman
     title: We Almost Lost Detroit
     artist_display: Brian Jackson, Masters at Work, Kenny Dope, Louie Vega, Moodymann
@@ -144,7 +155,7 @@ tracks:
       isrc: GBEQT2400227
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Moodymann'
   - id: ron-trent-morning-factory
     title: Morning Factory
@@ -154,7 +165,7 @@ tracks:
       isrc: GBEWK9900026
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Ron Trent'
   - id: theo-parrish-tony-allen-eska-andrew-ashong-day-like-this
     title: Day Like This
@@ -165,7 +176,7 @@ tracks:
     bpm: 182.9
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: "Anchor artist: Theo Parrish; Deezer BPM 182.9 is outside this style's 118–124 (possibly a half/double-time or detection error)"
   - id: kerri-chandler-track-1-remaster
     title: Track 1 (Remaster)
@@ -174,8 +185,11 @@ tracks:
       deezer_id: 3287691441
       isrc: GBKQU2526306
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Kerri Chandler'
   - id: moodymann-shades-of-jae
     title: Shades of Jae
@@ -185,8 +199,11 @@ tracks:
       isrc: USDY41611449
     bpm: 120.5
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Moodymann'
   - id: ron-trent-sweet-chocolate
     title: Sweet Chocolate
@@ -196,8 +213,11 @@ tracks:
       isrc: USQGN0810023
     bpm: 123
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Ron Trent'
   - id: theo-parrish-tony-allen-andrew-ashong-eska-david-okumu-feel
     title: Feel Loved
@@ -207,7 +227,7 @@ tracks:
       isrc: DEZ651317126
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Theo Parrish'
   - id: kerri-chandler-rain-original-mix
     title: Rain (Original Mix)
@@ -217,8 +237,11 @@ tracks:
       isrc: USNRS0925916
     bpm: 124.9
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Kerri Chandler'
   - id: moodymann-downtown
     title: Downtown
@@ -229,7 +252,7 @@ tracks:
     bpm: 116.1
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Moodymann'
   - id: ron-trent-boogie-down
     title: Boogie Down
@@ -240,7 +263,7 @@ tracks:
     bpm: 118.1
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Ron Trent'
   - id: theo-parrish-maurissa-rose-it-s-out-of-your-control
     title: It's Out of Your Control
@@ -249,8 +272,11 @@ tracks:
       deezer_id: 2817165272
       isrc: QM4TX2227558
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Theo Parrish'
   - id: larry-heard-techno-centric
     title: Techno-Centric
@@ -260,7 +286,7 @@ tracks:
       isrc: US4G90400288
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Larry Heard'
   - id: kerri-chandler-atmosphere-the-lost-dubs
     title: Atmosphere (The Lost Dubs)
@@ -270,7 +296,7 @@ tracks:
       isrc: FR96X1753030
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Kerri Chandler'
   - id: moodymann-don-t-you-want-my-love
     title: Don't You Want My Love
@@ -280,8 +306,11 @@ tracks:
       isrc: GBEWK0000005
     bpm: 113.3
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Moodymann'
   - id: ron-trent-i-feel-the-rhythm-inner-experience-revision
     title: I Feel the Rhythm (Inner Experience Revision)
@@ -290,8 +319,11 @@ tracks:
       deezer_id: 360424881
       isrc: DEK601761002
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Ron Trent'
   - id: theo-parrish-paradise-architects
     title: Paradise Architects
@@ -302,7 +334,7 @@ tracks:
     bpm: 120.9
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Theo Parrish'
   - id: larry-heard-solitude
     title: Solitude
@@ -312,5 +344,96 @@ tracks:
       isrc: US4G90400287
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Larry Heard'
+  - id: deep-dish-flashdance
+    title: Flashdance
+    artist_display: Deep Dish
+    providers:
+      deezer_id: 2866955062
+      isrc: US37T0400113
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: maiya-james-osunlade-pr3snt-same-thing-feat-maiya-james-pr3s
+    title: Same Thing feat. Maiya James (PR3SNT Remix)
+    artist_display: Maiya James, Osunlade, PR3SNT
+    providers:
+      deezer_id: 81681488
+      isrc: CA5KR1051811
+    bpm: 120.9
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: Added by hand
+  - id: maya-jane-coles-what-they-say
+    title: What They Say
+    artist_display: Maya Jane Coles
+    providers:
+      deezer_id: 1857305967
+      isrc: GBKPL1417035
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: julio-bashmore-au-seve
+    title: Au Seve
+    artist_display: Julio Bashmore
+    providers:
+      deezer_id: 38839981
+      isrc: GB9TP1200069
+    bpm: 124.2
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: nora-en-pure-come-with-me-original-mix
+    title: Come with Me (Original Mix)
+    artist_display: Nora En Pure
+    providers:
+      deezer_id: 64627713
+      isrc: CH3131311284
+    bpm: 119.8
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: adriatique-soul-valley
+    title: Soul Valley
+    artist_display: Adriatique
+    providers:
+      deezer_id: 1921380777
+      isrc: DEBE71600123
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: dj-boring-luuk-van-dijk-precious-diamond
+    title: Precious Diamond
+    artist_display: DJ Boring, Luuk Van Dijk
+    providers:
+      deezer_id: 4244742201
+      isrc: GBAHS2600530
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: candidate
+    notes: 'Anchor artist: DJ Boring'
