@@ -1,15 +1,21 @@
 /**
- * SEO / GEO helpers for the subgenre pages: titles, descriptions and JSON-LD (BRIEF §12).
- * Pure: no I/O, no framework imports, so it is unit-testable.
+ * SEO / GEO helpers: titles, descriptions, canonical URLs, robots.txt, llms.txt and JSON-LD
+ * (BRIEF §12). Pure: no I/O, no framework imports, so it is unit-testable.
  *
- * URLs: pass `site` (Astro.site) to get absolute URLs. Without it (no `site` in astro.config yet)
- * paths stay root-relative, which is still valid JSON-LD but weaker for crawlers.
+ * URLs: the canonical form has a trailing slash, which is what Cloudflare serves (D39). Pass
+ * `site` (`Astro.site`) to get absolute URLs; without it paths stay root-relative.
  */
 import type { Subgenre } from '../core/content-schema';
 
 export const SITE_NAME = 'Houser';
 /** Google truncates around 155–160 characters. */
 export const DESCRIPTION_MAX = 158;
+/** Shorter descriptions are padded from the page content (see `describe`). */
+export const DESCRIPTION_MIN = 120;
+/** Google shows about 60 characters of a title. */
+export const TITLE_MAX = 60;
+/** Every title ends with this, unless it already says "Houser". */
+export const TITLE_SUFFIX = ` · ${SITE_NAME}`;
 
 export type JsonLd = Record<string, unknown>;
 
@@ -17,6 +23,23 @@ export type JsonLd = Record<string, unknown>;
 
 export function absoluteUrl(path: string, site?: URL | string): string {
   return site ? new URL(path, site).href : path;
+}
+
+/**
+ * The one URL form of a page: leading and trailing slash, no query, no hash. File-like paths
+ * (`/robots.txt`, `/og/x.png`) get no slash. Cloudflare serves `/learn/` and 307-redirects
+ * `/learn` to it, so the slash form is what canonicals, the sitemap and JSON-LD use (D39).
+ */
+export function canonicalPath(path: string): string {
+  const segments = (path.split(/[?#]/)[0] ?? '').split('/').filter(Boolean);
+  const last = segments[segments.length - 1];
+  if (last === undefined) return '/';
+  return `/${segments.join('/')}${/\.[a-z0-9]+$/i.test(last) ? '' : '/'}`;
+}
+
+/** `canonicalPath`, made absolute against `site` when given. */
+export function canonicalUrl(path: string, site?: URL | string): string {
+  return absoluteUrl(canonicalPath(path), site);
 }
 
 /** Cuts at a word boundary and adds an ellipsis only when something was removed. */
@@ -46,30 +69,170 @@ export function serializeJsonLd(data: JsonLd | readonly JsonLd[]): string {
 
 // ------------------------------------------------------------ titles & meta
 
+/**
+ * The final `<title>`: the head, then " · Houser", at most 60 characters. Idempotent, and it
+ * replaces an older " | Houser" / " — Houser" tail. A title that already says "Houser" (a share
+ * page, the offline page) is kept as it is. A head too long for the limit is cut at a word.
+ */
+export function pageTitle(title: string): string {
+  const flat = title.replace(/\s+/g, ' ').trim();
+  const head = flat.replace(/\s*[|·—–-]\s*Houser$/i, '').trim();
+  if (/houser/i.test(head)) return truncate(flat, TITLE_MAX);
+  const full = `${head}${TITLE_SUFFIX}`;
+  return full.length <= TITLE_MAX
+    ? full
+    : `${truncate(head, TITLE_MAX - TITLE_SUFFIX.length)}${TITLE_SUFFIX}`;
+}
+
+/** The richest candidate whose full title fits untruncated; else the last one, cut. */
+function fitTitle(candidates: readonly string[]): string {
+  const titles = candidates.map(pageTitle);
+  return titles.find((t) => !t.includes('…')) ?? titles[titles.length - 1] ?? SITE_NAME;
+}
+
+/**
+ * Description of 120–158 characters: the parts are joined, in order, until the minimum is
+ * reached, then cut at a word. Parts are answer-first content (a summary, then cues).
+ */
+export function describe(parts: readonly string[]): string {
+  let out = '';
+  for (const part of parts) {
+    const clean = part.replace(/\s+/g, ' ').trim();
+    if (!clean) continue;
+    out = out ? `${out} ${clean}` : clean;
+    if (out.length >= DESCRIPTION_MIN) break;
+  }
+  return truncate(out, DESCRIPTION_MAX);
+}
+
 export function subgenrePageTitle(sg: Pick<Subgenre, 'name' | 'bpm_min' | 'bpm_max'>): string {
-  return `${sg.name}: ${bpmLabel(sg)} BPM, sound and how to recognise it | ${SITE_NAME}`;
+  const lead = `${sg.name}: ${bpmLabel(sg)} BPM`;
+  return fitTitle([
+    `${lead}, sound and how to recognise it`,
+    `${lead} and how to recognise it`,
+    `${lead}, how to recognise it`,
+    lead,
+  ]);
+}
+
+export function comparisonPageTitle(nameA: string, nameB: string): string {
+  const lead = `${nameA} vs ${nameB}`;
+  return fitTitle([
+    `${lead}: how to tell them apart by ear`,
+    `${lead}: how to tell them apart`,
+    lead,
+  ]);
 }
 
 export function subgenreDescription(
-  sg: Pick<Subgenre, 'name' | 'summary' | 'bpm_min' | 'bpm_max'>,
+  sg: Pick<Subgenre, 'name' | 'summary' | 'cues' | 'bpm_min' | 'bpm_max'>,
 ): string {
-  // Summary opens with the definition (content rule), which already names the BPM.
-  return truncate(sg.summary, DESCRIPTION_MAX);
+  // The summary opens with the definition (content rule), which already names the BPM. It is
+  // longer than the minimum in practice; the cues pad a short one.
+  return describe([sg.summary, ...sg.cues.map((c) => c.text)]);
 }
 
 export const SUBGENRE_INDEX = {
   path: '/subgenres',
-  title: `House music subgenres: sound, BPM and how to tell them apart | ${SITE_NAME}`,
+  title: pageTitle('House subgenres: BPM and how to tell them apart'),
   description:
     'Every house subgenre and its neighbours at a glance: BPM, era, a sound DNA chart and listening cues to tell them apart by ear.',
 } as const;
 
 export const LEARN = {
   path: '/learn',
-  title: `Learn house music by ear: subgenres, BPM and sound DNA | ${SITE_NAME}`,
+  title: pageTitle('Learn house music by ear: subgenres and sound DNA'),
   description:
     'A short guide to hearing the difference between house subgenres: what to listen for, what the six sound DNA dimensions mean, and where to start.',
 } as const;
+
+// ---------------------------------------------------- crawlers: robots, llms, noindex
+
+/**
+ * `/robots.txt`. With indexing off (any origin but the custom domain, see `indexingAllowed`)
+ * everything is disallowed and no sitemap is listed. With it on: allow the site, keep `/dev/` and
+ * `/api/` out, and link the sitemap.
+ */
+export function robotsTxt(opts: { allowIndexing: boolean; siteUrl: string }): string {
+  if (!opts.allowIndexing) return 'User-agent: *\nDisallow: /\n';
+  const site = opts.siteUrl.replace(/\/+$/, '');
+  return [
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /dev/',
+    'Disallow: /api/',
+    '',
+    `Sitemap: ${site}/sitemap-index.xml`,
+    '',
+  ].join('\n');
+}
+
+/** True when built HTML carries `<meta name="robots" content="…noindex…">`. */
+export function isNoindexHtml(html: string): boolean {
+  return (html.match(/<meta\b[^>]*>/gi) ?? []).some(
+    (tag) => /\bname=["']?robots\b/i.test(tag) && /\bcontent=["'][^"']*noindex/i.test(tag),
+  );
+}
+
+export interface LlmsInput {
+  siteUrl: string;
+  /** Published subgenres only. */
+  subgenres: readonly { id: string; name: string; summary: string }[];
+  /** Published comparisons only. */
+  comparisons: readonly { id: string; title: string; summary: string }[];
+}
+
+const LLMS_INTRO =
+  'Houser teaches house-music subgenres by ear. Each subgenre has an answer-first summary, a six-dimension "sound DNA" chart, listening cues and reference tracks; A/B comparisons cover subgenres that are easy to mix up, and a daily game trains the ear. 30-second previews come from Deezer and Apple\'s iTunes Search API; no audio is hosted here.';
+
+/**
+ * `/llms.txt`: a short markdown index for language models (BRIEF §12). Published content only; a
+ * section with nothing in it is left out.
+ */
+export function llmsTxt(input: LlmsInput): string {
+  const url = (path: string) => canonicalUrl(path, input.siteUrl);
+  const link = (name: string, path: string, text: string) =>
+    `- [${name}](${url(path)}): ${text}`;
+  const sections = [
+    '# Houser',
+    `> ${LLMS_INTRO}`,
+    ...(input.subgenres.length > 0
+      ? [
+          [
+            '## Subgenres',
+            ...input.subgenres.map((s) =>
+              link(s.name, subgenrePath(s.id), firstSentence(s.summary)),
+            ),
+          ].join('\n'),
+        ]
+      : []),
+    ...(input.comparisons.length > 0
+      ? [
+          [
+            '## Comparisons',
+            ...input.comparisons.map((c) =>
+              link(c.title, `/compare/${c.id}`, firstSentence(c.summary)),
+            ),
+          ].join('\n'),
+        ]
+      : []),
+    [
+      '## About',
+      link('Daily game', '/daily', 'five 30-second previews a day; name the subgenre by ear.'),
+      link(
+        'About',
+        '/about',
+        'what Houser is, how sound DNA works, data sources and how content is reviewed.',
+      ),
+      link(
+        'Privacy',
+        '/privacy',
+        'what the site handles: no accounts, no cookies, no tracking pixels.',
+      ),
+    ].join('\n'),
+  ];
+  return `${sections.join('\n\n')}\n`;
+}
 
 // ------------------------------------------------------------------- JSON-LD
 
@@ -86,7 +249,7 @@ export function breadcrumbList(crumbs: readonly Crumb[], site?: URL | string): J
       '@type': 'ListItem',
       position: i + 1,
       name: c.name,
-      item: absoluteUrl(c.path, site),
+      item: canonicalUrl(c.path, site),
     })),
   };
 }
@@ -98,13 +261,13 @@ export function definedTerm(slug: string, sg: Subgenre, site?: URL | string): Js
   return {
     '@context': 'https://schema.org',
     '@type': 'DefinedTerm',
-    '@id': `${absoluteUrl(subgenrePath(slug), site)}#term`,
+    '@id': `${canonicalUrl(subgenrePath(slug), site)}#term`,
     name: sg.name,
     description: sg.summary,
-    url: absoluteUrl(subgenrePath(slug), site),
+    url: canonicalUrl(subgenrePath(slug), site),
     // Drafts are not in the set (see `definedTermSet`).
     ...(sg.status === 'reviewed'
-      ? { inDefinedTermSet: absoluteUrl(`${SUBGENRE_INDEX.path}#set`, site) }
+      ? { inDefinedTermSet: `${canonicalUrl(SUBGENRE_INDEX.path, site)}#set` }
       : {}),
   };
 }
@@ -122,14 +285,14 @@ export function definedTermSet(
   return {
     '@context': 'https://schema.org',
     '@type': 'DefinedTermSet',
-    '@id': `${absoluteUrl(SUBGENRE_INDEX.path, site)}#set`,
+    '@id': `${canonicalUrl(SUBGENRE_INDEX.path, site)}#set`,
     name: 'House music subgenres',
-    url: absoluteUrl(SUBGENRE_INDEX.path, site),
+    url: canonicalUrl(SUBGENRE_INDEX.path, site),
     hasDefinedTerm: published.map((e) => ({
       '@type': 'DefinedTerm',
       name: e.data.name,
       description: e.data.summary,
-      url: absoluteUrl(subgenrePath(e.id), site),
+      url: canonicalUrl(subgenrePath(e.id), site),
     })),
   };
 }

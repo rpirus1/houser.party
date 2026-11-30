@@ -2,8 +2,18 @@ import { describe, expect, it } from 'vitest';
 import type { Subgenre } from '../core/content-schema';
 import {
   DESCRIPTION_MAX,
+  DESCRIPTION_MIN,
+  TITLE_MAX,
   absoluteUrl,
   breadcrumbList,
+  canonicalPath,
+  canonicalUrl,
+  comparisonPageTitle,
+  describe as buildDescription,
+  isNoindexHtml,
+  llmsTxt,
+  pageTitle,
+  robotsTxt,
   definedTerm,
   definedTermSet,
   faqPage,
@@ -59,7 +69,140 @@ describe('titles and descriptions', () => {
   it('keeps the description within the limit', () => {
     const long = { ...sg, summary: 'word '.repeat(80) };
     expect(subgenreDescription(long).length).toBeLessThanOrEqual(DESCRIPTION_MAX);
-    expect(subgenreDescription(sg)).toBe(sg.summary);
+    expect(subgenreDescription(sg).startsWith(sg.summary)).toBe(true);
+  });
+  it('pads a short summary up to the minimum length with the listening cues', () => {
+    const cues = [
+      { text: 'Soft, jazzy chords drift over a round, rolling bass line.' },
+      { text: 'Drums stay quiet and swing gently behind the keys.' },
+    ];
+    const d = subgenreDescription({ ...sg, cues });
+    expect(d.length).toBeGreaterThanOrEqual(DESCRIPTION_MIN);
+    expect(d.length).toBeLessThanOrEqual(DESCRIPTION_MAX);
+  });
+  it('titles fit 60 characters even for a long name', () => {
+    const t = subgenrePageTitle({ ...sg, name: 'Progressive House (Classic Era Edition)' });
+    expect(t.length).toBeLessThanOrEqual(TITLE_MAX);
+    expect(t.endsWith(' · Houser')).toBe(true);
+    expect(comparisonPageTitle('Minimal / Deep Tech', 'Progressive House').length).toBeLessThanOrEqual(
+      TITLE_MAX,
+    );
+  });
+});
+
+describe('pageTitle', () => {
+  it('adds the suffix once', () => {
+    expect(pageTitle('Learn')).toBe('Learn · Houser');
+    expect(pageTitle('Learn · Houser')).toBe('Learn · Houser');
+  });
+  it('replaces an older separator', () => {
+    expect(pageTitle('Learn | Houser')).toBe('Learn · Houser');
+  });
+  it('leaves a title that already names Houser alone', () => {
+    expect(pageTitle('I scored 3/5 on Houser Daily')).toBe('I scored 3/5 on Houser Daily');
+  });
+  it('cuts a long head, never the suffix', () => {
+    const t = pageTitle('word '.repeat(30));
+    expect(t.length).toBeLessThanOrEqual(TITLE_MAX);
+    expect(t.endsWith('… · Houser')).toBe(true);
+  });
+});
+
+describe('describe', () => {
+  it('returns the first part when it already fits', () => {
+    const a = 'a'.repeat(130);
+    expect(buildDescription([a, 'extra'])).toBe(a);
+  });
+  it('appends parts until the minimum, then trims to the maximum', () => {
+    const out = buildDescription(['Short start.', 'word '.repeat(60)]);
+    expect(out.length).toBeGreaterThanOrEqual(DESCRIPTION_MIN);
+    expect(out.length).toBeLessThanOrEqual(DESCRIPTION_MAX);
+    expect(out.startsWith('Short start. word')).toBe(true);
+  });
+  it('ignores empty parts', () => {
+    expect(buildDescription(['', '  ', 'Hello.'])).toBe('Hello.');
+  });
+});
+
+describe('canonical URLs', () => {
+  it('uses the slash form, without query or hash', () => {
+    expect(canonicalPath('/learn')).toBe('/learn/');
+    expect(canonicalPath('/learn/')).toBe('/learn/');
+    expect(canonicalPath('learn?x=1#top')).toBe('/learn/');
+    expect(canonicalPath('/')).toBe('/');
+    expect(canonicalPath('')).toBe('/');
+    expect(canonicalPath('/subgenres//deep-house')).toBe('/subgenres/deep-house/');
+  });
+  it('leaves file-like paths alone', () => {
+    expect(canonicalPath('/robots.txt')).toBe('/robots.txt');
+    expect(canonicalPath('/og/daily-score-4.png')).toBe('/og/daily-score-4.png');
+  });
+  it('is absolute when a site is given', () => {
+    expect(canonicalUrl('/learn', 'https://houser.party')).toBe('https://houser.party/learn/');
+    expect(canonicalUrl('/learn', new URL('https://houser.party/'))).toBe(
+      'https://houser.party/learn/',
+    );
+    expect(canonicalUrl('/')).toBe('/');
+  });
+});
+
+describe('robotsTxt', () => {
+  it('disallows everything and lists no sitemap when indexing is off', () => {
+    const t = robotsTxt({ allowIndexing: false, siteUrl: 'https://x.workers.dev' });
+    expect(t).toContain('User-agent: *\nDisallow: /\n');
+    expect(t).not.toContain('Sitemap');
+    expect(t).not.toContain('Allow:');
+  });
+  it('allows the site, blocks /dev/ and /api/ and links the sitemap when indexing is on', () => {
+    const t = robotsTxt({ allowIndexing: true, siteUrl: 'https://houser.party' });
+    expect(t).toContain('Allow: /\n');
+    expect(t).toContain('Disallow: /dev/\n');
+    expect(t).toContain('Disallow: /api/\n');
+    expect(t).not.toMatch(/^Disallow: \/$/m);
+    expect(t).toContain('Sitemap: https://houser.party/sitemap-index.xml\n');
+  });
+});
+
+describe('isNoindexHtml', () => {
+  it('finds the robots meta tag', () => {
+    expect(isNoindexHtml('<head><meta name="robots" content="noindex"></head>')).toBe(true);
+    expect(isNoindexHtml('<meta content="noindex, nofollow" name="robots">')).toBe(true);
+  });
+  it('ignores pages without it', () => {
+    expect(isNoindexHtml('<head><meta name="description" content="noindex"></head>')).toBe(false);
+    expect(isNoindexHtml('<head><title>x</title></head>')).toBe(false);
+  });
+});
+
+describe('llmsTxt', () => {
+  const input = {
+    siteUrl: 'https://houser.party',
+    subgenres: [
+      { id: 'deep-house', name: 'Deep House', summary: 'Deep house is warm. It is slow.' },
+    ],
+    comparisons: [
+      {
+        id: 'deep-house-vs-tech-house',
+        title: 'Deep house vs tech house',
+        summary: 'Two kinds of groove.',
+      },
+    ],
+  };
+  it('lists published pages with absolute slash URLs and one-line summaries', () => {
+    const t = llmsTxt(input);
+    expect(t.startsWith('# Houser\n')).toBe(true);
+    expect(t).toContain(
+      '- [Deep House](https://houser.party/subgenres/deep-house/): Deep house is warm.',
+    );
+    expect(t).toContain(
+      '- [Deep house vs tech house](https://houser.party/compare/deep-house-vs-tech-house/): Two kinds of groove.',
+    );
+  });
+  it('omits a section with nothing in it', () => {
+    const t = llmsTxt({ ...input, comparisons: [] });
+    expect(t).not.toContain('## Comparisons');
+    expect(t).toContain('## Subgenres');
+    expect(llmsTxt({ ...input, subgenres: [], comparisons: [] })).not.toContain('## Subgenres');
   });
 });
 
@@ -77,7 +220,7 @@ describe('json-ld', () => {
       'https://h.example',
     ) as { itemListElement: { position: number; item: string }[] };
     expect(b.itemListElement.map((i) => i.position)).toEqual([1, 2]);
-    expect(b.itemListElement[1]?.item).toBe('https://h.example/subgenres');
+    expect(b.itemListElement[1]?.item).toBe('https://h.example/subgenres/');
   });
   it('links a reviewed DefinedTerm to the DefinedTermSet on the index', () => {
     const reviewed: Subgenre = { ...sg, status: 'reviewed' };

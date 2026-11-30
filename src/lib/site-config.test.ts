@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SITE_URL, siteHost, siteUrl } from './site-config';
+import { SITE_URL, indexingAllowed, isProductionSite, siteHost, siteUrl } from './site-config';
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -15,5 +15,34 @@ describe('site URL', () => {
     vi.stubEnv('HOUSER_SITE_URL', ' https://houser.party/ ');
     expect(siteUrl()).toBe('https://houser.party');
     expect(siteHost()).toBe('houser.party');
+  });
+});
+
+describe('indexing switch (W2-11)', () => {
+  it('is off on the workers.dev origin', () => {
+    vi.stubEnv('HOUSER_SITE_URL', '');
+    vi.stubEnv('HOUSER_SEO_AUDIT', '');
+    expect(isProductionSite()).toBe(false);
+    expect(indexingAllowed()).toBe(false);
+  });
+
+  it('is on for the custom domain, whatever its case or trailing slash', () => {
+    vi.stubEnv('HOUSER_SITE_URL', 'https://Houser.party/');
+    vi.stubEnv('HOUSER_SEO_AUDIT', '');
+    expect(isProductionSite()).toBe(true);
+    expect(indexingAllowed()).toBe(true);
+  });
+
+  it('a lookalike host does not count', () => {
+    vi.stubEnv('HOUSER_SITE_URL', 'https://houser.party.evil.example');
+    vi.stubEnv('HOUSER_SEO_AUDIT', '');
+    expect(indexingAllowed()).toBe(false);
+  });
+
+  it('HOUSER_SEO_AUDIT=1 treats the build as publishable (Lighthouse only)', () => {
+    vi.stubEnv('HOUSER_SITE_URL', 'http://localhost:4321');
+    vi.stubEnv('HOUSER_SEO_AUDIT', '1');
+    expect(isProductionSite()).toBe(false);
+    expect(indexingAllowed()).toBe(true);
   });
 });
