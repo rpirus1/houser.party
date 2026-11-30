@@ -1,0 +1,178 @@
+# Reference tracks for this subgenre. Fixture for the ordering e2e: twelve approved (ranked), one to hear, one rejected.
+tracks:
+  - id: tech-01
+    title: Tech One
+    artist_display: Artist T01
+    providers:
+      deezer_id: 3001
+      isrc: GBKQU2380301
+    bpm: 124
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+  - id: tech-02
+    title: Tech Two
+    artist_display: Artist T02
+    providers:
+      deezer_id: 3002
+      isrc: GBKQU2380302
+    bpm: 125
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+  - id: tech-03
+    title: Tech Three
+    artist_display: Artist T03
+    providers:
+      deezer_id: 3003
+      isrc: GBKQU2380303
+    bpm: 126
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+  - id: tech-04
+    title: Tech Four
+    artist_display: Artist T04
+    providers:
+      deezer_id: 3004
+      isrc: GBKQU2380304
+    bpm: 127
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+  - id: tech-05
+    title: Tech Five
+    artist_display: Artist T05
+    providers:
+      deezer_id: 3005
+      isrc: GBKQU2380305
+    bpm: 124
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+  - id: tech-06
+    title: Tech Six
+    artist_display: Artist T06
+    providers:
+      deezer_id: 3006
+      isrc: GBKQU2380306
+    bpm: 125
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+  - id: tech-07
+    title: Tech Seven
+    artist_display: Artist T07
+    providers:
+      deezer_id: 3007
+      isrc: GBKQU2380307
+    bpm: 126
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+  - id: tech-08
+    title: Tech Eight
+    artist_display: Artist T08
+    providers:
+      deezer_id: 3008
+      isrc: GBKQU2380308
+    bpm: 127
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+  - id: tech-09
+    title: Tech Nine
+    artist_display: Artist T09
+    providers:
+      deezer_id: 3009
+      isrc: GBKQU2380309
+    bpm: 124
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+  - id: tech-10
+    title: Tech Ten
+    artist_display: Artist T10
+    providers:
+      deezer_id: 3010
+      isrc: GBKQU2380310
+    bpm: 125
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+  - id: tech-11
+    title: Tech Eleven
+    artist_display: Artist T11
+    providers:
+      deezer_id: 3011
+      isrc: GBKQU2380311
+    bpm: 126
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+  - id: tech-12
+    title: Tech Twelve
+    artist_display: Artist T12
+    providers:
+      deezer_id: 3012
+      isrc: GBKQU2380312
+    bpm: 127
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+  - id: tech-candidate
+    title: Tech Candidate
+    artist_display: Artist TC
+    providers:
+      deezer_id: 3101
+      isrc: GBKQU2380401
+    bpm: 125
+    preview_duration: 30
+    labels: []
+    status: candidate
+  - id: tech-rejected
+    title: Tech Rejected
+    artist_display: Artist TR
+    providers:
+      deezer_id: 3102
+      isrc: GBKQU2380402
+    bpm: 150
+    preview_duration: 30
+    labels: []
+    status: rejected
