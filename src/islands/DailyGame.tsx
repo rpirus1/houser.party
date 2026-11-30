@@ -17,10 +17,13 @@ import { prefetch, play, stop } from '../lib/audio';
 import { localDate, isValidDate } from '../lib/game/date';
 import { loadDailyGame, previewKey, type LoadResult } from '../lib/game/loader';
 import { hintsUsed, initialSession, reduce, score, type Session } from '../lib/game/session';
+import { SITE_URL } from '../lib/site-config';
 import MiniPlayer from './MiniPlayer';
 import PlayButton from './PlayButton';
 import DnaOverlay from './game/DnaOverlay';
 import { Icon } from './game/Icon';
+import Result from './game/Result';
+import { btn, btnGhost, panel } from './game/styles';
 
 export interface SubgenreInfo {
   slug: string;
@@ -32,15 +35,11 @@ interface Props {
   subgenres: readonly SubgenreInfo[];
   /** `"a|b"` (slugs sorted) → `/compare/…` for every pair in the comparisons collection. */
   compare: Readonly<Record<string, string>>;
+  /** Origin for the link in the share text; defaults to the site constant. */
+  siteUrl?: string;
 }
 
 export const pairKey = (a: string, b: string): string => [a, b].sort().join('|');
-
-const btn =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 font-semibold text-on-accent transition-colors hover:bg-accent-hover';
-const btnGhost =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-text-muted px-5 font-semibold transition-colors hover:bg-surface-overlay';
-const panel = 'rounded-lg bg-surface-raised p-5 sm:p-6';
 
 type LoadState = { kind: 'loading' } | LoadResult;
 
@@ -53,7 +52,7 @@ function dateToPlay(): string {
   return localDate();
 }
 
-export default function DailyGame({ subgenres, compare }: Props) {
+export default function DailyGame({ subgenres, compare, siteUrl = SITE_URL }: Props) {
   const [load, setLoad] = useState<LoadState>({ kind: 'loading' });
   const [attempt, setAttempt] = useState(0);
 
@@ -120,7 +119,13 @@ export default function DailyGame({ subgenres, compare }: Props) {
       )}
 
       {load.kind === 'game' && (
-        <Playing key={load.game.date} game={load.game} subgenres={subgenres} compare={compare} />
+        <Playing
+          key={load.game.date}
+          game={load.game}
+          subgenres={subgenres}
+          compare={compare}
+          siteUrl={siteUrl}
+        />
       )}
     </div>
   );
@@ -132,10 +137,12 @@ function Playing({
   game,
   subgenres,
   compare,
+  siteUrl,
 }: {
   game: Game;
   subgenres: readonly SubgenreInfo[];
   compare: Readonly<Record<string, string>>;
+  siteUrl: string;
 }) {
   const [s, dispatch] = useReducer(
     (st: Session, a: Parameters<typeof reduce>[1]) => reduce(st, a, game),
@@ -386,56 +393,14 @@ function Playing({
       )}
 
       {s.phase === 'done' && (
-        <section className={panel} aria-labelledby="score-h" data-testid="score">
-          <h2
-            id="score-h"
-            ref={headingRef}
-            tabIndex={-1}
-            className="m-0 text-3xl font-bold outline-none"
-          >
-            You scored <span data-testid="score-value">{score(s.results)}</span> / {total}
-          </h2>
-          <p className="mt-2 text-text-muted" data-testid="score-hints">
-            Hints used in {hintsUsed(s.results)} of {total} rounds.
-          </p>
-          <ol className="mt-5 flex list-none flex-col gap-2 p-0">
-            {s.results.map((r, i) => {
-              const g = game.rounds[i];
-              if (!g) return null;
-              return (
-                <li
-                  key={i}
-                  data-testid={`result-${i + 1}`}
-                  className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md bg-surface-overlay px-4 py-3"
-                >
-                  <span className="font-semibold">Round {i + 1}</span>
-                  <span
-                    className={`inline-flex items-center gap-1.5 font-semibold ${
-                      r.correct ? 'text-success' : 'text-danger'
-                    }`}
-                  >
-                    <Icon kind={r.correct ? 'check' : 'cross'} />
-                    {r.correct ? 'Correct' : 'Wrong'}
-                  </span>
-                  <span>
-                    {r.correct
-                      ? info(g.answer).name
-                      : `${info(g.answer).name} (you picked ${info(r.picked).name})`}
-                  </span>
-                  <span className="text-text-muted">{r.hintUsed ? 'Hint used' : 'No hint'}</span>
-                </li>
-              );
-            })}
-          </ol>
-          <p className="mt-6 flex flex-wrap gap-3">
-            <a href="/subgenres" className={btn}>
-              Learn the subgenres
-            </a>
-            <a href="/" className={btnGhost}>
-              Home
-            </a>
-          </p>
-        </section>
+        <Result
+          game={game}
+          results={s.results}
+          info={info}
+          compare={compare}
+          siteUrl={siteUrl}
+          headingRef={headingRef}
+        />
       )}
 
       <MiniPlayer />
