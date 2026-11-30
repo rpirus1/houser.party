@@ -482,7 +482,8 @@ export function createController(deps: ControllerDeps = {}) {
    * the old one had reached, so the listener hears the same moment in both.
    */
   function switchTo(input: TrackInput, opts: { keepOffset?: boolean } = {}): Promise<void> {
-    const startAt = opts.keepOffset ? store.position.get() : undefined;
+    // Read the element, not the store: `timeupdate` only fires every ~250 ms.
+    const startAt = opts.keepOffset ? (active?.el.currentTime ?? store.position.get()) : undefined;
     return play(input, startAt === undefined ? {} : { startAt });
   }
 

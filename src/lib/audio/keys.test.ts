@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { keyCommand, type TargetLike } from './keys';
+import { keyCommand, sideKey, type TargetLike } from './keys';
 
 const el = (tagName: string, role?: string): TargetLike => ({
   tagName,
@@ -42,5 +42,38 @@ describe('keyCommand', () => {
     expect(keyCommand({ key: ' ', defaultPrevented: true })).toBeNull();
     expect(keyCommand({ key: 'a' })).toBeNull();
     expect(keyCommand({ key: 'ArrowUp' })).toBeNull();
+  });
+});
+
+describe('sideKey', () => {
+  it('maps a and b, either case, from the page or from a button', () => {
+    expect(sideKey({ key: 'a', target: el('BODY') })).toBe('a');
+    expect(sideKey({ key: 'B', target: el('BUTTON') })).toBe('b');
+    expect(sideKey({ key: 'a', target: null })).toBe('a');
+  });
+
+  it('leaves letters to text fields and editable content', () => {
+    for (const t of ['INPUT', 'TEXTAREA', 'SELECT']) {
+      expect(sideKey({ key: 'a', target: el(t) })).toBeNull();
+    }
+    expect(sideKey({ key: 'b', target: el('DIV', 'textbox') })).toBeNull();
+    expect(sideKey({ key: 'b', target: { isContentEditable: true } })).toBeNull();
+  });
+
+  it('still works on a range input (the scrubber)', () => {
+    const range: TargetLike = {
+      tagName: 'INPUT',
+      getAttribute: (n) => (n === 'type' ? 'range' : null),
+    };
+    expect(sideKey({ key: 'b', target: range })).toBe('b');
+  });
+
+  it('ignores other keys, modified keys and handled events', () => {
+    expect(sideKey({ key: 'c' })).toBeNull();
+    expect(sideKey({ key: ' ' })).toBeNull();
+    expect(sideKey({ key: 'a', ctrlKey: true })).toBeNull();
+    expect(sideKey({ key: 'a', metaKey: true })).toBeNull();
+    expect(sideKey({ key: 'a', altKey: true })).toBeNull();
+    expect(sideKey({ key: 'a', defaultPrevented: true })).toBeNull();
   });
 });

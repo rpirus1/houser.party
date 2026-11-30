@@ -48,6 +48,24 @@ function matches(t: TargetLike | null | undefined, tags: Set<string>, roles: Set
   return !!role && roles.has(role);
 }
 
+// Controls where a letter is typed text (or, for a range input, left alone).
+const TYPING_TAGS = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
+const TYPING_ROLES = new Set(['textbox', 'combobox', 'searchbox', 'spinbutton']);
+
+/**
+ * `A` / `B` pick a side on a compare page (W2-03). Letters are left alone while the user types or
+ * when a modifier is held (Ctrl+A is select-all, Alt+A a browser shortcut). A range input (the
+ * scrubber) does not take letters, so the keys still work there.
+ */
+export function sideKey(e: KeyLike): 'a' | 'b' | null {
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return null;
+  const key = e.key.toLowerCase();
+  if (key !== 'a' && key !== 'b') return null;
+  const t = e.target;
+  if (t?.getAttribute?.('type') === 'range') return key;
+  return matches(t, TYPING_TAGS, TYPING_ROLES) ? null : key;
+}
+
 /**
  * Map a keydown to a player command, or `null` to leave the key alone. Pure so it can be tested
  * without a DOM. Space is left to focused buttons and inputs (they act on it natively); the arrows
