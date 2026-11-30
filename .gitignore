@@ -36,6 +36,7 @@ test-results/
 
 # generated at build time
 public/daily/
+public/practice/
 public/og/
 
 # script response cache (Deezer etc.)

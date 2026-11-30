@@ -9,9 +9,9 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "tsx scripts/build-daily-games.ts && tsx scripts/build-og.ts",
+    "prebuild": "tsx scripts/build-daily-games.ts && tsx scripts/build-practice-catalog.ts && tsx scripts/build-og.ts",
     "build": "astro build",
-    "build:e2e": "tsx scripts/build-daily-games.ts --fixtures && tsx scripts/build-og.ts && astro build",
+    "build:e2e": "tsx scripts/build-daily-games.ts --fixtures && tsx scripts/build-practice-catalog.ts --fixtures && tsx scripts/build-og.ts && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "typecheck": "astro check",

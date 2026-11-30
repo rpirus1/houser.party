@@ -90,7 +90,8 @@ test.describe('game events', () => {
     await expect.poll(() => events().length).toBe(7);
 
     const sent = events();
-    expect(sent[0]).toEqual({ e: 'game_start', path: DAILY });
+    // A first game on this device: only the coarse first-play bucket rides along (W2-07, D35).
+    expect(sent[0]).toEqual({ e: 'game_start', path: DAILY, days_since_first_play: '0' });
     for (const [i, round] of rounds.entries()) {
       expect(sent[i + 1]).toEqual({
         e: 'game_round',
