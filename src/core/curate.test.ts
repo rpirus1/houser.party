@@ -5,6 +5,7 @@ import {
   TARGET_APPROVED,
   clampConfidence,
   curatorLabel,
+  dropRank,
   isGameEligible,
   isReorder,
   normalizeOrder,
@@ -289,5 +290,33 @@ describe('summarize / isGameEligible (D17)', () => {
 
   it('a candidate is never eligible', () => {
     expect(isGameEligible(track({ labels: [label('deep-house', 0.9)] }), 'deep-house')).toBe(false);
+  });
+});
+
+describe('dropRank', () => {
+  const list = ['a', 'b', 'c', 'd'];
+
+  it('gives the final rank for a drop before or after a row', () => {
+    expect(dropRank(list, 'd', 'a', false)).toBe(1);
+    expect(dropRank(list, 'd', 'b', false)).toBe(2);
+    expect(dropRank(list, 'd', 'b', true)).toBe(3);
+    expect(dropRank(list, 'a', 'd', true)).toBe(4);
+    expect(dropRank(list, 'a', 'c', false)).toBe(2);
+    expect(dropRank(list, 'a', 'c', true)).toBe(3);
+  });
+
+  it('is undefined when nothing would change, or an id is unknown', () => {
+    expect(dropRank(list, 'b', 'b', true)).toBeUndefined();
+    expect(dropRank(list, 'b', 'a', true)).toBeUndefined(); // already right after a
+    expect(dropRank(list, 'b', 'c', false)).toBeUndefined(); // already right before c
+    expect(dropRank(list, 'x', 'a', true)).toBeUndefined();
+    expect(dropRank(list, 'a', 'x', true)).toBeUndefined();
+  });
+
+  it('agrees with reorderTracks', () => {
+    const tracks = list.map((id) => ({ id, status: 'approved' as const }));
+    const rank = dropRank(list, 'a', 'c', true);
+    const res = reorderTracks(tracks, 'a', { type: 'reorder', toRank: rank ?? 0 });
+    expect(res?.tracks.map((t) => t.id)).toEqual(['b', 'c', 'a', 'd']);
   });
 });

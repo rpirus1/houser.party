@@ -257,3 +257,23 @@ export function summarize(
   }
   return s;
 }
+
+/**
+ * Drag and drop: the final 1-based rank for dragging `dragId` and dropping it just before (or
+ * just after) `overId`, among the ranked ids `rankedIds` (rank order). `undefined` when the drop
+ * would not change anything (onto itself, or next to where it already is) or an id is unknown.
+ */
+export function dropRank(
+  rankedIds: readonly string[],
+  dragId: string,
+  overId: string,
+  after: boolean,
+): number | undefined {
+  const from = rankedIds.indexOf(dragId);
+  if (from < 0 || dragId === overId) return undefined;
+  const rest = rankedIds.filter((id) => id !== dragId);
+  const over = rest.indexOf(overId);
+  if (over < 0) return undefined;
+  const to = over + (after ? 1 : 0);
+  return to === from ? undefined : to + 1;
+}

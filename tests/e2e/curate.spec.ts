@@ -1,4 +1,4 @@
-import { cpSync, existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { expect, test, type Locator, type Page } from '@playwright/test';
@@ -19,6 +19,11 @@ const FIXTURES = path.resolve('tests/fixtures/curate');
 const file = (slug: string) => readFileSync(path.join(DIR, `${slug}.yaml`), 'utf8');
 const row = (page: Page, id: string): Locator =>
   page.locator(`[data-testid="track-row"][data-track-id="${id}"]`);
+/** Track ids in the order they appear in a YAML file. */
+const idsIn = (text: string) => [...text.matchAll(/^ {2}- id: (.+)$/gm)].map((m) => m[1]);
+const tech = (...n: number[]) => n.map((i) => `tech-${String(i).padStart(2, '0')}`);
+/** The list item right after a track row (the top-10 divider, when the row is rank 10). */
+const after = (r: Locator) => r.locator('xpath=following-sibling::li[1]');
 
 /** Previews are mocked (no Deezer in tests); returns the ids the page asked for. */
 async function mockPreviews(page: Page) {
@@ -59,8 +64,13 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
       'href',
       '/dev/curate/deep-house',
     );
-    await expect(page.getByTestId('curate-row')).toHaveCount(2);
-    await expect(page.getByTestId('curate-total')).toContainText('1 approved of 20');
+    // deep-house, afro-house and tech-house; the parked `_parked-house.yaml` is ignored.
+    await expect(page.getByTestId('curate-row')).toHaveCount(3);
+    await expect(page.getByTestId('curate-total')).toContainText('13 approved of 30');
+    await expect(page.getByTestId('curate-row').filter({ hasText: 'Tech House' })).toContainText(
+      '12/10',
+    );
+    await expect(page.getByText(/parked/i)).toHaveCount(0);
   });
 
   test('a row shows play button, BPM and labels; the header shows the counts', async ({ page }) => {
@@ -91,8 +101,9 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
     await expect(row(page, 'beta-two')).toHaveAttribute('data-status', 'rejected');
     await expect(row(page, 'gamma-three')).toHaveAttribute('aria-current', 'true');
 
+    // Rejected rows sink below the to-hear ones, so the row above gamma is now alpha (approved).
     await page.keyboard.press('k');
-    await expect(row(page, 'beta-two')).toHaveAttribute('aria-current', 'true');
+    await expect(row(page, 'alpha-one')).toHaveAttribute('aria-current', 'true');
     await page.keyboard.press('j');
     await expect(row(page, 'gamma-three')).toHaveAttribute('aria-current', 'true');
 
@@ -101,8 +112,21 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
     expect(after.startsWith(before.slice(0, before.indexOf('tracks:')))).toBe(true);
     // Three lines more (`labels: []` became a one-item list); the unit tests pin the exact lines.
     expect(after.split('\n').length - before.split('\n').length).toBe(3);
-    const ids = (t: string) => [...t.matchAll(/^ {2}- id: (.+)$/gm)].map((m) => m[1]);
-    expect(ids(after)).toEqual(ids(before));
+    // The layout rule: approved first, then to hear, then rejected (here: alpha, gamma, beta).
+    expect(idsIn(before)).toEqual([
+      'delta-four',
+      'alpha-one',
+      'beta-two',
+      'gamma-three',
+      'epsilon-five',
+    ]);
+    expect(idsIn(after)).toEqual([
+      'delta-four',
+      'alpha-one',
+      'gamma-three',
+      'beta-two',
+      'epsilon-five',
+    ]);
     expect(after).toContain('status: approved');
     expect(after.slice(after.indexOf('tracks:')).match(/status: rejected/g)).toHaveLength(2);
   });
@@ -230,9 +254,19 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
     const text = file('deep-house');
     expect(text).toContain('id: artist-h-handpicked-groove');
     expect(text).toContain('notes: Added by hand');
-    // Appended after the existing entries, which are untouched.
-    expect(text.startsWith(readFileSync(path.join(FIXTURES, 'deep-house.yaml'), 'utf8'))).toBe(
-      true,
+    // It joins the to-hear tracks, before the rejected one; the existing entries are untouched.
+    expect(idsIn(text)).toEqual([
+      'delta-four',
+      'alpha-one',
+      'beta-two',
+      'gamma-three',
+      'artist-h-handpicked-groove',
+      'epsilon-five',
+    ]);
+    const start = text.indexOf('  - id: artist-h-handpicked-groove');
+    const end = text.indexOf('  - id: epsilon-five');
+    expect(text.slice(0, start) + text.slice(end)).toBe(
+      readFileSync(path.join(FIXTURES, 'deep-house.yaml'), 'utf8'),
     );
   });
 
@@ -275,6 +309,206 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
       page.getByRole('status').filter({ hasText: 'Spotify links cannot be read' }),
     ).toBeVisible();
     expect(file('deep-house')).toBe(readFileSync(path.join(FIXTURES, 'deep-house.yaml'), 'utf8'));
+  });
+
+  // ----------------------------------------------------------- ordering (W2-16)
+
+  /** Opens tech-house in the "Approved (ranked)" view with tech-<n> selected. */
+  async function openRanked(page: Page, selectTech = 1) {
+    await open(page, 'tech-house');
+    await page.getByLabel('Show').selectOption('ranked');
+    await expect(page.getByTestId('track-row')).toHaveCount(12);
+    await row(page, tech(selectTech)[0] as string)
+      .getByRole('button', { name: new RegExp(`^Tech `) })
+      .click();
+    await expect(row(page, tech(selectTech)[0] as string)).toHaveAttribute('aria-current', 'true');
+  }
+  const live = (page: Page) => page.getByTestId('curate-live');
+
+  test('ranks are shown, with the top-10 line after #10 (text, not only colour)', async ({
+    page,
+  }) => {
+    await openRanked(page);
+    await expect(row(page, 'tech-01').getByTestId('rank')).toHaveText('#1');
+    await expect(row(page, 'tech-12').getByTestId('rank')).toHaveText('#12');
+    await expect(row(page, 'tech-10')).toHaveAttribute('data-rank', '10');
+    const divider = after(row(page, 'tech-10'));
+    await expect(divider).toHaveAttribute('data-testid', 'top-ten-divider');
+    await expect(divider).toContainText('Published on the page ↑ / Game only ↓');
+    await expect(page.getByTestId('top-ten-divider')).toHaveCount(1);
+    await expect(row(page, 'tech-12')).toHaveAttribute('data-rank', '12');
+    // The "All" view is in the same order, with the same line.
+    await page.getByLabel('Show').selectOption('all');
+    await expect(after(row(page, 'tech-10'))).toHaveAttribute('data-testid', 'top-ten-divider');
+    await expect(page.getByTestId('track-row')).toHaveCount(14);
+  });
+
+  test('Alt+↑ / Alt+↓ / Alt+Home reorder; the YAML order follows and the move is announced', async ({
+    page,
+  }) => {
+    await openRanked(page, 3);
+    await page.keyboard.press('Alt+ArrowUp');
+    await expect(row(page, 'tech-03')).toHaveAttribute('data-rank', '2');
+    await expect(live(page)).toHaveText(/^Moved to #2/);
+    await expect.poll(() => idsIn(file('tech-house')).slice(0, 4)).toEqual(tech(1, 3, 2, 4));
+
+    await page.keyboard.press('Alt+ArrowDown');
+    await page.keyboard.press('Alt+ArrowDown');
+    await expect(row(page, 'tech-03')).toHaveAttribute('data-rank', '4');
+    await expect(live(page)).toHaveText(/^Moved to #4/);
+    await expect.poll(() => idsIn(file('tech-house')).slice(0, 5)).toEqual(tech(1, 2, 4, 3, 5));
+
+    await page.keyboard.press('Alt+Home');
+    await expect(row(page, 'tech-03')).toHaveAttribute('data-rank', '1');
+    await expect(live(page)).toHaveText(/^Moved to #1/);
+    expect(idsIn(file('tech-house')).slice(0, 5)).toEqual(tech(3, 1, 2, 4, 5));
+    // The rest of the file is unchanged: still approved, to hear, rejected.
+    expect(idsIn(file('tech-house')).slice(-2)).toEqual(['tech-candidate', 'tech-rejected']);
+    // The row stayed selected.
+    await expect(row(page, 'tech-03')).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('the top-10 line moves with the ranks', async ({ page }) => {
+    await openRanked(page, 11);
+    await page.keyboard.press('Alt+ArrowUp');
+    await expect(row(page, 'tech-11')).toHaveAttribute('data-rank', '10');
+    // Now #10 is tech-11 and the line follows it; tech-10 is the first "game only" track.
+    await expect(after(row(page, 'tech-11'))).toHaveAttribute('data-testid', 'top-ten-divider');
+    await expect(after(after(row(page, 'tech-11')))).toHaveAttribute('data-track-id', 'tech-10');
+    await expect(row(page, 'tech-10')).toHaveAttribute('data-rank', '11');
+  });
+
+  test('the rank field moves a track to a typed rank', async ({ page }) => {
+    await openRanked(page, 12);
+    const field = row(page, 'tech-12').locator('[data-field="rank"]');
+    await expect(field).toHaveValue('12');
+    await field.fill('1');
+    await page.keyboard.press('Enter');
+    await expect(row(page, 'tech-12')).toHaveAttribute('data-rank', '1');
+    await expect(live(page)).toHaveText(/^Moved to #1/);
+    expect(idsIn(file('tech-house')).slice(0, 3)).toEqual(['tech-12', 'tech-01', 'tech-02']);
+    // A rank beyond the list is clamped to the last place.
+    await row(page, 'tech-12').locator('[data-field="rank"]').fill('99');
+    await page.keyboard.press('Enter');
+    await expect(row(page, 'tech-12')).toHaveAttribute('data-rank', '12');
+    expect(idsIn(file('tech-house')).slice(0, 12)).toEqual(
+      tech(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12),
+    );
+  });
+
+  test('dragging a row by its handle changes the rank', async ({ page }) => {
+    // Tall viewport: the selected row's controls make the list long, and Playwright's drag does
+    // not auto-scroll while the button is held.
+    await page.setViewportSize({ width: 1280, height: 1800 });
+    await openRanked(page);
+    const handle = row(page, 'tech-04').getByTestId('drag-handle');
+    // Drop on the upper half of #1: before it.
+    await handle.dragTo(row(page, 'tech-01'), { targetPosition: { x: 40, y: 4 } });
+    await expect(row(page, 'tech-04')).toHaveAttribute('data-rank', '1');
+    await expect(live(page)).toHaveText(/^Moved to #1/);
+    await expect.poll(() => idsIn(file('tech-house')).slice(0, 5)).toEqual(tech(4, 1, 2, 3, 5));
+
+    // Drop on the lower half of #6: after it.
+    const target = row(page, 'tech-06');
+    const box = await target.boundingBox();
+    await row(page, 'tech-04')
+      .getByTestId('drag-handle')
+      .dragTo(target, { targetPosition: { x: 40, y: (box?.height ?? 100) - 6 } });
+    await expect(row(page, 'tech-04')).toHaveAttribute('data-rank', '6');
+    await expect
+      .poll(() => idsIn(file('tech-house')).slice(0, 7))
+      .toEqual(tech(1, 2, 3, 5, 6, 4, 7));
+  });
+
+  test('approving a to-hear track puts it at the end of the approved block; undo removes it', async ({
+    page,
+  }) => {
+    await open(page, 'tech-house');
+    // The first track to hear is selected.
+    await expect(row(page, 'tech-candidate')).toHaveAttribute('aria-current', 'true');
+    await page.keyboard.press('a');
+    await expect(row(page, 'tech-candidate')).toHaveAttribute('data-rank', '13');
+    await expect(live(page)).toHaveText(/^Approved as #13/);
+    expect(idsIn(file('tech-house')).slice(11)).toEqual([
+      'tech-12',
+      'tech-candidate',
+      'tech-rejected',
+    ]);
+
+    // Un-approve a ranked track: it leaves the ranking and the ones below move up.
+    await row(page, 'tech-02')
+      .getByRole('button', { name: /^Tech Two/ })
+      .click();
+    await page.keyboard.press('u');
+    await expect(row(page, 'tech-02')).toHaveAttribute('data-status', 'candidate');
+    await expect(row(page, 'tech-02')).not.toHaveAttribute('data-rank', /.+/);
+    await expect(row(page, 'tech-03')).toHaveAttribute('data-rank', '2');
+    await expect(page.getByTestId('curate-approved')).toHaveText('Approved 12/10');
+  });
+
+  test("moving a ranked track lands at the end of the target's approved block", async ({
+    page,
+  }) => {
+    await open(page, 'tech-house');
+    await row(page, 'tech-03')
+      .getByRole('button', { name: /^Tech Three/ })
+      .click();
+    const belongs = row(page, 'tech-03').locator('[data-field="belongs"]');
+    // `_parked-house` (a parked subgenre) is not a target.
+    await expect(belongs.locator('option')).toHaveText(['Move to…', 'Afro House', 'Deep House']);
+    await belongs.selectOption('deep-house');
+
+    const notice = page.getByTestId('move-notice');
+    await expect(notice).toContainText('Moved to Deep House, #2');
+    await expect(notice.getByRole('link', { name: 'Deep House' })).toHaveAttribute(
+      'href',
+      '/dev/curate/deep-house',
+    );
+    await expect(row(page, 'tech-03')).toHaveCount(0);
+    // The ranks below shift up.
+    await expect(row(page, 'tech-04')).toHaveAttribute('data-rank', '3');
+
+    expect(file('tech-house')).not.toContain('tech-03');
+    expect(idsIn(file('deep-house'))).toEqual([
+      'delta-four',
+      'tech-03',
+      'alpha-one',
+      'beta-two',
+      'gamma-three',
+      'epsilon-five',
+    ]);
+    const moved = file('deep-house').slice(file('deep-house').indexOf('id: tech-03'));
+    expect(moved).toMatch(/deezer_id: 3003/);
+    expect(moved).toMatch(/subgenre: deep-house\n {8}confidence: 0\.9\n {8}source: curator/);
+    expect(moved).toMatch(/status: approved/);
+
+    await notice.getByRole('link', { name: 'Deep House' }).click();
+    await expect(row(page, 'tech-03')).toHaveAttribute('data-rank', '2');
+    await expect(row(page, 'tech-03')).toHaveAttribute('data-status', 'approved');
+    await expect(page.getByTestId('curate-approved')).toHaveText('Approved 2/10');
+  });
+
+  test('a file edited elsewhere refuses the change and offers a reload', async ({ page }) => {
+    await openRanked(page, 5);
+    const edited = file('tech-house').replace('Tech One', 'Tech One (edited elsewhere)');
+    writeFileSync(path.join(DIR, 'tech-house.yaml'), edited);
+
+    await page.keyboard.press('Alt+ArrowUp');
+    const error = page.getByTestId('curate-error');
+    await expect(error).toContainText(/changed on disk/i);
+    await expect(error).toContainText(/reload/i);
+    expect(file('tech-house')).toBe(edited);
+
+    await error.getByRole('button', { name: 'Reload the page' }).click();
+    await expect(page.getByTestId('track-row').first()).toBeVisible();
+    await expect(page.getByTestId('curate-error')).toHaveCount(0);
+    await row(page, 'tech-05')
+      .getByRole('button', { name: /^Tech Five/ })
+      .click();
+    await page.keyboard.press('Alt+ArrowUp');
+    await expect(row(page, 'tech-05')).toHaveAttribute('data-rank', '4');
+    expect(file('tech-house')).toContain('Tech One (edited elsewhere)');
+    expect(idsIn(file('tech-house')).slice(0, 5)).toEqual(tech(1, 2, 3, 5, 4));
   });
 
   test('dev API: rejects other origins and non-JSON without writing', async ({ request }) => {
