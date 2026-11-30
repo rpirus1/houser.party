@@ -53,9 +53,10 @@ Task cards for Week 2 are written by the coordinator just-in-time (end of Week 1
 
 ## Post-launch
 
-| ID   | Task                                                                                                                                                                                           | Owner  | Model  | Deps         | Status | Session / PR |
-| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ------ | ------------ | ------ | ------------ |
-| P-01 | Hosted curation: `/admin/curate` behind Cloudflare Access (free ≤ 50 users), saves as GitHub commits (git stays the source of truth); R sets up the Access policy + a repo-scoped GitHub token | CC + R | Sonnet | W2-16, W2-12 | todo   |              |
+| ID   | Task                                                                                                                                                                                           | Owner  | Model  | Deps             | Status | Session / PR |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ------ | ---------------- | ------ | ------------ |
+| P-01 | Hosted curation: `/admin/curate` behind Cloudflare Access (free ≤ 50 users), saves as GitHub commits (git stays the source of truth); R sets up the Access policy + a repo-scoped GitHub token | CC + R | Sonnet | W2-16, W2-12     | todo   |              |
+| P-02 | Final UI pass: copy polish (share pages and elsewhere), share card / thumbnail design, brand mark (replaces placeholder icons)                                                                 | CC + R | Sonnet | Ruslan starts it | todo   |              |
 
 ## Session waves (at most 3 in parallel; lanes never share files)
 
