@@ -14,7 +14,7 @@ Audience: 20–40, goes out occasionally, not a DJ. English, global.
 - Every factual claim (origin city, era, key artists/labels) must be backed by `sources` (≥ 2; Wikipedia + one music publication or Discogs style page). If unsure, write it in `docs/content-review.md`; don't guess.
 - BPM ranges are typical ranges, not hard rules. Say "usually".
 - Anchor artists must be strongly associated with the style (several releases tagged with the matching Discogs style), not just famous.
-- DNA values are "Houser's take", relative across the 17 styles. Keep them consistent: compare against the already-written files before setting values.
+- DNA values are "Houser's take", relative across the 15 styles. Keep them consistent: compare against the already-written files before setting values.
 
 ## DNA dimensions (0–10)
 

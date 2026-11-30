@@ -59,29 +59,29 @@ Drafted before the files, as one graph. `often_confused` feeds the game's distra
 
 **often_confused** (22 pairs):
 
-| Style             | Often confused with                                           |
-| ----------------- | ------------------------------------------------------------- |
-| deep-house        | soulful, melodic, minimal-deep-tech, lo-fi, organic, nu-disco |
-| tech-house        | minimal-deep-tech, jackin, bass-house, progressive            |
-| afro-house        | organic, melodic                                              |
-| organic-house     | afro, melodic, deep                                           |
-| melodic-house     | deep, afro, organic, progressive                              |
-| progressive-house | melodic, tech, electro                                        |
-| minimal-deep-tech | deep, tech                                                    |
-| lo-fi-house       | deep, chicago                                                 |
-| soulful-house     | deep, chicago, nu-disco, uk-garage                            |
-| jackin-house      | tech, chicago                                                 |
-| nu-disco          | soulful, deep                                                 |
-| chicago-house     | soulful, jackin, lo-fi                                        |
-| electro-house     | bass, progressive                                             |
-| bass-house        | tech, electro, uk-garage                                      |
-| uk-garage         | bass, soulful                                                 |
+| Style             | Often confused with                                 |
+| ----------------- | --------------------------------------------------- |
+| deep-house        | soulful, melodic, minimal-deep-tech, lo-fi, organic |
+| tech-house        | minimal-deep-tech, jackin, bass-house, progressive  |
+| afro-house        | organic, melodic                                    |
+| organic-house     | afro, melodic, deep                                 |
+| melodic-house     | deep, afro, organic, progressive                    |
+| progressive-house | melodic, tech, electro                              |
+| minimal-deep-tech | deep, tech                                          |
+| lo-fi-house       | deep, chicago                                       |
+| soulful-house     | deep, chicago, nu-disco, uk-garage                  |
+| jackin-house      | tech, chicago                                       |
+| nu-disco          | soulful, chicago                                    |
+| chicago-house     | soulful, jackin, lo-fi, nu-disco                    |
+| electro-house     | bass, progressive                                   |
+| bass-house        | tech, electro, uk-garage                            |
+| uk-garage         | bass, soulful                                       |
 
-**related**: deep ↔ tech, deep ↔ chicago, deep ↔ afro, deep ↔ uk-garage, tech ↔ electro, nu-disco ↔ chicago.
+**related**: deep ↔ tech, deep ↔ chicago, deep ↔ afro, deep ↔ uk-garage, tech ↔ electro.
 
 **evolved_from**: deep ← chicago; tech ← chicago; afro ← deep; organic ← deep, melodic; melodic ← progressive, deep; progressive ← chicago; lo-fi ← chicago, deep; soulful ← chicago; jackin ← chicago. (Chicago, nu-disco, electro house, bass house, UK garage and minimal / deep tech have none: their roots are outside this set, or the sources did not support a link.)
 
-Things to decide: deep house has 6 `often_confused` partners, which is a lot. The game would still work, but you may want to trim it.
+Things to decide: deep house has 5 `often_confused` partners, which is a lot. The game would still work, but you may want to trim it.
 
 ## Cross-cutting items
 
@@ -272,4 +272,4 @@ Found in the **subgenre files** (not edited here, since W2-02 may not touch them
 
 Amapiano and italo-balearic are out of the launch build (ADR D33). Their files are kept with a `_` prefix (`content/subgenres/_amapiano.md`, `_italo-balearic.md`, `content/tracks/_*.yaml`, `content/comparisons/_afro-house-vs-amapiano.md`, `_italo-balearic-vs-nu-disco.md`) and no longer count towards the checklists above. The review notes for the two files stay above in "Unsure claims".
 
-**New `often_confused` pair, for you to confirm:** `nu-disco ↔ deep-house`. Nu-disco lost its Italo / Balearic partner and had only soulful house left. Deep house is the most plausible stand-in (both are warm, groove-led and chord- or bass-friendly). Added symmetrically, with a "How to tell it apart" bullet on both files.
+**New `often_confused` pair (confirmed by Ruslan, W2-14b):** `nu-disco ↔ chicago-house`. Nu-disco lost its Italo / Balearic partner and had only soulful house left. The pair was `related` and moved to `often_confused` (both files, with a "How to tell it apart" bullet each). The first pick, nu-disco ↔ deep-house, was replaced.
