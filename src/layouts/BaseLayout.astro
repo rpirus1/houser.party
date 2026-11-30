@@ -13,10 +13,13 @@ interface Props {
 
 const { title, description, canonical, noindex } = Astro.props;
 
-// The one inline script on content pages (D31, ~100 B): registers the service worker once the page
-// has loaded. Production builds only; `astro dev` never has a worker.
-const swRegister =
-  "'serviceWorker'in navigator&&addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'))";
+// The one inline script on content pages (D31, D35; must stay well under 1 KB, pwa.spec.ts checks):
+// registers the service worker once the page has loaded, and sends one `page_view` beacon (path
+// only, no query or hash, no cookie or storage) to /api/e. The beacon costs one Worker request per
+// page view against the 100k/day free plan. Production builds only; `astro dev` has neither.
+const inline =
+  "'serviceWorker'in navigator&&addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'));" +
+  "navigator.sendBeacon?.('/api/e',JSON.stringify({e:'page_view',path:location.pathname}))";
 ---
 
 <!doctype html>
@@ -48,6 +51,6 @@ const swRegister =
       <slot />
     </main>
     <Footer />
-    {import.meta.env.PROD && <script is:inline set:html={swRegister} />}
+    {import.meta.env.PROD && <script is:inline set:html={inline} />}
   </body>
 </html>
