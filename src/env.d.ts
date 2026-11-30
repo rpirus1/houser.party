@@ -27,4 +27,20 @@ interface D1Database {
 interface Env {
   /** D1 database `houser` (EU jurisdiction). Phase 2 data; unused at runtime in Phase 1. */
   DB: D1Database;
+  /** Analytics Engine dataset `houser_events`. Absent locally: writes are skipped. */
+  EVENTS?: AnalyticsEngineDataset;
+}
+
+// Workers Analytics Engine (W2-10, D35). Minimal structural type, same reason as D1 above.
+// `EVENTS` is optional on purpose: local dev, `astro preview` and tests run without the binding.
+interface AnalyticsEngineDataset {
+  writeDataPoint(event?: {
+    indexes?: readonly string[];
+    blobs?: readonly (string | null)[];
+    doubles?: readonly number[];
+  }): void;
+}
+
+declare module 'cloudflare:workers' {
+  export const env: Env;
 }

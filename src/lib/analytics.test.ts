@@ -1,0 +1,67 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { parseEvent } from '../core/analytics-event';
+import { ENDPOINT, eventBody, track } from './analytics';
+
+const ctx = { country: 'NL', device: 'desktop' } as const;
+
+describe('eventBody', () => {
+  it('adds the path and produces a body the server accepts', () => {
+    const body = eventBody(
+      'game_round',
+      { round: 2, difficulty: 'easy', correct: true, hint_used: false, subgenre: 'deep-house' },
+      '/daily',
+    );
+    expect(JSON.parse(body)).toMatchObject({ e: 'game_round', path: '/daily', round: 2 });
+    expect(parseEvent(body, ctx)).toMatchObject({ ok: true });
+    expect(parseEvent(eventBody('game_start', {}, '/daily'), ctx)).toMatchObject({ ok: true });
+  });
+});
+
+describe('track', () => {
+  beforeEach(() => {
+    vi.stubGlobal('location', { pathname: '/daily', search: '?date=2026-11-30', hash: '#x' });
+    vi.stubGlobal('localStorage', {
+      getItem: vi.fn(),
+      setItem: vi.fn(),
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('sends one beacon with the path only, and touches no storage', () => {
+    const sendBeacon = vi.fn(() => true);
+    vi.stubGlobal('navigator', { sendBeacon });
+    track('game_complete', { score: 3, hints: 1 });
+    expect(sendBeacon).toHaveBeenCalledTimes(1);
+    const [url, body] = sendBeacon.mock.calls[0] as unknown as [string, string];
+    expect(url).toBe(ENDPOINT);
+    expect(JSON.parse(body)).toEqual({ e: 'game_complete', path: '/daily', score: 3, hints: 1 });
+    expect(body).not.toContain('date=');
+    const storage = (globalThis as unknown as { localStorage: Record<string, unknown> })
+      .localStorage;
+    expect(storage['getItem']).not.toHaveBeenCalled();
+    expect(storage['setItem']).not.toHaveBeenCalled();
+  });
+
+  it('falls back to fetch when sendBeacon is missing or refuses', async () => {
+    const fetchMock = vi.fn(() => Promise.reject(new Error('offline')));
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('navigator', { sendBeacon: () => false });
+    track('game_start');
+    vi.stubGlobal('navigator', {});
+    track('game_start');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    // The rejected promise is swallowed: give it a tick and nothing is unhandled.
+    await Promise.resolve();
+  });
+
+  it('never throws, whatever fails', () => {
+    vi.stubGlobal('navigator', {
+      sendBeacon: () => {
+        throw new Error('boom');
+      },
+    });
+    expect(() => track('game_start')).not.toThrow();
+    vi.stubGlobal('navigator', undefined);
+    expect(() => track('game_start')).not.toThrow();
+  });
+});

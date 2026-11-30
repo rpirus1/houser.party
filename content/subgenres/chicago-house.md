@@ -19,8 +19,8 @@ cues:
   - text: Soulful or chanted vocals sit over a stripped-back arrangement.
   - text: Records often sound thin and raw, as if made on cheap gear.
 relations:
-  related: [deep-house, nu-disco]
-  often_confused: [soulful-house, jackin-house, lo-fi-house]
+  related: [deep-house]
+  often_confused: [soulful-house, jackin-house, lo-fi-house, nu-disco]
   evolved_from: []
 anchors:
   artists: [Frankie Knuckles, Marshall Jefferson, Larry Heard, Phuture, Steve "Silk" Hurley]
@@ -51,3 +51,4 @@ It was born in Chicago in the early 1980s, with DJs such as Frankie Knuckles at 
 - **Soulful house:** polished, with big singers and live-sounding instruments. Chicago house is rawer.
 - **Jackin' house:** the modern revival, with heavier bass and sharper sampling.
 - **Lo-fi house:** copies the rough sound on purpose, but with hazy, wobbly tape texture. Classic Chicago tracks are dry and sharp.
+- **Nu-disco:** a later revival of disco, with a funky live-style bass and shimmering strings. Chicago house is raw drum machines with a simple looping bassline.

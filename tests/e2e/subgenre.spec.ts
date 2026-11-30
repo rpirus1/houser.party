@@ -61,9 +61,7 @@ test.describe('subgenre pages', () => {
       const cues = await page.getByTestId('cues').locator('li').count();
       expect(cues, slug).toBeGreaterThanOrEqual(3);
       expect(cues, slug).toBeLessThanOrEqual(5);
-      await expect(page.getByTestId('reference-tracks')).toContainText(
-        'Reference tracks coming soon',
-      );
+      await expect(page.getByTestId('reference-tracks')).toBeVisible(); // content: reference-tracks.spec.ts
       await expect(page.getByTestId('sources').locator('a').first()).toBeVisible();
     }
   });
@@ -142,8 +140,8 @@ test.describe('subgenre pages', () => {
     expect(crumbs.itemListElement).toHaveLength(3);
   });
 
-  test('0 KB of JavaScript on subgenre pages, the index and /learn', async ({ page }) => {
-    await expectNoJs(page, '/subgenres/afro-house');
+  // Subgenre pages carry the reference-track play buttons since W2-15 (budget: reference-tracks.spec.ts).
+  test('0 KB of JavaScript on the subgenre index and /learn', async ({ page }) => {
     await expectNoJs(page, '/subgenres');
     await expectNoJs(page, '/learn');
   });
