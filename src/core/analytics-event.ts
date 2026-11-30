@@ -10,7 +10,7 @@
  * Data point layout (documented for queries in `docs/analytics.md`):
  *
  *   indexes[0] = event name
- *   blobs      = [path, subgenre, difficulty, country, device]   (always 5, '' when not applicable)
+ *   blobs      = [path, subgenre, difficulty, country, device, cohort]   (always 6, '' when not applicable)
  *   doubles    = [round, correct, score, hint_used]              (always 4, 0 when not applicable)
  */
 
@@ -21,6 +21,7 @@ export const EVENT_NAMES = [
   'game_complete',
   'compare_play',
   'share_tap',
+  'practice_round',
 ] as const;
 export type EventName = (typeof EVENT_NAMES)[number];
 
@@ -30,6 +31,13 @@ export type EventDifficulty = (typeof DIFFICULTIES)[number];
 /** How a result was shared (W2-06): the Web Share sheet, the clipboard, or the 9:16 story image. */
 export const SHARE_METHODS = ['web_share', 'clipboard', 'story'] as const;
 export type ShareMethod = (typeof SHARE_METHODS)[number];
+
+/**
+ * Coarse "days since this device first played" bucket (W2-07, D35). Derived on the device from the
+ * progress store and sent with `game_start`; the date itself never leaves it.
+ */
+export const FIRST_PLAY_BUCKETS = ['0', '1', '2-6', '7-29', '30+'] as const;
+export type EventFirstPlayBucket = (typeof FIRST_PLAY_BUCKETS)[number];
 
 /** Largest body `/api/e` reads, in bytes. */
 export const MAX_BODY_BYTES = 1024;
@@ -43,7 +51,7 @@ export type DeviceClass = 'mobile' | 'desktop';
 /** What a client may send, per event. `path` is optional everywhere: the server stores '' without it. */
 export interface EventProps {
   page_view: { path: string };
-  game_start: { path?: string };
+  game_start: { path?: string; days_since_first_play?: EventFirstPlayBucket };
   game_round: {
     path?: string;
     round: number;
@@ -58,6 +66,8 @@ export interface EventProps {
   compare_play: { path?: string; subgenre: string };
   /** Wired by W2-06. `method` is stored in `blob3`. */
   share_tap: { path?: string; score?: number; method?: ShareMethod };
+  /** `/practice` answer (W2-07). No round number or difficulty: practice has neither. */
+  practice_round: { path?: string; correct: boolean; hint_used: boolean; subgenre: string };
 }
 
 /** The wire format: `{ e: <event name>, ...props }`. */
@@ -65,7 +75,14 @@ export type WireEvent<E extends EventName = EventName> = { e: E } & EventProps[E
 
 export interface DataPoint {
   indexes: [EventName];
-  blobs: [path: string, subgenre: string, difficulty: string, country: string, device: string];
+  blobs: [
+    path: string,
+    subgenre: string,
+    difficulty: string,
+    country: string,
+    device: string,
+    cohort: string,
+  ];
   doubles: [round: number, correct: number, score: number, hint_used: number];
 }
 
@@ -124,6 +141,7 @@ interface Fields {
   subgenre?: string;
   difficulty?: string;
   method?: string;
+  days_since_first_play?: string;
   round?: number;
   correct?: number;
   score?: number;
@@ -143,7 +161,14 @@ const slugProp = (raw: unknown) => (typeof raw === 'string' && SLUG.test(raw) ? 
 
 const SCHEMAS: Record<EventName, { required: Schema; optional: Schema }> = {
   page_view: { required: { path: pathProp }, optional: {} },
-  game_start: { required: {}, optional: { path: pathProp } },
+  game_start: {
+    required: {},
+    optional: {
+      path: pathProp,
+      days_since_first_play: (r) =>
+        typeof r === 'string' && (FIRST_PLAY_BUCKETS as readonly string[]).includes(r) ? r : null,
+    },
+  },
   game_round: {
     required: {
       round: (r) => clampInt(r, 1, MAX_ROUND),
@@ -160,6 +185,10 @@ const SCHEMAS: Record<EventName, { required: Schema; optional: Schema }> = {
     optional: { path: pathProp },
   },
   compare_play: { required: { subgenre: slugProp }, optional: { path: pathProp } },
+  practice_round: {
+    required: { correct: bool, hint_used: bool, subgenre: slugProp },
+    optional: { path: pathProp },
+  },
   share_tap: {
     required: {},
     optional: {
@@ -227,6 +256,8 @@ export function parseEvent(body: string, ctx: Context): Parsed {
         f.difficulty ?? f.method ?? '',
         normaliseCountry(ctx.country),
         ctx.device,
+        // game_start: the coarse days-since-first-play bucket (W2-07); '' elsewhere.
+        f.days_since_first_play ?? '',
       ],
       doubles: [
         f.round ?? 0,

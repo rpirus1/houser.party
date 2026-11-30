@@ -11,14 +11,15 @@ visitor's device, and nothing in a data point can identify a visitor: no IP, no 
 
 ## What is sent
 
-| Event           | Sent by                                        | Props (all strict, anything else is a 400)                                                       |
-| --------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `page_view`     | inline script in `BaseLayout`, once per load   | `path`                                                                                           |
-| `game_start`    | `DailyGame` when the player presses Start      | `path`                                                                                           |
-| `game_round`    | `DailyGame` after each answer                  | `path`, `round` 1–20, `difficulty`, `correct`, `hint_used`, `subgenre` (the right answer's slug) |
-| `game_complete` | `DailyGame` when the score screen appears      | `path`, `score` 0–20, `hints` 0–20                                                               |
-| `compare_play`  | **not wired yet** (W2-03)                      | `path`, `subgenre` (comparison slug)                                                             |
-| `share_tap`     | the result screen (W2-06): Share or Save story | `path`, optional `score`, optional `method` (`web_share` / `clipboard` / `story`)                |
+| Event            | Sent by                                        | Props (all strict, anything else is a 400)                                                           |
+| ---------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `page_view`      | inline script in `BaseLayout`, once per load   | `path`                                                                                               |
+| `game_start`     | `DailyGame` when the player presses Start      | `path`, optional `days_since_first_play` (`0`, `1`, `2-6`, `7-29`, `30+`)                            |
+| `game_round`     | `DailyGame` after each answer                  | `path`, `round` 1–20, `difficulty`, `correct`, `hint_used`, `subgenre` (the right answer's slug)     |
+| `game_complete`  | `DailyGame` when the score screen appears      | `path`, `score` 0–20, `hints` 0–20                                                                   |
+| `compare_play`   | **not wired yet** (W2-03)                      | `path`, `subgenre` (comparison slug)                                                                 |
+| `share_tap`      | the result screen (W2-06): Share or Save story | `path`, optional `score`, optional `method` (`web_share` / `clipboard` / `story`)                    |
+| `practice_round` | `Practice` after each answer (W2-07)           | `path`, `correct`, `hint_used`, `subgenre` (the right answer's slug). No round number, no difficulty |
 
 `path` is the page path with no query string or fragment and no trailing slash (`/daily`, not
 `/daily/?date=…`). The server cuts a query or fragment off if a client ever sends one.
@@ -30,21 +31,22 @@ client ignores every answer.
 
 ## Data point layout
 
-One data point per event. Columns in SQL are `index1`, `blob1…blob5`, `double1…double4`, plus
+One data point per event. Columns in SQL are `index1`, `blob1…blob6`, `double1…double4`, plus
 Cloudflare's own `timestamp` and `_sample_interval`.
 
-| Column    | Field      | Meaning                                                                                  |
-| --------- | ---------- | ---------------------------------------------------------------------------------------- |
-| `index1`  | event name | `page_view`, `game_start`, `game_round`, `game_complete`, `compare_play`, `share_tap`    |
-| `blob1`   | path       | page path (see above)                                                                    |
-| `blob2`   | subgenre   | `game_round`: the round's right answer. `compare_play`: comparison slug. Else `''`       |
-| `blob3`   | difficulty | `easy` / `medium` / `hard` for `game_round`; the share method for `share_tap`; else `''` |
-| `blob4`   | country    | two-character code from `request.cf.country` (`NL`, `T1` for Tor…), `''` if unknown      |
-| `blob5`   | device     | `mobile` or `desktop`, from the user agent, which is then dropped                        |
-| `double1` | round      | 1–5 in `game_round`, else 0                                                              |
-| `double2` | correct    | 1 / 0 in `game_round`, else 0                                                            |
-| `double3` | score      | `game_complete` and `share_tap`: 0–5, else 0                                             |
-| `double4` | hint_used  | `game_round`: 1 / 0. `game_complete`: the number of rounds that used a hint              |
+| Column    | Field      | Meaning                                                                                                  |
+| --------- | ---------- | -------------------------------------------------------------------------------------------------------- |
+| `index1`  | event name | `page_view`, `game_start`, `game_round`, `game_complete`, `compare_play`, `share_tap`, `practice_round`  |
+| `blob1`   | path       | page path (see above)                                                                                    |
+| `blob2`   | subgenre   | `game_round`: the round's right answer. `compare_play`: comparison slug. Else `''`                       |
+| `blob3`   | difficulty | `easy` / `medium` / `hard` for `game_round`; the share method for `share_tap`; else `''`                 |
+| `blob4`   | country    | two-character code from `request.cf.country` (`NL`, `T1` for Tor…), `''` if unknown                      |
+| `blob5`   | device     | `mobile` or `desktop`, from the user agent, which is then dropped                                        |
+| `blob6`   | cohort     | `game_start`: the coarse days-since-first-play bucket (`0`, `1`, `2-6`, `7-29`, `30+`, W2-07); else `''` |
+| `double1` | round      | 1–5 in `game_round`, else 0                                                                              |
+| `double2` | correct    | 1 / 0 in `game_round`, else 0                                                                            |
+| `double3` | score      | `game_complete` and `share_tap`: 0–5, else 0                                                             |
+| `double4` | hint_used  | `game_round`: 1 / 0. `game_complete`: the number of rounds that used a hint                              |
 
 Always use `SUM(_sample_interval)` instead of `COUNT()`, and weight averages by it: Analytics Engine
 may sample at high volume. The layout is fixed in `src/core/analytics-event.ts`; changing it means
@@ -207,13 +209,65 @@ LIMIT 10
 `subgenre` is the round's right answer, so this lists the styles people fail to recognise most.
 Lower `HAVING rounds >= 20` while traffic is small.
 
+### 7. Retention: game starts by days since first play (D7)
+
+How many games started per day came from a device that first played 0, 1, 2–6, 7–29 or 30+ days
+earlier. Cohorts are coarse on purpose, so "D7" here means the `7-29` bucket: players who came back
+after a week or more.
+
+```sql
+SELECT
+  toDate(timestamp) AS day,
+  blob6 AS first_play_bucket,
+  SUM(_sample_interval) AS games_started
+FROM houser_events
+WHERE index1 = 'game_start' AND blob6 != '' AND timestamp > NOW() - INTERVAL '30' DAY
+GROUP BY day, first_play_bucket
+ORDER BY day DESC, first_play_bucket
+```
+
+Share of games that came from a returning device (bucket other than `0`), per day:
+
+```sql
+SELECT
+  toDate(timestamp) AS day,
+  SUM(IF(blob6 != '0', _sample_interval, 0)) AS returning,
+  SUM(_sample_interval) AS started,
+  SUM(IF(blob6 != '0', _sample_interval, 0)) / SUM(_sample_interval) AS returning_share
+FROM houser_events
+WHERE index1 = 'game_start' AND blob6 != '' AND timestamp > NOW() - INTERVAL '30' DAY
+GROUP BY day
+ORDER BY day DESC
+```
+
+Caveats: rows before W2-07 shipped have `blob6 = ''` and are excluded. A device whose storage is
+blocked or was cleared looks new every time (bucket `0`), so the returning share is a lower bound.
+It counts games, not people: the same person playing on three days appears three times, once per day.
+
+### 8. Practice use
+
+```sql
+SELECT
+  toDate(timestamp) AS day,
+  SUM(_sample_interval) AS answers,
+  SUM(double2 * _sample_interval) / SUM(_sample_interval) AS correct_rate
+FROM houser_events
+WHERE index1 = 'practice_round' AND timestamp > NOW() - INTERVAL '30' DAY
+GROUP BY day
+ORDER BY day DESC
+```
+
+Which subgenres people practise most: group by `blob2` the same way as query 6.
+
 ## Free-tier budget
 
 Everything runs on the Workers Free plan: 100,000 dynamic (Worker) requests per day; static assets
 are free and do not count.
 
 - **Every page view costs one Worker request** (the `page_view` beacon to `/api/e`). A game adds 7
-  (start, 5 rounds, complete) on top of its single `/api/previews` batch call.
+  (start, 5 rounds, complete) on top of its single `/api/previews` batch call. Each practice answer is
+  one `practice_round` request plus its preview lookups, so a heavy practice session of 50 answers costs
+  about 100 Worker requests: the main reason to keep an eye on the daily total.
 - Planning figure: a day with 10,000 page views and 2,000 finished games is about
   10,000 + 14,000 + 2,000 = 26,000 requests, a quarter of the quota. Past about 40,000 page views a
   day this needs a decision: move page views to Cloudflare Web Analytics (no Worker request) and keep
@@ -231,8 +285,11 @@ are free and do not count.
 - Stored: event name, page path, a few game fields, a two-letter country, `mobile` or `desktop`. The
   request's IP address and user agent are used within the request (country, device class) and not
   stored. Cloudflare's edge sees IPs as it does for any request to the site.
-- **No retention (D7) metric yet, on purpose.** Recognising returning visitors needs something stored
-  on the device or a stable id. Doing that just for analytics would need consent under ePrivacy
-  (art. 5(3)), which means a banner (BRIEF §14 says none). W2-07's progress store exists for the
-  product anyway; a local "days played" count can be derived from it later and sent as a coarse
-  bucket with `game_start`. Hook: `TODO(W2-07)` in `src/lib/analytics.ts`.
+- **Retention (D7) from a coarse bucket, not an id (W2-07).** The game's progress store (the guest's
+  own `localStorage`, functional storage for the product) keeps the date of the first play. When a
+  game starts, the page works out "days since first play" on the device and sends only a bucket
+  (`0`, `1`, `2-6`, `7-29`, `30+`) with `game_start`. `src/lib/analytics.ts` still reads no
+  storage (a unit test asserts it); the date, the progress document and any id never leave the
+  device, and the server refuses any other value (`src/core/analytics-event.ts`). The bucket is a
+  cohort, not an identifier: it cannot tell two visitors apart or follow one across days. This is our
+  reading of ePrivacy art. 5(3), not legal advice; Ruslan owns the call (D35, D41).

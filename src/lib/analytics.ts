@@ -4,10 +4,11 @@
  * blocked cannot affect the game.
  *
  * Privacy: nothing is read from or written to localStorage or cookies, and no id is sent. The
- * server adds a coarse country and a device class. Retention (D7) will come from W2-07's progress
- * store, which exists for the product anyway.
- * TODO(W2-07): when the progress store lands, derive "returned on day N" from it locally and send
- * at most a coarse bucket with `game_start`; do not add a visitor id to the events (ePrivacy, D35).
+ * server adds a coarse country and a device class. Retention (D7) comes from the progress store
+ * (W2-07), which exists for the product anyway: `DailyGame` derives "days since this device first
+ * played" from it locally and passes only a coarse bucket (`0`, `1`, `2-6`, `7-29`, `30+`) as a
+ * prop of `game_start`. This module never reads that store or any other storage, so the bucket is
+ * the caller's to compute; there is no visitor id and no date (ePrivacy, D35).
  */
 import type { EventName, EventProps } from '../core/analytics-event';
 

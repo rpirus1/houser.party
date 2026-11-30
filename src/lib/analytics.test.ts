@@ -17,6 +17,45 @@ describe('eventBody', () => {
   });
 });
 
+describe('game_start cohort bucket (W2-07, D35)', () => {
+  it('carries only the coarse bucket: no id, no date, no exact day count', () => {
+    for (const bucket of ['0', '1', '2-6', '7-29', '30+'] as const) {
+      const body = eventBody('game_start', { days_since_first_play: bucket }, '/daily');
+      expect(JSON.parse(body)).toEqual({
+        e: 'game_start',
+        path: '/daily',
+        days_since_first_play: bucket,
+      });
+      expect(parseEvent(body, ctx)).toMatchObject({
+        ok: true,
+        point: { indexes: ['game_start'], blobs: ['/daily', '', '', 'NL', 'desktop', bucket] },
+      });
+    }
+  });
+
+  it('the server refuses anything finer than a bucket', () => {
+    const wire = (extra: object) => JSON.stringify({ e: 'game_start', path: '/daily', ...extra });
+    expect(parseEvent(wire({ days_since_first_play: '12' }), ctx)).toMatchObject({ ok: false });
+    expect(parseEvent(wire({ days_since_first_play: '2026-11-30' }), ctx)).toMatchObject({
+      ok: false,
+    });
+    expect(parseEvent(wire({ first_played: '2026-11-30' }), ctx)).toMatchObject({ ok: false });
+    expect(parseEvent(wire({ trackId: 'abc' }), ctx)).toMatchObject({ ok: false });
+  });
+
+  it('a practice_round event is accepted with only its three props', () => {
+    const body = eventBody(
+      'practice_round',
+      { correct: true, hint_used: false, subgenre: 'deep-house' },
+      '/practice',
+    );
+    expect(parseEvent(body, ctx)).toMatchObject({
+      ok: true,
+      point: { indexes: ['practice_round'] },
+    });
+  });
+});
+
 describe('track', () => {
   beforeEach(() => {
     vi.stubGlobal('location', { pathname: '/daily', search: '?date=2026-11-30', hash: '#x' });
