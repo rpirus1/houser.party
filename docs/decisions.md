@@ -248,8 +248,6 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - **E2E fixtures.** `pnpm build:e2e` = `build-daily-games --fixtures && astro build`, and the Playwright web server uses it. `pnpm build` (deploys, CI build) is unchanged and writes no games until tracks are approved. Fixture tracks have no provider ids, so the spec adds fake Deezer ids to the daily JSON in `page.route` and mocks `/api/previews` and the audio files.
 - **Consequences:** W2-06 and W2-07 can import `src/islands/game/DnaOverlay.tsx` and `src/lib/game/*`. A cleaner place for the fake ids would be `src/core/fixtures/tracks.ts` (not in this card's files). Leaving `/daily` mid-game loses progress until W2-07.
 
-> > > > > > > origin/main
-
 ## D31 — PWA: Workbox via @vite-pwa/astro, a 100-byte inline registration, offline page, never cache audio or the API (27 Nov 2026)
 
 - **Context:** W2-09 (PLAN C13, BRIEF §6). Houser must be installable, readable offline for pages already seen, and must never store audio or API responses (D24: previews are short-lived, signed URLs and may not be rehosted).
