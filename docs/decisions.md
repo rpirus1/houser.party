@@ -274,6 +274,16 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - **Cues:** 5–6 per file (the card says 4–6), each tagged `a`, `b` or `both`, with no `at` and no `track_a` / `track_b` until curation approves tracks.
 - **Consequences:** if Ruslan swaps a pair, the new file must follow the same rules. A source field on comparisons can be added later (a schema change) if the compare page needs to show citations.
 
+## D33 — Park amapiano and italo-balearic: 15 launch subgenres (30 Nov 2026)
+
+- **Context:** after curation round 1 (W1-R) Ruslan decided to drop amapiano and italo-balearic "for now" (no curated tracks for either). This amends D2 (and the adjacent-styles line of D3, which listed both).
+- **Decision:**
+  - Launch with **15 subgenres**. The two styles are **parked, not deleted**: their files carry a `_` prefix (`content/subgenres/_amapiano.md`, `_italo-balearic.md`, `content/tracks/_amapiano.yaml`, `_italo-balearic.yaml`, and the two comparisons that used them, `_afro-house-vs-amapiano.md` and `_italo-balearic-vs-nu-disco.md`). The Astro glob (`[^_]*`), `scripts/validate-content.ts` and `build-daily-games` already skip `_` files, so no code changed.
+  - Every relation to the two slugs was removed from the remaining files (graph stays symmetric, every style keeps ≥ 2 `often_confused`). Nu-disco dropped to one partner, so `nu-disco ↔ deep-house` was added (pending Ruslan's confirmation in the W2-14 PR).
+  - The two comparisons were replaced by the W2-02 alternates `afro-house-vs-organic-house` and `deep-house-vs-soulful-house` (still 10 comparisons, all drafts, D32 rules).
+- **Bring a style back:** (1) `git mv` its subgenre, tracks and comparison files to drop the `_`; (2) re-add its `often_confused` / `related` links in the partner files, symmetric, and the "How to tell it apart" bullets; (3) curate its tracks (`/dev/curate/<slug>`); (4) restore the counts in e2e tests and docs; (5) decide whether the replacement comparisons stay.
+- **Left in place on purpose:** `src/core/fixtures/subgenres.ts` (independent 17-style test data, used by `src/core` tests only), the amapiano / italo notes in `docs/content-review.md`, and ADR / BRIEF / changelog history.
+
 ## D34 — Reference tracks on subgenre pages: top 10 by file order, previews resolved on play (30 Nov 2026)
 
 - **Context:** W2-15. After curation round 1 each subgenre has 13–27 approved tracks, but a page should show a short, ranked list. The game must keep using all of them (D17).

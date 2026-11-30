@@ -2,17 +2,15 @@ import { expect, test, type Page } from '@playwright/test';
 
 /**
  * Every content file is still `status: draft` and `SHOW_DRAFTS` is true (src/lib/site-config.ts,
- * D23), so all 17 pages are built, badged and `noindex`. W2-12 flips SHOW_DRAFTS off for the
+ * D23), so all 15 pages are built, badged and `noindex`. W2-12 flips SHOW_DRAFTS off for the
  * custom domain: then these tests need reviewed content (or fixtures) to keep passing.
  */
 const SLUGS = [
   'afro-house',
-  'amapiano',
   'bass-house',
   'chicago-house',
   'deep-house',
   'electro-house',
-  'italo-balearic',
   'jackin-house',
   'lo-fi-house',
   'melodic-house',
@@ -52,7 +50,7 @@ async function expectNoJs(page: Page, url: string) {
 }
 
 test.describe('subgenre pages', () => {
-  test('all 17 pages build and carry the expected sections', async ({ page }) => {
+  test('all 15 pages build and carry the expected sections', async ({ page }) => {
     for (const slug of SLUGS) {
       const res = await page.goto(`/subgenres/${slug}`);
       expect(res?.status(), slug).toBe(200);
@@ -155,8 +153,8 @@ test.describe('/subgenres index', () => {
     const house = page.getByTestId('group-house');
     const neighbours = page.getByTestId('group-neighbours');
     await expect(house.getByTestId('subgenre-card')).toHaveCount(14);
-    await expect(neighbours.getByTestId('subgenre-card')).toHaveCount(3);
-    await expect(page.getByTestId('subgenre-card').getByTestId('dna-chart')).toHaveCount(17);
+    await expect(neighbours.getByTestId('subgenre-card')).toHaveCount(1);
+    await expect(page.getByTestId('subgenre-card').getByTestId('dna-chart')).toHaveCount(15);
     const house_y = (await house.boundingBox())?.y ?? 0;
     const neigh_y = (await neighbours.boundingBox())?.y ?? 0;
     expect(house_y).toBeLessThan(neigh_y);
@@ -170,12 +168,12 @@ test.describe('/subgenres index', () => {
     await page.goto('/subgenres');
     const types = (await jsonLd(page)).map((b) => b['@type']);
     expect(types).toContain('BreadcrumbList');
-    expect(types).not.toContain('DefinedTermSet'); // all 17 are drafts
+    expect(types).not.toContain('DefinedTermSet'); // all 15 are drafts
   });
 });
 
 test.describe('internal links', () => {
-  test('every internal link reachable from /learn, /subgenres and the 17 pages resolves', async ({
+  test('every internal link reachable from /learn, /subgenres and the 15 pages resolves', async ({
     page,
     request,
   }) => {
@@ -217,6 +215,6 @@ test.describe('internal links', () => {
       'href',
       '/subgenres',
     );
-    await expect(page.getByTestId('style-list').locator('a[href^="/subgenres/"]')).toHaveCount(17);
+    await expect(page.getByTestId('style-list').locator('a[href^="/subgenres/"]')).toHaveCount(15);
   });
 });

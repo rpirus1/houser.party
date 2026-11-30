@@ -20,7 +20,7 @@ cues:
   - text: Vocals are rare and usually wordless or whispered.
 relations:
   related: []
-  often_confused: [afro-house, melodic-house, deep-house, italo-balearic]
+  often_confused: [afro-house, melodic-house, deep-house]
   evolved_from: [deep-house, melodic-house]
 anchors:
   artists: [Bedouin, Monolink, Lee Burridge, Sébastien Léger, Oliver Koletzki]
@@ -51,4 +51,3 @@ It grew in the late 2010s out of deep, melodic and Afro-influenced house, with a
 - **Afro house:** punchier and more rhythmic, with chanted vocals. Organic house floats.
 - **Melodic house:** more synthetic and emotional, with big builds. Organic house is more earthy.
 - **Deep house:** smoother and more synthetic; no acoustic or world-music colors.
-- **Italo / Balearic:** older, with disco-tinged, retro sounds. Organic house sounds modern and cinematic.
