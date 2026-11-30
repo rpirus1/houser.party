@@ -8,7 +8,7 @@ import { h, type Template } from './card';
 export interface DailyScoreData {
   score: number;
   total: number;
-  /** Shown in the footer, e.g. `houser.party`. */
+  /** Shown in the footer, e.g. `houser.ruslan-pirus.workers.dev`. */
   host: string;
 }
 

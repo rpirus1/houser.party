@@ -17,11 +17,13 @@ export const SHOW_DRAFTS = true;
  * The public origin: one value for canonical-ish absolute URLs (`og:image`), the share text and
  * the OG card footer. No trailing slash.
  *
- * TODO(W2-12): the custom domain houser.party goes live there. Until then a deploy that must
- * produce working previews on another origin sets `HOUSER_SITE_URL` at build time (Node only;
- * the client gets the value as a prop, never from the environment).
+ * The workers.dev URL for now, so link previews (`og:image`, the shared link) work on the only site
+ * that exists. A build for another origin sets `HOUSER_SITE_URL` (Node only; the client gets the
+ * value as a prop, never from the environment).
+ * TODO(W2-12): set to `https://houser.party` when the custom domain launches, together with
+ * `SHOW_DRAFTS` above. See decision D37.
  */
-export const SITE_URL = 'https://houser.party';
+export const SITE_URL = 'https://houser.ruslan-pirus.workers.dev';
 
 /** `SITE_URL`, or `HOUSER_SITE_URL` when the build sets it. Build-time (Node) use only. */
 export function siteUrl(): string {
@@ -29,5 +31,5 @@ export function siteUrl(): string {
   return (fromEnv?.trim() || SITE_URL).replace(/\/+$/, '');
 }
 
-/** Host part of `siteUrl()`, e.g. `houser.party`. */
+/** Host part of `siteUrl()`, e.g. `houser.ruslan-pirus.workers.dev`. */
 export const siteHost = (): string => new URL(siteUrl()).host;

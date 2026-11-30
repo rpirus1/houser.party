@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ## [Unreleased]
 
+### Changed
+
+- W2-06b: the default site URL (share text, `og:image`, card footer) is `https://houser.ruslan-pirus.workers.dev` until the custom domain; W2-12 flips it to `https://houser.party`. `HOUSER_SITE_URL` still overrides it. Amends D37.
+
 ### Added
 
 - W2-03: compare pages. `/compare` (index, 0 KB JS) and `/compare/<a>-vs-<b>` for every comparison: answer-first summary, an A/B player (one transport; A and B switch at the same position in about 15 ms once previews are resolved; keys A, B, Space, ←/→; both previews in one `/api/previews` request; `compare_play` once per page session), a 2-series DNA overlay, cues grouped by side (a cue with `at` becomes a "Hear it" button), body, links to both subgenres, FAQ + breadcrumb JSON-LD, `noindex` while drafts. Every comparison now has `track_a` / `track_b` (top-ranked track that resolves; alternatives in the PR). Page JS about 102 KB gz. Also fixes the preview resolver sending a queued id twice when two lookups land in the same tick. Decision D38.
