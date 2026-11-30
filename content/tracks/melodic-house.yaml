@@ -41,16 +41,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Ben Böhmer'
-  - id: cassian-yotto-da-hool-love-parade
-    title: Love Parade
-    artist_display: Cassian, YOTTO, Da Hool
-    providers:
-      deezer_id: 3554039341
-      isrc: USA2P2546024
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Yotto'
   - id: eli-and-fur-rodriguez-jr-night-blooming-jasmine-abgt400-rodr
     title: Night Blooming Jasmine (ABGT400) (Rodriguez Jr. Remix Mixed)
     artist_display: Eli & Fur, Rodriguez Jr.
@@ -103,17 +93,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Ben Böhmer'
-  - id: yotto-vok-the-one-you-left-behind-yotto-s-extended-mirage-mi
-    title: The One You Left Behind (Yotto's Extended Mirage Mix)
-    artist_display: YOTTO, Vök
-    providers:
-      deezer_id: 562398702
-      isrc: GBEWA1802941
-    bpm: 124.2
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Yotto'
   - id: eli-and-fur-strange
     title: Strange
     artist_display: Eli & Fur
@@ -166,16 +145,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Ben Böhmer'
-  - id: cristoph-yotto-sansa-out-of-reach-feat-sansa
-    title: Out Of Reach (feat. Sansa)
-    artist_display: Cristoph, YOTTO, Sansa
-    providers:
-      deezer_id: 1369368882
-      isrc: GB6CM2100175
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Yotto'
   - id: meduza-eli-and-fur-pegasus
     title: Pegasus
     artist_display: Meduza, Eli & Fur
@@ -241,16 +210,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Eli & Fur'
-  - id: lane-8-sultan-and-shepard-ashibah-quiet-rush-ashibah-remix
-    title: Quiet Rush (Ashibah Remix)
-    artist_display: Lane 8, Sultan + Shepard, Ashibah
-    providers:
-      deezer_id: 3662172722
-      isrc: GBEWA2500651
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Lane 8'
   - id: tinlicker-hero-baldwin-rebirth
     title: Rebirth
     artist_display: Tinlicker, Hero Baldwin
@@ -264,16 +223,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Tinlicker'
-  - id: ben-bohmer-wall-of-strings
-    title: Wall Of Strings
-    artist_display: Ben Böhmer
-    providers:
-      deezer_id: 807621152
-      isrc: GBEWA1902683
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Ben Böhmer'
   - id: yotto-dakota-deep-dive
     title: Deep Dive
     artist_display: YOTTO, Dakota
@@ -339,26 +288,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Ben Böhmer'
-  - id: yotto-another-riff-for-the-good-times-extended-mix
-    title: Another Riff For The Good Times (Extended Mix)
-    artist_display: YOTTO
-    providers:
-      deezer_id: 1006458552
-      isrc: GBEWA1907072
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Yotto'
-  - id: hugo-cantarra-eli-and-fur-fire-to-the-water
-    title: Fire To The Water
-    artist_display: Hugo Cantarra, Eli & Fur
-    providers:
-      deezer_id: 3920637721
-      isrc: QM6MZ2690039
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Eli & Fur'
   - id: bedouin-iveta-mukuchyan-notre-dame-make-me-feel-notre-dame-r
     title: Make Me Feel (Notre Dame Remix)
     artist_display: Bedouin, Iveta Mukuchyan, Notre Dame
@@ -385,16 +314,6 @@ tracks:
         confidence: 0.9
         source: curator
     status: approved
-    notes: Added by hand
-  - id: tale-of-us-mind-against-astral
-    title: Astral
-    artist_display: Tale Of Us, Mind Against
-    providers:
-      deezer_id: 3677790922
-      isrc: DEU671502691
-    preview_duration: 30
-    labels: []
-    status: rejected
     notes: Added by hand
   - id: stephan-bodzin-singularity
     title: Singularity
@@ -448,3 +367,84 @@ tracks:
         source: curator
     status: candidate
     notes: 'Anchor artist: DJ Boring'
+  - id: cassian-yotto-da-hool-love-parade
+    title: Love Parade
+    artist_display: Cassian, YOTTO, Da Hool
+    providers:
+      deezer_id: 3554039341
+      isrc: USA2P2546024
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Yotto'
+  - id: yotto-vok-the-one-you-left-behind-yotto-s-extended-mirage-mi
+    title: The One You Left Behind (Yotto's Extended Mirage Mix)
+    artist_display: YOTTO, Vök
+    providers:
+      deezer_id: 562398702
+      isrc: GBEWA1802941
+    bpm: 124.2
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Yotto'
+  - id: cristoph-yotto-sansa-out-of-reach-feat-sansa
+    title: Out Of Reach (feat. Sansa)
+    artist_display: Cristoph, YOTTO, Sansa
+    providers:
+      deezer_id: 1369368882
+      isrc: GB6CM2100175
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Yotto'
+  - id: lane-8-sultan-and-shepard-ashibah-quiet-rush-ashibah-remix
+    title: Quiet Rush (Ashibah Remix)
+    artist_display: Lane 8, Sultan + Shepard, Ashibah
+    providers:
+      deezer_id: 3662172722
+      isrc: GBEWA2500651
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Lane 8'
+  - id: ben-bohmer-wall-of-strings
+    title: Wall Of Strings
+    artist_display: Ben Böhmer
+    providers:
+      deezer_id: 807621152
+      isrc: GBEWA1902683
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Ben Böhmer'
+  - id: yotto-another-riff-for-the-good-times-extended-mix
+    title: Another Riff For The Good Times (Extended Mix)
+    artist_display: YOTTO
+    providers:
+      deezer_id: 1006458552
+      isrc: GBEWA1907072
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Yotto'
+  - id: hugo-cantarra-eli-and-fur-fire-to-the-water
+    title: Fire To The Water
+    artist_display: Hugo Cantarra, Eli & Fur
+    providers:
+      deezer_id: 3920637721
+      isrc: QM6MZ2690039
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Eli & Fur'
+  - id: tale-of-us-mind-against-astral
+    title: Astral
+    artist_display: Tale Of Us, Mind Against
+    providers:
+      deezer_id: 3677790922
+      isrc: DEU671502691
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: Added by hand

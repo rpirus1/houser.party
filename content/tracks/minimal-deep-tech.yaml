@@ -2,6 +2,205 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: rhadoo-slagare-digital-edit
+    title: Slagare (Digital Edit)
+    artist_display: Rhadoo
+    providers:
+      deezer_id: 2822249682
+      isrc: CH4480800004
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Rhadoo'
+  - id: ricardo-villalobos-what-you-say-is-more-than-i-can-say
+    title: What You Say Is More Than I Can Say
+    artist_display: Ricardo Villalobos
+    providers:
+      deezer_id: 141809509
+      isrc: DEU670900661
+    bpm: 125.3
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Ricardo Villalobos'
+  - id: rhadoo-baisbe-alt-bass-digital-edit
+    title: Baisbe Alt Bass (Digital Edit)
+    artist_display: Rhadoo
+    providers:
+      deezer_id: 2822249662
+      isrc: CH4480800002
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Rhadoo'
+  - id: ricardo-villalobos-logohitz
+    title: Logohitz
+    artist_display: Ricardo Villalobos
+    providers:
+      deezer_id: 2873184
+      isrc: DEBL60602569
+    bpm: 136
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Ricardo Villalobos'
+  - id: rhadoo-bau
+    title: Bau
+    artist_display: Rhadoo
+    providers:
+      deezer_id: 2822249652
+      isrc: CH4480800001
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Rhadoo'
+  - id: ricardo-villalobos-lazerpresent
+    title: Lazerpresent
+    artist_display: Ricardo Villalobos
+    providers:
+      deezer_id: 2873183
+      isrc: DEBL60602568
+    bpm: 128.8
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Ricardo Villalobos'
+  - id: ricardo-villalobos-tripmastaz-tricmast-svoboda-garage-dub
+    title: Svoboda (Garage Dub)
+    artist_display: Ricardo Villalobos, Tripmastaz, tRicMast
+    providers:
+      deezer_id: 2079894307
+      isrc: GBLV62215777
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Ricardo Villalobos'
+  - id: tiefschwarz-kollektiv-turmstrasse-seth-troxler-ricardo-villa
+    title: Dead Room; Trust; Dexter
+    artist_display: Tiefschwarz, Kollektiv Turmstrasse, Seth Troxler, Ricardo Villalobos
+    providers:
+      deezer_id: 856590302
+      isrc: DEQ200900033
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Ricardo Villalobos'
+  - id: ricardo-villalobos-unflug
+    title: Unflug
+    artist_display: Ricardo Villalobos
+    providers:
+      deezer_id: 2873182
+      isrc: DEBL60602567
+    bpm: 131.7
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Ricardo Villalobos'
+  - id: tiefschwarz-seth-troxler-ricardo-villalobos-trust-dexter-aud
+    title: Trust; Dexter (Audion Remix)
+    artist_display: Tiefschwarz, Seth Troxler, Ricardo Villalobos
+    providers:
+      deezer_id: 856590292
+      isrc: DEDW60900016
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Ricardo Villalobos'
+  - id: loco-dice-seeing-through-shadows
+    title: Seeing Through Shadows
+    artist_display: Loco Dice
+    providers:
+      deezer_id: 820964492
+      isrc: CAM260650031
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: enzo-siragusa-sagamore
+    title: Sagamore
+    artist_display: Enzo Siragusa
+    providers:
+      deezer_id: 2199747567
+      isrc: GBT9R1100026
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: io-mulen-flirt
+    title: Flirt
+    artist_display: iO (Mulen)
+    providers:
+      deezer_id: 1122567402
+      isrc: GBKQU2090148
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: chris-stassy-seeing-and-believing
+    title: Seeing & Believing
+    artist_display: CHRIS STASSY
+    providers:
+      deezer_id: 2512826461
+      isrc: DEY472085292
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: toman-subtly
+    title: Subtly
+    artist_display: Tomàn
+    providers:
+      deezer_id: 2496438471
+      isrc: DEY471815736
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: ricardo-villalobos-max-loderbauer-recat
     title: Recat
     artist_display: Ricardo Villalobos, Max Loderbauer
@@ -32,33 +231,6 @@ tracks:
     labels: []
     status: rejected
     notes: 'Anchor artist: Zip'
-  - id: rhadoo-slagare-digital-edit
-    title: Slagare (Digital Edit)
-    artist_display: Rhadoo
-    providers:
-      deezer_id: 2822249682
-      isrc: CH4480800004
-    preview_duration: 30
-    labels:
-      - subgenre: minimal-deep-tech
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Rhadoo'
-  - id: ricardo-villalobos-what-you-say-is-more-than-i-can-say
-    title: What You Say Is More Than I Can Say
-    artist_display: Ricardo Villalobos
-    providers:
-      deezer_id: 141809509
-      isrc: DEU670900661
-    bpm: 125.3
-    preview_duration: 30
-    labels:
-      - subgenre: minimal-deep-tech
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Ricardo Villalobos'
   - id: luciano-aitch-bia-bamba
     title: Bamba
     artist_display: Luciano, Aitch, BIA
@@ -69,33 +241,6 @@ tracks:
     labels: []
     status: rejected
     notes: 'Anchor artist: Luciano'
-  - id: rhadoo-baisbe-alt-bass-digital-edit
-    title: Baisbe Alt Bass (Digital Edit)
-    artist_display: Rhadoo
-    providers:
-      deezer_id: 2822249662
-      isrc: CH4480800002
-    preview_duration: 30
-    labels:
-      - subgenre: minimal-deep-tech
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Rhadoo'
-  - id: ricardo-villalobos-logohitz
-    title: Logohitz
-    artist_display: Ricardo Villalobos
-    providers:
-      deezer_id: 2873184
-      isrc: DEBL60602569
-    bpm: 136
-    preview_duration: 30
-    labels:
-      - subgenre: minimal-deep-tech
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Ricardo Villalobos'
   - id: jazeek-luciano-money
     title: MONEY
     artist_display: Jazeek, Luciano
@@ -106,33 +251,6 @@ tracks:
     labels: []
     status: rejected
     notes: 'Anchor artist: Luciano'
-  - id: rhadoo-bau
-    title: Bau
-    artist_display: Rhadoo
-    providers:
-      deezer_id: 2822249652
-      isrc: CH4480800001
-    preview_duration: 30
-    labels:
-      - subgenre: minimal-deep-tech
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Rhadoo'
-  - id: ricardo-villalobos-lazerpresent
-    title: Lazerpresent
-    artist_display: Ricardo Villalobos
-    providers:
-      deezer_id: 2873183
-      isrc: DEBL60602568
-    bpm: 128.8
-    preview_duration: 30
-    labels:
-      - subgenre: minimal-deep-tech
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Ricardo Villalobos'
   - id: luciano-jazeek-gimme-luv-3
     title: gimme luv <3
     artist_display: Luciano, Jazeek
@@ -204,19 +322,6 @@ tracks:
     labels: []
     status: rejected
     notes: 'Anchor artist: Luciano'
-  - id: ricardo-villalobos-tripmastaz-tricmast-svoboda-garage-dub
-    title: Svoboda (Garage Dub)
-    artist_display: Ricardo Villalobos, Tripmastaz, tRicMast
-    providers:
-      deezer_id: 2079894307
-      isrc: GBLV62215777
-    preview_duration: 30
-    labels:
-      - subgenre: minimal-deep-tech
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Ricardo Villalobos'
   - id: luciano-central-cee-west-connect
     title: West Connect
     artist_display: Luciano, Central Cee
@@ -227,19 +332,6 @@ tracks:
     labels: []
     status: rejected
     notes: 'Anchor artist: Luciano'
-  - id: tiefschwarz-kollektiv-turmstrasse-seth-troxler-ricardo-villa
-    title: Dead Room; Trust; Dexter
-    artist_display: Tiefschwarz, Kollektiv Turmstrasse, Seth Troxler, Ricardo Villalobos
-    providers:
-      deezer_id: 856590302
-      isrc: DEQ200900033
-    preview_duration: 30
-    labels:
-      - subgenre: minimal-deep-tech
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Ricardo Villalobos'
   - id: luciano-omah-lay-another-vibe
     title: Another Vibe
     artist_display: Luciano, Omah lay
@@ -250,20 +342,6 @@ tracks:
     labels: []
     status: rejected
     notes: 'Anchor artist: Luciano'
-  - id: ricardo-villalobos-unflug
-    title: Unflug
-    artist_display: Ricardo Villalobos
-    providers:
-      deezer_id: 2873182
-      isrc: DEBL60602567
-    bpm: 131.7
-    preview_duration: 30
-    labels:
-      - subgenre: minimal-deep-tech
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Ricardo Villalobos'
   - id: luciano-yc-fancy-shit
     title: Fancy Shit
     artist_display: Luciano, Yc
@@ -314,19 +392,6 @@ tracks:
     labels: []
     status: rejected
     notes: 'Anchor artist: Luciano'
-  - id: tiefschwarz-seth-troxler-ricardo-villalobos-trust-dexter-aud
-    title: Trust; Dexter (Audion Remix)
-    artist_display: Tiefschwarz, Seth Troxler, Ricardo Villalobos
-    providers:
-      deezer_id: 856590292
-      isrc: DEDW60900016
-    preview_duration: 30
-    labels:
-      - subgenre: minimal-deep-tech
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Ricardo Villalobos'
   - id: luciano-hurts-6pm-records-sira-wonderful-life
     title: WONDERFUL LIFE
     artist_display: Luciano, Hurts, 6PM Records, Sira
@@ -337,68 +402,3 @@ tracks:
     labels: []
     status: rejected
     notes: 'Anchor artist: Luciano'
-  - id: loco-dice-seeing-through-shadows
-    title: Seeing Through Shadows
-    artist_display: Loco Dice
-    providers:
-      deezer_id: 820964492
-      isrc: CAM260650031
-    preview_duration: 30
-    labels:
-      - subgenre: minimal-deep-tech
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: enzo-siragusa-sagamore
-    title: Sagamore
-    artist_display: Enzo Siragusa
-    providers:
-      deezer_id: 2199747567
-      isrc: GBT9R1100026
-    preview_duration: 30
-    labels:
-      - subgenre: minimal-deep-tech
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: io-mulen-flirt
-    title: Flirt
-    artist_display: iO (Mulen)
-    providers:
-      deezer_id: 1122567402
-      isrc: GBKQU2090148
-    preview_duration: 30
-    labels:
-      - subgenre: minimal-deep-tech
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: chris-stassy-seeing-and-believing
-    title: Seeing & Believing
-    artist_display: CHRIS STASSY
-    providers:
-      deezer_id: 2512826461
-      isrc: DEY472085292
-    preview_duration: 30
-    labels:
-      - subgenre: minimal-deep-tech
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: toman-subtly
-    title: Subtly
-    artist_display: Tomàn
-    providers:
-      deezer_id: 2496438471
-      isrc: DEY471815736
-    preview_duration: 30
-    labels:
-      - subgenre: minimal-deep-tech
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand

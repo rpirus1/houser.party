@@ -2,16 +2,6 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
-  - id: eats-everything-upside-down
-    title: Upside Down
-    artist_display: Eats Everything
-    providers:
-      deezer_id: 3090352021
-      isrc: USQX92406187
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Eats Everything'
   - id: wade-patrick-topping-rule-number-1
     title: Rule Number 1
     artist_display: Wade, Patrick Topping
@@ -38,17 +28,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Fisher'
-  - id: steve-aoki-chris-lake-tujamo-kid-ink-delirious-boneless-feat
-    title: Delirious (Boneless) (feat. Kid Ink)
-    artist_display: Steve Aoki, Chris Lake, Tujamo, Kid Ink
-    providers:
-      deezer_id: 81404758
-      isrc: USUS11202723
-    bpm: 128
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Chris Lake'
   - id: eats-everything-love-revolution-history-of-rave-give-it-to-m
     title: Give It To Me Baby
     artist_display: Eats Everything, Love Revolution, History Of Rave
@@ -114,26 +93,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Solardo'
-  - id: eats-everything-charlotte-de-witte-space-raiders-charlotte-d
-    title: Space Raiders (Charlotte de Witte Remix)
-    artist_display: Eats Everything, Charlotte de Witte
-    providers:
-      deezer_id: 2763260851
-      isrc: GBT9R1900001
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Eats Everything'
-  - id: patrick-topping-boxed-off
-    title: Boxed Off
-    artist_display: Patrick Topping
-    providers:
-      deezer_id: 2202505467
-      isrc: GBK6Y1445002
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Patrick Topping'
   - id: bob-sinclar-fisher-world-hold-on-fisher-rework
     title: World Hold On (FISHER Rework)
     artist_display: Bob Sinclar, Fisher
@@ -173,26 +132,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Solardo'
-  - id: eats-everything-stevie-appleton-happy-people
-    title: Happy People
-    artist_display: Eats Everything, Stevie Appleton
-    providers:
-      deezer_id: 2939255351
-      isrc: USQX92403680
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Eats Everything'
-  - id: patrick-topping-forget
-    title: Forget
-    artist_display: Patrick Topping
-    providers:
-      deezer_id: 2202505457
-      isrc: GBK6Y1445001
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Patrick Topping'
   - id: fisher-florence-arman-what-a-life-feat-florence-arman
     title: What A Life (feat. Florence Arman)
     artist_display: Fisher, Florence Arman
@@ -219,26 +158,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Chris Lake'
-  - id: solardo-hayley-may-take-me-there-feat-hayley-may
-    title: Take Me There (feat. Hayley May)
-    artist_display: Solardo, Hayley May
-    providers:
-      deezer_id: 3033655911
-      isrc: USUS12400726
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Solardo'
-  - id: eats-everything-descent-history-of-rave-moonblower
-    title: Moonblower
-    artist_display: Eats Everything, Descent, History Of Rave
-    providers:
-      deezer_id: 4099805721
-      isrc: NLF712603518
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Eats Everything'
   - id: patrick-topping-mi-casa
     title: Mi Casa
     artist_display: Patrick Topping
@@ -344,27 +263,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Solardo'
-  - id: disclosure-eats-everything-moog-for-love-radio-edit
-    title: Moog For Love (Radio Edit)
-    artist_display: Disclosure, Eats Everything
-    providers:
-      deezer_id: 126683103
-      isrc: GBUM71603124
-    bpm: 124.2
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Eats Everything'
-  - id: patrick-topping-pop-that
-    title: Pop That
-    artist_display: Patrick Topping
-    providers:
-      deezer_id: 3838092001
-      isrc: GXFCP2600052
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Patrick Topping'
   - id: green-velvet-flash-original-mix
     title: Flash (Original Mix)
     artist_display: Green Velvet
@@ -471,3 +369,105 @@ tracks:
         source: curator
     status: candidate
     notes: 'Anchor artist: Mall Grab'
+  - id: eats-everything-upside-down
+    title: Upside Down
+    artist_display: Eats Everything
+    providers:
+      deezer_id: 3090352021
+      isrc: USQX92406187
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Eats Everything'
+  - id: steve-aoki-chris-lake-tujamo-kid-ink-delirious-boneless-feat
+    title: Delirious (Boneless) (feat. Kid Ink)
+    artist_display: Steve Aoki, Chris Lake, Tujamo, Kid Ink
+    providers:
+      deezer_id: 81404758
+      isrc: USUS11202723
+    bpm: 128
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Chris Lake'
+  - id: eats-everything-charlotte-de-witte-space-raiders-charlotte-d
+    title: Space Raiders (Charlotte de Witte Remix)
+    artist_display: Eats Everything, Charlotte de Witte
+    providers:
+      deezer_id: 2763260851
+      isrc: GBT9R1900001
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Eats Everything'
+  - id: patrick-topping-boxed-off
+    title: Boxed Off
+    artist_display: Patrick Topping
+    providers:
+      deezer_id: 2202505467
+      isrc: GBK6Y1445002
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Patrick Topping'
+  - id: eats-everything-stevie-appleton-happy-people
+    title: Happy People
+    artist_display: Eats Everything, Stevie Appleton
+    providers:
+      deezer_id: 2939255351
+      isrc: USQX92403680
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Eats Everything'
+  - id: patrick-topping-forget
+    title: Forget
+    artist_display: Patrick Topping
+    providers:
+      deezer_id: 2202505457
+      isrc: GBK6Y1445001
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Patrick Topping'
+  - id: solardo-hayley-may-take-me-there-feat-hayley-may
+    title: Take Me There (feat. Hayley May)
+    artist_display: Solardo, Hayley May
+    providers:
+      deezer_id: 3033655911
+      isrc: USUS12400726
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Solardo'
+  - id: eats-everything-descent-history-of-rave-moonblower
+    title: Moonblower
+    artist_display: Eats Everything, Descent, History Of Rave
+    providers:
+      deezer_id: 4099805721
+      isrc: NLF712603518
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Eats Everything'
+  - id: disclosure-eats-everything-moog-for-love-radio-edit
+    title: Moog For Love (Radio Edit)
+    artist_display: Disclosure, Eats Everything
+    providers:
+      deezer_id: 126683103
+      isrc: GBUM71603124
+    bpm: 124.2
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Eats Everything'
+  - id: patrick-topping-pop-that
+    title: Pop That
+    artist_display: Patrick Topping
+    providers:
+      deezer_id: 3838092001
+      isrc: GXFCP2600052
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Patrick Topping'

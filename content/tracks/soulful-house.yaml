@@ -2,57 +2,6 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
-  - id: louie-vega-n-you-up-nico-vega-how-he-works-feat-nico-vega-n
-    title: How He Works (feat. Nico Vega) (N-You-Up Remix)
-    artist_display: Louie Vega, N-You-Up, Nico Vega
-    providers:
-      deezer_id: 2560885672
-      isrc: USNRS2343216
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Louie Vega'
-  - id: osunlade-hotel-costes-idiosyncracy
-    title: Idiosyncracy
-    artist_display: Osunlade, Hôtel Costes
-    providers:
-      deezer_id: 1097616432
-      isrc: ITK141100144
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Osunlade'
-  - id: dennis-ferrer-hey-hey
-    title: Hey Hey
-    artist_display: Dennis Ferrer
-    providers:
-      deezer_id: 2410031405
-      isrc: GBCPZ1004170
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Dennis Ferrer'
-  - id: joe-claussell-spiritual-insurrection
-    title: Spiritual Insurrection
-    artist_display: Joe Claussell
-    providers:
-      deezer_id: 795443672
-      isrc: GBHCD1713344
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Joe Claussell'
-  - id: blaze-lovelee-dae
-    title: Lovelee Dae
-    artist_display: Blaze
-    providers:
-      deezer_id: 3155890191
-      isrc: GBCPZ1104910
-    bpm: 124.2
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Blaze'
   - id: louie-vega-the-martinez-brothers-marc-e-bassy-let-it-go
     title: Let It Go
     artist_display: Louie Vega, The Martinez Brothers, Marc E. Bassy
@@ -66,17 +15,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Louie Vega'
-  - id: osunlade-envision-ame-remix-dixon-edit
-    title: Envision (Âme Remix; Dixon Edit)
-    artist_display: Osunlade
-    providers:
-      deezer_id: 128988238
-      isrc: DEU671102030
-    bpm: 122
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Osunlade'
   - id: dennis-ferrer-danil-wright-church-lady
     title: Church Lady
     artist_display: Dennis Ferrer, Danil Wright
@@ -129,37 +67,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Osunlade'
-  - id: dennis-ferrer-sinfonia-della-notte
-    title: Sinfonia Della Notte
-    artist_display: Dennis Ferrer
-    providers:
-      deezer_id: 3801340692
-      isrc: GBDVG0967701
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Dennis Ferrer'
-  - id: joe-claussell-trip-do-agora-e-seu-tempo
-    title: Agora e Seu Tempo
-    artist_display: Joe Claussell, Trip Do
-    providers:
-      deezer_id: 78483937
-      isrc: FR6F31433520
-    bpm: 120
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Joe Claussell'
-  - id: blaze-palmer-brown-my-beat
-    title: My Beat
-    artist_display: Blaze, Palmer Brown
-    providers:
-      deezer_id: 3155869741
-      isrc: GBBGH9736101
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Blaze'
   - id: louie-vega-rick-wilhite-vince-montana-tribute-lv-and-rick-wi
     title: Vince Montana Tribute (LV & Rick Wilhite ReWork)
     artist_display: Louie Vega, Rick Wilhite
@@ -173,16 +80,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Louie Vega'
-  - id: osunlade-auto-machine
-    title: Auto Machine
-    artist_display: Osunlade
-    providers:
-      deezer_id: 3156069181
-      isrc: QZK462000044
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Osunlade'
   - id: girls-of-the-internet-anelisa-lamola-dennis-ferrer-affirmati
     title: Affirmations (Dennis Ferrer Remix)
     artist_display: Girls of the Internet, Anelisa Lamola, Dennis Ferrer
@@ -209,36 +106,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Blaze'
-  - id: brian-jackson-kenny-dope-louie-vega-omar-the-bottle
-    title: The Bottle
-    artist_display: Brian Jackson, Kenny Dope, Louie Vega, Omar
-    providers:
-      deezer_id: 3461784451
-      isrc: GBEQT2400228
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Louie Vega'
-  - id: osunlade-tom-s-bar
-    title: Tom's Bar
-    artist_display: Osunlade
-    providers:
-      deezer_id: 3156118281
-      isrc: QZK462000056
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Osunlade'
-  - id: dennis-ferrer-p-2-da-j
-    title: P 2 Da J
-    artist_display: Dennis Ferrer
-    providers:
-      deezer_id: 2656306452
-      isrc: NL8FJ2300063
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Dennis Ferrer'
   - id: blaze-take-a-stand-blaze-shelter-mix
     title: Take a Stand (Blaze Shelter Mix)
     artist_display: Blaze
@@ -253,16 +120,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Blaze'
-  - id: rochelle-jordan-louie-vega-josh-milan-2soulfusion-the-boy-lo
-    title: The Boy (Louie Vega, Josh Milan, 2SoulFusion Dub Remix)
-    artist_display: Rochelle Jordan, Louie Vega, Josh Milan, 2SoulFusion
-    providers:
-      deezer_id: 4360693521
-      isrc: USUYG1844270
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Louie Vega'
   - id: osunlade-dionne
     title: Dionne
     artist_display: Osunlade
@@ -277,26 +134,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Osunlade'
-  - id: dennis-ferrer-mia-tuttavilla-imanol-molina-touched-the-sky-i
-    title: Touched The Sky (Imanol Molina Remix)
-    artist_display: Dennis Ferrer, Mia Tuttavilla, Imanol Molina
-    providers:
-      deezer_id: 2645259042
-      isrc: USA672100050
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Dennis Ferrer'
-  - id: blaze-sapporo
-    title: Sapporo
-    artist_display: Blaze
-    providers:
-      deezer_id: 1250958212
-      isrc: GBFNE0410018
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Blaze'
   - id: louie-vega-monique-bingham-elevator-going-up-feat-monique-bi
     title: Elevator (Going Up) [feat. Monique Bingham] (Louie Vega Mix)
     artist_display: Louie Vega, Monique Bingham
@@ -310,26 +147,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Louie Vega'
-  - id: osunlade-carlos-mena-los-tambores-te-llaman-original-mix
-    title: Los Tambores Te Llaman (Original Mix)
-    artist_display: Osunlade, Carlos Mena
-    providers:
-      deezer_id: 867879852
-      isrc: USHL20718134
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Osunlade'
-  - id: dennis-ferrer-sagine-bubbletop-df-s-bubble-wrapped-mix
-    title: Bubbletop (DF's Bubble Wrapped Mix)
-    artist_display: Dennis Ferrer, Sagine
-    providers:
-      deezer_id: 3155792391
-      isrc: GBCPZ1610094
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Dennis Ferrer'
   - id: blaze-palmer-brown-bob-sinclar-do-you-remember-house-bob-sin
     title: Do You Remember House? (Bob Sinclar Club Mix)
     artist_display: Blaze, Palmer Brown, Bob Sinclar
@@ -381,17 +198,6 @@ tracks:
         confidence: 0.9
         source: curator
     status: approved
-    notes: Added by hand
-  - id: jasper-street-co-a-feelin
-    title: A Feelin'
-    artist_display: Jasper Street Co.
-    providers:
-      deezer_id: 76942058
-      isrc: USHM80520137
-    bpm: 123
-    preview_duration: 30
-    labels: []
-    status: rejected
     notes: Added by hand
   - id: sophie-lloyd-dames-brown-calling-out
     title: Calling Out
@@ -459,3 +265,197 @@ tracks:
         source: curator
     status: candidate
     notes: 'Anchor artist: Kerri Chandler'
+  - id: louie-vega-n-you-up-nico-vega-how-he-works-feat-nico-vega-n
+    title: How He Works (feat. Nico Vega) (N-You-Up Remix)
+    artist_display: Louie Vega, N-You-Up, Nico Vega
+    providers:
+      deezer_id: 2560885672
+      isrc: USNRS2343216
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Louie Vega'
+  - id: osunlade-hotel-costes-idiosyncracy
+    title: Idiosyncracy
+    artist_display: Osunlade, Hôtel Costes
+    providers:
+      deezer_id: 1097616432
+      isrc: ITK141100144
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Osunlade'
+  - id: dennis-ferrer-hey-hey
+    title: Hey Hey
+    artist_display: Dennis Ferrer
+    providers:
+      deezer_id: 2410031405
+      isrc: GBCPZ1004170
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Dennis Ferrer'
+  - id: joe-claussell-spiritual-insurrection
+    title: Spiritual Insurrection
+    artist_display: Joe Claussell
+    providers:
+      deezer_id: 795443672
+      isrc: GBHCD1713344
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Joe Claussell'
+  - id: blaze-lovelee-dae
+    title: Lovelee Dae
+    artist_display: Blaze
+    providers:
+      deezer_id: 3155890191
+      isrc: GBCPZ1104910
+    bpm: 124.2
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Blaze'
+  - id: osunlade-envision-ame-remix-dixon-edit
+    title: Envision (Âme Remix; Dixon Edit)
+    artist_display: Osunlade
+    providers:
+      deezer_id: 128988238
+      isrc: DEU671102030
+    bpm: 122
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Osunlade'
+  - id: dennis-ferrer-sinfonia-della-notte
+    title: Sinfonia Della Notte
+    artist_display: Dennis Ferrer
+    providers:
+      deezer_id: 3801340692
+      isrc: GBDVG0967701
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Dennis Ferrer'
+  - id: joe-claussell-trip-do-agora-e-seu-tempo
+    title: Agora e Seu Tempo
+    artist_display: Joe Claussell, Trip Do
+    providers:
+      deezer_id: 78483937
+      isrc: FR6F31433520
+    bpm: 120
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Joe Claussell'
+  - id: blaze-palmer-brown-my-beat
+    title: My Beat
+    artist_display: Blaze, Palmer Brown
+    providers:
+      deezer_id: 3155869741
+      isrc: GBBGH9736101
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Blaze'
+  - id: osunlade-auto-machine
+    title: Auto Machine
+    artist_display: Osunlade
+    providers:
+      deezer_id: 3156069181
+      isrc: QZK462000044
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Osunlade'
+  - id: brian-jackson-kenny-dope-louie-vega-omar-the-bottle
+    title: The Bottle
+    artist_display: Brian Jackson, Kenny Dope, Louie Vega, Omar
+    providers:
+      deezer_id: 3461784451
+      isrc: GBEQT2400228
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Louie Vega'
+  - id: osunlade-tom-s-bar
+    title: Tom's Bar
+    artist_display: Osunlade
+    providers:
+      deezer_id: 3156118281
+      isrc: QZK462000056
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Osunlade'
+  - id: dennis-ferrer-p-2-da-j
+    title: P 2 Da J
+    artist_display: Dennis Ferrer
+    providers:
+      deezer_id: 2656306452
+      isrc: NL8FJ2300063
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Dennis Ferrer'
+  - id: rochelle-jordan-louie-vega-josh-milan-2soulfusion-the-boy-lo
+    title: The Boy (Louie Vega, Josh Milan, 2SoulFusion Dub Remix)
+    artist_display: Rochelle Jordan, Louie Vega, Josh Milan, 2SoulFusion
+    providers:
+      deezer_id: 4360693521
+      isrc: USUYG1844270
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Louie Vega'
+  - id: dennis-ferrer-mia-tuttavilla-imanol-molina-touched-the-sky-i
+    title: Touched The Sky (Imanol Molina Remix)
+    artist_display: Dennis Ferrer, Mia Tuttavilla, Imanol Molina
+    providers:
+      deezer_id: 2645259042
+      isrc: USA672100050
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Dennis Ferrer'
+  - id: blaze-sapporo
+    title: Sapporo
+    artist_display: Blaze
+    providers:
+      deezer_id: 1250958212
+      isrc: GBFNE0410018
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Blaze'
+  - id: osunlade-carlos-mena-los-tambores-te-llaman-original-mix
+    title: Los Tambores Te Llaman (Original Mix)
+    artist_display: Osunlade, Carlos Mena
+    providers:
+      deezer_id: 867879852
+      isrc: USHL20718134
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Osunlade'
+  - id: dennis-ferrer-sagine-bubbletop-df-s-bubble-wrapped-mix
+    title: Bubbletop (DF's Bubble Wrapped Mix)
+    artist_display: Dennis Ferrer, Sagine
+    providers:
+      deezer_id: 3155792391
+      isrc: GBCPZ1610094
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Dennis Ferrer'
+  - id: jasper-street-co-a-feelin
+    title: A Feelin'
+    artist_display: Jasper Street Co.
+    providers:
+      deezer_id: 76942058
+      isrc: USHM80520137
+    bpm: 123
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: Added by hand

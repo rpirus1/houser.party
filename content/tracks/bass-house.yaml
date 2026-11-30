@@ -2,16 +2,6 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
-  - id: jauz-teardrops
-    title: Teardrops
-    artist_display: Jauz
-    providers:
-      deezer_id: 2701372632
-      isrc: QZGLM2496266
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Jauz'
   - id: ac-slater-beat-control
     title: Beat Control
     artist_display: AC Slater
@@ -25,16 +15,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: AC Slater'
-  - id: chris-lorenzo-chromeo-fancy-footwork
-    title: Fancy Footwork
-    artist_display: Chris Lorenzo, Chromeo
-    providers:
-      deezer_id: 4285683222
-      isrc: CBEFB2606543
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Chris Lorenzo'
   - id: joyryde-flo
     title: FLO
     artist_display: Joyryde
@@ -62,17 +42,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Habstrakt'
-  - id: jauz-netsky-higher
-    title: Higher
-    artist_display: Jauz, Netsky
-    providers:
-      deezer_id: 121592908
-      isrc: GBARL1600332
-    bpm: 126.1
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Jauz'
   - id: ac-slater-chris-lorenzo-fly-with-us-seismic
     title: Seismic
     artist_display: AC Slater, Chris Lorenzo, Fly With Us
@@ -86,16 +55,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: AC Slater'
-  - id: jazzy-chris-lorenzo-invisible
-    title: Invisible
-    artist_display: Jazzy, Chris Lorenzo
-    providers:
-      deezer_id: 4082082121
-      isrc: GBUM72602185
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Chris Lorenzo'
   - id: joyryde-the-box
     title: THE BOX
     artist_display: Joyryde
@@ -123,16 +82,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Habstrakt'
-  - id: jauz-nevve-chains
-    title: Chains
-    artist_display: Jauz, Nevve
-    providers:
-      deezer_id: 2739314651
-      isrc: QZMZ92420283
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Jauz'
   - id: ac-slater-jay-robinson-gabi-el-the-don-feat-gabi-el
     title: The Don (feat. Gabi'el)
     artist_display: AC Slater, Jay Robinson, Gabi'el
@@ -146,26 +95,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: AC Slater'
-  - id: chris-lorenzo-kah-lo-in-this-bih
-    title: In This Bih'
-    artist_display: Chris Lorenzo, Kah-lo
-    providers:
-      deezer_id: 3833018421
-      isrc: CBEFB2600558
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Chris Lorenzo'
-  - id: joyryde-selecta-19
-    title: SELECTA 19
-    artist_display: Joyryde
-    providers:
-      deezer_id: 2079986287
-      isrc: CA5KR1957527
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Joyryde'
   - id: partiboi69-habstrakt-losing-control
     title: Losing Control
     artist_display: Partiboi69, Habstrakt
@@ -179,17 +108,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Habstrakt'
-  - id: zeds-dead-jauz-peekaboo-lights-go-down-peekaboo-remix
-    title: Lights Go Down (Peekaboo Remix)
-    artist_display: Zeds dead, Jauz, Peekaboo
-    providers:
-      deezer_id: 629550042
-      isrc: CAUM81900028
-    bpm: 140.2
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: "Anchor artist: Jauz; Deezer BPM 140.2 is outside this style's 126–130 (possibly a half/double-time or detection error)"
   - id: ac-slater-swingin
     title: Swingin'
     artist_display: AC Slater
@@ -203,26 +121,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: AC Slater'
-  - id: chris-lake-chris-lorenzo-kenny-beats-cake-long-jacket
-    title: Long Jacket
-    artist_display: Chris Lake, Chris Lorenzo, Kenny Beats, CAKE
-    providers:
-      deezer_id: 4201398282
-      isrc: CBEFB2605336
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Chris Lorenzo'
-  - id: joyryde-madden
-    title: MADDEN
-    artist_display: Joyryde
-    providers:
-      deezer_id: 2080036187
-      isrc: CA5KR1947260
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Joyryde'
   - id: skrillex-habstrakt-chicken-soup
     title: Chicken Soup
     artist_display: Skrillex, Habstrakt
@@ -250,26 +148,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Jauz'
-  - id: ac-slater-lock-n-load-blow-ya-mind-extended-mix
-    title: Blow Ya Mind (Extended Mix)
-    artist_display: AC Slater, Lock ‘N' Load
-    providers:
-      deezer_id: 4116544521
-      isrc: NLF712603684
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: AC Slater'
-  - id: chris-lorenzo-amo-um-hots-4-u
-    title: HOTS 4 U
-    artist_display: Chris Lorenzo, aMo (um)
-    providers:
-      deezer_id: 3947800421
-      isrc: US39N2683505
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Chris Lorenzo'
   - id: joyryde-i-ware-house
     title: I WARE HOUSE
     artist_display: Joyryde
@@ -284,27 +162,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Joyryde'
-  - id: habstrakt-infinite
-    title: Infinite
-    artist_display: Habstrakt
-    providers:
-      deezer_id: 689619142
-      isrc: CA6D21900168
-    bpm: 126.1
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Habstrakt'
-  - id: jauz-kiiara-diamonds
-    title: Diamonds
-    artist_display: Jauz, Kiiara
-    providers:
-      deezer_id: 2642854762
-      isrc: QM24S1815571
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Jauz'
   - id: ac-slater-lemtom-about-to-go-down
     title: About To Go Down
     artist_display: AC Slater, Lemtom
@@ -318,36 +175,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: AC Slater'
-  - id: chris-lorenzo-high-jinx-california-dreamin
-    title: California Dreamin'
-    artist_display: Chris Lorenzo, High Jinx
-    providers:
-      deezer_id: 1509535182
-      isrc: USUG12104877
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Chris Lorenzo'
-  - id: joyryde-im-gone
-    title: IM GONE
-    artist_display: Joyryde
-    providers:
-      deezer_id: 2079887727
-      isrc: CA5KR1908647
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Joyryde'
-  - id: habstrakt-samplifire-tonight-samplifire-remix
-    title: Tonight (Samplifire Remix)
-    artist_display: Habstrakt, SampliFire
-    providers:
-      deezer_id: 2421099925
-      isrc: NL8RL2319761
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Habstrakt'
   - id: ac-slater-roll-up
     title: Roll Up
     artist_display: AC Slater
@@ -416,3 +243,176 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: jauz-teardrops
+    title: Teardrops
+    artist_display: Jauz
+    providers:
+      deezer_id: 2701372632
+      isrc: QZGLM2496266
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Jauz'
+  - id: chris-lorenzo-chromeo-fancy-footwork
+    title: Fancy Footwork
+    artist_display: Chris Lorenzo, Chromeo
+    providers:
+      deezer_id: 4285683222
+      isrc: CBEFB2606543
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Chris Lorenzo'
+  - id: jauz-netsky-higher
+    title: Higher
+    artist_display: Jauz, Netsky
+    providers:
+      deezer_id: 121592908
+      isrc: GBARL1600332
+    bpm: 126.1
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Jauz'
+  - id: jazzy-chris-lorenzo-invisible
+    title: Invisible
+    artist_display: Jazzy, Chris Lorenzo
+    providers:
+      deezer_id: 4082082121
+      isrc: GBUM72602185
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Chris Lorenzo'
+  - id: jauz-nevve-chains
+    title: Chains
+    artist_display: Jauz, Nevve
+    providers:
+      deezer_id: 2739314651
+      isrc: QZMZ92420283
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Jauz'
+  - id: chris-lorenzo-kah-lo-in-this-bih
+    title: In This Bih'
+    artist_display: Chris Lorenzo, Kah-lo
+    providers:
+      deezer_id: 3833018421
+      isrc: CBEFB2600558
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Chris Lorenzo'
+  - id: joyryde-selecta-19
+    title: SELECTA 19
+    artist_display: Joyryde
+    providers:
+      deezer_id: 2079986287
+      isrc: CA5KR1957527
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Joyryde'
+  - id: zeds-dead-jauz-peekaboo-lights-go-down-peekaboo-remix
+    title: Lights Go Down (Peekaboo Remix)
+    artist_display: Zeds dead, Jauz, Peekaboo
+    providers:
+      deezer_id: 629550042
+      isrc: CAUM81900028
+    bpm: 140.2
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: "Anchor artist: Jauz; Deezer BPM 140.2 is outside this style's 126–130 (possibly a half/double-time or detection error)"
+  - id: chris-lake-chris-lorenzo-kenny-beats-cake-long-jacket
+    title: Long Jacket
+    artist_display: Chris Lake, Chris Lorenzo, Kenny Beats, CAKE
+    providers:
+      deezer_id: 4201398282
+      isrc: CBEFB2605336
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Chris Lorenzo'
+  - id: joyryde-madden
+    title: MADDEN
+    artist_display: Joyryde
+    providers:
+      deezer_id: 2080036187
+      isrc: CA5KR1947260
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Joyryde'
+  - id: ac-slater-lock-n-load-blow-ya-mind-extended-mix
+    title: Blow Ya Mind (Extended Mix)
+    artist_display: AC Slater, Lock ‘N' Load
+    providers:
+      deezer_id: 4116544521
+      isrc: NLF712603684
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: AC Slater'
+  - id: chris-lorenzo-amo-um-hots-4-u
+    title: HOTS 4 U
+    artist_display: Chris Lorenzo, aMo (um)
+    providers:
+      deezer_id: 3947800421
+      isrc: US39N2683505
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Chris Lorenzo'
+  - id: habstrakt-infinite
+    title: Infinite
+    artist_display: Habstrakt
+    providers:
+      deezer_id: 689619142
+      isrc: CA6D21900168
+    bpm: 126.1
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Habstrakt'
+  - id: jauz-kiiara-diamonds
+    title: Diamonds
+    artist_display: Jauz, Kiiara
+    providers:
+      deezer_id: 2642854762
+      isrc: QM24S1815571
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Jauz'
+  - id: chris-lorenzo-high-jinx-california-dreamin
+    title: California Dreamin'
+    artist_display: Chris Lorenzo, High Jinx
+    providers:
+      deezer_id: 1509535182
+      isrc: USUG12104877
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Chris Lorenzo'
+  - id: joyryde-im-gone
+    title: IM GONE
+    artist_display: Joyryde
+    providers:
+      deezer_id: 2079887727
+      isrc: CA5KR1908647
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Joyryde'
+  - id: habstrakt-samplifire-tonight-samplifire-remix
+    title: Tonight (Samplifire Remix)
+    artist_display: Habstrakt, SampliFire
+    providers:
+      deezer_id: 2421099925
+      isrc: NL8RL2319761
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Habstrakt'

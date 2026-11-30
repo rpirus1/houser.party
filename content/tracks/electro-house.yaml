@@ -44,16 +44,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Fedde Le Grand'
-  - id: pitbull-afrojack-ne-yo-nayer-give-me-everything-feat-nayer
-    title: Give Me Everything (feat. Nayer)
-    artist_display: Pitbull, Afrojack, Ne-Yo, Nayer
-    providers:
-      deezer_id: 10308117
-      isrc: USJAY1100032
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Afrojack'
   - id: benny-benassi-the-biz-love-is-gonna-save-us
     title: Love is Gonna Save Us
     artist_display: Benny Benassi, The Biz
@@ -95,16 +85,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Fedde Le Grand'
-  - id: afrojack-sia-david-guetta-awake-tonight
-    title: Awake Tonight
-    artist_display: Afrojack, Sia, David Guetta
-    providers:
-      deezer_id: 3930376831
-      isrc: DEA622600502
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Afrojack'
   - id: benny-benassi-hypaton-sandy-chambers-illusion-feat-sandy-cha
     title: Illusion (feat. Sandy Chambers)
     artist_display: Benny Benassi, Hypaton, Sandy Chambers
@@ -198,17 +178,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Fedde Le Grand'
-  - id: afrojack-wrabel-ten-feet-tall
-    title: Ten Feet Tall
-    artist_display: Afrojack, WRABEL
-    providers:
-      deezer_id: 77897290
-      isrc: CYA221400001
-    bpm: 126.8
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Afrojack'
   - id: benny-benassi-gary-go-cinema-feat-gary-go-radio-edit
     title: Cinema (feat. Gary Go) (Radio Edit)
     artist_display: Benny Benassi, Gary Go
@@ -237,6 +206,64 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Wolfgang Gartner'
+  - id: benny-benassi-the-biz-no-matter-what-you-do
+    title: No Matter What You Do
+    artist_display: Benny Benassi, The Biz
+    providers:
+      deezer_id: 13839057
+      isrc: IT00D0301501
+    bpm: 130
+    preview_duration: 30
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Benny Benassi'
+  - id: afrojack-martin-garrix-julian-jordan-turn-up-the-speakers-ju
+    title: Turn Up The Speakers (Julian Jordan Remix)
+    artist_display: Afrojack, Martin Garrix, Julian Jordan
+    providers:
+      deezer_id: 4278737402
+      isrc: NLM5S2602865
+    preview_duration: 30
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Afrojack'
+  - id: pitbull-afrojack-ne-yo-nayer-give-me-everything-feat-nayer
+    title: Give Me Everything (feat. Nayer)
+    artist_display: Pitbull, Afrojack, Ne-Yo, Nayer
+    providers:
+      deezer_id: 10308117
+      isrc: USJAY1100032
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Afrojack'
+  - id: afrojack-sia-david-guetta-awake-tonight
+    title: Awake Tonight
+    artist_display: Afrojack, Sia, David Guetta
+    providers:
+      deezer_id: 3930376831
+      isrc: DEA622600502
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Afrojack'
+  - id: afrojack-wrabel-ten-feet-tall
+    title: Ten Feet Tall
+    artist_display: Afrojack, WRABEL
+    providers:
+      deezer_id: 77897290
+      isrc: CYA221400001
+    bpm: 126.8
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Afrojack'
   - id: fedde-le-grand-put-your-hands-up-4-detroit
     title: Put Your Hands Up 4 Detroit
     artist_display: Fedde Le Grand
@@ -258,20 +285,6 @@ tracks:
     labels: []
     status: rejected
     notes: 'Anchor artist: Deadmau5'
-  - id: benny-benassi-the-biz-no-matter-what-you-do
-    title: No Matter What You Do
-    artist_display: Benny Benassi, The Biz
-    providers:
-      deezer_id: 13839057
-      isrc: IT00D0301501
-    bpm: 130
-    preview_duration: 30
-    labels:
-      - subgenre: electro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Benny Benassi'
   - id: skrillex-wolfgang-gartner-the-devil-s-den
     title: The Devil's Den
     artist_display: Skrillex, Wolfgang Gartner
@@ -303,16 +316,3 @@ tracks:
     labels: []
     status: rejected
     notes: 'Anchor artist: Deadmau5'
-  - id: afrojack-martin-garrix-julian-jordan-turn-up-the-speakers-ju
-    title: Turn Up The Speakers (Julian Jordan Remix)
-    artist_display: Afrojack, Martin Garrix, Julian Jordan
-    providers:
-      deezer_id: 4278737402
-      isrc: NLM5S2602865
-    preview_duration: 30
-    labels:
-      - subgenre: electro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Afrojack'
