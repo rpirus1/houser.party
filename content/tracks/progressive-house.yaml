@@ -2,16 +2,6 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
-  - id: sasha-je-danse
-    title: Je danse
-    artist_display: Sasha
-    providers:
-      deezer_id: 1496774942
-      isrc: FR8FB1801000
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Sasha'
   - id: bedrock-john-digweed-nick-muir-marsh-heaven-scent-marsh-remi
     title: Heaven Scent (Marsh Remix)
     artist_display: Bedrock, John Digweed, Nick Muir, Marsh
@@ -38,38 +28,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Guy J'
-  - id: eric-prydz-call-on-me-radio-mix
-    title: Call on Me (Radio Mix)
-    artist_display: Eric Prydz
-    providers:
-      deezer_id: 144203048
-      isrc: GBCEN0400130
-    bpm: 126.4
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Eric Prydz'
-  - id: sasha-runnin-lose-it-all-acoustic
-    title: Runnin' (Lose It All) (Acoustic)
-    artist_display: Sasha
-    providers:
-      deezer_id: 123337066
-      isrc: FRUM71600766
-    bpm: 139.7
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: "Anchor artist: Sasha; Deezer BPM 139.7 is outside this style's 120–128 (possibly a half/double-time or detection error)"
-  - id: bedrock-john-digweed-nick-muir-forbidden-zone
-    title: Forbidden Zone
-    artist_display: Bedrock, John Digweed, Nick Muir
-    providers:
-      deezer_id: 2537568701
-      isrc: GBEPM2302030
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: John Digweed'
   - id: hernan-cattaneo-marcelo-vasami-scope
     title: Scope
     artist_display: Hernan Cattaneo, Marcelo Vasami
@@ -83,60 +41,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Hernan Cattaneo'
-  - id: eric-prydz-pjanoo-radio-edit
-    title: Pjanoo (Radio Edit)
-    artist_display: Eric Prydz
-    providers:
-      deezer_id: 144535404
-      isrc: GBCEN0800951
-    bpm: 126.1
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Eric Prydz'
-  - id: sasha-alive
-    title: Alive
-    artist_display: Sasha
-    providers:
-      deezer_id: 123337060
-      isrc: FRUM71502159
-    bpm: 122
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Sasha'
-  - id: john-digweed-mashtronix-warung-beach-mashtronix-remix
-    title: Warung Beach (Mashtronix remix)
-    artist_display: John Digweed, Mashtronix
-    providers:
-      deezer_id: 2283160607
-      isrc: GBEPM0600405
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: John Digweed'
-  - id: hernan-cattaneo-guy-mantzur-mike-griego-imaginarium-mike-gri
-    title: Imaginarium (Mike Griego Remix)
-    artist_display: Hernan Cattaneo, Guy Mantzur, Mike Griego
-    providers:
-      deezer_id: 114282112
-      isrc: UKACT1540142
-    bpm: 123.1
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Hernan Cattaneo'
-  - id: eric-prydz-opus
-    title: Opus
-    artist_display: Eric Prydz
-    providers:
-      deezer_id: 118585342
-      isrc: GB6CM1500105
-    bpm: 126.1
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Eric Prydz'
   - id: john-digweed-marc-romboy-nick-muir-sigani-meomchun
     title: Sigani Meomchun
     artist_display: John Digweed, Marc Romboy, Nick Muir
@@ -177,16 +81,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Eric Prydz'
-  - id: john-digweed-nick-muir-bilder
-    title: Bilder
-    artist_display: John Digweed, Nick Muir
-    providers:
-      deezer_id: 2283160127
-      isrc: GBEPM1000255
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: John Digweed'
   - id: juan-pablo-torrez-kamilo-sanclemente-hernan-cattaneo-marcelo
     title: Deep Truth (Hernan Cattaneo & Marcelo Vasami Extended Mix)
     artist_display: Juan Pablo Torrez, Kamilo Sanclemente, Hernan Cattaneo, Marcelo Vasami
@@ -213,16 +107,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Eric Prydz'
-  - id: john-digweed-nick-muir-gridlock-digweed-and-muirs-stripped-d
-    title: Gridlock (Digweed & Muirs Stripped Down mix)
-    artist_display: John Digweed, Nick Muir
-    providers:
-      deezer_id: 2287127647
-      isrc: GBEPM1400913
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: John Digweed'
   - id: paul-oakenfold-hernan-cattaneo-london-to-buenos-aires
     title: London To Buenos Aires
     artist_display: Paul Oakenfold, Hernan Cattaneo
@@ -250,26 +134,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Eric Prydz'
-  - id: john-digweed-nick-muir-cristina-lazic-santiago-cristina-lazi
-    title: Santiago (Cristina Lazic Remix)
-    artist_display: John Digweed, Nick Muir, Cristina Lazic
-    providers:
-      deezer_id: 2865114372
-      isrc: GBKQU2463289
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: John Digweed'
-  - id: hernan-cattaneo-mercurio-hvob-attention-hernan-cattaneo-and
-    title: Attention (Hernan Cattaneo & Mercurio Remix)
-    artist_display: Hernan Cattaneo, Mercurio, HVOB
-    providers:
-      deezer_id: 3725577242
-      isrc: US6R22563347
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Hernan Cattaneo'
   - id: eric-prydz-every-day
     title: Every Day
     artist_display: Eric Prydz
@@ -284,68 +148,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Eric Prydz'
-  - id: john-digweed-nick-muir-raise
-    title: Raise
-    artist_display: John Digweed, Nick Muir
-    providers:
-      deezer_id: 2285693857
-      isrc: GBEPM1000522
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: John Digweed'
-  - id: hernan-cattaneo-mercurio-a380
-    title: A380
-    artist_display: Hernan Cattaneo, Mercurio
-    providers:
-      deezer_id: 3514926361
-      isrc: FR96X2231407
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Hernan Cattaneo'
-  - id: eric-prydz-lane-8-liberate-lane-8-remix
-    title: Liberate (Lane 8 Remix)
-    artist_display: Eric Prydz, Lane 8
-    providers:
-      deezer_id: 81075570
-      isrc: GB6CM1300089
-    bpm: 120.9
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Eric Prydz'
-  - id: hernan-cattaneo-cass-uk-cut-across-the-axis
-    title: Cut Across the Axis
-    artist_display: Hernan Cattaneo, Cass (UK)
-    providers:
-      deezer_id: 4363008301
-      isrc: US83Z2670757
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Hernan Cattaneo'
-  - id: gat-decor-passion-naked-mix
-    title: Passion (Naked Mix)
-    artist_display: Gat Decor
-    providers:
-      deezer_id: 89381105
-      isrc: NLML69200119
-    bpm: 124.9
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: Added by hand
-  - id: bedrock-kyo-for-what-you-dream-of
-    title: For What You Dream Of...
-    artist_display: Bedrock, Kyo
-    providers:
-      deezer_id: 3394968811
-      isrc: FRX201771792
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: Added by hand
   - id: sasha-xpander-edit
     title: Xpander (Edit)
     artist_display: Sasha
@@ -547,3 +349,201 @@ tracks:
         source: curator
     status: candidate
     notes: 'Anchor artist: Lane 8'
+  - id: sasha-je-danse
+    title: Je danse
+    artist_display: Sasha
+    providers:
+      deezer_id: 1496774942
+      isrc: FR8FB1801000
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Sasha'
+  - id: eric-prydz-call-on-me-radio-mix
+    title: Call on Me (Radio Mix)
+    artist_display: Eric Prydz
+    providers:
+      deezer_id: 144203048
+      isrc: GBCEN0400130
+    bpm: 126.4
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Eric Prydz'
+  - id: sasha-runnin-lose-it-all-acoustic
+    title: Runnin' (Lose It All) (Acoustic)
+    artist_display: Sasha
+    providers:
+      deezer_id: 123337066
+      isrc: FRUM71600766
+    bpm: 139.7
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: "Anchor artist: Sasha; Deezer BPM 139.7 is outside this style's 120–128 (possibly a half/double-time or detection error)"
+  - id: bedrock-john-digweed-nick-muir-forbidden-zone
+    title: Forbidden Zone
+    artist_display: Bedrock, John Digweed, Nick Muir
+    providers:
+      deezer_id: 2537568701
+      isrc: GBEPM2302030
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: John Digweed'
+  - id: eric-prydz-pjanoo-radio-edit
+    title: Pjanoo (Radio Edit)
+    artist_display: Eric Prydz
+    providers:
+      deezer_id: 144535404
+      isrc: GBCEN0800951
+    bpm: 126.1
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Eric Prydz'
+  - id: sasha-alive
+    title: Alive
+    artist_display: Sasha
+    providers:
+      deezer_id: 123337060
+      isrc: FRUM71502159
+    bpm: 122
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Sasha'
+  - id: john-digweed-mashtronix-warung-beach-mashtronix-remix
+    title: Warung Beach (Mashtronix remix)
+    artist_display: John Digweed, Mashtronix
+    providers:
+      deezer_id: 2283160607
+      isrc: GBEPM0600405
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: John Digweed'
+  - id: hernan-cattaneo-guy-mantzur-mike-griego-imaginarium-mike-gri
+    title: Imaginarium (Mike Griego Remix)
+    artist_display: Hernan Cattaneo, Guy Mantzur, Mike Griego
+    providers:
+      deezer_id: 114282112
+      isrc: UKACT1540142
+    bpm: 123.1
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Hernan Cattaneo'
+  - id: eric-prydz-opus
+    title: Opus
+    artist_display: Eric Prydz
+    providers:
+      deezer_id: 118585342
+      isrc: GB6CM1500105
+    bpm: 126.1
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Eric Prydz'
+  - id: john-digweed-nick-muir-bilder
+    title: Bilder
+    artist_display: John Digweed, Nick Muir
+    providers:
+      deezer_id: 2283160127
+      isrc: GBEPM1000255
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: John Digweed'
+  - id: john-digweed-nick-muir-gridlock-digweed-and-muirs-stripped-d
+    title: Gridlock (Digweed & Muirs Stripped Down mix)
+    artist_display: John Digweed, Nick Muir
+    providers:
+      deezer_id: 2287127647
+      isrc: GBEPM1400913
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: John Digweed'
+  - id: john-digweed-nick-muir-cristina-lazic-santiago-cristina-lazi
+    title: Santiago (Cristina Lazic Remix)
+    artist_display: John Digweed, Nick Muir, Cristina Lazic
+    providers:
+      deezer_id: 2865114372
+      isrc: GBKQU2463289
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: John Digweed'
+  - id: hernan-cattaneo-mercurio-hvob-attention-hernan-cattaneo-and
+    title: Attention (Hernan Cattaneo & Mercurio Remix)
+    artist_display: Hernan Cattaneo, Mercurio, HVOB
+    providers:
+      deezer_id: 3725577242
+      isrc: US6R22563347
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Hernan Cattaneo'
+  - id: john-digweed-nick-muir-raise
+    title: Raise
+    artist_display: John Digweed, Nick Muir
+    providers:
+      deezer_id: 2285693857
+      isrc: GBEPM1000522
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: John Digweed'
+  - id: hernan-cattaneo-mercurio-a380
+    title: A380
+    artist_display: Hernan Cattaneo, Mercurio
+    providers:
+      deezer_id: 3514926361
+      isrc: FR96X2231407
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Hernan Cattaneo'
+  - id: eric-prydz-lane-8-liberate-lane-8-remix
+    title: Liberate (Lane 8 Remix)
+    artist_display: Eric Prydz, Lane 8
+    providers:
+      deezer_id: 81075570
+      isrc: GB6CM1300089
+    bpm: 120.9
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Eric Prydz'
+  - id: hernan-cattaneo-cass-uk-cut-across-the-axis
+    title: Cut Across the Axis
+    artist_display: Hernan Cattaneo, Cass (UK)
+    providers:
+      deezer_id: 4363008301
+      isrc: US83Z2670757
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Hernan Cattaneo'
+  - id: gat-decor-passion-naked-mix
+    title: Passion (Naked Mix)
+    artist_display: Gat Decor
+    providers:
+      deezer_id: 89381105
+      isrc: NLML69200119
+    bpm: 124.9
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: Added by hand
+  - id: bedrock-kyo-for-what-you-dream-of
+    title: For What You Dream Of...
+    artist_display: Bedrock, Kyo
+    providers:
+      deezer_id: 3394968811
+      isrc: FRX201771792
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: Added by hand

@@ -67,17 +67,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Black Motion'
-  - id: david-guetta-black-coffee-delilah-montagu-drive-feat-delilah
-    title: Drive (feat. Delilah Montagu) (Edit)
-    artist_display: David Guetta, Black Coffee, Delilah Montagu
-    providers:
-      deezer_id: 540179592
-      isrc: GB28K1800091
-    bpm: 118.1
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Black Coffee'
   - id: emmanuel-jal-check-b-da-capo-hey-mama-da-capo-s-touch
     title: Hey Mama (Da Capo's Touch)
     artist_display: Emmanuel Jal, Check B, Da Capo
@@ -117,16 +106,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
-  - id: black-motion-caiiro-tabia-soyeka
-    title: Soyeka
-    artist_display: Black Motion, Caiiro, Tabia
-    providers:
-      deezer_id: 1515877072
-      isrc: ZA10C2000038
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Black Motion'
   - id: black-coffee-bucie-superman
     title: Superman
     artist_display: Black Coffee, Bucie
@@ -181,16 +160,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
-  - id: black-motion-dr-malinga-father-to-be
-    title: Father to Be
-    artist_display: Black Motion, Dr Malinga
-    providers:
-      deezer_id: 1448771862
-      isrc: ZA10C1100002
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Black Motion'
   - id: monique-bingham-black-coffee-deep-in-the-bottom-of-africa
     title: Deep In The Bottom (of Africa)
     artist_display: Monique Bingham, Black Coffee
@@ -217,16 +186,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Da Capo'
-  - id: culoe-de-song-fiona-kraft-dubdogs-fiona-kraft-remix
-    title: Dubdogs (Fiona Kraft Remix)
-    artist_display: Culoe De Song, Fiona Kraft
-    providers:
-      deezer_id: 3635442432
-      isrc: QMFMF2567378
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Culoe De Song'
   - id: elderbrook-shimza-places
     title: Places
     artist_display: Elderbrook, Shimza
@@ -240,26 +199,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
-  - id: black-motion-afrotraction-mo-t-everything-edit
-    title: Everything (Edit)
-    artist_display: Black Motion, Afrotraction, Mo-t
-    providers:
-      deezer_id: 1515877192
-      isrc: ZA10C1900002
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Black Motion'
-  - id: jimi-jules-black-coffee-trippy-yeah
-    title: Trippy Yeah
-    artist_display: Jimi Jules, Black Coffee
-    providers:
-      deezer_id: 3410149421
-      isrc: DEEC31810628
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Black Coffee'
   - id: da-capo-umbovukazi
     title: Umbovukazi
     artist_display: Da Capo
@@ -312,17 +251,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Black Motion'
-  - id: black-coffee-kenny-bobien-keep-moving
-    title: Keep Moving
-    artist_display: Black Coffee, Kenny Bobien
-    providers:
-      deezer_id: 132679052
-      isrc: ZAI911600119
-    bpm: 124.9
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Black Coffee'
   - id: da-capo-tshepo-king-louie-vega-afrika-ritual-dub
     title: Afrika (Ritual Dub)
     artist_display: Da Capo, Tshepo King, Louie Vega
@@ -390,17 +318,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: afro-medusa-pasilda
-    title: Pasilda
-    artist_display: Afro Medusa
-    providers:
-      deezer_id: 118516574
-      isrc: GBCMH9600500
-    bpm: 126.8
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: Added by hand
   - id: francis-mercier-magic-system-premier-gaou
     title: Premier Gaou
     artist_display: Francis Mercier, MAGIC SYSTEM
@@ -414,3 +331,86 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: afro-medusa-pasilda
+    title: Pasilda
+    artist_display: Afro Medusa
+    providers:
+      deezer_id: 118516574
+      isrc: GBCMH9600500
+    bpm: 126.8
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: Added by hand
+  - id: david-guetta-black-coffee-delilah-montagu-drive-feat-delilah
+    title: Drive (feat. Delilah Montagu) (Edit)
+    artist_display: David Guetta, Black Coffee, Delilah Montagu
+    providers:
+      deezer_id: 540179592
+      isrc: GB28K1800091
+    bpm: 118.1
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Black Coffee'
+  - id: black-motion-caiiro-tabia-soyeka
+    title: Soyeka
+    artist_display: Black Motion, Caiiro, Tabia
+    providers:
+      deezer_id: 1515877072
+      isrc: ZA10C2000038
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Black Motion'
+  - id: black-motion-dr-malinga-father-to-be
+    title: Father to Be
+    artist_display: Black Motion, Dr Malinga
+    providers:
+      deezer_id: 1448771862
+      isrc: ZA10C1100002
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Black Motion'
+  - id: culoe-de-song-fiona-kraft-dubdogs-fiona-kraft-remix
+    title: Dubdogs (Fiona Kraft Remix)
+    artist_display: Culoe De Song, Fiona Kraft
+    providers:
+      deezer_id: 3635442432
+      isrc: QMFMF2567378
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Culoe De Song'
+  - id: black-motion-afrotraction-mo-t-everything-edit
+    title: Everything (Edit)
+    artist_display: Black Motion, Afrotraction, Mo-t
+    providers:
+      deezer_id: 1515877192
+      isrc: ZA10C1900002
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Black Motion'
+  - id: jimi-jules-black-coffee-trippy-yeah
+    title: Trippy Yeah
+    artist_display: Jimi Jules, Black Coffee
+    providers:
+      deezer_id: 3410149421
+      isrc: DEEC31810628
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Black Coffee'
+  - id: black-coffee-kenny-bobien-keep-moving
+    title: Keep Moving
+    artist_display: Black Coffee, Kenny Bobien
+    providers:
+      deezer_id: 132679052
+      isrc: ZAI911600119
+    bpm: 124.9
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Black Coffee'

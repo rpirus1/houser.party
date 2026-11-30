@@ -42,57 +42,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mall Grab'
-  - id: anthony-naples-bbt
-    title: BBT
-    artist_display: Anthony Naples
-    providers:
-      deezer_id: 4258683431
-      isrc: DEG932604537
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Anthony Naples'
-  - id: ross-from-friends-xxx-olympiad
-    title: XXX Olympiad
-    artist_display: Ross from Friends
-    providers:
-      deezer_id: 1475025612
-      isrc: GBCFB2100489
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Ross From Friends'
-  - id: dj-seinfeld-confidence-man-now-u-do
-    title: Now U Do
-    artist_display: DJ Seinfeld, Confidence Man
-    providers:
-      deezer_id: 2285452567
-      isrc: GBCFB2300142
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: DJ Seinfeld'
-  - id: anthony-naples-strobe
-    title: Strobe
-    artist_display: Anthony Naples
-    providers:
-      deezer_id: 4021075601
-      isrc: USYBL2300046
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Anthony Naples'
-  - id: ross-from-friends-bootman
-    title: Bootman
-    artist_display: Ross from Friends
-    providers:
-      deezer_id: 466214292
-      isrc: UKA2G1608006
-    bpm: 114.8
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Ross From Friends'
   - id: dj-seinfeld-hopecore
     title: Hopecore
     artist_display: DJ Seinfeld
@@ -106,16 +55,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: DJ Seinfeld'
-  - id: dj-boring-miso-extra-waste-another-day-feat-miso-extra
-    title: Waste Another Day (feat. Miso Extra)
-    artist_display: DJ Boring, Miso Extra
-    providers:
-      deezer_id: 4377965641
-      isrc: GBAHS2600991
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: DJ Boring'
   - id: mall-grab-liverpool-street-in-the-rain
     title: Liverpool Street In The Rain
     artist_display: Mall Grab
@@ -156,16 +95,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Ross From Friends'
-  - id: dj-seinfeld-ary-of-joy
-    title: Of Joy
-    artist_display: DJ Seinfeld, Ary
-    providers:
-      deezer_id: 3906159631
-      isrc: GBCFB2500499
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: DJ Seinfeld'
   - id: dj-boring-winona
     title: Winona
     artist_display: DJ Boring
@@ -179,36 +108,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: DJ Boring'
-  - id: false-persona-mall-grab-crazy
-    title: Crazy
-    artist_display: False Persona, Mall Grab
-    providers:
-      deezer_id: 3218537161
-      isrc: QM4TW2599618
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Mall Grab'
-  - id: anthony-naples-morph
-    title: Morph
-    artist_display: Anthony Naples
-    providers:
-      deezer_id: 4021075551
-      isrc: USYBL2300040
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Anthony Naples'
-  - id: ross-from-friends-morning-sun-in-a-dusty-room
-    title: Morning Sun In A Dusty Room
-    artist_display: Ross from Friends
-    providers:
-      deezer_id: 1475025642
-      isrc: GBCFB2100492
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Ross From Friends'
   - id: dj-seinfeld-lost-island
     title: Lost Island
     artist_display: DJ Seinfeld
@@ -222,16 +121,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: DJ Seinfeld'
-  - id: confidence-man-dj-boring-malugi-forever-2-crush-mix-malugi-r
-    title: Forever 2 (Crush Mix) (Malugi Remix)
-    artist_display: Confidence Man, DJ Boring, Malugi
-    providers:
-      deezer_id: 2716324242
-      isrc: GBUM72402036
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: DJ Boring'
   - id: mall-grab-the-way-i-m-feeling
     title: The Way I'm Feeling
     artist_display: Mall Grab
@@ -245,16 +134,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mall Grab'
-  - id: anthony-naples-dj-python-entoure
-    title: Entouré
-    artist_display: Anthony Naples, DJ Python
-    providers:
-      deezer_id: 1738521057
-      isrc: USYBL2201075
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Anthony Naples'
   - id: ross-from-friends-donny-blew-it
     title: Donny Blew It
     artist_display: Ross from Friends
@@ -282,16 +161,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: DJ Seinfeld'
-  - id: atrip-dj-boring-bella-claxton-keep-up-bella-claxton-remix
-    title: Keep Up (Bella Claxton Remix)
-    artist_display: Atrip, DJ Boring, Bella Claxton
-    providers:
-      deezer_id: 4157565962
-      isrc: QMDA62609260
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: DJ Boring'
   - id: mall-grab-love-reigns
     title: Love Reigns
     artist_display: Mall Grab
@@ -305,16 +174,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mall Grab'
-  - id: anthony-naples-tito
-    title: Tito
-    artist_display: Anthony Naples
-    providers:
-      deezer_id: 4021075611
-      isrc: USYBL2300047
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Anthony Naples'
   - id: ross-from-friends-talk-to-me-you-ll-understand
     title: Talk To Me You'll Understand
     artist_display: Ross from Friends
@@ -421,3 +280,144 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: anthony-naples-bbt
+    title: BBT
+    artist_display: Anthony Naples
+    providers:
+      deezer_id: 4258683431
+      isrc: DEG932604537
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Anthony Naples'
+  - id: ross-from-friends-xxx-olympiad
+    title: XXX Olympiad
+    artist_display: Ross from Friends
+    providers:
+      deezer_id: 1475025612
+      isrc: GBCFB2100489
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Ross From Friends'
+  - id: dj-seinfeld-confidence-man-now-u-do
+    title: Now U Do
+    artist_display: DJ Seinfeld, Confidence Man
+    providers:
+      deezer_id: 2285452567
+      isrc: GBCFB2300142
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: DJ Seinfeld'
+  - id: anthony-naples-strobe
+    title: Strobe
+    artist_display: Anthony Naples
+    providers:
+      deezer_id: 4021075601
+      isrc: USYBL2300046
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Anthony Naples'
+  - id: ross-from-friends-bootman
+    title: Bootman
+    artist_display: Ross from Friends
+    providers:
+      deezer_id: 466214292
+      isrc: UKA2G1608006
+    bpm: 114.8
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Ross From Friends'
+  - id: dj-boring-miso-extra-waste-another-day-feat-miso-extra
+    title: Waste Another Day (feat. Miso Extra)
+    artist_display: DJ Boring, Miso Extra
+    providers:
+      deezer_id: 4377965641
+      isrc: GBAHS2600991
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: DJ Boring'
+  - id: dj-seinfeld-ary-of-joy
+    title: Of Joy
+    artist_display: DJ Seinfeld, Ary
+    providers:
+      deezer_id: 3906159631
+      isrc: GBCFB2500499
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: DJ Seinfeld'
+  - id: false-persona-mall-grab-crazy
+    title: Crazy
+    artist_display: False Persona, Mall Grab
+    providers:
+      deezer_id: 3218537161
+      isrc: QM4TW2599618
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Mall Grab'
+  - id: anthony-naples-morph
+    title: Morph
+    artist_display: Anthony Naples
+    providers:
+      deezer_id: 4021075551
+      isrc: USYBL2300040
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Anthony Naples'
+  - id: ross-from-friends-morning-sun-in-a-dusty-room
+    title: Morning Sun In A Dusty Room
+    artist_display: Ross from Friends
+    providers:
+      deezer_id: 1475025642
+      isrc: GBCFB2100492
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Ross From Friends'
+  - id: confidence-man-dj-boring-malugi-forever-2-crush-mix-malugi-r
+    title: Forever 2 (Crush Mix) (Malugi Remix)
+    artist_display: Confidence Man, DJ Boring, Malugi
+    providers:
+      deezer_id: 2716324242
+      isrc: GBUM72402036
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: DJ Boring'
+  - id: anthony-naples-dj-python-entoure
+    title: Entouré
+    artist_display: Anthony Naples, DJ Python
+    providers:
+      deezer_id: 1738521057
+      isrc: USYBL2201075
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Anthony Naples'
+  - id: atrip-dj-boring-bella-claxton-keep-up-bella-claxton-remix
+    title: Keep Up (Bella Claxton Remix)
+    artist_display: Atrip, DJ Boring, Bella Claxton
+    providers:
+      deezer_id: 4157565962
+      isrc: QMDA62609260
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: DJ Boring'
+  - id: anthony-naples-tito
+    title: Tito
+    artist_display: Anthony Naples
+    providers:
+      deezer_id: 4021075611
+      isrc: USYBL2300047
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Anthony Naples'

@@ -186,10 +186,10 @@ describe('adding tracks through the store and handler', () => {
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
   it('appends a candidate at the end; nothing else in the file changes', async () => {
-    const before = read('deep-house');
+    const before = read('afro-house');
     const store = createCurateStore({ tracksDir: dir, lookup: fakeLookup() });
-    const snap = await store.addTrack('deep-house', 5001, {});
-    const after = read('deep-house');
+    const snap = await store.addTrack('afro-house', 5001, {});
+    const after = read('afro-house');
 
     expect(snap.added).toBe('artist-n-new-song');
     expect(snap.tracks.at(-1)).toMatchObject({ id: 'artist-n-new-song', status: 'candidate' });
@@ -210,6 +210,26 @@ describe('adding tracks through the store and handler', () => {
         '',
       ].join('\n'),
     );
+  });
+
+  it('a candidate lands before the rejected ones; an approved one at the end of the approved block', async () => {
+    const store = createCurateStore({ tracksDir: dir, lookup: fakeLookup() });
+    const snap = await store.addTrack('deep-house', 5001, {});
+    expect(snap.tracks.map((t) => t.id)).toEqual([
+      'delta-four',
+      'alpha-one',
+      'beta-two',
+      'gamma-three',
+      'artist-n-new-song',
+      'epsilon-five',
+    ]);
+    const approved = createCurateStore({
+      tracksDir: dir,
+      lookup: fakeLookup({ id: 5002, title: 'Other Song', isrc: 'GBKQU2380098' }),
+    });
+    const snap2 = await approved.addTrack('tech-house', 5002, { approve: true });
+    expect(snap2.tracks.findIndex((t) => t.id === snap2.added)).toBe(12);
+    expect(snap2.tracks[11]?.id).toBe('tech-12');
   });
 
   it('can add and approve in one go', async () => {

@@ -19,6 +19,8 @@ afterEach(() => rmSync(dir, { recursive: true, force: true }));
 const read = (slug: string) => readFileSync(path.join(dir, `${slug}.yaml`), 'utf8');
 const store = () => createCurateStore({ tracksDir: dir });
 
+const ids = (text: string) => [...text.matchAll(/^ {2}- id: (.+)$/gm)].map((m) => m[1]);
+
 /** Lines that differ, ignoring the common head and tail (enough for "a minimal diff" checks). */
 function changedLines(before: string, after: string) {
   const a = before.split('\n');
@@ -70,8 +72,14 @@ describe('store.act: minimal diffs', () => {
 
   it('keeps the order of tracks and the file header', async () => {
     await store().act('deep-house', 'beta-two', { type: 'reject' });
-    const ids = [...read('deep-house').matchAll(/^ {2}- id: (.+)$/gm)].map((m) => m[1]);
-    expect(ids).toEqual(['alpha-one', 'beta-two', 'gamma-three', 'delta-four', 'epsilon-five']);
+    // Rejected entries sit last; the others keep their order.
+    expect(ids(read('deep-house'))).toEqual([
+      'delta-four',
+      'alpha-one',
+      'gamma-three',
+      'beta-two',
+      'epsilon-five',
+    ]);
     expect(read('deep-house').startsWith('# Reference tracks for this subgenre.')).toBe(true);
   });
 
@@ -84,12 +92,26 @@ describe('store.act: minimal diffs', () => {
     });
   });
 
-  it('approve then reset restores the original file byte for byte', async () => {
+  it('approve then reset restores the original file byte for byte (first to hear)', async () => {
     const before = read('deep-house');
     const s = store();
-    await s.act('deep-house', 'gamma-three', { type: 'approve' });
-    await s.act('deep-house', 'gamma-three', { type: 'reset' });
+    await s.act('deep-house', 'alpha-one', { type: 'approve' });
+    await s.act('deep-house', 'alpha-one', { type: 'reset' });
     expect(read('deep-house')).toBe(before);
+  });
+
+  it('reset puts the track back among the candidates, first in line', async () => {
+    const s = store();
+    await s.act('deep-house', 'gamma-three', { type: 'approve' });
+    const snap = await s.act('deep-house', 'gamma-three', { type: 'reset' });
+    expect(snap.tracks.map((t) => t.id)).toEqual([
+      'delta-four',
+      'gamma-three',
+      'alpha-one',
+      'beta-two',
+      'epsilon-five',
+    ]);
+    expect(snap.tracks[1]).toMatchObject({ status: 'candidate', labels: [] });
   });
 
   it('approving an already-curated track updates its confidence in place', async () => {
@@ -167,7 +189,8 @@ describe('store.act: move', () => {
 describe('store reads', () => {
   it('lists subgenres with summaries and names', async () => {
     const list = await store().overview();
-    expect(list.map((s) => s.slug)).toEqual(['afro-house', 'deep-house']);
+    // `_parked-house.yaml` (a parked subgenre) is ignored.
+    expect(list.map((s) => s.slug)).toEqual(['afro-house', 'deep-house', 'tech-house']);
     expect(list[1]).toMatchObject({
       name: 'Deep House',
       summary: { candidate: 3, approved: 1, rejected: 1, eligible: 1, target: 10 },

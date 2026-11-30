@@ -1,0 +1,11 @@
+# Parked subgenre (W2-14): the curation tool must ignore files that start with an underscore.
+tracks:
+  - id: parked-one
+    title: Parked One
+    artist_display: Artist P
+    providers:
+      deezer_id: 4001
+      isrc: GBKQU2380501
+    preview_duration: 30
+    labels: []
+    status: candidate

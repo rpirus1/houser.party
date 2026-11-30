@@ -5,7 +5,7 @@
  */
 import { isMap, isSeq, parseDocument, type Document, type YAMLMap, type YAMLSeq } from 'yaml';
 import { trackFileSchema, type Track } from '../../core/content-schema';
-import type { CuratePlan } from '../../core/curate';
+import { normalizeOrder, type CuratePlan, type CurateStatus } from '../../core/curate';
 
 /** Same options as `renderTrackFile` in `scripts/find-candidates.ts`, so untouched text is stable. */
 export const YAML_OPTIONS = { lineWidth: 0, singleQuote: true } as const;
@@ -77,8 +77,58 @@ export function removeTrack(doc: Document, id: string): boolean {
   return true;
 }
 
+const STATUSES: readonly string[] = ['approved', 'candidate', 'rejected'];
+
+/** The tracks as items, in file order, with the id and status the layout rule needs. */
+function trackItems(doc: Document) {
+  return trackSeq(doc).items.map((item) => {
+    const raw = isMap(item) ? item.get('status') : undefined;
+    const status = (
+      typeof raw === 'string' && STATUSES.includes(raw) ? raw : 'candidate'
+    ) as CurateStatus;
+    return { item, id: isMap(item) ? String(item.get('id')) : '', status };
+  });
+}
+
+/** Puts the track items in the order of `ids` (every id of the file, once). True if any moved. */
+export function setTrackOrder(doc: Document, ids: readonly string[]): boolean {
+  const seq = trackSeq(doc);
+  const byId = new Map(trackItems(doc).map((t) => [t.id, t.item]));
+  if (ids.length !== seq.items.length || ids.some((id) => !byId.has(id))) {
+    throw new YamlEditError('setTrackOrder needs every track id exactly once');
+  }
+  const next = ids.map((id) => byId.get(id) as (typeof seq.items)[number]);
+  if (next.every((it, i) => it === seq.items[i])) return false;
+  // Comments and blank lines belong to the item, so they travel with it.
+  seq.items = next;
+  return true;
+}
+
+/** Applies the file layout rule (`normalizeOrder`): approved, then candidates, then rejected. */
+export function normalizeDoc(doc: Document): boolean {
+  return setTrackOrder(
+    doc,
+    normalizeOrder(trackItems(doc)).map((t) => t.id),
+  );
+}
+
+/** Ids in file order, without validating the whole file (the migration script uses it). */
+export function trackIds(doc: Document): string[] {
+  return trackItems(doc).map((t) => t.id);
+}
+
 /** Serialises, keeping the file's own line endings (a Windows checkout may use CRLF). */
 export function renderDoc(doc: Document, original: string): string {
   const out = doc.toString(YAML_OPTIONS);
   return original.includes('\r\n') ? out.replace(/\r?\n/g, '\r\n') : out;
+}
+
+/**
+ * `text` with the file layout rule applied (approved in rank order, then candidates, then
+ * rejected), through the YAML Document so comments, quoting and line endings survive. Returns
+ * `text` itself when it is already in order.
+ */
+export function normalizeText(text: string): string {
+  const doc = openTrackDoc(text);
+  return normalizeDoc(doc) ? renderDoc(doc, text) : text;
 }

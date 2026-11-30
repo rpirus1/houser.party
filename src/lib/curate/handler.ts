@@ -4,9 +4,12 @@
  *
  *   GET  /api/dev/curate           → { subgenres: [{ slug, name, summary }], target }
  *   GET  /api/dev/curate/<slug>    → snapshot (tracks, summary, subgenre list)
- *   POST /api/dev/curate/<slug>    → body { id, action } → the new snapshot
+ *   POST /api/dev/curate/<slug>    → body { id, action, version? } → the new snapshot (+ rank / moved)
  *   GET  /api/dev/curate/_search?q=…   → Deezer hits for "Add a track" (link, ISRC, id or text)
- *   POST /api/dev/curate/<slug>/tracks → body { deezer_id, approve?, confidence? } → snapshot + added
+ *   POST /api/dev/curate/<slug>/tracks → body { deezer_id, approve?, confidence?, version? } → snapshot + added
+ *
+ * `version` is the token of the snapshot the page holds; if the file changed since, the write is
+ * refused with 409 and `code: 'stale'` (the page offers a reload).
  *
  * Guards: `prod` makes every call a 404 (belt and braces: the middleware is not even registered
  * outside `astro dev`); writes need `Content-Type: application/json` (a cross-site form cannot
@@ -42,9 +45,11 @@ const respond = (status: number, data: unknown): ApiResponse => ({
   body: JSON.stringify(data),
 });
 
-const fail = (status: number, message: string) => respond(status, { error: message });
+const fail = (status: number, message: string, code?: string) =>
+  respond(status, code ? { error: message, code } : { error: message });
 
 const NOTE_MAX = 500;
+const RANK_MAX = 100_000;
 
 /** Validates untrusted JSON into a `CurateAction`; throws `CurateError(400)` otherwise. */
 export function parseAction(value: unknown): CurateAction {
@@ -71,6 +76,19 @@ export function parseAction(value: unknown): CurateAction {
       // One line: the YAML stays diff-friendly.
       return { type: 'note', notes: n.replace(/\s+/g, ' ') };
     }
+    case 'reorder': {
+      const r = a['toRank'];
+      if (typeof r !== 'number' || !Number.isInteger(r) || r < 1 || r > RANK_MAX) {
+        throw bad('toRank must be a whole number from 1');
+      }
+      return { type: 'reorder', toRank: r };
+    }
+    case 'up':
+      return { type: 'up' };
+    case 'down':
+      return { type: 'down' };
+    case 'top':
+      return { type: 'top' };
     case 'move': {
       const to = a['to'];
       if (typeof to !== 'string' || !SLUG_RE.test(to)) throw bad('"to" must be a subgenre slug');
@@ -115,6 +133,11 @@ export function createCurateHandler(store: CurateStore, opts: { prod: boolean })
         } catch {
           return fail(400, 'invalid JSON');
         }
+        const sent = (json ?? {}) as Record<string, unknown>;
+        const version = sent['version'];
+        if (version !== undefined && (typeof version !== 'string' || version.length > 100)) {
+          return fail(400, 'version must be the text token from the last snapshot');
+        }
         const [slug, sub, ...extra] = rest.split('/');
         if (slug === undefined || extra.length > 0) return fail(404, 'Not found');
         if (sub === 'tracks') {
@@ -131,6 +154,7 @@ export function createCurateHandler(store: CurateStore, opts: { prod: boolean })
             200,
             await store.addTrack(slug, id, {
               approve: b['approve'] === true,
+              version,
               ...(c === undefined ? {} : { confidence: c }),
             }),
           );
@@ -138,12 +162,12 @@ export function createCurateHandler(store: CurateStore, opts: { prod: boolean })
         if (sub !== undefined) return fail(404, 'Not found');
         const { id, action } = (json ?? {}) as { id?: unknown; action?: unknown };
         if (typeof id !== 'string' || id === '') return fail(400, 'id is required');
-        return respond(200, await store.act(slug, id, parseAction(action)));
+        return respond(200, await store.act(slug, id, parseAction(action), { version }));
       }
 
       return fail(405, 'method not allowed');
     } catch (e) {
-      if (e instanceof CurateError) return fail(e.status, e.message);
+      if (e instanceof CurateError) return fail(e.status, e.message, e.code);
       return fail(500, e instanceof Error ? e.message : 'unexpected error');
     }
   };
