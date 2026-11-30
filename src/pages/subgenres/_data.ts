@@ -5,8 +5,9 @@
  * Only `reviewed` content is public. Drafts are let through (and badged, and `noindex`) while
  * `SHOW_DRAFTS` is true (`src/lib/site-config.ts`, D23); W2-12 turns it off for the custom domain.
  */
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import { publishedOnly, type Subgenre } from '../../core/content-schema';
+import { topReferenceTracks, type ReferenceTrack } from '../../core/reference-tracks';
 import { SHOW_DRAFTS } from '../../lib/site-config';
 
 export interface SubgenreEntry {
@@ -34,3 +35,13 @@ export async function loadSubgenres(): Promise<SubgenreEntry[]> {
 /** True when any entry is a draft; such pages are `noindex`. */
 export const hasDraft = (entries: readonly SubgenreEntry[]): boolean =>
   entries.some((e) => e.data.status === 'draft');
+
+/**
+ * The reference tracks a subgenre page lists: the top 10 approved ones, in file order
+ * (`content/tracks/<slug>.yaml`; see `src/core/reference-tracks.ts`). Empty when the file is
+ * missing or has no approved track.
+ */
+export async function loadReferenceTracks(slug: string): Promise<ReferenceTrack[]> {
+  const entry = await getEntry('tracks', slug);
+  return topReferenceTracks(entry?.data);
+}

@@ -132,7 +132,11 @@ describe('the page limit does not narrow the game pool (D17)', () => {
       } as unknown as GameSubgenre,
     ];
     const pool = eligibleTracks(
-      f.tracks.map((t) => ({ id: t.id, providers: t.providers, labels: t.labels })),
+      f.tracks.map((t) => ({
+        id: t.id,
+        providers: t.providers,
+        labels: [{ subgenre: 'deep-house', confidence: 0.9, source: 'curator' as const }],
+      })),
       subgenres,
     );
     expect(topReferenceTracks(f)).toHaveLength(10);

@@ -7,6 +7,7 @@
  * keeps drawing from every approved track (D17), so this is a view, not a filter on the pool.
  */
 import type { TrackFile } from './content-schema';
+import type { TrackProviders } from './game';
 
 /** How many reference tracks a subgenre page publishes. */
 export const PUBLISHED_REFERENCE_TRACKS = 10;
@@ -26,10 +27,7 @@ export interface ReferenceTrack {
  * The `/api/previews` key for a track's provider ids, Deezer first (D24). `null` when it has none.
  * Same format as `previewKey` in `src/lib/game/loader.ts`, kept here so core stays I/O-free.
  */
-export function previewKeyFor(providers: {
-  readonly deezer_id?: number | undefined;
-  readonly itunes_id?: number | undefined;
-}): string | null {
+export function previewKeyFor(providers: TrackProviders): string | null {
   const parts = [
     providers.deezer_id ? `dz:${providers.deezer_id}` : null,
     providers.itunes_id ? `it:${providers.itunes_id}` : null,
