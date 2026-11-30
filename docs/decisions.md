@@ -274,7 +274,7 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - **Cues:** 5–6 per file (the card says 4–6), each tagged `a`, `b` or `both`, with no `at` and no `track_a` / `track_b` until curation approves tracks.
 - **Consequences:** if Ruslan swaps a pair, the new file must follow the same rules. A source field on comparisons can be added later (a schema change) if the compare page needs to show citations.
 
-## D33 — Reference tracks on subgenre pages: top 10 by file order, previews resolved on play (30 Nov 2026)
+## D34 — Reference tracks on subgenre pages: top 10 by file order, previews resolved on play (30 Nov 2026)
 
 - **Context:** W2-15. After curation round 1 each subgenre has 13–27 approved tracks, but a page should show a short, ranked list. The game must keep using all of them (D17).
 - **Decision:**
