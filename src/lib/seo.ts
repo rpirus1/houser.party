@@ -319,3 +319,11 @@ export function faqPage(sg: Subgenre): JsonLd {
     ],
   };
 }
+
+/**
+ * Pages whose `noindex` comes from draft content (subgenre, compare and learn pages). The
+ * Lighthouse build (`HOUSER_SEO_AUDIT=1`) audits them as if published; share, offline and 404
+ * pages keep their `noindex` because that is deliberate, not a draft.
+ */
+export const isDraftContentPath = (path: string): boolean =>
+  /^\/(subgenres|compare|learn)(\/|$)/.test(path);

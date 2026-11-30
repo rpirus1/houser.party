@@ -10,6 +10,7 @@ import {
   canonicalUrl,
   comparisonPageTitle,
   describe as buildDescription,
+  isDraftContentPath,
   isNoindexHtml,
   llmsTxt,
   pageTitle,
@@ -250,5 +251,16 @@ describe('json-ld', () => {
   });
   it('escapes < so content cannot close the script tag', () => {
     expect(serializeJsonLd({ a: '</script>' })).not.toContain('</script>');
+  });
+});
+
+describe('isDraftContentPath', () => {
+  it('matches content pages only', () => {
+    for (const p of ['/learn/', '/subgenres/', '/subgenres/deep-house/', '/compare/a-vs-b/']) {
+      expect(isDraftContentPath(p), p).toBe(true);
+    }
+    for (const p of ['/', '/daily/share/3/', '/offline/', '/404.html', '/about/']) {
+      expect(isDraftContentPath(p), p).toBe(false);
+    }
   });
 });

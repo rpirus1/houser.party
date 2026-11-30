@@ -1,6 +1,7 @@
 // @ts-check
 import { readFileSync } from 'node:fs';
-import { URL } from 'node:url';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 
 import cloudflare from '@astrojs/cloudflare';
@@ -157,14 +158,14 @@ const pwa = {
  * client output directory, which exists by the time the sitemap runs (`astro:build:done`). A page
  * whose HTML cannot be read is left out.
  */
-/** @type {URL | undefined} */
+/** @type {string | undefined} */
 let clientDir;
 /** @type {import('astro').AstroIntegration} */
 const sitemapSource = {
   name: 'houser-sitemap-source',
   hooks: {
     'astro:config:done': ({ config }) => {
-      clientDir = config.build.client ?? config.outDir;
+      clientDir = fileURLToPath(config.build.client ?? config.outDir);
     },
   },
 };
@@ -173,11 +174,12 @@ const sitemapSource = {
 function isIndexablePage(page) {
   if (!clientDir) return false;
   try {
-    const { pathname } = new URL(page);
+    // No `new URL` here: this file also holds the service-worker code (urlManipulation), which
+    // Vite must not see an imported `URL` for (it would be renamed in the serialised function).
+    const pathname = page.replace(/^[a-z][a-z0-9+.-]*:\/\/[^/]+/i, '').split(/[?#]/)[0] ?? '';
     // Dev showcase pages exist only in the e2e build (`HOUSER_DEV_PAGES=1`) and carry no noindex.
     if (pathname.startsWith('/dev/')) return false;
-    const file = new URL(`.${pathname}index.html`, clientDir);
-    return !isNoindexHtml(readFileSync(file, 'utf8'));
+    return !isNoindexHtml(readFileSync(join(clientDir, pathname, 'index.html'), 'utf8'));
   } catch {
     return false;
   }

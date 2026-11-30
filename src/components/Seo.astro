@@ -1,5 +1,5 @@
 ---
-import { canonicalUrl, pageTitle } from '../lib/seo';
+import { canonicalUrl, isDraftContentPath, pageTitle } from '../lib/seo';
 import { seoAudit, siteUrl } from '../lib/site-config';
 
 interface Props {
@@ -37,8 +37,8 @@ const canonicalHref =
   canonical && /^https?:\/\//.test(canonical)
     ? canonical
     : canonicalUrl(canonical ?? Astro.url.pathname, base);
-// The Lighthouse build (HOUSER_SEO_AUDIT=1) is audited as published: drafts lose their noindex.
-const hideFromSearch = noindex && !seoAudit();
+// The Lighthouse build (HOUSER_SEO_AUDIT=1) is audited as published: the draft content pages lose their noindex.
+const hideFromSearch = noindex && !(seoAudit() && isDraftContentPath(Astro.url.pathname));
 const fullTitle = pageTitle(title);
 const imageUrl = image ? new URL(image, base).href : undefined;
 ---
