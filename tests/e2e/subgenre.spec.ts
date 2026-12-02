@@ -154,7 +154,7 @@ test.describe('/subgenres index', () => {
     const neighbours = page.getByTestId('group-neighbours');
     await expect(house.getByTestId('subgenre-card')).toHaveCount(14);
     await expect(neighbours.getByTestId('subgenre-card')).toHaveCount(1);
-    await expect(page.getByTestId('subgenre-card').getByTestId('dna-chart')).toHaveCount(15);
+    await expect(page.getByTestId('subgenre-card').getByTestId('sound-dna')).toHaveCount(15);
     const house_y = (await house.boundingBox())?.y ?? 0;
     const neigh_y = (await neighbours.boundingBox())?.y ?? 0;
     expect(house_y).toBeLessThan(neigh_y);
