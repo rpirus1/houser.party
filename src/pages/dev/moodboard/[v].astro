@@ -1,11 +1,11 @@
 ---
+/* eslint-disable @typescript-eslint/no-non-null-assertion -- throwaway moodboard (P-02 step 0) */
 /**
  * P-02 step 0 moodboards. Dev only, never part of the product.
  * /dev/moodboard/a = "Afterhours" (haze, glow, light)
  * /dev/moodboard/b = "Flyer" (flat colour blocks, stickers, grain)
  * Same layout and copy in both, so the comparison is about the look only.
  */
-import '@fontsource-variable/unbounded';
 import '@fontsource-variable/bricolage-grotesque/standard.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
@@ -15,7 +15,8 @@ import Blob from './_Blob.astro';
 import { MOTIF, patternFor } from './_blob';
 
 export function getStaticPaths() {
-  return [{ params: { v: 'a' } }, { params: { v: 'b' } }];
+  // Direction A (Afterhours) was dropped for B in step 0; its styles stay for reference only.
+  return [{ params: { v: 'b' } }];
 }
 
 if (!import.meta.env.DEV && process.env.HOUSER_DEV_PAGES !== '1') {
@@ -469,7 +470,8 @@ const tracks = [
         const blobs = [...document.querySelectorAll('svg.blob')];
         const set = (svg, on) => {
           svg.classList.toggle('is-live', on);
-          on ? svg.unpauseAnimations() : svg.pauseAnimations();
+          if (on) svg.unpauseAnimations();
+          else svg.pauseAnimations();
         };
         blobs.forEach((svg) => set(svg, false));
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

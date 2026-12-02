@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ### Changed
 
+- P-02.1: visual foundations for the "Flyer" direction (D42). New palette (warm black, paper, pink, green), colour panels that re-point the tokens, condensed display font "Houser Display" (Bricolage Grotesque instanced to 35 KB, preloaded) plus Inter Variable, print shadows, pill buttons with hover lift, dashed chips, underlined text links, CSS scroll reveal. Dev-only style guide at `/dev/ui` with measured contrast, and the step-0 moodboard at `/dev/moodboard/b`. HeroUI and its probe island are removed.
 - W2-06c: share pages say "I scored X/5" instead of "Someone scored". Copy and the card thumbnail get a full pass with the final UI.
 - W2-06b: the default site URL (share text, `og:image`, card footer) is `https://houser.ruslan-pirus.workers.dev` until the custom domain; W2-12 flips it to `https://houser.party`. `HOUSER_SITE_URL` still overrides it. Amends D37.
 

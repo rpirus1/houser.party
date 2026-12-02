@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion -- throwaway moodboard code (P-02 step 0) */
 /**
  * Moodboard-only (P-02 step 0): turns the six DNA values into a smooth closed
  * "blob" path. Same data as the radar, drawn as a soft organic shape:

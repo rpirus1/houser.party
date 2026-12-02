@@ -1,5 +1,4 @@
 ---
-import HeroUiProbe from '../islands/HeroUiProbe';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_CARD_ALT, SITE_CARD_PATH } from '../lib/og';
 ---
@@ -16,8 +15,5 @@ import { SITE_CARD_ALT, SITE_CARD_PATH } from '../lib/og';
     <p class="mt-4 text-text-muted">
       Learn to hear the difference between house subgenres — coming soon.
     </p>
-    <div class="mt-8" data-testid="heroui-probe">
-      <HeroUiProbe client:visible />
-    </div>
   </section>
 </BaseLayout>
