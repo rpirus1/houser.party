@@ -44,8 +44,8 @@ test.describe('manifest and head tags', () => {
       start_url: '/',
       scope: '/',
       display: 'standalone',
-      theme_color: '#0b0b10',
-      background_color: '#0b0b10',
+      theme_color: '#14110f',
+      background_color: '#14110f',
     });
     expect(m.description).toBeTruthy();
 

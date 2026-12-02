@@ -47,8 +47,8 @@ describe('renderCard', () => {
 describe('brand', () => {
   it('reads the dark tokens from tokens.css', () => {
     const brand = loadBrand();
-    expect(brand.surface).toBe('#0b0b10');
-    expect(brand.accent).toBe('#b79cff');
+    expect(brand.surface).toBe('#14110f');
+    expect(brand.accent).toBe('#ff6fa8');
   });
 
   it('fails loudly when a token is missing', () => {

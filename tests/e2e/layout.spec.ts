@@ -37,8 +37,7 @@ test('focus is visible on interactive elements', async ({ page }) => {
   expect(outline.width).toBeGreaterThanOrEqual(2);
 });
 
-test('HeroUI probe hydrates when scrolled into view', async ({ page }) => {
+test('the home page ships no islands (HeroUI was removed in P-02)', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('button', { name: 'HeroUI probe' })).toBeVisible();
-  await expect(page.locator('astro-island:not([ssr])')).toHaveCount(1);
+  await expect(page.locator('astro-island')).toHaveCount(0);
 });

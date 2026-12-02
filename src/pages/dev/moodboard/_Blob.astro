@@ -1,0 +1,143 @@
+---
+/**
+ * Moodboard-only Sound DNA blob. The slow morph is SMIL, the kick pulse is CSS
+ * timed to the subgenre's BPM (--bpm). Both start paused; the page script runs
+ * them (desktop: on hover; touch: while in view; `solo` blobs: while in view).
+ * The look comes from the page's direction (data-v="a" glow, data-v="b" flat print).
+ */
+import { AXES, axisLabels, blobFrames, blobPath, patternMarkup, type Dna } from './_blob';
+
+interface Props {
+  dna: Dna;
+  bpm: number;
+  uid: string;
+  label: string;
+  size?: number;
+  labels?: boolean;
+  /** A lone, large blob: animates whenever it is in view, also on desktop. */
+  solo?: boolean;
+  /** Second blob for the compare overlay. */
+  other?: { dna: Dna; label: string };
+  class?: string;
+}
+
+const {
+  dna,
+  bpm,
+  uid,
+  label,
+  size = 400,
+  labels = false,
+  solo = false,
+  other,
+  class: cls = '',
+} = Astro.props;
+const frames = blobFrames(dna, size);
+const base = blobPath(dna, size);
+const pattern = patternMarkup(dna, size);
+const otherFrames = other ? blobFrames(other.dna, size) : '';
+const otherBase = other ? blobPath(other.dna, size) : '';
+const otherPattern = other ? patternMarkup(other.dna, size) : '';
+const pad = labels ? 150 : 12;
+const vb = `${-pad} ${-pad} ${size + pad * 2} ${size + pad * 2}`;
+const summary = AXES.map((a) => `${a} ${dna[a]}`).join(', ');
+const desc = other
+  ? `${label} and ${other.label} overlaid. ${label}: ${summary}. ${other.label}: ${AXES.map((a) => `${a} ${other.dna[a]}`).join(', ')}.`
+  : `${label} sound DNA, out of 10: ${summary}.`;
+---
+
+<svg
+  class:list={['blob', other && 'blob--pair', cls]}
+  viewBox={vb}
+  role="img"
+  aria-label={desc}
+  style={`--bpm:${bpm}`}
+  data-solo={solo || other ? '' : undefined}
+>
+  <defs>
+    <linearGradient id={`g-${uid}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--blob-a)"></stop>
+      <stop offset="1" stop-color="var(--blob-b)"></stop>
+    </linearGradient>
+    <radialGradient id={`h-${uid}`} cx="0.35" cy="0.3" r="0.7">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.45"></stop>
+      <stop offset="0.6" stop-color="#fff" stop-opacity="0"></stop>
+    </radialGradient>
+    <filter id={`f-${uid}`} x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation={size * 0.06}></feGaussianBlur>
+    </filter>
+    <clipPath id={`c-${uid}`}>
+      <path d={base}>
+        <animate attributeName="d" dur="9s" repeatCount="indefinite" values={frames} />
+      </path>
+    </clipPath>
+    {other && (
+      <clipPath id={`c2-${uid}`}>
+        <path d={otherBase}>
+          <animate attributeName="d" dur="9s" repeatCount="indefinite" values={otherFrames} />
+        </path>
+      </clipPath>
+    )}
+  </defs>
+
+  <g class="blob__kick">
+    {other ? (
+      <>
+        <path class="blob__glow blob__glow--a" d={base} filter={`url(#f-${uid})`} />
+        <path class="blob__glow blob__glow--b" d={otherBase} filter={`url(#f-${uid})`} />
+        {/* Two stickers, offset so both shapes stay readable. Back: the second style, a beige
+            print with an outline. Front: the first, a black print. */}
+        <g transform={`translate(${size * 0.33} ${size * 0.06}) scale(0.64)`}>
+          <path class="blob__pair-b" d={otherBase}>
+            <animate attributeName="d" dur="9s" repeatCount="indefinite" values={otherFrames} />
+          </path>
+          <g
+            class="blob__pattern blob__pattern--back"
+            clip-path={`url(#c2-${uid})`}
+            set:html={otherPattern}
+          />
+          <path class="blob__pair-outline" d={otherBase}>
+            <animate attributeName="d" dur="9s" repeatCount="indefinite" values={otherFrames} />
+          </path>
+        </g>
+        <g transform={`translate(${size * 0.04} ${size * 0.3}) scale(0.64)`}>
+          <path class="blob__shadow" d={base}>
+            <animate attributeName="d" dur="9s" repeatCount="indefinite" values={frames} />
+          </path>
+          <path class="blob__pair-a" d={base}>
+            <animate attributeName="d" dur="9s" repeatCount="indefinite" values={frames} />
+          </path>
+          <g
+            class="blob__pattern blob__pattern--pair"
+            clip-path={`url(#c-${uid})`}
+            set:html={pattern}
+          />
+        </g>
+      </>
+    ) : (
+      <>
+        <path class="blob__shadow" d={base}>
+          <animate attributeName="d" dur="9s" repeatCount="indefinite" values={frames} />
+        </path>
+        <path class="blob__glow" d={base} fill={`url(#g-${uid})`} filter={`url(#f-${uid})`} />
+        <path class="blob__body" d={base} fill={`url(#g-${uid})`}>
+          <animate attributeName="d" dur="9s" repeatCount="indefinite" values={frames} />
+        </path>
+        <g class="blob__pattern" clip-path={`url(#c-${uid})`} set:html={pattern} />
+        <path class="blob__shine" d={base} fill={`url(#h-${uid})`}>
+          <animate attributeName="d" dur="9s" repeatCount="indefinite" values={frames} />
+        </path>
+      </>
+    )}
+  </g>
+
+  {labels &&
+    axisLabels(size).map((l) => (
+      <text class="blob__label" x={l.x} y={l.y} text-anchor={l.anchor} dominant-baseline="middle">
+        <tspan>{l.axis}</tspan>
+        <tspan class="blob__value" x={l.x} dy="1.25em">
+          {dna[l.axis]}
+        </tspan>
+      </text>
+    ))}
+</svg>

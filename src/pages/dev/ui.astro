@@ -1,0 +1,302 @@
+---
+/**
+ * Living style guide for the P-02 "Flyer" foundations (D42). Dev only, never part of the product:
+ * a 404 in production builds unless HOUSER_DEV_PAGES=1 (the Playwright webServer sets it).
+ * Every colour pair is measured here, so the contrast table cannot drift from tokens.css.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+if (!import.meta.env.DEV && process.env.HOUSER_DEV_PAGES !== '1') {
+  return new Response(null, { status: 404, statusText: 'Not Found' });
+}
+
+const hex = {
+  black: '#14110f',
+  raised: '#1e1915',
+  overlay: '#2a231e',
+  paper: '#efe4d2',
+  muted: '#b5a794',
+  inkMuted: '#5a5048',
+  pink: '#ff6fa8',
+  green: '#9be88b',
+  danger: '#ff8a7a',
+};
+
+/** WCAG 2.1 relative luminance of a #rrggbb colour. */
+function luminance(h: string) {
+  const channel = (i: number) => {
+    const c = parseInt(h.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+}
+function contrast(a: string, b: string) {
+  const [la, lb] = [luminance(a), luminance(b)];
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+const swatches = [
+  { name: 'Warm black', token: 'black / surface', hex: hex.black, role: 'The page' },
+  { name: 'Raised', token: 'surface-raised', hex: hex.raised, role: 'Cards on the page' },
+  { name: 'Paper', token: 'paper / text', hex: hex.paper, role: 'Text on black, flyer blocks' },
+  { name: 'Muted beige', token: 'text-muted', hex: hex.muted, role: 'Secondary text on black' },
+  { name: 'Ink muted', token: 'ink-muted', hex: hex.inkMuted, role: 'Secondary text on paper' },
+  { name: 'Pink', token: 'pink / accent', hex: hex.pink, role: 'Play, act' },
+  { name: 'Green', token: 'green / success', hex: hex.green, role: 'Right, progress' },
+];
+
+const pairs = (
+  [
+    ['Paper text on black', hex.paper, hex.black],
+    ['Muted beige on black', hex.muted, hex.black],
+    ['Pink on black', hex.pink, hex.black],
+    ['Green on black', hex.green, hex.black],
+    ['Muted beige on raised', hex.muted, hex.raised],
+    ['Ink on paper', hex.black, hex.paper],
+    ['Ink muted on paper', hex.inkMuted, hex.paper],
+    ['Ink on pink', hex.black, hex.pink],
+    ['Ink muted on pink (not used)', hex.inkMuted, hex.pink],
+    ['Ink on green', hex.black, hex.green],
+    ['Ink muted on green', hex.inkMuted, hex.green],
+    ['Paper on black button', hex.paper, hex.black],
+  ] as [string, string, string][]
+).map(([label, fg, bg]) => ({ label, fg, bg, ratio: contrast(fg, bg) }));
+
+const blocks = [
+  { cls: '', name: 'Page (warm black)', note: 'Primary is pink with a paper print.' },
+  { cls: 'panel panel-paper', name: 'Paper block', note: 'Primary turns black with a pink print.' },
+  { cls: 'panel panel-pink', name: 'Pink block', note: 'Muted text stays full ink here.' },
+  { cls: 'panel panel-green', name: 'Green block', note: 'Same rules, pink print.' },
+];
+
+const displaySizes = [
+  { cls: 'text-display-xl', token: 'display-xl · width 75%', sample: '4/5' },
+  { cls: 'text-display-lg', token: 'display-lg · width 78%', sample: 'Organic house' },
+  { cls: 'text-display-md', token: 'display-md · width 85%', sample: 'Deep or tech?' },
+  { cls: 'text-display-sm', token: 'display-sm · width 94%', sample: 'Minimal / Deep Tech' },
+];
+const textSizes = ['text-2xl', 'text-xl', 'text-lg', 'text-base', 'text-sm', 'text-xs'];
+const radii = [
+  'rounded-sm',
+  'rounded-md',
+  'rounded-lg',
+  'rounded-xl',
+  'rounded-2xl',
+  'rounded-full',
+];
+const play = 'M8 5v14l11-7z';
+---
+
+<BaseLayout title="Houser UI kit" description="Dev only: the P-02 Flyer foundations." noindex>
+  <div class="space-y-24 pb-24">
+    <header class="space-y-4">
+      <p class="eyebrow">Houser UI · P-02 step 1 · foundations</p>
+      <h1 class="text-display-lg">The Flyer kit</h1>
+      <p class="max-w-prose text-lg text-text-muted">
+        Warm black page, flat colour blocks, condensed type, print shadows, paper grain. Tab through
+        the page to see focus; hover and press the buttons.
+      </p>
+    </header>
+
+    <section class="space-y-6" aria-labelledby="colour">
+      <h2 id="colour" class="text-display-md">
+        Colour
+      </h2>
+      <ul class="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7" role="list">
+        {swatches.map((s) => (
+          <li class="space-y-1 text-sm">
+            <span
+              class="mb-2 block h-24 rounded-lg border border-border"
+              style={`background:${s.hex}`}
+            />
+            <strong class="block">{s.name}</strong>
+            <code class="block text-text-muted">{s.hex}</code>
+            <span class="block text-text-muted">{s.token}</span>
+            <span class="block text-text-muted">{s.role}</span>
+          </li>
+        ))}
+      </ul>
+      <table class="w-full max-w-2xl text-sm">
+        <caption class="eyebrow pb-3 text-left">Measured contrast (AA text needs 4.5:1)</caption>
+        <thead class="text-left text-text-muted">
+          <tr>
+            <th class="py-2">Pair</th>
+            <th>Sample</th>
+            <th>Ratio</th>
+            <th>AA</th>
+          </tr>
+        </thead>
+        <tbody>
+          {pairs.map((p) => (
+            <tr class="border-t border-border">
+              <td class="py-2 pr-4">{p.label}</td>
+              <td>
+                <span
+                  class="rounded-full px-3 py-1 font-bold"
+                  style={`color:${p.fg};background:${p.bg}`}
+                >
+                  Aa
+                </span>
+              </td>
+              <td class="tabular-nums">{p.ratio.toFixed(1)}:1</td>
+              <td>{p.ratio >= 4.5 ? '✓ pass' : '✕ fail'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="space-y-6" aria-labelledby="blocks">
+      <h2 id="blocks" class="text-display-md">
+        Blocks
+      </h2>
+      <p class="max-w-prose text-text-muted">
+        A block re-points the tokens: the same markup is correct on every surface, including focus
+        rings and print shadows.
+      </p>
+      <div class="grid gap-6 lg:grid-cols-2">
+        {blocks.map((b) => (
+          <div class:list={[b.cls || 'rounded-xl border border-border p-8', 'space-y-4']}>
+            <p class="eyebrow">{b.name}</p>
+            <h3 class="text-display-md">Five tracks. Name the house.</h3>
+            <p class="text-text-muted">{b.note} 30 seconds each. No Shazam.</p>
+            <ul class="flex flex-wrap gap-2" role="list">
+              <li class="chip">118–124 BPM</li>
+              <li class="chip">Late 2010s →</li>
+            </ul>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a class="btn btn-primary" href="#blocks">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={play} />
+                </svg>
+                Play today’s five
+              </a>
+              <a class="btn btn-secondary" href="#blocks">
+                Learn first
+              </a>
+            </div>
+            <p>
+              A link in text: <a href="#blocks">read the full story</a>.
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="space-y-6" aria-labelledby="type">
+      <h2 id="type" class="text-display-md">
+        Type
+      </h2>
+      <p class="max-w-prose text-text-muted">
+        Display: Bricolage Grotesque, condensed (built into “Houser Display”, 39 KB, preloaded). Big
+        sizes are condensed; smaller sizes get wider and looser so they stay readable. Reading:
+        Inter.
+      </p>
+      <div class="space-y-6">
+        {displaySizes.map((d) => (
+          <div>
+            <p class="eyebrow">{d.token}</p>
+            <p class:list={['font-display font-extrabold', d.cls]}>{d.sample}</p>
+          </div>
+        ))}
+      </div>
+      <div class="space-y-3 border-t border-border pt-6">
+        {textSizes.map((t) => (
+          <p class={t}>
+            <span class="eyebrow mr-3 inline-block w-20">{t.replace('text-', '')}</span>
+            Wednesday Night People, Moodymann
+          </p>
+        ))}
+      </div>
+    </section>
+
+    <section class="space-y-6" aria-labelledby="buttons">
+      <h2 id="buttons" class="text-display-md">
+        Buttons and chips
+      </h2>
+      <p class="max-w-prose text-text-muted">
+        One primary and at most one secondary per screen. Chips are labels: dashed, never pressable.
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <button class="btn btn-primary" type="button">
+          Primary
+        </button>
+        <button class="btn btn-secondary" type="button">
+          Secondary
+        </button>
+        <button class="btn btn-primary btn-sm" type="button">
+          Small
+        </button>
+        <button class="btn btn-secondary btn-sm" type="button">
+          Small
+        </button>
+        <button class="btn btn-primary" type="button" disabled>
+          Disabled
+        </button>
+        <span class="chip">Chip</span>
+      </div>
+      <div class="max-w-sm">
+        <button class="btn btn-primary btn-block" type="button">
+          Full width on phones
+        </button>
+      </div>
+    </section>
+
+    <section class="space-y-6" aria-labelledby="shape">
+      <h2 id="shape" class="text-display-md">
+        Shape and print
+      </h2>
+      <ul class="flex flex-wrap gap-6" role="list">
+        {radii.map((r) => (
+          <li class="space-y-2 text-center text-sm">
+            <span class:list={['block size-24 bg-paper', r]} />
+            <code class="text-text-muted">{r}</code>
+          </li>
+        ))}
+      </ul>
+      <ul class="flex flex-wrap gap-8 pt-4" role="list">
+        {['shadow-print-sm', 'shadow-print', 'shadow-print-lg'].map((s) => (
+          <li class="space-y-3 text-center text-sm">
+            <span class:list={['block h-20 w-36 rounded-lg bg-black outline-2 outline-paper', s]} />
+            <code class="text-text-muted">{s}</code>
+          </li>
+        ))}
+      </ul>
+      <div class="panel panel-paper max-w-xl">
+        <p class="text-display-sm">Paper grain</p>
+        <p class="text-text-muted">
+          Every colour block carries a faint print grain. The page itself stays clean.
+        </p>
+      </div>
+    </section>
+
+    <section class="space-y-6" aria-labelledby="motion">
+      <h2 id="motion" class="text-display-md">
+        Motion
+      </h2>
+      <p class="max-w-prose text-text-muted">
+        Blocks rise in as they scroll into view (72 px, 95% scale). CSS only; browsers without
+        support, and anyone with reduced motion, just see the content. Never on the first screen.
+      </p>
+      <div class="grid gap-6 sm:grid-cols-3">
+        <div class="reveal panel panel-paper">
+          <p class="text-display-sm">Rise</p>
+        </div>
+        <div class="reveal panel panel-pink">
+          <p class="text-display-sm">and</p>
+        </div>
+        <div class="reveal panel panel-green">
+          <p class="text-display-sm">land</p>
+        </div>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div class="reveal panel panel-green min-h-64">
+          <p class="text-display-md">Scroll</p>
+        </div>
+        <div class="reveal panel panel-paper min-h-64">
+          <p class="text-display-md">more</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
