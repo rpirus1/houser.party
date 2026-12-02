@@ -28,7 +28,8 @@ function points(dna: Dna, size: number, jitter = 0, seed = 0): Pt[] {
   // Every blob fills its frame: the shape is the identity, the exact values sit in the labels.
   const scale = 10 / Math.max(...stretched);
   return AXES.map((_, i) => {
-    const wobble = jitter * Math.sin(seed * 1.7 + i * 2.3);
+    // Each lobe breathes in place (fixed phase per axis), so nothing travels around the shape.
+    const wobble = jitter * seed * Math.sin(1 + i * 2.3);
     const v = Math.min(10, Math.max(0.6, stretched[i]! * scale + wobble));
     const r = min + (max - min) * (v / 10);
     const a = -Math.PI / 2 + (i * 2 * Math.PI) / AXES.length;
@@ -59,7 +60,7 @@ export function blobPath(dna: Dna, size = 400, jitter = 0, seed = 0, tension = 1
 /** Three frames for a slow SMIL morph: the shape "breathes" without losing its data. */
 export function blobFrames(dna: Dna, size = 400): string {
   const a = blobPath(dna, size);
-  return [a, blobPath(dna, size, 0.55, 1), blobPath(dna, size, 0.55, 2.6), a].join(';');
+  return [a, blobPath(dna, size, 0.7, 1), a, blobPath(dna, size, 0.7, -1), a].join(';');
 }
 
 /**

@@ -37,6 +37,7 @@ const base = blobPath(dna, size);
 const pattern = patternMarkup(dna, size);
 const otherFrames = other ? blobFrames(other.dna, size) : '';
 const otherBase = other ? blobPath(other.dna, size) : '';
+const otherPattern = other ? patternMarkup(other.dna, size) : '';
 const pad = labels ? 150 : 12;
 const vb = `${-pad} ${-pad} ${size + pad * 2} ${size + pad * 2}`;
 const summary = AXES.map((a) => `${a} ${dna[a]}`).join(', ');
@@ -70,6 +71,13 @@ const desc = other
         <animate attributeName="d" dur="9s" repeatCount="indefinite" values={frames} />
       </path>
     </clipPath>
+    {other && (
+      <clipPath id={`c2-${uid}`}>
+        <path d={otherBase}>
+          <animate attributeName="d" dur="9s" repeatCount="indefinite" values={otherFrames} />
+        </path>
+      </clipPath>
+    )}
   </defs>
 
   <g class="blob__kick">
@@ -77,17 +85,34 @@ const desc = other
       <>
         <path class="blob__glow blob__glow--a" d={base} filter={`url(#f-${uid})`} />
         <path class="blob__glow blob__glow--b" d={otherBase} filter={`url(#f-${uid})`} />
-        <path class="blob__pair-a" d={base}>
-          <animate attributeName="d" dur="9s" repeatCount="indefinite" values={frames} />
-        </path>
-        <g
-          class="blob__pattern blob__pattern--pair"
-          clip-path={`url(#c-${uid})`}
-          set:html={pattern}
-        />
-        <path class="blob__pair-b" d={otherBase}>
-          <animate attributeName="d" dur="13s" repeatCount="indefinite" values={otherFrames} />
-        </path>
+        {/* Two stickers, offset so both shapes stay readable. Back: the second style, a beige
+            print with an outline. Front: the first, a black print. */}
+        <g transform={`translate(${size * 0.33} ${size * 0.06}) scale(0.64)`}>
+          <path class="blob__pair-b" d={otherBase}>
+            <animate attributeName="d" dur="9s" repeatCount="indefinite" values={otherFrames} />
+          </path>
+          <g
+            class="blob__pattern blob__pattern--back"
+            clip-path={`url(#c2-${uid})`}
+            set:html={otherPattern}
+          />
+          <path class="blob__pair-outline" d={otherBase}>
+            <animate attributeName="d" dur="9s" repeatCount="indefinite" values={otherFrames} />
+          </path>
+        </g>
+        <g transform={`translate(${size * 0.04} ${size * 0.3}) scale(0.64)`}>
+          <path class="blob__shadow" d={base}>
+            <animate attributeName="d" dur="9s" repeatCount="indefinite" values={frames} />
+          </path>
+          <path class="blob__pair-a" d={base}>
+            <animate attributeName="d" dur="9s" repeatCount="indefinite" values={frames} />
+          </path>
+          <g
+            class="blob__pattern blob__pattern--pair"
+            clip-path={`url(#c-${uid})`}
+            set:html={pattern}
+          />
+        </g>
       </>
     ) : (
       <>

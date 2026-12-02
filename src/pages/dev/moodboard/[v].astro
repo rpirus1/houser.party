@@ -889,6 +889,20 @@ const tracks = [
     background: var(--black);
     color: var(--beige);
     box-shadow: 5px 5px 0 var(--pink);
+    transition:
+      translate 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-v='b'] .btn--primary:hover {
+      translate: -2px -4px;
+      box-shadow: 9px 9px 0 var(--pink);
+    }
+  }
+  [data-v='b'] .btn--primary:active {
+    transform: none;
+    translate: 4px 4px;
+    box-shadow: 1px 1px 0 var(--pink);
   }
   .btn--secondary {
     color: var(--beige);
@@ -997,22 +1011,30 @@ const tracks = [
   }
   @keyframes bounce {
     0% {
-      transform: scale(1.04) rotate(-2deg);
+      transform: scale(1.045);
     }
     35%,
     100% {
-      transform: scale(1) rotate(0);
+      transform: scale(1);
     }
   }
   [data-v='b'] .blob__pair-a {
     fill: var(--black);
   }
   [data-v='b'] .blob__pair-b {
+    fill: var(--beige);
+  }
+  [data-v='b'] .blob__pattern--back {
+    --pattern: var(--black);
+  }
+  [data-v='b'] .blob__pair-outline {
     fill: none;
     stroke: var(--black);
-    stroke-width: 7;
-    stroke-dasharray: 16 12;
-    stroke-linecap: round;
+    stroke-width: 6;
+  }
+  [data-v='a'] .blob--pair .blob__shadow,
+  [data-v='a'] .blob__pair-outline {
+    display: none;
   }
   .blob__label {
     font: 600 20px var(--body);
@@ -1202,7 +1224,8 @@ const tracks = [
     background: var(--black);
   }
   [data-v='b'] .key--b {
-    border: 3px dashed var(--black);
+    background: var(--beige);
+    border: 3px solid var(--black);
   }
   @media (min-width: 900px) {
     .compare {
@@ -1302,7 +1325,8 @@ const tracks = [
     border: 1px solid rgb(239 228 210 / 0.25);
   }
   [data-v='b'] .chips li {
-    border: 2px solid currentColor;
+    border: 1.5px dashed currentColor;
+    font-weight: 500;
   }
   .tracks {
     list-style: none;
@@ -1322,7 +1346,13 @@ const tracks = [
     background: rgb(239 228 210 / 0.05);
   }
   [data-v='b'] .tracks li {
-    border: 2px solid var(--black);
+    background: rgb(20 17 15 / 0.07);
+  }
+  [data-v='b'] .tracks__play {
+    background: var(--black);
+    color: var(--beige);
+    border: 0;
+    opacity: 1;
   }
   .tracks__n {
     font: var(--display-weight) 1rem var(--display);
