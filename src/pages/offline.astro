@@ -7,14 +7,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   Precached, so it must stay static, with no JS. It is not for search: noindex.
 -->
 <BaseLayout title="You're offline" description="Houser needs a connection for this page." noindex>
-  <div class="mx-auto max-w-prose">
-    <h1 class="text-3xl font-bold tracking-tight">You're offline</h1>
-    <p class="mt-4 text-text-muted">
+  <div class="flex flex-col gap-4">
+    <h1 class="m-0 mt-2 text-display-lg">You're offline</h1>
+    <p class="page-doc__lede">
       This page isn't saved on your device yet. Pages you've already visited still open, but
       listening needs a connection, because music previews are streamed and never stored.
     </p>
-    <p class="mt-6">
-      <a href="/">Back to the home page</a>
+    <p class="mt-4 mb-0">
+      <a href="/" class="btn btn-primary">
+        Back to the home page
+      </a>
     </p>
   </div>
 </BaseLayout>
