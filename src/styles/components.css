@@ -28,10 +28,11 @@
     U+A720-A7FF;
 }
 
-/* Body font: Inter (OFL, src/assets/fonts), Latin only, preloaded. font-display: optional, so it never
-   swaps in late: if it is not there within ~100 ms, that page view keeps the system font and
-   nothing moves (CLS); the next view has it cached. The fallback face has Inter's metrics on the
-   Arial-compatible fonts most systems have, so even that first view looks close. */
+/* Body font: Inter (OFL, src/assets/fonts), Latin only. font-display: optional, so it never swaps
+   in late: if it is not there within ~100 ms, that page view keeps the system font and nothing moves
+   (CLS); later views have it cached. Not preloaded: only the display font is, because preloading
+   both put ~86 KB on the critical path and pushed Lighthouse LCP to the 2.5 s limit. The fallback
+   face has Inter's metrics on the Arial-compatible fonts most systems have. */
 @font-face {
   font-family: 'Inter Variable';
   font-style: normal;
