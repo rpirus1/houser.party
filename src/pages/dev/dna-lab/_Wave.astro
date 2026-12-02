@@ -1,0 +1,130 @@
+---
+/**
+ * Lab direction 3 · Wave: the sound drawn round. Six smooth bumps are the values; around them a
+ * ring of level-meter bars is the sound itself: taller with more percussion, denser with more
+ * energy. Motion: the bars flicker like a live meter (frames stepped on 8th notes), every kick
+ * sends a ring out, and the claps (beats 2 and 4) splash drops of the second ink.
+ * Compare: overprint, the two inks stripe together where both styles overlap.
+ */
+import { printElements } from '../../../core/dna-shape';
+import { DIMENSIONS, type Dna } from '../../../core/types';
+import PrintShapes from '../../../components/dna/PrintShapes.astro';
+import { nextDnaId } from '../../../components/dna/uid';
+import Labels from './_Labels.astro';
+import { R, angleOf, polar, radiusOf, splash, waveBars, waveBody } from './_shapes';
+
+interface Props {
+  dna: Dna;
+  bpm: number;
+  label: string;
+  labels?: boolean;
+  grid?: boolean;
+  motion?: 'solo' | 'row' | 'none';
+  tone?: 'pink' | 'green';
+  other?: { dna: Dna; label: string };
+  /** Edge texture, 0–1 (lower for small prints). */
+  texture?: number;
+  class?: string;
+}
+const {
+  dna,
+  bpm,
+  label,
+  labels = false,
+  grid = false,
+  motion = 'solo',
+  tone = 'pink',
+  other,
+  texture = 1,
+  class: cls,
+} = Astro.props;
+
+const id = nextDnaId();
+const body = waveBody(dna, texture);
+const bars = waveBars(dna, { texture });
+const otherBody = other ? waveBody(other.dna, texture) : '';
+const drops = splash(dna);
+const reach =
+  radiusOf(Math.max(...DIMENSIONS.map((d) => dna[d]))) * 0.8 +
+  11 +
+  (4 + dna.percussion * 2.6 * texture);
+const half = labels || other ? R + 124 : reach + 14;
+const vb = `${-half} ${-half} ${2 * half} ${2 * half}`;
+const ringR = [2.5, 5, 7.5, 10].map((x) => radiusOf(x) * 0.8);
+const spokeEnd = radiusOf(10);
+const name = other ? `${label} and ${other.label}` : label;
+---
+
+<svg
+  class:list={['dna lab lab-wave', other && 'lab-pair', cls]}
+  viewBox={vb}
+  role="img"
+  aria-label={`${name} sound DNA`}
+  data-motion={motion}
+  data-tone={tone}
+  style={`--bpm:${bpm}`}
+>
+  <defs>
+    <clipPath id={`${id}a`}>
+      <path d={body}></path>
+    </clipPath>
+  </defs>
+  {grid && (
+    <g class="lab-grid lab-grid--round">
+      {ringR.map((r) => (
+        <circle r={r} />
+      ))}
+      {DIMENSIONS.map((_, i) => {
+        const [x, y] = polar(angleOf(i), spokeEnd);
+        return <line x1="0" y1="0" x2={x} y2={y} />;
+      })}
+    </g>
+  )}
+  {other ? (
+    <g>
+      <pattern
+        id={`${id}s`}
+        width="12"
+        height="12"
+        patternUnits="userSpaceOnUse"
+        patternTransform="rotate(45)"
+      >
+        <rect width="6" height="12" class="lab-ink-a" />
+        <rect x="6" width="6" height="12" class="lab-ink-b" />
+      </pattern>
+      <path class="lab-ink-a" d={body} />
+      <path class="lab-ink-b" d={otherBody} />
+      <path d={otherBody} fill={`url(#${id}s)`} clip-path={`url(#${id}a)`} />
+      <path class="lab-line-a" d={body} />
+      <path class="lab-line-b" d={otherBody} />
+    </g>
+  ) : (
+    <>
+      <circle class="lab-ring" r={R * 0.42} />
+      <g class="lab-kick">
+        <g class="lab-bars" style={`stroke-width:${bars.width}`}>
+          {bars.frames.map((d, k) => (
+            <path
+              class:list={['lab-frame', k === 0 && 'lab-frame--first']}
+              style={`--k:${k}`}
+              d={d}
+            />
+          ))}
+        </g>
+        <path class="dna__shadow" d={body} />
+        <path class="dna__body" d={body} />
+        <g class="dna__print" clip-path={`url(#${id}a)`}>
+          <g transform="translate(-200 -200)">
+            <PrintShapes elements={printElements(dna, 400)} />
+          </g>
+        </g>
+      </g>
+      <g class="lab-splash">
+        {drops.map((p) => (
+          <circle cx={p.x} cy={p.y} r={p.r} style={`--tx:${p.tx}px;--ty:${p.ty}px`} />
+        ))}
+      </g>
+    </>
+  )}
+  {labels && <Labels dna={dna} other={other?.dna} />}
+</svg>

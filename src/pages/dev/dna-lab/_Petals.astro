@@ -1,0 +1,163 @@
+---
+/**
+ * Lab direction 2 · Petals: one petal per dimension, each with its own pattern (dots = drums,
+ * waves = groove, …), meeting in a hub that shows the BPM. Motion: each petal plays its own part
+ * of a house beat, as hard as its value: percussion and energy punch on the kick, tempo ticks on
+ * the offbeat hi-hat, groove sways, melody and vocals swell over bars. Every style dances
+ * differently. Compare: twin petals, side by side for each dimension.
+ */
+import { DIMENSIONS, clampDna, type Dimension, type Dna } from '../../../core/types';
+import { nextDnaId } from '../../../components/dna/uid';
+import Labels from './_Labels.astro';
+import { HUB, R, degOf, petalPath, radiusOf } from './_shapes';
+
+interface Props {
+  dna: Dna;
+  bpm: number;
+  label: string;
+  labels?: boolean;
+  grid?: boolean;
+  motion?: 'solo' | 'row' | 'none';
+  tone?: 'pink' | 'green';
+  other?: { dna: Dna; label: string };
+  /** Show the BPM in the hub. */
+  hubText?: boolean;
+  class?: string;
+}
+const {
+  dna,
+  bpm,
+  label,
+  labels = false,
+  grid = false,
+  motion = 'solo',
+  tone = 'pink',
+  other,
+  hubText = false,
+  class: cls,
+} = Astro.props;
+
+const id = nextDnaId();
+const v = clampDna(dna);
+const reach = radiusOf(Math.max(...DIMENSIONS.map((d) => dna[d])));
+const half = labels || other ? R + 124 : reach + 24;
+const vb = `${-half} ${-half} ${2 * half} ${2 * half}`;
+const pat = (dim: Dimension, set: 'p' | 'k') => `url(#${id}-${dim}-${set})`;
+const SHADOW = 12;
+const shadowAt = (deg: number) => {
+  const a = (-deg * Math.PI) / 180;
+  return `translate(${(SHADOW * Math.cos(a) - SHADOW * Math.sin(a)).toFixed(1)} ${(SHADOW * Math.sin(a) + SHADOW * Math.cos(a)).toFixed(1)})`;
+};
+const petals = DIMENSIONS.map((dim, i) => ({
+  dim,
+  deg: degOf(i),
+  d: petalPath(v[dim]),
+  amp: v[dim] / 10,
+}));
+const twins = other
+  ? DIMENSIONS.map((dim, i) => ({
+      dim,
+      deg: degOf(i),
+      a: petalPath(v[dim], 0.11),
+      b: petalPath(clampDna(other.dna)[dim], 0.11),
+    }))
+  : [];
+const name = other ? `${label} and ${other.label}` : label;
+const ringR = [2.5, 5, 7.5, 10].map((x) => R * (HUB + ((0.9 - HUB) * x) / 10));
+---
+
+<svg
+  class:list={['dna lab lab-petals', other && 'lab-pair', cls]}
+  viewBox={vb}
+  role="img"
+  aria-label={`${name} sound DNA`}
+  data-motion={motion}
+  data-tone={tone}
+  style={`--bpm:${bpm}`}
+>
+  <defs>
+    {(['p', 'k'] as const).map((set) => (
+      <g class={`lab-pat lab-pat--${set}`}>
+        <pattern id={`${id}-tempo-${set}`} width="14" height="9" patternUnits="userSpaceOnUse">
+          <rect x="2" y="3" width="8" height="3.2" rx="1.6" />
+        </pattern>
+        <pattern id={`${id}-groove-${set}`} width="18" height="10" patternUnits="userSpaceOnUse">
+          <path class="s" d="M0,5 Q4.5,0 9,5 T18,5" stroke-width="2.6" />
+        </pattern>
+        <pattern
+          id={`${id}-percussion-${set}`}
+          width="10"
+          height="10"
+          patternUnits="userSpaceOnUse"
+        >
+          <circle cx="5" cy="5" r="2.9" />
+        </pattern>
+        <pattern id={`${id}-melody-${set}`} width="10" height="7" patternUnits="userSpaceOnUse">
+          <rect x="0" y="0" width="10" height="2.6" />
+        </pattern>
+        <pattern id={`${id}-vocals-${set}`} width="13" height="13" patternUnits="userSpaceOnUse">
+          <circle class="s" cx="6.5" cy="6.5" r="3.8" stroke-width="2" />
+        </pattern>
+        <pattern id={`${id}-energy-${set}`} width="11" height="13" patternUnits="userSpaceOnUse">
+          <polyline class="s" points="3,1.5 8,6.5 3,11.5" stroke-width="2.4" />
+        </pattern>
+      </g>
+    ))}
+  </defs>
+  {grid && (
+    <g class="lab-grid lab-grid--round">
+      {ringR.map((r) => (
+        <circle r={r} />
+      ))}
+    </g>
+  )}
+  {other ? (
+    <g class="lab-kick">
+      {twins.map((t) => (
+        <g transform={`rotate(${t.deg - 10})`}>
+          <path class="lab-ink-a" d={t.a} />
+          <path d={t.a} fill={pat(t.dim, 'k')} class="lab-pat-fill" />
+          <path class="lab-line-a" d={t.a} />
+        </g>
+      ))}
+      {twins.map((t) => (
+        <g transform={`rotate(${t.deg + 10})`}>
+          <path class="lab-ink-b" d={t.b} />
+          <path d={t.b} fill={pat(t.dim, 'k')} class="lab-pat-fill" />
+          <path class="lab-line-b" d={t.b} />
+        </g>
+      ))}
+      <circle class="lab-hub lab-hub--pair" r={R * HUB * 0.62} />
+    </g>
+  ) : (
+    <g class="lab-kick lab-kick--soft">
+      {petals.map((p) => (
+        <g transform={`rotate(${p.deg})`}>
+          <g class="lab-petal" data-dim={p.dim} style={`--amp:${p.amp}`}>
+            <path class="dna__shadow lab-noshift" d={p.d} transform={shadowAt(p.deg)} />
+          </g>
+        </g>
+      ))}
+      {petals.map((p) => (
+        <g transform={`rotate(${p.deg})`}>
+          <g class="lab-petal" data-dim={p.dim} style={`--amp:${p.amp}`}>
+            <path class="dna__body" d={p.d} />
+            <path d={p.d} fill={pat(p.dim, 'p')} />
+          </g>
+        </g>
+      ))}
+      <circle class="lab-hub" r={R * HUB * 0.95} />
+      {hubText && (
+        <text class="lab-hub-text" text-anchor="middle" dominant-baseline="middle">
+          <tspan x="0" dy="-0.15em">
+            {bpm}
+          </tspan>
+          <tspan class="lab-hub-unit" x="0" dy="1.35em">
+            BPM
+          </tspan>
+        </text>
+      )}
+    </g>
+  )}
+  {labels && <Labels dna={dna} other={other?.dna} />}
+</svg>

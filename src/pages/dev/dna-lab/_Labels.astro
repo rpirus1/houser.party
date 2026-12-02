@@ -1,0 +1,37 @@
+---
+/** Dimension names and values around a lab print. The strongest one is marked. */
+import { DIMENSION_LABELS } from '../../../components/dna/geometry';
+import type { Dna } from '../../../core/types';
+import { labelSpots, lead } from './_shapes';
+
+interface Props {
+  dna: Dna;
+  other?: Dna;
+  pad?: number;
+}
+const { dna, other, pad } = Astro.props;
+const top = other ? undefined : lead(dna).dim;
+---
+
+{labelSpots(pad).map((l) => (
+  <text
+    class:list={['dna__label', l.dim === top && 'lab-lead']}
+    x={l.x}
+    y={l.y}
+    text-anchor={l.anchor}
+    dominant-baseline="middle"
+  >
+    <tspan>{DIMENSION_LABELS[l.dim]}</tspan>
+    <tspan class="dna__value" x={l.x} dy="1.2em">
+      {other ? (
+        <>
+          <tspan class="lab-val-a">{dna[l.dim]}</tspan>
+          <tspan class="lab-val-sep"> · </tspan>
+          <tspan class="lab-val-b">{other[l.dim]}</tspan>
+        </>
+      ) : (
+        dna[l.dim]
+      )}
+    </tspan>
+  </text>
+))}
