@@ -215,7 +215,7 @@ test.describe('served files', () => {
   }) => {
     const res = await page.goto('/no-such-page/');
     expect(res?.status()).toBe(404);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('find that page');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Lost in music');
     for (const name of ['Learn', 'Daily game', 'Compare']) {
       await expect(page.getByRole('main').getByRole('link', { name })).toBeVisible();
     }

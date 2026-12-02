@@ -275,8 +275,89 @@
     --tabbar-space: 0px;
   }
 }
-body {
+/* The footer holds the tab bar's space (see .site-footer), so the page ends in footer colour. */
+
+/* ---------- Site footer (Footer.astro) ---------- */
+.site-footer {
+  position: relative;
+  /* Its own stacking context, so the wordmark can sit behind the links without going behind
+     the page itself. */
+  isolation: isolate;
+  margin-top: 6rem;
   padding-bottom: var(--tabbar-space);
+  border-top: 1px solid var(--color-border);
+  overflow: hidden;
+}
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: var(--container-page);
+  margin: 0 auto;
+  padding: 3rem 1rem 0;
+}
+@media (min-width: 640px) {
+  .site-footer__inner {
+    padding-inline: 1.5rem;
+  }
+}
+.site-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.site-footer__copy {
+  margin: 0;
+  font: 800 1.35rem / 1.1 var(--font-display);
+  font-stretch: 94%;
+}
+.site-footer__links {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+.site-footer__feedback {
+  margin: 0;
+  font-weight: 600;
+}
+.site-footer__data {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+/* The wordmark: as wide as the page, a shade lighter than the background, cut off halfway
+ * down its small letters. The inner line is trimmed to the x-height (text-box), so the box is
+ * exactly the "ouser" height; the outer box keeps the top half and lets the "h" rise above. */
+.site-footer__mark {
+  height: 0.5ex;
+  margin-top: clamp(2.5rem, 8vw, 5rem);
+  font: 800 44vw / 1 var(--font-display);
+  font-stretch: 75%;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: color-mix(in srgb, var(--color-text) 7%, var(--color-surface));
+  clip-path: inset(-1em 0 0 0);
+  user-select: none;
+  /* Behind everything in the footer, and never in the way of a click or tap: the "h" rises
+     well above the box and can reach the links. */
+  position: relative;
+  z-index: -1;
+  pointer-events: none;
+}
+.site-footer__mark span {
+  display: block;
+  text-box: trim-both ex alphabetic;
+}
+/* Phones: a little air between the wordmark and the floating tab bar above the page bottom. */
+@media (max-width: 767px) {
+  .site-footer {
+    padding-bottom: calc(var(--tabbar-space) + 0.75rem);
+  }
 }
 .site-header {
   padding-top: env(safe-area-inset-top);
@@ -1521,4 +1602,102 @@ body {
   border-radius: var(--radius-full);
   font: 700 0.9rem / 1.2 var(--font-sans);
   font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Reading pages: about, privacy, 404, offline (P-02 step 4h) ----------
+ * Display headings, body text at full contrast in a readable measure, panels for the parts worth
+ * a glance (data sources, what Houser never does). */
+.page-doc {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+.page-doc > section > p,
+.page-doc > section > ul {
+  max-width: 68ch;
+}
+.page-doc section > p {
+  margin: 1rem 0 0;
+  font-size: 1.075rem;
+  line-height: 1.65;
+}
+.page-doc__lede {
+  max-width: 52ch;
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+.page-doc__cards {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .page-doc__cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.page-doc__sources {
+  display: grid;
+  gap: 1.1rem;
+  margin: 1.5rem 0 0;
+}
+@media (min-width: 768px) {
+  .page-doc__sources {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+.page-doc__sources dt {
+  font: 800 1.3rem / 1.1 var(--font-display);
+  font-stretch: 94%;
+}
+.page-doc__sources dd {
+  margin: 0.3rem 0 0;
+}
+.page-doc__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 1.25rem 0 0;
+  padding-left: 1.4rem;
+  font-size: 1.075rem;
+  line-height: 1.6;
+  list-style: disc;
+}
+/* "What Houser does not do": each line starts with a cross in an ink disc. */
+.page-doc__nots {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.page-doc__nots li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
+}
+.page-doc__nots li::before {
+  content: '';
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: var(--radius-full);
+  background: var(--color-ink)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239be88b' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E")
+    no-repeat center / 0.9rem;
+}
+/* 404: the code itself as a big pink print. */
+.page-big-code {
+  margin: 0;
+  font: 800 clamp(6rem, 22vw, 13rem) / 0.85 var(--font-display);
+  font-stretch: 75%;
+  color: var(--color-pink);
+  text-shadow: 8px 8px 0 var(--color-green);
 }
