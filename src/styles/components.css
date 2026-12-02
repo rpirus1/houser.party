@@ -1426,3 +1426,68 @@ body {
   width: 1.85rem;
   margin-block: -0.2rem;
 }
+
+/* ---------- My progress (MyProgress.tsx, P-02 step 4f) ---------- */
+.me-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+}
+@media (min-width: 768px) {
+  .me-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.me-stat {
+  padding: 1rem 1.1rem 1.1rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-paper);
+  background-image: var(--grain);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+.me-stat .eyebrow {
+  color: var(--color-ink-muted);
+}
+.me-stat__value {
+  font: 800 clamp(2.75rem, 2rem + 3vw, 4rem) / 1 var(--font-display);
+  font-stretch: 80%;
+  font-variant-numeric: tabular-nums;
+}
+/* Ear bars: an ink outline with an ink fill, so they read on paper without colour. */
+.me-bar {
+  display: block;
+  width: 4.5rem;
+  height: 0.8rem;
+  overflow: hidden;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-full);
+}
+@media (min-width: 640px) {
+  .me-bar {
+    width: 7rem;
+  }
+}
+.me-bar > span {
+  display: block;
+  height: 100%;
+  background-color: var(--color-ink);
+}
+.me-taste {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+.me-taste__star {
+  width: min(100%, 24rem);
+  justify-self: center;
+}
+@media (min-width: 900px) {
+  .me-taste {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  .me-taste__star {
+    width: 100%;
+  }
+}

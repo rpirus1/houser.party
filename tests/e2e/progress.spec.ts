@@ -134,7 +134,7 @@ test.describe('/me', () => {
     await expect(table.getByRole('columnheader', { name: 'Accuracy' })).toBeVisible();
     // No taste yet: only a prompt.
     await expect(page.getByTestId('me-taste')).toContainText('I like this');
-    await expect(page.getByTestId('me-taste').getByTestId('dna-overlay')).toHaveCount(0);
+    await expect(page.getByTestId('me-taste').getByTestId('taste-star')).toHaveCount(0);
   });
 
   test('a like at the reveal builds taste DNA and a liked subgenre on /me', async ({ page }) => {
@@ -142,8 +142,11 @@ test.describe('/me', () => {
     const liked = rounds[0]?.answer as string;
     await page.goto('/me');
     const taste = page.getByTestId('me-taste');
-    await expect(taste.getByTestId('dna-overlay')).toBeVisible();
-    await expect(taste.getByTestId('dna-table')).toContainText('Taste: your liked tracks');
+    await expect(taste.getByTestId('taste-star')).toBeVisible();
+    await expect(taste.getByTestId('taste-star').getByTestId('sound-dna')).toHaveAttribute(
+      'aria-label',
+      /^Your taste sound DNA, out of 10: Tempo /,
+    );
     await expect(page.getByTestId(`liked-${liked}`)).toBeVisible();
     await expect(page.getByTestId(`liked-${liked}`).getByRole('link')).toHaveAttribute(
       'href',
@@ -171,7 +174,7 @@ test.describe('/me', () => {
     await page.keyboard.press('l');
     await expect(like).toHaveAttribute('aria-pressed', 'true');
     await page.goto('/me');
-    await expect(page.getByTestId('me-taste').getByTestId('dna-overlay')).toBeVisible();
+    await expect(page.getByTestId('me-taste').getByTestId('taste-star')).toBeVisible();
   });
 
   test('upgrades an older (v1) record: days and ear stats survive', async ({ page }) => {

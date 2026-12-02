@@ -1,8 +1,9 @@
 /**
- * `/me` (W2-07): a guest's progress, read from this device only. Streak and days played, the ear
- * profile (accuracy per subgenre, D14), the taste DNA (from likes, D14) in the same radar as the
- * game's reveal, liked subgenres, and a reset. Nothing here is sent anywhere. Loaded with
- * `client:only`: there is nothing to render on the server.
+ * `/me` (W2-07, P-02 step 4f): a guest's progress, read from this device only, as flyer panels.
+ * The streak as big numbers (pink), the ear profile (accuracy per subgenre, D14) as a table with a
+ * tiny Star and a bar per row (paper), the taste DNA (from likes, D14) as a labelled Star with its
+ * closest styles (green), liked subgenres as Star pills, and a reset. Nothing here is sent
+ * anywhere. Loaded with `client:only`: there is nothing to render on the server.
  */
 import { useEffect, useState } from 'react';
 import { mixEntries } from '../core/types';
@@ -10,15 +11,18 @@ import { daysPlayed, streak } from '../core/progress';
 import { localDate } from '../lib/game/date';
 import { useProgress } from '../lib/progress/react';
 import { progress } from '../lib/progress/store';
-import DnaOverlay from './game/DnaOverlay';
+import SoundDna from './dna/SoundDna';
 import { makeInfo, type SubgenreInfo } from './game/info';
-import { btn, btnGhost, panel } from './game/styles';
 import EarTable, { percent } from './me/EarTable';
 import ResetProgress from './me/ResetProgress';
+import StarPill from './me/StarPill';
 
 interface Props {
   subgenres: readonly SubgenreInfo[];
 }
+
+/** The tempo dimension back to BPM (0 = 110, 10 = 135; see /learn), for the Star's motion. */
+const bpmOfTempo = (tempo: number): number => Math.round(110 + tempo * 2.5);
 
 export default function MyProgress({ subgenres }: Props) {
   const { state, status } = useProgress();
@@ -67,31 +71,32 @@ export default function MyProgress({ subgenres }: Props) {
       )}
 
       {empty ? (
-        <section className={panel} aria-labelledby="empty-h" data-testid="me-empty">
-          <h2 id="empty-h" className="m-0 text-2xl font-semibold">
+        <section className="panel panel-paper" aria-labelledby="empty-h" data-testid="me-empty">
+          <h2 id="empty-h" className="text-display-md m-0">
             Nothing here yet
           </h2>
-          <p className="mt-3 max-w-prose text-text-muted">
+          <p className="mt-3 max-w-prose">
             Play the daily game to start a streak and build your ear profile. Tap &ldquo;I like
             this&rdquo; after a round and your taste DNA appears here. All of it stays on this
             device.
           </p>
-          <p className="mt-5 flex flex-wrap gap-3">
-            <a href="/daily" className={btn}>
+          <p className="mt-6 mb-0 flex flex-wrap gap-3">
+            <a href="/daily" className="btn btn-primary">
               Play the daily game
             </a>
-            <a href="/practice" className={btnGhost}>
+            <a href="/practice" className="btn btn-secondary">
               Practise
             </a>
           </p>
         </section>
       ) : (
         <>
-          <section className={panel} aria-labelledby="stats-h" data-testid="me-stats">
-            <h2 id="stats-h" className="m-0 text-2xl font-semibold">
+          {/* 1. The streak, big. */}
+          <section className="panel panel-pink" aria-labelledby="stats-h" data-testid="me-stats">
+            <h2 id="stats-h" className="text-display-md m-0">
               Your streak
             </h2>
-            <dl className="mt-4 mb-0 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <dl className="me-stats">
               <Stat
                 label="Current streak"
                 value={run.current}
@@ -112,14 +117,15 @@ export default function MyProgress({ subgenres }: Props) {
                 id="answered"
               />
             </dl>
-            <p className="mt-4 mb-0 text-sm text-text-muted">
+            <p className="mt-5 mb-0 text-sm">
               The streak counts days with a finished daily game. Practice builds your ear profile
               but not the streak.
             </p>
           </section>
 
-          <section className={panel} aria-labelledby="ear-h" data-testid="me-ear">
-            <h2 id="ear-h" className="m-0 text-2xl font-semibold">
+          {/* 2. The ear. */}
+          <section className="panel panel-paper" aria-labelledby="ear-h" data-testid="me-ear">
+            <h2 id="ear-h" className="text-display-md m-0">
               Your ear
             </h2>
             {answered > 0 ? (
@@ -131,59 +137,78 @@ export default function MyProgress({ subgenres }: Props) {
                 Answer a few rounds and your accuracy per subgenre shows up here.
               </p>
             )}
-            <p className="mt-4 mb-0">
-              <a href="/practice">Practise a subgenre pair</a>
+            <p className="mt-6 mb-0">
+              <a href="/practice" className="btn btn-secondary btn-sm">
+                Practise a subgenre pair
+              </a>
             </p>
           </section>
 
-          <section className={panel} aria-labelledby="taste-h" data-testid="me-taste">
-            <h2 id="taste-h" className="m-0 text-2xl font-semibold">
-              Your taste DNA
-            </h2>
+          {/* 3. The taste. */}
+          <section className="panel panel-green" aria-labelledby="taste-h" data-testid="me-taste">
             {state.taste.dna ? (
-              <>
-                <p className="mt-3 max-w-prose text-text-muted">
-                  The average sound of the {state.likes.length === 1 ? 'track' : 'tracks'} you
-                  liked, with recent likes counting a little more. It is separate from how well you
-                  recognise a style.
-                </p>
-                <div className="mt-4">
-                  <DnaOverlay
-                    seriesName="Taste"
-                    answer={{ label: 'your liked tracks', dna: state.taste.dna }}
+              <div className="me-taste">
+                <div className="me-taste__star" data-testid="taste-star">
+                  <SoundDna
+                    dna={state.taste.dna}
+                    bpm={bpmOfTempo(state.taste.dna.tempo)}
+                    label="Your taste"
+                    labels
                   />
                 </div>
-                {mix.length > 0 ? (
-                  <p className="mt-4 mb-0" data-testid="taste-mix">
-                    Closest styles:{' '}
-                    {mix.map(([slug, share], i) => (
-                      <span key={slug}>
-                        {i > 0 ? ', ' : ''}
-                        <a href={`/subgenres/${slug}`}>{info(slug).name}</a> {percent(share)}%
-                      </span>
-                    ))}
+                <div>
+                  <h2 id="taste-h" className="text-display-md m-0">
+                    Your taste DNA
+                  </h2>
+                  <p className="mt-3 mb-0 max-w-prose">
+                    The average sound of the {state.likes.length === 1 ? 'track' : 'tracks'} you
+                    liked, with recent likes counting a little more. It is separate from how well
+                    you recognise a style.
                   </p>
-                ) : null}
-              </>
+                  {mix.length > 0 ? (
+                    <div className="mt-5" data-testid="taste-mix">
+                      <h3 className="eyebrow m-0">Closest styles</h3>
+                      <ul className="learn-styles">
+                        {mix.map(([slug, share], i) => (
+                          <li key={slug}>
+                            <StarPill
+                              sub={info(slug)}
+                              tone={i % 2 ? 'green' : 'pink'}
+                              extra={`${percent(share)}%`}
+                            />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                </div>
+              </div>
             ) : (
-              <p className="mt-3 mb-0 max-w-prose text-text-muted">
-                Tap &ldquo;I like this&rdquo; after a round and your taste DNA appears here.
-              </p>
+              <>
+                <h2 id="taste-h" className="text-display-md m-0">
+                  Your taste DNA
+                </h2>
+                <p className="mt-3 mb-0 max-w-prose">
+                  Tap &ldquo;I like this&rdquo; after a round and your taste DNA appears here.
+                </p>
+              </>
             )}
           </section>
 
-          <section className={panel} aria-labelledby="liked-h" data-testid="me-liked">
-            <h2 id="liked-h" className="m-0 text-2xl font-semibold">
+          {/* 4. Likes. */}
+          <section aria-labelledby="liked-h" data-testid="me-liked">
+            <h2 id="liked-h" className="text-display-md m-0">
               Subgenres you liked
             </h2>
             {liked.length > 0 ? (
-              <ul className="mt-4 mb-0 flex list-none flex-col gap-2 p-0">
-                {liked.map(([slug, n]) => (
+              <ul className="learn-styles">
+                {liked.map(([slug, n], i) => (
                   <li key={slug} data-testid={`liked-${slug}`}>
-                    <a href={`/subgenres/${slug}`}>{info(slug).name}</a>{' '}
-                    <span className="text-text-muted">
-                      ({n} {n === 1 ? 'track' : 'tracks'})
-                    </span>
+                    <StarPill
+                      sub={info(slug)}
+                      tone={i % 2 ? 'green' : 'pink'}
+                      extra={`${n} ${n === 1 ? 'track' : 'tracks'}`}
+                    />
                   </li>
                 ))}
               </ul>
@@ -192,8 +217,9 @@ export default function MyProgress({ subgenres }: Props) {
             )}
           </section>
 
-          <section className={panel} aria-labelledby="reset-h" data-testid="me-reset">
-            <h2 id="reset-h" className="m-0 text-2xl font-semibold">
+          {/* 5. The data. */}
+          <section className="panel panel-dark" aria-labelledby="reset-h" data-testid="me-reset">
+            <h2 id="reset-h" className="text-display-sm m-0">
               Your data
             </h2>
             <p className="mt-3 max-w-prose text-text-muted">
@@ -227,13 +253,13 @@ function Stat({
   id: string;
 }) {
   return (
-    <div className="rounded-md bg-surface-overlay p-3">
-      <dt className="text-sm text-text-muted">{label}</dt>
+    <div className="me-stat">
+      <dt className="eyebrow">{label}</dt>
       <dd className="m-0">
-        <strong className="text-3xl tabular-nums" data-testid={`stat-${id}`}>
+        <strong className="me-stat__value" data-testid={`stat-${id}`}>
           {value}
         </strong>{' '}
-        <span className="text-text-muted">{unit}</span>
+        <span className="text-sm">{unit}</span>
       </dd>
     </div>
   );

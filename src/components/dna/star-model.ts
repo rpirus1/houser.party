@@ -42,8 +42,8 @@ export interface StarLabel {
   y: number;
   anchor: 'start' | 'middle' | 'end';
   lead: boolean;
-  /** Compare view: A's and B's values, drawn in their own colours ("A · B"). */
-  pair: readonly [number, number] | null;
+  /** Compare view: A's and B's values as shown, drawn in their own colours ("A · B"). */
+  pair: readonly [string, string] | null;
 }
 
 export interface StarModel {
@@ -61,10 +61,13 @@ export interface StarModel {
   labels: StarLabel[];
 }
 
+/** A value as shown: whole numbers as they are, averages (taste DNA) to one decimal. */
+export const formatValue = (v: number): string => String(Math.round(v * 10) / 10);
+
 /** One sentence with all six values, as the Star's `aria-label`. */
 export function starDescription(input: Pick<StarInput, 'dna' | 'label' | 'other'>): string {
   const values = (d: Dna) =>
-    DIMENSIONS.map((dim) => `${DIMENSION_LABELS[dim]} ${d[dim]}`).join(', ');
+    DIMENSIONS.map((dim) => `${DIMENSION_LABELS[dim]} ${formatValue(d[dim])}`).join(', ');
   const { dna, label, other } = input;
   return other
     ? `Sound DNA out of 10. ${label}: ${values(dna)}. ${other.label}: ${values(other.dna)}.`
@@ -118,12 +121,14 @@ export function starModel(input: StarInput): StarModel {
           return {
             dim,
             name: DIMENSION_LABELS[dim],
-            value: other ? `${dna[dim]} · ${other.dna[dim]}` : String(dna[dim]),
+            value: other
+              ? `${formatValue(dna[dim])} · ${formatValue(other.dna[dim])}`
+              : formatValue(dna[dim]),
             x: r * cos,
             y: r * sin + (sin < -0.9 ? -22 : sin > 0.9 ? 6 : -10),
             anchor: cos > 0.1 ? 'start' : cos < -0.1 ? 'end' : 'middle',
             lead: dim === lead,
-            pair: other ? ([dna[dim], other.dna[dim]] as const) : null,
+            pair: other ? ([formatValue(dna[dim]), formatValue(other.dna[dim])] as const) : null,
           };
         })
       : [],
