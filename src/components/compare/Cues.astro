@@ -20,14 +20,22 @@ const groups = [
 ].filter((g) => g.items.length > 0);
 ---
 
-<div class="grid gap-6 sm:grid-cols-2" data-testid="cues">
+<div class="mt-6 grid gap-6 sm:grid-cols-2" data-testid="cues">
   {groups.map((g) => (
-    <section aria-labelledby={`cues-${g.key}-h`} data-cue-group={g.key}>
-      <h3 id={`cues-${g.key}-h`} class="m-0 text-lg font-semibold">
-        {g.letter ? `${g.letter}: ` : ''}
+    <section
+      aria-labelledby={`cues-${g.key}-h`}
+      data-cue-group={g.key}
+      class:list={['cues__group', g.key === 'both' && 'cues__group--both']}
+    >
+      <h3 id={`cues-${g.key}-h`} class="cues__name m-0 text-display-sm">
+        {g.letter && (
+          <span class:list={['cue-letter', `cue-letter--${g.key}`]} aria-hidden="true">
+            {g.letter}
+          </span>
+        )}
         {g.title}
       </h3>
-      <ul class="mt-2 flex list-disc flex-col gap-2 pl-5">
+      <ul class="m-0 flex list-disc flex-col gap-2 pl-5">
         {g.items.map((c) => (
           <li data-testid="cue">
             {c.at === undefined ? (
@@ -39,7 +47,7 @@ const groups = [
                   type="button"
                   data-cue-at={c.at}
                   data-cue-side={c.side}
-                  class="inline-flex min-h-11 items-center rounded-md border border-border px-2 text-sm font-semibold text-accent hover:border-accent"
+                  class="btn btn-secondary btn-sm mt-1"
                 >
                   Hear it ({formatCueTime(c.at)})
                 </button>

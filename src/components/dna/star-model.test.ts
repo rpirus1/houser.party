@@ -54,6 +54,7 @@ describe('starModel', () => {
     expect(m.print).toEqual([]);
     expect(m.labels.some((l) => l.lead)).toBe(false);
     expect(m.labels.find((l) => l.dim === 'energy')?.value).toBe('3 · 7');
+    expect(m.labels.find((l) => l.dim === 'energy')?.pair).toEqual([3, 7]);
   });
 
   it('motion variables are seeded per style and serialise to a style string', () => {

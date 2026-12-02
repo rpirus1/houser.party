@@ -182,11 +182,11 @@ export default function ABPlayer({ slug, a, b }: Props) {
       <section
         aria-label="A/B player"
         data-testid="ab-player-empty"
-        className="rounded-lg border border-dashed border-border bg-surface-raised p-5"
+        className="rounded-lg border-2 border-dashed border-current p-5"
       >
-        <p className="m-0 font-medium">Listening examples are not chosen yet</p>
-        <p className="mt-1 text-sm text-text-muted">
-          Use the cues below and the sound DNA chart for now.
+        <p className="m-0 font-semibold">Listening examples are not chosen yet</p>
+        <p className="mt-1 text-sm opacity-75">
+          The cues below and the Star tell them apart for now.
         </p>
       </section>
     );
@@ -208,9 +208,9 @@ export default function ABPlayer({ slug, a, b }: Props) {
       data-switch-ms={metrics.switch}
       data-switch-count={metrics.switches}
       data-first-play-ms={metrics.first}
-      className="flex flex-col gap-4 rounded-lg border border-border bg-surface-raised p-4"
+      className="ab"
     >
-      <div role="group" aria-label="Choose a track" className="grid gap-3 sm:grid-cols-2">
+      <div role="group" aria-label="Choose a track" className="grid grid-cols-2 gap-3">
         {(['a', 'b'] as const).map((s) => {
           const t = s === 'a' ? a : b;
           const on = active === s;
@@ -222,63 +222,42 @@ export default function ABPlayer({ slug, a, b }: Props) {
               data-testid={`side-${s}`}
               aria-pressed={on}
               aria-keyshortcuts={LETTER[s]}
-              className={`flex min-h-11 items-start gap-3 rounded-lg p-3 text-left ${
-                on
-                  ? 'border-2 border-accent bg-surface font-semibold'
-                  : 'border border-border bg-surface-raised hover:bg-surface'
-              }`}
+              className={`ab__side ab__side--${s}`}
               onClick={() => go(s)}
             >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                width="24"
-                height="24"
-                className="mt-0.5 shrink-0"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                {on ? (
-                  <>
-                    <circle cx="12" cy="12" r="10" fill="currentColor" />
-                    <path
-                      d="M7 12.5l3.2 3.2L17 9"
-                      stroke="var(--color-surface)"
-                      strokeWidth="2.4"
-                    />
-                  </>
-                ) : (
-                  <circle cx="12" cy="12" r="10" strokeDasharray="3 3" />
-                )}
-              </svg>
-              <span className="min-w-0">
-                <span className="block text-sm text-text-muted">
-                  {status} · {LETTER[s]} · {t.name}
-                </span>
-                <span className="block truncate">{t.title}</span>
-                <span className="block truncate text-sm font-normal text-text-muted">
-                  {t.artist}
+              <span className="ab__letter" aria-hidden="true">
+                {LETTER[s]}
+              </span>
+              <span className="ab__status">
+                {status}
+                <span className="sr-only">
+                  {' '}
+                  · {LETTER[s]} · {t.name}
                 </span>
               </span>
+              <span className="ab__name" aria-hidden="true">
+                {t.name}
+              </span>
+              <span className="ab__track">{t.title}</span>
+              <span className="ab__artist">{t.artist}</span>
             </button>
           );
         })}
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <div className="ab__transport">
         <button
           type="button"
           data-testid="ab-toggle"
           aria-label={busy ? 'Pause' : 'Play'}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-accent text-on-accent hover:bg-accent-hover"
+          className="ab__play"
           onClick={() => {
             if (busy) pause();
             else if (current) go(playingSide ?? side);
             else go(side);
           }}
         >
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
             {busy ? (
               <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
             ) : (
@@ -286,9 +265,9 @@ export default function ABPlayer({ slug, a, b }: Props) {
             )}
           </svg>
         </button>
-        <label className="flex min-w-0 flex-1 basis-48 items-center gap-3 text-sm text-text-muted">
+        <label className="flex min-w-0 flex-1 items-center gap-3 text-xs text-text-muted">
           <span className="sr-only">Seek</span>
-          <span aria-hidden="true" className="w-9 tabular-nums">
+          <span aria-hidden="true" className="w-8 tabular-nums">
             {fmt(current ? where : 0)}
           </span>
           <input
@@ -299,18 +278,17 @@ export default function ABPlayer({ slug, a, b }: Props) {
             value={current ? where : 0}
             disabled={!current}
             aria-valuetext={`${fmt(where)} of ${fmt(duration)}`}
-            className="min-h-11 w-full accent-[var(--color-accent)]"
+            className="h-6 w-full accent-[var(--color-accent)]"
             onChange={(e) => seek(Number(e.currentTarget.value))}
           />
-          <span aria-hidden="true" className="w-9 tabular-nums">
+          <span aria-hidden="true" className="w-8 text-right tabular-nums">
             {fmt(duration)}
           </span>
         </label>
       </div>
 
       <p className="m-0 text-sm text-text-muted">
-        Keys: <kbd>A</kbd> / <kbd>B</kbd> switch at the same moment, <kbd>Space</kbd> plays or
-        pauses, <kbd>←</kbd> / <kbd>→</kbd> skip 5 s.
+        Play one, then tap the other: it picks up at the same moment.
         {attribution?.link ? (
           <>
             {' '}

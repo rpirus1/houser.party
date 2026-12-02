@@ -11,8 +11,8 @@ const items = await loadComparisons();
 const groups = [
   {
     id: 'house',
-    title: 'Close cousins inside house',
-    intro: 'Two house styles that are easy to mix up. Hear what separates them.',
+    title: null,
+    intro: null,
     items: items.filter((i) => i.a.data.family === 'house' && i.b.data.family === 'house'),
   },
   {
@@ -43,10 +43,10 @@ const crumbs = [
   <div class="flex flex-col gap-10">
     <header class="flex flex-col gap-4">
       <Breadcrumbs crumbs={crumbs} />
-      <h1 class="m-0 text-4xl font-bold tracking-tight">Compare two styles</h1>
-      <p class="m-0 max-w-prose text-lg text-text-muted">
-        Pick a pair, play one track, then switch to the other at the same moment. The cues and the
-        sound DNA overlay show what changed.
+      <h1 class="m-0 text-display-lg mt-2">Compare two styles</h1>
+      <p class="m-0 max-w-[46ch] text-lg text-text-muted">
+        Play one, tap the other: it picks up at the same moment, so the difference has nowhere to
+        hide.
       </p>
     </header>
 
@@ -55,15 +55,23 @@ const crumbs = [
     )}
 
     {groups.map((g) => (
-      <section aria-labelledby={`${g.id}-h`} data-testid={`group-${g.id}`}>
-        <h2 id={`${g.id}-h`} class="text-2xl font-semibold">
-          {g.title}
-        </h2>
-        <p class="mt-1 text-text-muted">{g.intro}</p>
-        <ul class="mt-5 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
-          {g.items.map((i) => (
+      <section
+        aria-labelledby={g.title ? `${g.id}-h` : undefined}
+        aria-label={g.title ? undefined : 'House pairs'}
+        data-testid={`group-${g.id}`}
+      >
+        {g.title && (
+          <>
+            <h2 id={`${g.id}-h`} class="text-display-sm">
+              {g.title}
+            </h2>
+            <p class="mt-1 mb-6 text-text-muted">{g.intro}</p>
+          </>
+        )}
+        <ul class="grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          {g.items.map((i, n) => (
             <li>
-              <CompareCard item={i} />
+              <CompareCard item={i} tilt={n % 2 ? 'right' : 'left'} />
             </li>
           ))}
         </ul>

@@ -124,7 +124,15 @@ export default function SoundDna({ motion = 'solo', tone = 'pink', className, ..
         >
           <tspan>{l.name}</tspan>
           <tspan className="dna__value" x={l.x} dy="1.2em">
-            {l.value}
+            {l.pair ? (
+              <>
+                <tspan className="dna__value-a">{l.pair[0]}</tspan>
+                {' · '}
+                <tspan className="dna__value-b">{l.pair[1]}</tspan>
+              </>
+            ) : (
+              l.value
+            )}
           </tspan>
         </text>
       ))}
