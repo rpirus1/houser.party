@@ -465,3 +465,13 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - **`/learn`** is three blocks: "Four things to listen for" as numbered paper cards on a pink panel; "Sound DNA: six dimensions" on paper, a labelled Deep House Star taking the wider column on desktop beside the six dimensions (names in the display type); "Pick a style to explore" as pill links, each starting with that style's tiny still Star (hidden from screen readers, so the link says only the name), then "See all subgenres side by side".
   - **`/subgenres`** gets the big title and tilted print cards, two to a row on phones so the list stays short. The house styles have no heading, as on `/compare`; the neighbouring styles keep theirs.
 - **Consequences:** the BPM is no longer on `/learn` (it is on every card and subgenre page). Both pages still ship 0 KB JS.
+
+## D50 — My progress: Wrapped-style numbers, your taste as a Star (2 Dec 2026)
+
+- **Context:** P-02 step 4f. `/me` was the last page on the radar (`DnaOverlay`) and plain grey panels. Ruslan approved the redesign on localhost.
+- **Decision:**
+  - **Streak** on a pink panel: four paper cards (current, best, days played, answered with the share right), the number in big display type.
+  - **Ear** on paper: still a real table (a screen reader reads it as one), each row with the style's tiny Star, its name and an ink bar beside the percentage. On phones the Correct and Answered columns are hidden; the percentage carries the value.
+  - **Taste** on green: the taste DNA as a labelled Star ("Your taste", its motion timed from the tempo value), beside the text and the closest styles as Star pills with their share. Averaged values show one decimal (`formatValue` in the Star model); whole ones stay whole.
+  - **Likes** as Star pills with counts (`StarPill`, the `/learn` pill as a React component), and the reset on a quiet dark panel with the flyer buttons.
+- **Consequences:** `DnaOverlay` is deleted; the Star is now the only DNA visual on public pages (`DnaChart` and the radar remain only on the dev page `/dev/dna`). The empty state keeps the same two actions.

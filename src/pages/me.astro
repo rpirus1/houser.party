@@ -22,10 +22,12 @@ const subgenres = (await loadSubgenres()).map((e) => ({
   canonical="/me"
   noindex
 >
-  <div class="mx-auto flex max-w-prose flex-col gap-6">
-    <header class="flex flex-col gap-2">
-      <h1 class="m-0 text-3xl font-bold tracking-tight">My progress</h1>
-      <p class="m-0 text-text-muted">Kept on this device only. No account, nothing uploaded.</p>
+  <div class="flex flex-col gap-8">
+    <header class="flex flex-col gap-3">
+      <h1 class="m-0 mt-2 text-display-lg">My progress</h1>
+      <p class="m-0 text-lg text-text-muted">
+        Kept on this device only. No account, nothing uploaded.
+      </p>
     </header>
     <MyProgress client:only="react" subgenres={subgenres} />
     <noscript>

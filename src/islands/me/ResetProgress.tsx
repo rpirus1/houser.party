@@ -1,6 +1,5 @@
 /** "Reset my progress" with an inline confirm (no `window.confirm`: it is blocked in some embeds). */
 import { useEffect, useRef, useState } from 'react';
-import { btn, btnGhost } from '../game/styles';
 
 interface Props {
   onReset: () => void;
@@ -18,7 +17,7 @@ export default function ResetProgress({ onReset }: Props) {
     return (
       <button
         type="button"
-        className={btnGhost}
+        className="btn btn-secondary"
         data-testid="reset"
         onClick={() => setAsking(true)}
       >
@@ -36,7 +35,7 @@ export default function ResetProgress({ onReset }: Props) {
         <button
           type="button"
           ref={yesRef}
-          className={btn}
+          className="btn btn-primary"
           data-testid="reset-yes"
           onClick={onReset}
         >
@@ -44,7 +43,7 @@ export default function ResetProgress({ onReset }: Props) {
         </button>
         <button
           type="button"
-          className={btnGhost}
+          className="btn btn-secondary"
           data-testid="reset-no"
           onClick={() => setAsking(false)}
         >

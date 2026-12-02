@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { radiusOf, starPath } from '../../core/dna-shape';
 import type { Dna } from '../../core/types';
-import { starDescription, starModel, starStyle } from './star-model';
+import { formatValue, starDescription, starModel, starStyle } from './star-model';
 
 const deep: Dna = { tempo: 4, groove: 4, percussion: 3, melody: 6, vocals: 4, energy: 3 };
 const tech: Dna = { tempo: 6, groove: 5, percussion: 3, melody: 2, vocals: 2, energy: 7 };
@@ -54,7 +54,7 @@ describe('starModel', () => {
     expect(m.print).toEqual([]);
     expect(m.labels.some((l) => l.lead)).toBe(false);
     expect(m.labels.find((l) => l.dim === 'energy')?.value).toBe('3 · 7');
-    expect(m.labels.find((l) => l.dim === 'energy')?.pair).toEqual([3, 7]);
+    expect(m.labels.find((l) => l.dim === 'energy')?.pair).toEqual(['3', '7']);
   });
 
   it('motion variables are seeded per style and serialise to a style string', () => {
@@ -76,5 +76,15 @@ describe('starModel', () => {
         other: { dna: tech, label: 'Tech House' },
       }),
     ).toMatch(/^Sound DNA out of 10\. Deep House: .*\. Tech House: .*\.$/);
+  });
+
+  it('averaged values (taste DNA) show one decimal, whole ones stay whole', () => {
+    expect(formatValue(4)).toBe('4');
+    expect(formatValue(5.333)).toBe('5.3');
+    expect(formatValue(6.96)).toBe('7');
+    const taste: Dna = { ...deep, melody: 6.25 };
+    const m = starModel({ dna: taste, bpm: 120, label: 'Your taste', labels: true });
+    expect(m.labels.find((l) => l.dim === 'melody')?.value).toBe('6.3');
+    expect(m.description).toContain('Melody 6.3');
   });
 });
