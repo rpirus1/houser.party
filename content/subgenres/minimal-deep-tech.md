@@ -34,7 +34,7 @@ sources:
     url: https://en.wikipedia.org/wiki/Minimal_techno
   - title: An oral history of Berlin minimal techno (Red Bull Music Academy Daily)
     url: https://daily.redbullmusicacademy.com/2018/09/berlin-minimal-techno-oral-history
-status: draft
+status: reviewed
 ---
 
 ## What it sounds like

@@ -32,7 +32,7 @@ sources:
     url: https://en.wikipedia.org/wiki/Melodic_house
   - title: The best melodic house labels (Magnetic Magazine)
     url: https://magneticmag.com/2022/11/the-best-melodic-house-labels/
-status: draft
+status: reviewed
 ---
 
 ## What it sounds like

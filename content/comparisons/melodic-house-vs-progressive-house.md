@@ -20,7 +20,7 @@ cues:
     side: both
 track_a: lane-8-kasbo-bjoern-world-is-mine
 track_b: bedrock-john-digweed-nick-muir-marsh-heaven-scent-marsh-remi
-status: draft
+status: reviewed
 ---
 
 ## How to tell them apart

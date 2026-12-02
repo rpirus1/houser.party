@@ -20,7 +20,7 @@ cues:
     side: b
 track_a: louie-vega-the-martinez-brothers-marc-e-bassy-let-it-go
 track_b: mj-cole-nova-caspar-jay-dee-sincere-re-cue-d
-status: draft
+status: reviewed
 ---
 
 ## How to tell them apart

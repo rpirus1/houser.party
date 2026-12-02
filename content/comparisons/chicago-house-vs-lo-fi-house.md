@@ -18,7 +18,7 @@ cues:
     side: b
 track_a: frankie-knuckles-your-love
 track_b: ross-from-friends-gettin-it-done
-status: draft
+status: reviewed
 ---
 
 ## How to tell them apart

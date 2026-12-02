@@ -34,7 +34,7 @@ sources:
     url: https://www.rollingstone.com/music/music-news/house-music-chicago-sound-cities-1235359428/
   - title: Chicago and the birth of house music (NPR)
     url: https://www.npr.org/2023/03/02/1160484070/chicago-birth-of-house-music
-status: draft
+status: reviewed
 ---
 
 ## What it sounds like
