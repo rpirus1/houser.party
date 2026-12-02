@@ -475,3 +475,9 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - **Taste** on green: the taste DNA as a labelled Star ("Your taste", its motion timed from the tempo value), beside the text and the closest styles as Star pills with their share. Averaged values show one decimal (`formatValue` in the Star model); whole ones stay whole.
   - **Likes** as Star pills with counts (`StarPill`, the `/learn` pill as a React component), and the reset on a quiet dark panel with the flyer buttons.
 - **Consequences:** `DnaOverlay` is deleted; the Star is now the only DNA visual on public pages (`DnaChart` and the radar remain only on the dev page `/dev/dna`). The empty state keeps the same two actions.
+
+## D51 — Practice wears the daily game's clothes (2 Dec 2026)
+
+- **Context:** P-02 step 4g. Practice already shared the round and the reveal with the daily game (D47), but its setup, counter and buttons were still the old grey panels. Ruslan approved the redesign on localhost.
+- **Decision:** the page uses the daily shell (`.daily`: big header that shrinks to one line during rounds). The setup is a paper card like the daily intro: a mystery Star with a "?" for "All subgenres", or the chosen pair's overprint Star, so the card shows what you are about to drill. The filter stays a native `<select>` (keyboard and screen readers get it for free), styled as a paper field with an ink outline and print shadow. During rounds: the daily's big round number (no pips: practice has no end), the pair name or "All styles", and the running score as a pill.
+- **Consequences:** every button in the game, practice and `/me` now uses the flyer `.btn` classes; `src/islands/game/styles.ts` is deleted.

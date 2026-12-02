@@ -19,6 +19,7 @@ import {
   type PracticeTrack,
 } from '../core/practice';
 import { isLiked } from '../core/progress';
+import type { Dna } from '../core/types';
 import { track } from '../lib/analytics';
 import { play, prefetch, stop } from '../lib/audio';
 import { previewKey } from '../lib/game/loader';
@@ -27,7 +28,7 @@ import { progress } from '../lib/progress/store';
 import Reveal from './game/Reveal';
 import RoundPanel from './game/RoundPanel';
 import { makeDnaLookup, makeInfo, type SubgenreInfo } from './game/info';
-import { btn, btnGhost, panel } from './game/styles';
+import SoundDna from './dna/SoundDna';
 import { useGameKeys } from './game/useGameKeys';
 import { loadCatalog, type CatalogResult } from './practice/catalog';
 import {
@@ -73,19 +74,23 @@ export default function Practice({ subgenres, compare }: Props) {
       )}
 
       {load.kind === 'none' && (
-        <section className={panel} data-testid="practice-empty" aria-labelledby="empty-h">
-          <h2 id="empty-h" className="m-0 text-2xl font-semibold">
+        <section
+          className="panel panel-paper"
+          data-testid="practice-empty"
+          aria-labelledby="empty-h"
+        >
+          <h2 id="empty-h" className="text-display-md m-0">
             Practice is not ready yet
           </h2>
-          <p className="mt-3 max-w-prose text-text-muted">
+          <p className="mt-3 max-w-prose">
             There are no tracks to practise with yet. In the meantime, learn what each subgenre
             sounds like.
           </p>
-          <p className="mt-5 flex flex-wrap gap-3">
-            <a href="/subgenres" className={btn}>
+          <p className="mt-6 mb-0 flex flex-wrap gap-3">
+            <a href="/subgenres" className="btn btn-primary">
               Browse subgenres
             </a>
-            <a href="/daily" className={btnGhost}>
+            <a href="/daily" className="btn btn-secondary">
               Play the daily game
             </a>
           </p>
@@ -93,15 +98,19 @@ export default function Practice({ subgenres, compare }: Props) {
       )}
 
       {load.kind === 'error' && (
-        <section className={panel} data-testid="practice-error" aria-labelledby="err-h">
-          <h2 id="err-h" className="m-0 text-2xl font-semibold">
+        <section className="panel panel-paper" data-testid="practice-error" aria-labelledby="err-h">
+          <h2 id="err-h" className="text-display-md m-0">
             Could not load practice
           </h2>
-          <p role="alert" className="mt-3 text-text-muted">
+          <p role="alert" className="mt-3">
             {load.message}
           </p>
-          <p className="mt-5">
-            <button type="button" className={btn} onClick={() => setAttempt((n) => n + 1)}>
+          <p className="mt-6 mb-0">
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => setAttempt((n) => n + 1)}
+            >
               Try again
             </button>
           </p>
@@ -116,6 +125,16 @@ export default function Practice({ subgenres, compare }: Props) {
 }
 
 // ------------------------------------------------------------------------------------ session
+
+/** The setup's Star for "all subgenres": every dimension at 5, like the daily intro's. */
+const MYSTERY: Dna = { tempo: 5, groove: 5, percussion: 5, melody: 5, vocals: 5, energy: 5 };
+const STICKER = {
+  width: '2.4rem',
+  height: '2.4rem',
+  fontSize: '1.2rem',
+  top: '-6%',
+  right: '-12%',
+};
 
 /** The deep link's pair, if it names two known subgenres. */
 function pairFromUrl(known: readonly string[]): { a: string; b: string } | null {
@@ -166,6 +185,9 @@ function Session({
     const p = options.find((x) => x.id === value);
     return p ? { kind: 'pair', a: p.a, b: p.b } : { kind: 'all' };
   };
+
+  const chosenFilter = filterOf(choice);
+  const chosen = chosenFilter.kind === 'pair' ? chosenFilter : null;
 
   const keyOf = (r: { providers: PracticeTrack['providers'] } | null) => (r ? previewKey(r) : null);
 
@@ -274,16 +296,42 @@ function Session({
       )}
 
       {s.phase === 'setup' && (
-        <section className={panel} aria-labelledby="setup-h" data-testid="practice-setup">
-          <h2 id="setup-h" className="m-0 text-2xl font-semibold">
-            Choose what to practise
-          </h2>
-          <p className="mt-3 max-w-prose text-text-muted">
+        <section
+          className="panel panel-paper"
+          aria-labelledby="setup-h"
+          data-testid="practice-setup"
+        >
+          <div className="flex items-center gap-5 md:gap-8">
+            <div className="relative w-24 shrink-0 md:w-36" data-testid="setup-star">
+              {chosen ? (
+                <SoundDna
+                  dna={info(chosen.a).dna}
+                  bpm={info(chosen.a).bpm ?? 120}
+                  label={info(chosen.a).name}
+                  other={{ dna: info(chosen.b).dna, label: info(chosen.b).name }}
+                />
+              ) : (
+                <>
+                  <SoundDna dna={MYSTERY} bpm={122} label="Any style" />
+                  <span className="sticker" aria-hidden="true" style={STICKER}>
+                    ?
+                  </span>
+                </>
+              )}
+            </div>
+            <div>
+              <p className="eyebrow">Practice</p>
+              <h2 id="setup-h" className="text-display-md mt-1">
+                Choose what to practise
+              </h2>
+            </div>
+          </div>
+          <p className="mt-5 max-w-[48ch] text-lg">
             Unlimited rounds. Each answer trains your ear profile; your daily streak stays as it is.
           </p>
 
           <div className="mt-5 flex flex-col gap-2">
-            <label htmlFor="practice-filter" className="font-semibold">
+            <label htmlFor="practice-filter" className="eyebrow">
               Subgenres
             </label>
             <select
@@ -291,7 +339,7 @@ function Session({
               data-testid="practice-filter"
               value={choice}
               onChange={(e) => setChoice(e.target.value)}
-              className="min-h-11 max-w-full rounded-lg border border-border bg-surface-overlay px-3 py-2 text-lg"
+              className="game-select"
             >
               <option value="all">All subgenres</option>
               {options.length > 0 && (
@@ -305,7 +353,7 @@ function Session({
               )}
             </select>
             {linkNote ? (
-              <p role="status" className="m-0 text-text-muted" data-testid="pair-note">
+              <p role="status" className="m-0 text-sm" data-testid="pair-note">
                 {linkNote}
               </p>
             ) : null}
@@ -317,17 +365,20 @@ function Session({
             </p>
           ) : null}
 
-          <p className="mt-5 flex flex-wrap items-center gap-3">
+          <p className="mt-6 mb-0 flex flex-wrap items-center gap-3">
             <button
               type="button"
               ref={startRef}
-              className={btn}
+              className="btn btn-primary"
               data-testid="practice-start"
               onClick={onStart}
             >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
               Start
             </button>
-            <a href="/me" className={btnGhost}>
+            <a href="/me" className="btn btn-secondary">
               My progress
             </a>
           </p>
@@ -336,15 +387,24 @@ function Session({
 
       {(s.phase === 'round' || s.phase === 'reveal') && round && (
         <>
-          <div
-            className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1"
-            data-testid="progress"
-          >
-            <p className="m-0 font-semibold text-text-muted">
-              Round {s.number}
-              {pairLabel ? <span> &middot; {pairLabel}</span> : null}
-            </p>
-            <p className="m-0 font-semibold" data-testid="running-score">
+          <div className="game-count" data-testid="progress">
+            <div className="flex min-w-0 items-baseline gap-3">
+              <p className="game-count__n" aria-hidden="true">
+                {String(s.number).padStart(2, '0')}
+              </p>
+              <p className="m-0 min-w-0 font-semibold text-text-muted">
+                <span className="sr-only">Round {s.number}</span>
+                {pairLabel ? (
+                  <span>
+                    <span className="sr-only"> &middot; </span>
+                    {pairLabel}
+                  </span>
+                ) : (
+                  <span aria-hidden="true">All styles</span>
+                )}
+              </p>
+            </div>
+            <p className="game-score-pill" data-testid="running-score">
               Score: {s.correct} / {s.answered}
             </p>
           </div>
@@ -378,7 +438,7 @@ function Session({
               actions={
                 <button
                   type="button"
-                  className={btnGhost}
+                  className="btn btn-secondary max-sm:order-3 max-sm:col-span-2"
                   data-testid="change-filter"
                   onClick={onChangeFilter}
                 >
