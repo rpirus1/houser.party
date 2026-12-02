@@ -20,7 +20,7 @@ cues:
     side: both
 track_a: ac-slater-beat-control
 track_b: benny-benassi-the-biz-satisfaction-isak-original-extended
-status: draft
+status: reviewed
 ---
 
 ## How to tell them apart

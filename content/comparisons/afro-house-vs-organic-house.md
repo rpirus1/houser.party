@@ -20,7 +20,7 @@ cues:
     side: both
 track_a: and-me-black-coffee-the-rapture-pt-iii
 track_b: moblack-bedouin-feki-station-salif-keita-mandjou
-status: draft
+status: reviewed
 ---
 
 ## How to tell them apart

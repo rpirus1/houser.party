@@ -34,7 +34,7 @@ sources:
     url: https://www.beatportal.com/articles/294235-beatport-launches-new-organic-house-downtempo-genre
   - title: What is organic house? (Magnetic Magazine)
     url: https://magneticmag.com/2022/05/what-is-organic-house/
-status: draft
+status: reviewed
 ---
 
 ## What it sounds like

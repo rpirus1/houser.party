@@ -32,7 +32,7 @@ sources:
     url: https://en.wikipedia.org/wiki/Progressive_house
   - title: Progressive House (Discogs style)
     url: https://www.discogs.com/style/progressive-house
-status: draft
+status: reviewed
 ---
 
 ## What it sounds like

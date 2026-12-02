@@ -34,7 +34,7 @@ sources:
     url: https://www.beatportal.com/articles/60692-beatports-definitive-history-of-tech-house
   - title: Swag Records, birthplace of tech house (Roland Articles)
     url: https://articles.roland.com/the-tech-house-story/
-status: draft
+status: reviewed
 ---
 
 ## What it sounds like

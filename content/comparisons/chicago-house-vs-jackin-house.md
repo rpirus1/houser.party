@@ -20,7 +20,7 @@ cues:
     side: both
 track_a: frankie-knuckles-your-love
 track_b: cajmere-dajae-marco-lys-brighter-days-marco-lys-remix
-status: draft
+status: reviewed
 ---
 
 ## How to tell them apart

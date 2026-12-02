@@ -32,7 +32,7 @@ sources:
     url: https://en.wikipedia.org/wiki/Nu-disco
   - title: A guide to the Norwegian space disco scene (Red Bull)
     url: https://www.redbull.com/gb-en/guide-to-norwegian-space-disco-scene
-status: draft
+status: reviewed
 ---
 
 ## What it sounds like

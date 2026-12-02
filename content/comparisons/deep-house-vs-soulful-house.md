@@ -20,7 +20,7 @@ cues:
     side: both
 track_a: kerri-chandler-dennis-quin-troy-denari-you-are-in-my-system
 track_b: louie-vega-the-martinez-brothers-marc-e-bassy-let-it-go
-status: draft
+status: reviewed
 ---
 
 ## How to tell them apart

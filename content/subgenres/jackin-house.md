@@ -34,7 +34,7 @@ sources:
     url: https://pressureradio.com/?p=7763
   - title: Demuir brings the raw power of jackin' house to Beatport (Beatportal)
     url: https://www.beatportal.com/articles/433280-demuir-brings-the-raw-power-of-jackin-house-to-beatport
-status: draft
+status: reviewed
 ---
 
 ## What it sounds like
