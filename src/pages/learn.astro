@@ -10,7 +10,7 @@ import JsonLd from '../components/subgenre/JsonLd.astro';
 import SoundDna from '../components/dna/SoundDna.astro';
 import { DIMENSION_LABELS } from '../components/dna/geometry';
 import { DIMENSIONS, type Dimension } from '../core/types';
-import { LEARN, SUBGENRE_INDEX, bpmLabel, breadcrumbList, subgenrePath } from '../lib/seo';
+import { LEARN, SUBGENRE_INDEX, breadcrumbList, subgenrePath } from '../lib/seo';
 import { SITE_CARD_ALT, SITE_CARD_PATH } from '../lib/og';
 import { hasDraft, loadSubgenres } from './subgenres/_data';
 
@@ -120,7 +120,7 @@ const steps = [
         <dl class="learn-dims">
           {DIMENSIONS.map((d) => (
             <div>
-              <dt class="eyebrow">{DIMENSION_LABELS[d]}</dt>
+              <dt class="learn-dims__name">{DIMENSION_LABELS[d]}</dt>
               <dd class="m-0">{dimensionHelp[d]}</dd>
             </div>
           ))}
@@ -136,11 +136,20 @@ const steps = [
         <p class="mt-3 text-text-muted">Subgenre pages are on their way.</p>
       ) : (
         <ul class="learn-styles">
-          {entries.map((e) => (
+          {entries.map((e, i) => (
             <li>
-              <a href={subgenrePath(e.id)} class="btn btn-secondary btn-sm">
+              <a href={subgenrePath(e.id)} class="btn btn-secondary btn-sm learn-styles__link">
+                {/* A tiny still Star as the style's icon; the name alone labels the link. */}
+                <span class="learn-styles__icon" aria-hidden="true">
+                  <SoundDna
+                    dna={e.data.dna}
+                    bpm={Math.round((e.data.bpm_min + e.data.bpm_max) / 2)}
+                    label={e.data.name}
+                    motion="none"
+                    tone={i % 2 ? 'green' : 'pink'}
+                  />
+                </span>
                 {e.data.name}
-                <span class="learn-styles__bpm">{bpmLabel(e.data)} BPM</span>
               </a>
             </li>
           ))}

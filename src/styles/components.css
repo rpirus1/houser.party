@@ -1380,10 +1380,14 @@ body {
   width: min(100%, 26rem);
   justify-self: center;
 }
+/* Desktop: the Star takes the wider column and fills it (the labels already hold its spacing). */
 @media (min-width: 900px) {
   .learn-dna {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    column-gap: clamp(2rem, 5vw, 4rem);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  .learn-dna__star {
+    width: min(100%, 38rem);
   }
 }
 .learn-dims {
@@ -1397,7 +1401,11 @@ body {
     column-gap: 1.5rem;
   }
 }
-.learn-dims dt {
+/* Dimension names in the display type, like the headings. */
+.learn-dims__name {
+  margin-bottom: 0.2rem;
+  font: 800 1.35rem / 1.1 var(--font-display);
+  font-stretch: 94%;
   color: var(--color-ink);
 }
 .learn-styles {
@@ -1408,8 +1416,13 @@ body {
   padding: 0;
   list-style: none;
 }
-.learn-styles__bpm {
-  margin-left: 0.5rem;
-  font-weight: 400;
-  opacity: 0.7;
+.learn-styles__link {
+  gap: 0.5rem;
+  padding-left: 0.55rem;
+}
+.learn-styles__icon {
+  display: block;
+  flex: none;
+  width: 1.85rem;
+  margin-block: -0.2rem;
 }
