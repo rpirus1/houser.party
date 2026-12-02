@@ -13,7 +13,7 @@
  * already recorded opens straight on its result screen, so the daily cannot be replayed; the
  * result shows the streak; "I like this" at each reveal is a taste signal (D14).
  */
-import { useEffect, useReducer, useRef, useState } from 'react';
+import { useEffect, useReducer, useRef, useState, type RefObject } from 'react';
 import type { DailyGame as Game } from '../core/game';
 import { daysSinceFirstPlay, firstPlayBucket, isLiked, recordDay, streak } from '../core/progress';
 import { track } from '../lib/analytics';
@@ -85,10 +85,15 @@ export default function DailyGame({ subgenres, compare, siteUrl = SITE_URL }: Pr
 
   return (
     <div data-testid="daily-game" data-state={load.kind}>
+      {/* While today's game loads, the intro card is already there (built into the page), so the
+          largest element paints with the page instead of after the fetch (LCP budget). */}
       {load.kind === 'loading' && (
-        <p role="status" className="text-text-muted">
-          Loading today&rsquo;s game&hellip;
-        </p>
+        <>
+          <p role="status" className="sr-only">
+            Loading today&rsquo;s game&hellip;
+          </p>
+          <IntroCard total={5} />
+        </>
       )}
 
       {load.kind === 'none' && (
@@ -284,31 +289,7 @@ function Playing({
       </p>
 
       {s.phase === 'intro' && (
-        <section className="panel panel-paper" aria-labelledby="intro-h" data-testid="daily-intro">
-          <div className="flex items-center gap-5 md:gap-8">
-            <div className="relative w-24 shrink-0 md:w-40">
-              <SoundDna dna={MYSTERY} bpm={122} label="Today’s first track" />
-              <span className="sticker" aria-hidden="true" style={STICKER}>
-                ?
-              </span>
-            </div>
-            <div>
-              <p className="eyebrow">Today</p>
-              <h2 id="intro-h" className="text-display-md mt-1">
-                Houser Daily #{dayNumber(game.date)}
-              </h2>
-            </div>
-          </div>
-          <p className="mt-5 max-w-[44ch] text-lg">{total} tracks, 30 seconds each, 4 choices.</p>
-          <p className="mt-6 mb-0">
-            <button type="button" ref={startRef} className="btn btn-primary" onClick={onStart}>
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-              Play today&rsquo;s five
-            </button>
-          </p>
-        </section>
+        <IntroCard day={dayNumber(game.date)} total={total} startRef={startRef} onStart={onStart} />
       )}
 
       {(s.phase === 'round' || s.phase === 'reveal') && round && (
@@ -382,5 +363,63 @@ function Playing({
         />
       )}
     </div>
+  );
+}
+
+// ---------------------------------------------------------------------------------- intro card
+
+/**
+ * The start card. Without `day` it is the loading stand-in: same size and look, no number yet and
+ * a disabled button, so the page's largest element is on screen before today's game arrives.
+ */
+function IntroCard({
+  day,
+  total,
+  startRef,
+  onStart,
+}: {
+  day?: number;
+  total: number;
+  startRef?: RefObject<HTMLButtonElement | null>;
+  onStart?: () => void;
+}) {
+  const ready = day !== undefined;
+  return (
+    <section
+      className="panel panel-paper"
+      aria-labelledby={ready ? 'intro-h' : undefined}
+      aria-busy={ready ? undefined : true}
+      data-testid={ready ? 'daily-intro' : 'daily-intro-loading'}
+    >
+      <div className="flex items-center gap-5 md:gap-8">
+        <div className="relative w-24 shrink-0 md:w-40">
+          <SoundDna dna={MYSTERY} bpm={122} label="Today’s first track" />
+          <span className="sticker" aria-hidden="true" style={STICKER}>
+            ?
+          </span>
+        </div>
+        <div>
+          <p className="eyebrow">Today</p>
+          <h2 id={ready ? 'intro-h' : undefined} className="text-display-md mt-1">
+            Houser Daily{ready ? ` #${day}` : ''}
+          </h2>
+        </div>
+      </div>
+      <p className="mt-5 max-w-[44ch] text-lg">{total} tracks, 30 seconds each, 4 choices.</p>
+      <p className="mt-6 mb-0">
+        <button
+          type="button"
+          ref={startRef}
+          className="btn btn-primary"
+          onClick={onStart}
+          disabled={!ready}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          Play today&rsquo;s five
+        </button>
+      </p>
+    </section>
   );
 }
