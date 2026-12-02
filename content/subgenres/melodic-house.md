@@ -11,13 +11,14 @@ dna:
 bpm_min: 120
 bpm_max: 124
 era: 2010s onward
+tagline: Long drive home, volume all the way up
 summary: >-
-  Melodic house is emotional, melody-led house, usually 120-124 BPM. Expect lush synth chords, a hooky lead line and a steady kick that builds toward big, euphoric moments. Mostly instrumental. Think Lane 8, Tinlicker and Ben Böhmer.
+  Melodic house is emotional, melody-led house music, usually 120-124 BPM. A hooky synth lead and lush chords build toward big emotional lifts over a steady kick, and most tracks are instrumental. Lane 8, Tinlicker and Ben Böhmer make a good first listen.
 cues:
-  - text: A memorable synth melody repeats and develops, like the hook of a song.
-  - text: Pads and chords swell slowly, building to an emotional lift.
-  - text: The kick and bass stay steady and unfussy, supporting the tune.
-  - text: Mostly instrumental; any vocals are short, soft and used as texture.
+  - text: A memorable synth melody repeats and develops, like a song's hook.
+  - text: Pads and chords swell slowly into an emotional lift.
+  - text: A steady, unfussy kick and bass support the tune.
+  - text: Vocals, when there are any, are short, soft and used as texture.
 relations:
   related: []
   often_confused: [deep-house, afro-house, organic-house, progressive-house]
@@ -36,17 +37,17 @@ status: draft
 
 ## What it sounds like
 
-The tune comes first. Synth lines and chords are written to move you emotionally, with slow builds and a payoff. The beat underneath is clean and steady.
+Some music belongs in the passenger seat at night, city lights sliding past. This is that music. The tune comes first: synth lines and chords written to move you, with slow builds and a payoff.
 
-It suits long drives, sunset sets and big open-air crowds.
+The beat underneath stays clean and steady. It works just as well in sunset sets and for big open-air crowds.
 
 ## Where it came from
 
-It grew in the 2010s from progressive and deep house, helped by labels such as Anjunadeep and This Never Happened. Its sibling, melodic techno, is faster and darker.
+It grew in the 2010s out of progressive and deep house, helped by labels such as Anjunadeep and This Never Happened. Its sibling, melodic techno, is faster and darker.
 
 ## How to tell it apart
 
-- **Deep house:** more relaxed and jazzy, with softer chords and no big builds.
-- **Afro house:** the drums lead, with chants. Melodic house leads with synths.
-- **Organic house:** earthier, with acoustic sounds. Melodic house is polished and electronic.
-- **Progressive house:** longer, slower builds over a wider range of moods; melodic house is more song-like.
+- **Deep house** is more relaxed and jazzy, with softer chords and no big builds.
+- **Afro house** lets the drums and chants lead. Melodic house leads with synths.
+- **Organic house** is earthier, with acoustic sounds. Melodic house is polished and electronic.
+- **Progressive house** takes longer, slower builds across a wider range of moods. Melodic house is more song-like.

@@ -11,13 +11,14 @@ dna:
 bpm_min: 118
 bpm_max: 122
 era: 1990s onward
+tagline: Your hips find the drums before you do
 summary: >-
-  Afro house is house music rooted in South African dance culture, usually 118-122 BPM. Hand drums and shakers carry the groove, with deep bass and chants or vocals in African languages on top. Think Black Coffee, Da Capo and Culoe De Song.
+  Afro house is house music rooted in South African dance culture, usually 118-122 BPM. Listen for hand drums and shakers carrying the groove, with a deep bass and chants or vocals in African languages on top. Black Coffee, Da Capo and Culoe De Song are good places to start.
 cues:
   - text: Hand drums, congas and shakers carry the groove from the first bar.
-  - text: Layered percussion gives a rolling, polyrhythmic feel, not a rigid grid.
-  - text: Vocals are chants or lines sung in African languages, often repeated.
-  - text: A deep, warm bassline underneath keeps the track danceable.
+  - text: Layered drum patterns cross each other, so the groove rolls instead of ticking.
+  - text: Chants or lines sung in African languages, often repeated.
+  - text: A deep, warm bassline underneath keeps it danceable.
 relations:
   related: [deep-house]
   often_confused: [organic-house, melodic-house]
@@ -38,15 +39,15 @@ status: draft
 
 ## What it sounds like
 
-Percussion is the star. Drums played with the hands, shakers and bells weave around a steady kick, so the groove feels like it is rolling forward instead of ticking. Chants or sung hooks, often in African languages, sit on top.
+Try counting the drums and you'll give up by the second bar. Hands on skin, shakers and bells weave around a steady kick, so the groove rolls forward instead of ticking. On top, chants or sung hooks, often in African languages.
 
-Some tracks are dark and driving, others sunny and sung. What links them is the human-sounding rhythm.
+Some tracks run dark and driving, others sunny and sung. What ties them together is a rhythm that sounds played by people.
 
 ## Where it came from
 
-It developed mainly in South Africa from the 1990s, mixing house with local dance traditions. Producers like Black Coffee helped it reach clubs worldwide.
+It grew mainly in South Africa from the 1990s, mixing house with local dance traditions. Producers like Black Coffee helped take it to clubs worldwide.
 
 ## How to tell it apart
 
-- **Organic house:** slower and more atmospheric, with acoustic instruments and a floating feel. Afro house is more rhythmic and direct.
-- **Melodic house:** the tune and synth chords lead. In Afro house, the drums do.
+- **Organic house** is slower and floats, with acoustic instruments. Afro house is more rhythmic and direct.
+- **Melodic house** lets the synth tune and chords lead. In Afro house, the drums do.

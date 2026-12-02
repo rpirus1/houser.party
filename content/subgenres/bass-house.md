@@ -11,13 +11,14 @@ dna:
 bpm_min: 126
 bpm_max: 130
 era: 2010s onward
+tagline: Front row, ribcage buzzing
 summary: >-
-  Bass house is house music where a heavy, growling bassline is the lead, usually 126-130 BPM. Hard kicks, punchy drums and short vocal hooks keep the energy high. Think Jauz, AC Slater and Chris Lorenzo.
+  Bass house is house music led by a heavy, growling bassline, usually 126-130 BPM. If the bass is louder than any melody, with hard kicks and short vocal hooks around it, you've found it. Jauz, AC Slater and Chris Lorenzo are the names to know.
 cues:
-  - text: A deep, growling or wobbling bassline is the main hook, louder than any melody.
-  - text: Kicks and claps hit hard and stay dry, with plenty of space between them.
-  - text: Short vocal chops or shouted lines pop in over the bass.
-  - text: There is almost no chord progression; the drop is the point.
+  - text: A growling or wobbling bassline is the hook, louder than any melody.
+  - text: Kicks and claps hit hard and dry, with space between them.
+  - text: Vocal chops or shouted lines pop in over the bass.
+  - text: Almost no chord changes. The drop is the point.
 relations:
   related: []
   often_confused: [tech-house, electro-house, uk-garage]
@@ -36,16 +37,16 @@ status: draft
 
 ## What it sounds like
 
-The bass is the star. It growls, bounces and sometimes sounds like it is chewing. Drums stay tight behind it, and the track moves between sparse verses and heavy drops.
+Stand near the speaker and you'll feel it in your chest before you hear it. The bass is the star here. It growls, bounces and sometimes sounds like it's chewing.
 
-It is built for clubs and festivals, and it is aggressive but still danceable.
+Tight drums stay out of its way, and tracks swing between sparse verses and heavy drops. It's aggressive, but you can still dance to it, in a club or in a festival field.
 
 ## Where it came from
 
-It appeared in the early-to-mid 2010s, with UK garage and grime often cited as influences. Labels such as Night Bass and Confession helped define it.
+It appeared in the early-to-mid 2010s, with UK garage and grime often named as influences. Labels such as Night Bass and Confession helped define it.
 
 ## How to tell it apart
 
-- **Tech house:** more rolling and subtle; the bass groove loops without growling.
-- **Electro house:** led by buzzing synth leads and big, rising build-ups. Bass house is led by the bassline.
-- **UK garage:** shuffled, skippy beat. Bass house keeps a straighter, harder kick.
+- **Tech house** rolls along more quietly. Its bass loops without growling.
+- **Electro house** is led by buzzing synth leads and big rising build-ups. Bass house is led by the bass.
+- **UK garage** has a shuffled, skippy beat. Bass house keeps a straighter, harder kick.

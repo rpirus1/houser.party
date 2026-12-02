@@ -11,12 +11,13 @@ dna:
 bpm_min: 120
 bpm_max: 128
 era: 1990s onward
+tagline: A slow climb with no rush to the top
 summary: >-
-  Progressive house is hypnotic, slow-building house, usually 120-128 BPM. A driving beat and rolling bass carry layered synths that evolve over many minutes toward big peaks. Think Sasha, John Digweed and Hernan Cattaneo.
+  Progressive house is hypnotic, slow-building house music, usually 120-128 BPM. A driving beat and rolling bass carry synth layers that arrive one by one and build toward big peaks over many minutes. Key names include Sasha, John Digweed and Hernan Cattaneo.
 cues:
-  - text: Layers of synths and pads are added slowly over several minutes.
+  - text: Synths and pads arrive slowly, layer by layer, over several minutes.
   - text: A rolling, driving bassline keeps momentum without a heavy drop.
-  - text: The beat is steady and straight, so the build, not the groove, is the story.
+  - text: A steady, straight beat, so the build tells the story, not the groove.
   - text: A breakdown (the beat drops out) leads to a big, emotional return.
 relations:
   related: []
@@ -36,9 +37,9 @@ status: draft
 
 ## What it sounds like
 
-Patience is the point. Elements enter one by one: a bass pulse, a pad, a thin lead line. By the time the main melody arrives, you have been drawn in for several minutes.
+You never notice the moment it got you. Elements enter one by one: a bass pulse, a pad, a thin lead line. By the time the main melody arrives, you've been drawn in for several minutes.
 
-It works best in a long DJ set where one track blends into the next.
+Patience is the point. It works best in a long DJ set, where one track blends into the next.
 
 ## Where it came from
 
@@ -46,6 +47,6 @@ It started in the UK in the early 1990s as a natural progression of North Americ
 
 ## How to tell it apart
 
-- **Melodic house:** shorter, more song-like and more emotional. Progressive house stays hypnotic.
-- **Tech house:** punchy, loop-based and groovy; little melody.
-- **Electro house:** loud, distorted and aimed at big drops. Progressive house builds smoothly.
+- **Melodic house** is shorter, more song-like and more emotional. Progressive house stays hypnotic.
+- **Tech house** is punchy, loop-based and groovy, with little melody.
+- **Electro house** is loud, distorted and aimed at big drops. Progressive house builds smoothly.

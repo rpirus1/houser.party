@@ -11,13 +11,14 @@ dna:
 bpm_min: 118
 bpm_max: 126
 era: 1980s
+tagline: A warehouse, a drum machine, a voice
 summary: >-
-  Classic Chicago house is the original 1980s style, usually 118-126 BPM. Raw drum machines drive a steady four-on-the-floor kick (one kick every beat), with simple basslines, bits of disco and soul, and soulful or chanted vocals. Think Frankie Knuckles, Marshall Jefferson and Phuture.
+  Classic Chicago house is the original house music, made in 1980s Chicago and usually 118-126 BPM. A raw drum machine plays four-on-the-floor (a kick on every beat) under a simple bassline, bits of disco and soul, and a soulful or chanted voice. Frankie Knuckles, Marshall Jefferson and Phuture made the classics.
 cues:
-  - text: Dry, boxy drum-machine kicks, claps and hi-hats play a steady four-on-the-floor beat.
-  - text: A simple, looping bassline or piano riff repeats all the way through.
-  - text: Soulful or chanted vocals sit over a stripped-back arrangement.
-  - text: Records often sound thin and raw, as if made on cheap gear.
+  - text: Dry, boxy drum-machine kicks and claps play a steady four-on-the-floor.
+  - text: A simple bassline or piano riff loops all the way through.
+  - text: Soulful or chanted vocals over a stripped-back arrangement.
+  - text: A thin, raw sound, as if made on cheap gear.
 relations:
   related: [deep-house]
   often_confused: [soulful-house, jackin-house, lo-fi-house, nu-disco]
@@ -38,17 +39,17 @@ status: draft
 
 ## What it sounds like
 
-It is stripped-down and mechanical, yet full of feeling. A cheap-sounding drum machine pounds a straight beat, while a hook, a bassline and a voice repeat on top. The records often sound thin and raw by modern standards.
+The drum machine is so dry you can almost hear the buttons. It pounds a straight beat while a bassline, a hook and a voice repeat on top. Nothing else gets in the way.
 
-That rawness is the charm. It is the blueprint all later house music builds on.
+By today's standards it sounds thin and raw. That rawness is the charm, and it's the blueprint all later house builds on.
 
 ## Where it came from
 
-It was born in Chicago in the early 1980s, with DJs such as Frankie Knuckles at the Warehouse club mixing disco, soul and electronic sounds. Small labels such as Trax pressed the first records.
+It was born in Chicago in the early 1980s. DJs such as Frankie Knuckles at the Warehouse club mixed disco, soul and electronic sounds, and small labels such as Trax pressed the first records.
 
 ## How to tell it apart
 
-- **Soulful house:** polished, with big singers and live-sounding instruments. Chicago house is rawer.
-- **Jackin' house:** the modern revival, with heavier bass and sharper sampling.
-- **Lo-fi house:** copies the rough sound on purpose, but with hazy, wobbly tape texture. Classic Chicago tracks are dry and sharp.
-- **Nu-disco:** a later revival of disco, with a funky live-style bass and shimmering strings. Chicago house is raw drum machines with a simple looping bassline.
+- **Soulful house** is polished, with big singers and live-sounding instruments. Chicago house is rawer.
+- **Jackin' house** is the modern revival, with heavier bass and sharper sampling.
+- **Lo-fi house** copies the rough sound on purpose, but adds a hazy, wobbly tape texture. Classic Chicago tracks are dry and sharp.
+- **Nu-disco** came later and revives disco, with a funky live-style bass and shimmering strings. Chicago house is raw drum machines and a simple looping bassline.

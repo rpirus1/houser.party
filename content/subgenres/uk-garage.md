@@ -11,12 +11,13 @@ dna:
 bpm_min: 130
 bpm_max: 135
 era: Mid-1990s onward
+tagline: Pirate radio crackling in a London flat
 summary: >-
-  UK garage is a London dance style, usually 130-135 BPM, with a skippy, shuffled "2-step" beat, a bouncy sub-bass and smooth, soulful vocals. No steady kick on every beat. Think MJ Cole, Artful Dodger and Zed Bias. A neighbor of house.
+  UK garage is a London dance style and a close neighbor of house, usually 130-135 BPM. The tell is the beat: a skippy, shuffled "2-step" rhythm with no steady kick on every beat, under a bouncy sub-bass and smooth, soulful vocals. Start with MJ Cole, Artful Dodger and Zed Bias.
 cues:
-  - text: The kick skips and the beat feels shuffled; there is no steady thump on every beat.
-  - text: A bouncy, wobbly sub-bass bounces between the kicks.
-  - text: Smooth, R&B-style vocals are chopped and pitched up for hooks.
+  - text: A skipping kick and shuffled beat, with no steady thump on every beat.
+  - text: A wobbly sub-bass bounces between the kicks.
+  - text: Smooth, R&B-style vocals, chopped and pitched up for hooks.
   - text: Snappy snares and ticking hi-hats keep a light, skippy swing.
 relations:
   related: [deep-house]
@@ -36,15 +37,15 @@ status: draft
 
 ## What it sounds like
 
-The beat skips along instead of marching. The kick drum falls in unexpected places, snares snap, and the bass bounces underneath. On top, a polished vocal or a bright keys riff makes it feel both street-level and glossy.
+Nothing here marches. The kick lands where you don't expect it, snares snap, and the bass bounces in the gaps, so your feet keep getting pleasantly lost.
 
-It is groovy and a little cheeky.
+On top, a polished vocal or a bright keys riff makes it feel street-level and glossy at once. It's groovy and a little cheeky.
 
 ## Where it came from
 
-It grew in London in the mid-1990s from garage house made in New York and from jungle and pirate radio. The "2-step" style that followed (a beat with only about two main kicks per bar, instead of four) brought it into the charts.
+It grew in London in the mid-1990s, from New York garage house, jungle and pirate radio. The "2-step" style that followed (about two main kicks per bar instead of four) took it into the charts.
 
 ## How to tell it apart
 
-- **Bass house:** harder and straighter, with a growling bass. UK garage has a light skippy shuffle.
-- **Soulful house:** a steady kick on every beat. UK garage drops that and shuffles.
+- **Bass house** is harder and straighter, with a growling bass. UK garage has a light, skippy shuffle.
+- **Soulful house** keeps a steady kick on every beat. UK garage drops it and shuffles.
