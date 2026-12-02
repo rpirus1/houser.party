@@ -1,12 +1,13 @@
 /**
- * One round of listening and guessing: play button, optional hint, four options. Used by the daily
- * game and by practice, so both look and key the same. Focus is moved to the heading by the caller
- * (a focused button would keep Space for itself and stop the audio shortcut, D30).
+ * One round of listening and guessing: the play disc, an optional hint, four answers. Used by the
+ * daily game and by practice, so both look and key the same. Focus is moved to the heading by the
+ * caller (a focused button would keep Space for itself and stop the audio shortcut, D30).
+ * Keys (`1`–`4`, `H`) still work; they are not printed on screen (D42).
  */
 import type { RefObject } from 'react';
 import PlayButton from '../PlayButton';
+import Attribution from './Attribution';
 import type { SubgenreInfo } from './info';
-import { btnGhost, panel } from './styles';
 
 export interface RoundData {
   readonly options: readonly string[];
@@ -37,52 +38,54 @@ export default function RoundPanel({
   headingRef,
 }: Props) {
   return (
-    <section className={panel} aria-labelledby="round-h" data-testid="round">
+    <section className="panel panel-pink" aria-labelledby="round-h" data-testid="round">
       <h2
         id="round-h"
         ref={headingRef}
         tabIndex={-1}
-        className="m-0 text-2xl font-semibold outline-none"
+        className="text-display-md m-0 text-center outline-none"
       >
-        Which subgenre is this?
+        Which house is this?
       </h2>
 
-      <div className="mt-4 flex flex-wrap items-center gap-3">
+      <div className="mt-6 flex flex-col items-center gap-4">
         {previewKey ? (
-          <PlayButton
-            trackId={previewKey}
-            title={playerTitle}
-            label="Play / pause"
-            prefetchWhenVisible={false}
-          />
+          <>
+            <PlayButton
+              trackId={previewKey}
+              title={playerTitle}
+              prefetchWhenVisible={false}
+              bare
+              className="game-disc"
+            />
+            <p className="m-0 -mt-1 text-xs opacity-75">
+              <Attribution />
+            </p>
+          </>
         ) : (
-          <p className="m-0 text-text-muted" data-testid="no-preview">
-            No preview is available for this round. You can still guess.
+          <p className="m-0 text-center" data-testid="no-preview">
+            No preview for this one. Trust your gut.
           </p>
         )}
         {round.hint ? (
-          <button
-            type="button"
-            className={btnGhost}
-            aria-keyshortcuts="H"
-            disabled={hintShown}
-            onClick={onHint}
-          >
-            {hintShown ? 'Hint shown' : 'Hint'}
-            <kbd aria-hidden="true" className="text-sm text-text-muted">
-              H
-            </kbd>
-          </button>
+          hintShown ? (
+            <p className="game-hint m-0 text-center" data-testid="hint">
+              <strong>Hint:</strong> {round.hint}
+            </p>
+          ) : (
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              aria-keyshortcuts="H"
+              onClick={onHint}
+            >
+              Hint
+            </button>
+          )
         ) : null}
       </div>
 
-      {hintShown && round.hint ? (
-        <p className="mt-4 max-w-prose" data-testid="hint">
-          <strong>Hint:</strong> {round.hint}
-        </p>
-      ) : null}
-
-      <div role="group" aria-label="Choose the subgenre" className="mt-5 grid gap-3 sm:grid-cols-2">
+      <div role="group" aria-label="Choose the subgenre" className="mt-6 grid grid-cols-2 gap-3">
         {round.options.map((slug, i) => (
           <button
             key={slug}
@@ -90,14 +93,11 @@ export default function RoundPanel({
             data-testid={`option-${slug}`}
             aria-keyshortcuts={String(i + 1)}
             onClick={() => onPick(slug)}
-            className="flex min-h-14 items-center gap-3 rounded-lg border border-border bg-surface-overlay px-4 py-3 text-left text-lg font-semibold transition-colors hover:border-accent"
+            className="game-option"
           >
-            <kbd
-              aria-hidden="true"
-              className="inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-text-muted text-sm"
-            >
+            <span aria-hidden="true" className="game-option__n">
               {i + 1}
-            </kbd>
+            </span>
             <span>{info(slug).name}</span>
           </button>
         ))}

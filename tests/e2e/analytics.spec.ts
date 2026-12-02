@@ -42,7 +42,7 @@ async function playGame(page: Page): Promise<{ rounds: Round[]; hinted: number }
   const res = await page.request.get(`/daily/${utcToday()}.json`);
   const rounds = ((await res.json()) as { rounds: Round[] }).rounds;
   await page.goto('/daily');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: /^Play today/ }).click();
   let hinted = 0;
   for (const [i, round] of rounds.entries()) {
     await expect(page.getByTestId('round')).toBeVisible();

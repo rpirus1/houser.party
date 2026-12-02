@@ -952,3 +952,197 @@ body {
   --tilt: -3deg;
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314110f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0'/%3E%3Cpath d='M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4'/%3E%3C/svg%3E");
 }
+
+/* ---------- Daily game and practice (P-02 step 4c; DailyGame.tsx, src/islands/game/*) ----------
+ * Flyer panels for each phase: the round on pink, the reveal on green (right) or paper (wrong),
+ * the result as a stack of Wrapped-style cards. No keyboard tips on screen (D42); the keys work. */
+
+/* Page header: big before the game starts, one compact line once it runs. */
+.daily:has([data-phase='round'], [data-phase='reveal'], [data-phase='done']) .daily__head h1 {
+  font-size: var(--text-display-sm);
+}
+.daily:has([data-phase='round'], [data-phase='reveal'], [data-phase='done']) .daily__head p {
+  display: none;
+}
+
+/* Round counter: "01 / 05" and five pips. */
+.game-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.game-count__n {
+  margin: 0;
+  font: 800 2rem / 1 var(--font-display);
+  font-stretch: 85%;
+  font-variant-numeric: tabular-nums;
+}
+.game-count__n span {
+  color: var(--color-text-muted);
+}
+.game-pips {
+  display: flex;
+  gap: 0.4rem;
+}
+.game-pips span {
+  width: 1.75rem;
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, currentColor 18%, transparent);
+}
+.game-pips .is-done {
+  background-color: var(--color-pink);
+}
+.game-pips .is-now {
+  background-color: var(--color-text);
+}
+
+/* The big play disc: a record in the middle of the round. While it plays, rings go out of it on
+   the beat (a house tempo; the round never gives the answer's BPM away). */
+.game-disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(5.5rem, 24vw, 9rem);
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  box-shadow: 6px 6px 0 var(--color-paper);
+  cursor: pointer;
+  transition: translate var(--duration-base) var(--ease-standard);
+}
+.game-disc svg {
+  width: 38%;
+  height: 38%;
+}
+.game-disc::before,
+.game-disc::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--color-ink);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .game-disc[aria-pressed='true']::before,
+  .game-disc[aria-pressed='true']::after {
+    animation: game-ring calc(60s / 122) ease-out infinite;
+  }
+  .game-disc[aria-pressed='true']::after {
+    animation-delay: calc(30s / 122);
+  }
+}
+@keyframes game-ring {
+  0% {
+    opacity: 0.7;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.45;
+  }
+}
+@media (hover: hover) {
+  .game-disc:hover {
+    translate: -2px -2px;
+  }
+}
+
+/* The four answers: paper cards with a number badge. */
+.game-option {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 3.75rem;
+  width: 100%;
+  padding: 0.6rem 1rem 0.6rem 0.7rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  text-align: left;
+  font: 800 1.2rem / 1.05 var(--font-display);
+  font-stretch: 94%;
+  box-shadow: 4px 4px 0 var(--color-ink);
+  cursor: pointer;
+  transition:
+    translate var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+.game-option__n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font: 700 0.9rem / 1 var(--font-sans);
+}
+@media (hover: hover) {
+  .game-option:hover {
+    translate: -2px -2px;
+    box-shadow: 6px 6px 0 var(--color-ink);
+  }
+}
+.game-option:active {
+  translate: 2px 2px;
+  box-shadow: 1px 1px 0 var(--color-ink);
+}
+
+/* Verdict pill above the reveal line. */
+.game-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font: 700 0.85rem / 1.2 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Hint: a small sticker under the disc. */
+.game-hint {
+  display: inline-block;
+  max-width: 34ch;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  rotate: -1.5deg;
+}
+
+/* Result: the big score. */
+.game-score {
+  display: block;
+  margin: 0;
+  font: 800 var(--text-display-xl) / 0.8 var(--font-display);
+  font-size: clamp(7rem, 30vw, 14rem);
+  font-stretch: 75%;
+  letter-spacing: -0.04em;
+}
+.game-score__of {
+  font-size: 0.45em;
+  letter-spacing: 0;
+}
+/* Phones: four answers in a 2 × 2 grid, so the whole round fits above the tab bar. */
+@media (max-width: 639px) {
+  .game-option {
+    gap: 0.55rem;
+    min-height: 3.5rem;
+    padding: 0.5rem 0.7rem 0.5rem 0.5rem;
+    font-size: 1rem;
+  }
+  .game-option__n {
+    width: 1.6rem;
+    height: 1.6rem;
+    font-size: 0.8rem;
+  }
+}

@@ -24,7 +24,6 @@ import { play, prefetch, stop } from '../lib/audio';
 import { previewKey } from '../lib/game/loader';
 import { useProgress } from '../lib/progress/react';
 import { progress } from '../lib/progress/store';
-import MiniPlayer from './MiniPlayer';
 import Reveal from './game/Reveal';
 import RoundPanel from './game/RoundPanel';
 import { makeDnaLookup, makeInfo, type SubgenreInfo } from './game/info';
@@ -394,10 +393,6 @@ function Session({
           )}
         </>
       )}
-
-      <MiniPlayer />
-      {/* Room so the fixed player never covers the last controls. */}
-      <div aria-hidden="true" className="h-20" />
     </div>
   );
 }

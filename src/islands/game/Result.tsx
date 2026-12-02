@@ -27,19 +27,14 @@ import {
   shareStory,
   type ShareOutcome,
 } from '../../lib/share';
+import SoundDna from '../dna/SoundDna';
 import { Icon } from './Icon';
-import { pairKey } from './info';
-import { btn, btnGhost, panel } from './styles';
-
-interface Info {
-  slug: string;
-  name: string;
-}
+import { pairKey, type SubgenreInfo } from './info';
 
 interface Props {
   game: Game;
   results: readonly RoundResult[];
-  info: (slug: string) => Info;
+  info: (slug: string) => SubgenreInfo;
   /** `"a|b"` (slugs sorted) → `/compare/…`, as in the reveal. */
   compare: Readonly<Record<string, string>>;
   siteUrl: string;
@@ -48,6 +43,15 @@ interface Props {
   streak: Streak;
   /** Progress is being saved on this device; `false` shows a note. */
   persistent: boolean;
+}
+
+/** One Wrapped-style line per score (D44: cheeky, short, numbers). */
+export function scoreLine(score: number, total: number): string {
+  if (score >= total) return 'A clean sweep. Were you the DJ?';
+  if (score === total - 1) return 'Your ears have been out dancing.';
+  if (score >= Math.ceil(total / 2)) return 'Solid night out.';
+  if (score > 0) return 'Warm-up set. The peak is coming.';
+  return 'Bold choices. Tomorrow is yours.';
 }
 
 /** Status line for each outcome. Empty for a dismissed share sheet (nothing happened). */
@@ -114,129 +118,182 @@ export default function Result({
         : ({ status: 'failed', method: 'story' } as const);
     });
 
+  const line = scoreLine(score, total);
+  // A style from today's game fills the corner of the score card (the day picks which).
+  const cornerSlug = game.rounds[dayNumber(game.date) % Math.max(1, total)]?.answer;
+  const corner = cornerSlug ? info(cornerSlug) : null;
+
   return (
-    <section className={panel} aria-labelledby="score-h" data-testid="score">
-      <h2
-        id="score-h"
-        ref={headingRef}
-        tabIndex={-1}
-        className="m-0 text-3xl font-bold outline-none"
-      >
-        You scored <span data-testid="score-value">{score}</span> / {total}
-      </h2>
-      <p className="mt-3 mb-0 text-3xl leading-none" data-testid="emoji-row">
-        <span aria-hidden="true">{markerRow(results)}</span>
-        <span className="sr-only">{markersLabel(results)}</span>
-      </p>
-      <p className="mt-2 text-text-muted" data-testid="score-hints">
-        Hints used in {hintsUsed(results)} of {total} rounds.
-      </p>
-      <p className="mt-2 mb-0 font-semibold" data-testid="streak">
-        {streak.current > 0
-          ? `Streak: ${streak.current} ${streak.current === 1 ? 'day' : 'days'} in a row`
-          : 'No streak yet'}
-        {streak.best > streak.current ? (
-          <span className="font-normal text-text-muted"> (best {streak.best})</span>
+    <section className="flex flex-col gap-6" aria-labelledby="score-h" data-testid="score">
+      {/* 1. The number. */}
+      <div className="panel panel-pink relative overflow-hidden">
+        {corner ? (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-[12%] -right-[14%] w-[58%] max-w-[22rem]"
+          >
+            <SoundDna dna={corner.dna} bpm={corner.bpm ?? 120} label={corner.name} tone="green" />
+          </div>
         ) : null}
-      </p>
-      {!persistent ? (
-        <p className="mt-2 mb-0 text-text-muted" role="note" data-testid="not-saved">
-          Your progress won&rsquo;t be saved: this browser blocks storage on the device, so the
-          streak starts again next visit.
-        </p>
-      ) : null}
+        <p className="eyebrow relative">Houser Daily #{dayNumber(game.date)}</p>
+        <h2 id="score-h" ref={headingRef} tabIndex={-1} className="relative mt-3 outline-none">
+          <span className="sr-only">
+            You scored {score} out of {total}.{' '}
+          </span>
+          <span className="game-score" aria-hidden="true">
+            <span data-testid="score-value">{score}</span>
+            <span className="game-score__of">/{total}</span>
+          </span>
+          <span className="text-display-md mt-4 block">{line}</span>
+        </h2>
+        <div className="relative mt-6 grid max-w-md grid-cols-2 gap-4">
+          <div>
+            <p className="eyebrow" aria-hidden="true">
+              Streak
+            </p>
+            <p className="text-display-sm m-0" data-testid="streak">
+              {streak.current > 0 ? (
+                <>
+                  <span className="sr-only">Streak: </span>
+                  {streak.current} {streak.current === 1 ? 'day' : 'days'}
+                  <span className="sr-only"> in a row</span>
+                </>
+              ) : (
+                'No streak yet'
+              )}
+              {streak.best > streak.current ? (
+                <span className="block text-sm font-normal opacity-75">(best {streak.best})</span>
+              ) : null}
+            </p>
+          </div>
+          <div>
+            <p className="eyebrow" aria-hidden="true">
+              Hints
+            </p>
+            <p className="text-display-sm m-0" data-testid="score-hints">
+              <span className="sr-only">Hints used in </span>
+              {hintsUsed(results)} of {total}
+              <span className="sr-only"> rounds</span>
+            </p>
+          </div>
+        </div>
+        {!persistent ? (
+          <p className="relative mt-4 mb-0 text-sm" role="note" data-testid="not-saved">
+            Your progress won&rsquo;t be saved: this browser blocks storage on the device, so the
+            streak starts again next visit.
+          </p>
+        ) : null}
+      </div>
 
-      <ol className="mt-5 flex list-none flex-col gap-2 p-0">
-        {results.map((r, i) => {
-          const g = game.rounds[i];
-          if (!g) return null;
-          const answer = info(g.answer);
-          const pick = info(r.picked);
-          const compareHref = r.correct ? undefined : compare[pairKey(r.picked, g.answer)];
-          return (
-            <li
-              key={i}
-              data-testid={`result-${i + 1}`}
-              className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md bg-surface-overlay px-4 py-3"
-            >
-              <span className="font-semibold">Round {i + 1}</span>
-              <span
-                className={`inline-flex items-center gap-1.5 font-semibold ${
-                  r.correct ? 'text-success' : 'text-danger'
-                }`}
+      {/* 2. Track by track. */}
+      <div className="panel panel-paper">
+        <h3 className="text-display-sm m-0">Track by track</h3>
+        <ol className="mt-4 flex list-none flex-col gap-3 p-0">
+          {results.map((r, i) => {
+            const g = game.rounds[i];
+            if (!g) return null;
+            const answer = info(g.answer);
+            const pick = info(r.picked);
+            const compareHref = r.correct ? undefined : compare[pairKey(r.picked, g.answer)];
+            return (
+              <li
+                key={i}
+                data-testid={`result-${i + 1}`}
+                className="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1"
               >
-                <Icon kind={r.correct ? 'check' : 'cross'} />
-                {r.correct ? 'Correct' : 'Wrong'}
-              </span>
-              <span>{r.correct ? answer.name : `${answer.name} (you picked ${pick.name})`}</span>
-              <span className="text-text-muted">{r.hintUsed ? 'Hint used' : 'No hint'}</span>
-              <span className="flex w-full flex-wrap gap-x-4 gap-y-1 text-sm">
-                <a href={`/subgenres/${answer.slug}`} target="_blank" rel="noopener">
-                  Learn about {answer.name}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-                {compareHref ? (
-                  <a href={compareHref} target="_blank" rel="noopener">
-                    Compare {pick.name} and {answer.name}
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                ) : null}
+                <div className={r.correct ? undefined : 'row-span-2'}>
+                  <SoundDna
+                    dna={answer.dna}
+                    bpm={answer.bpm ?? 120}
+                    label={answer.name}
+                    motion="none"
+                    tone={i % 2 ? 'green' : 'pink'}
+                    className="w-12"
+                  />
+                </div>
+                <p className="m-0 flex flex-wrap items-center gap-x-2 font-semibold">
+                  <span className="game-verdict">
+                    <Icon kind={r.correct ? 'check' : 'cross'} size={14} />
+                    {r.correct ? 'Correct' : 'Wrong'}
+                  </span>
+                  <span>{answer.name}</span>
+                  {r.correct ? null : (
+                    <span className="font-normal opacity-75">you said {pick.name}</span>
+                  )}
+                </p>
                 {r.correct ? null : (
-                  <a
-                    href={`/practice?pair=${pairId(r.picked, g.answer)}`}
-                    data-testid={`practice-pair-${i + 1}`}
-                  >
-                    Practice {pick.name} vs {answer.name}
-                  </a>
+                  <p className="m-0 flex flex-wrap gap-x-4 text-sm">
+                    <a href={`/subgenres/${answer.slug}`} target="_blank" rel="noopener">
+                      More on {answer.name}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    {compareHref ? (
+                      <a href={compareHref} target="_blank" rel="noopener">
+                        Hear {answer.name} vs {pick.name}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : null}
+                    <a
+                      href={`/practice?pair=${pairId(r.picked, g.answer)}`}
+                      data-testid={`practice-pair-${i + 1}`}
+                    >
+                      Practice the two
+                    </a>
+                  </p>
                 )}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
 
-      <div className="mt-8 border-t border-border pt-6" data-testid="share-panel">
-        <h3 className="m-0 text-xl font-semibold">Share your result</h3>
-        <p className="mt-2 text-sm text-text-muted">
-          No answers or track names are in it, so nobody gets spoiled.
+      {/* 3. Share. */}
+      <div className="panel panel-green" data-testid="share-panel">
+        <h3 className="text-display-md m-0">Brag a little.</h3>
+        <p className="mt-3 mb-0">No answers or track names in it, so nobody gets spoiled.</p>
+        <p className="mt-4 mb-0 text-4xl leading-none" data-testid="emoji-row">
+          <span aria-hidden="true">{markerRow(results)}</span>
+          <span className="sr-only">{markersLabel(results)}</span>
         </p>
         <pre
-          className="mt-3 overflow-x-auto rounded-md bg-surface-overlay p-4 font-sans text-base whitespace-pre-wrap"
+          className="mt-4 overflow-x-auto rounded-lg bg-[color-mix(in_srgb,currentColor_8%,transparent)] p-4 font-sans text-sm whitespace-pre-wrap"
           data-testid="share-preview"
         >
           {message.full}
         </pre>
-        <p className="mt-4 flex flex-wrap gap-3">
-          <button type="button" className={btn} data-testid="share" onClick={onShare}>
+        <p className="mt-5 mb-0 flex flex-wrap gap-3">
+          <button type="button" className="btn btn-primary" data-testid="share" onClick={onShare}>
             Share result
           </button>
-          <button type="button" className={btnGhost} data-testid="share-story" onClick={onStory}>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            data-testid="share-story"
+            onClick={onStory}
+          >
             Save story image
           </button>
         </p>
         <p
           role="status"
           aria-live="polite"
-          className="mt-3 mb-0 min-h-6 font-semibold text-success"
+          className="mt-3 mb-0 min-h-6 font-semibold"
           data-testid="share-status"
         >
           {status}
         </p>
       </div>
 
-      <Countdown date={game.date} />
-
-      <p className="mt-6 flex flex-wrap gap-3">
-        <a href="/practice" className={btn}>
-          Practice more
-        </a>
-        <a href="/me" className={btnGhost}>
-          My progress
-        </a>
-        <a href="/subgenres" className={btnGhost}>
-          Learn the subgenres
-        </a>
-      </p>
+      {/* 4. Tomorrow. */}
+      <div className="px-2">
+        <Countdown date={game.date} />
+        <p className="mt-5 mb-0 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <a href="/practice" className="btn btn-secondary">
+            Keep practising
+          </a>
+          <a href="/me">My progress</a>
+        </p>
+      </div>
     </section>
   );
 }
@@ -291,15 +348,14 @@ function Countdown({ date }: { date: string }) {
   }, [date]);
 
   return (
-    <p ref={ref} className="mt-6 mb-0" data-testid="countdown-line">
+    <p ref={ref} className="m-0 text-lg" data-testid="countdown-line">
       {newDay ? (
         <>
           A new game is ready. <a href="/daily">Play it</a>
         </>
       ) : (
         <>
-          Come back tomorrow for a new game. Next one in{' '}
-          <strong data-testid="countdown">{text}</strong>.
+          Same time tomorrow? The next five drop in <strong data-testid="countdown">{text}</strong>.
         </>
       )}
     </p>

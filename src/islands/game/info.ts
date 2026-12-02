@@ -5,6 +5,8 @@ export interface SubgenreInfo {
   slug: string;
   name: string;
   dna: Dna;
+  /** Middle of its BPM range, for the Star's motion (120 when unknown). */
+  bpm?: number;
 }
 
 /** Key for a pair of subgenres in the `compare` map: slugs sorted, joined with `|`. */

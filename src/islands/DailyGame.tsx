@@ -21,16 +21,17 @@ import { prefetch, play, stop } from '../lib/audio';
 import { localDate, isValidDate } from '../lib/game/date';
 import { loadDailyGame, previewKey, type LoadResult } from '../lib/game/loader';
 import { hintsUsed, initialSession, reduce, score, type Session } from '../lib/game/session';
+import { dayNumber } from '../core/share';
+import type { Dna } from '../core/types';
 import { useProgress } from '../lib/progress/react';
 import { progress } from '../lib/progress/store';
 import { SITE_URL } from '../lib/site-config';
-import MiniPlayer from './MiniPlayer';
 import Result from './game/Result';
 import Reveal from './game/Reveal';
 import RoundPanel from './game/RoundPanel';
 import { makeDnaLookup, makeInfo, type SubgenreInfo } from './game/info';
 import { restoreSession, toRecords } from './game/restore';
-import { btn, btnGhost, panel } from './game/styles';
+import SoundDna from './dna/SoundDna';
 import { useGameKeys } from './game/useGameKeys';
 
 export type { SubgenreInfo } from './game/info';
@@ -42,6 +43,17 @@ interface Props {
   /** Origin for the link in the share text; defaults to the site constant. */
   siteUrl?: string;
 }
+
+/** The intro's mystery Star: every dimension at 5, so it gives nothing away. */
+const MYSTERY: Dna = { tempo: 5, groove: 5, percussion: 5, melody: 5, vocals: 5, energy: 5 };
+/** A small "?" sticker for the small intro Star. */
+const STICKER = {
+  width: '2.4rem',
+  height: '2.4rem',
+  fontSize: '1.2rem',
+  top: '-6%',
+  right: '-12%',
+};
 
 type LoadState = { kind: 'loading' } | LoadResult;
 
@@ -80,8 +92,8 @@ export default function DailyGame({ subgenres, compare, siteUrl = SITE_URL }: Pr
       )}
 
       {load.kind === 'none' && (
-        <section className={panel} data-testid="daily-empty" aria-labelledby="empty-h">
-          <h2 id="empty-h" className="m-0 text-2xl font-semibold">
+        <section className="panel panel-paper" data-testid="daily-empty" aria-labelledby="empty-h">
+          <h2 id="empty-h" className="text-display-sm m-0">
             No game today yet
           </h2>
           <p className="mt-3 max-w-prose text-text-muted">
@@ -89,13 +101,13 @@ export default function DailyGame({ subgenres, compare, siteUrl = SITE_URL }: Pr
             each subgenre sounds like.
           </p>
           <p className="mt-5 flex flex-wrap gap-3">
-            <a href="/subgenres" className={btn}>
+            <a href="/subgenres" className="btn btn-primary">
               Browse subgenres
             </a>
             {load.nearest ? (
               <a
                 href={`?date=${load.nearest}`}
-                className={btnGhost}
+                className="btn btn-secondary"
                 data-testid="dev-nearest"
                 data-date={load.nearest}
               >
@@ -107,15 +119,19 @@ export default function DailyGame({ subgenres, compare, siteUrl = SITE_URL }: Pr
       )}
 
       {load.kind === 'error' && (
-        <section className={panel} data-testid="daily-error" aria-labelledby="err-h">
-          <h2 id="err-h" className="m-0 text-2xl font-semibold">
+        <section className="panel panel-paper" data-testid="daily-error" aria-labelledby="err-h">
+          <h2 id="err-h" className="text-display-sm m-0">
             Could not load today&rsquo;s game
           </h2>
           <p role="alert" className="mt-3 text-text-muted">
             {load.message}
           </p>
           <p className="mt-5">
-            <button type="button" className={btn} onClick={() => setAttempt((n) => n + 1)}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => setAttempt((n) => n + 1)}
+            >
               Try again
             </button>
           </p>
@@ -268,16 +284,28 @@ function Playing({
       </p>
 
       {s.phase === 'intro' && (
-        <section className={panel} aria-labelledby="intro-h" data-testid="daily-intro">
-          <h2 id="intro-h" className="m-0 text-2xl font-semibold">
-            Today&rsquo;s game
-          </h2>
-          <p className="mt-3 max-w-prose text-text-muted">
-            {total} previews, 30 seconds each. Pick the style from four options.
-          </p>
-          <p className="mt-5">
-            <button type="button" ref={startRef} className={btn} onClick={onStart}>
-              Start
+        <section className="panel panel-paper" aria-labelledby="intro-h" data-testid="daily-intro">
+          <div className="flex items-center gap-5 md:gap-8">
+            <div className="relative w-24 shrink-0 md:w-40">
+              <SoundDna dna={MYSTERY} bpm={122} label="Today’s first track" />
+              <span className="sticker" aria-hidden="true" style={STICKER}>
+                ?
+              </span>
+            </div>
+            <div>
+              <p className="eyebrow">Today</p>
+              <h2 id="intro-h" className="text-display-md mt-1">
+                Houser Daily #{dayNumber(game.date)}
+              </h2>
+            </div>
+          </div>
+          <p className="mt-5 max-w-[44ch] text-lg">{total} tracks, 30 seconds each, 4 choices.</p>
+          <p className="mt-6 mb-0">
+            <button type="button" ref={startRef} className="btn btn-primary" onClick={onStart}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              Play today&rsquo;s five
             </button>
           </p>
         </section>
@@ -285,21 +313,25 @@ function Playing({
 
       {(s.phase === 'round' || s.phase === 'reveal') && round && (
         <>
-          <div className="flex items-center justify-between gap-4" data-testid="progress">
-            <p className="m-0 font-semibold text-text-muted">
+          <div className="game-count" data-testid="progress">
+            <p className="game-count__n" aria-hidden="true">
+              {String(s.index + 1).padStart(2, '0')}
+              <span> / {String(total).padStart(2, '0')}</span>
+            </p>
+            <p className="sr-only">
               Round {s.index + 1} of {total}
             </p>
-            <div aria-hidden="true" className="flex gap-1.5">
+            <div aria-hidden="true" className="game-pips">
               {game.rounds.map((_, i) => (
                 <span
                   key={i}
-                  className={`h-2 w-8 rounded-full ${
+                  className={
                     i < s.index || (i === s.index && s.phase === 'reveal')
-                      ? 'bg-accent'
+                      ? 'is-done'
                       : i === s.index
-                        ? 'bg-text-muted'
-                        : 'bg-surface-overlay'
-                  }`}
+                        ? 'is-now'
+                        : ''
+                  }
                 />
               ))}
             </div>
@@ -329,8 +361,9 @@ function Playing({
               headingRef={headingRef}
               liked={liked}
               onToggleLike={onToggleLike}
-              nextLabel={s.index >= total - 1 ? 'See score' : 'Next round'}
+              nextLabel={s.index >= total - 1 ? 'See your score' : 'Next track'}
               onNext={onNext}
+              index={s.index}
             />
           )}
         </>
@@ -348,10 +381,6 @@ function Playing({
           persistent={status.persistent}
         />
       )}
-
-      <MiniPlayer />
-      {/* Room so the fixed player never covers the last controls. */}
-      <div aria-hidden="true" className="h-20" />
     </div>
   );
 }
