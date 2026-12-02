@@ -6,6 +6,8 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ### Changed
 
+- P-02 Sound DNA: the "Star" replaces the blob (D45). Six arms on a true 0–10 scale with an optional grid and labels, an echo outline on every beat, a slow shadow drift seeded per style, an overprint compare with a `DnaKey` legend, and a `/dev/sound-dna` preview of every place it is used. Shape knobs live in `STAR` (`src/core/dna-shape.ts`).
+
 - P-02.4a: new home page in four flyer panels: the Daily entry (paper, primary "Play today's five" and secondary "Learn the styles first"), a strip of print cards for every subgenre (pink), the deep vs tech teaser with the two-sticker DNA (green), and an about section with a coffee button that appears once `COFFEE_URL` is set (`src/lib/site-config.ts`). 0 KB JS.
 - P-02.3: copy pass in the Houser voice (D44, `docs/voice.md`). All 25 subgenre and comparison texts get a `tagline`, an answer-first `summary`, tighter cues (≤ 14 words) and a rewritten body with one sensory image per page. Facts, DNA, anchors, sources and tracks are unchanged; everything stays `draft` for Ruslan's review.
 - P-02.2: signature components (D43). Sound DNA prints (`SoundDna`, shape and print logic in `src/core/dna-shape.ts`): a blob per subgenre with a halftone print read from its DNA, a CSS-only beat pulse at its BPM (row prints move on hover on desktop, near the middle of the screen on phones), and a two-sticker compare view. Paper print cards on `/subgenres`, tinted track rows, and a new header: a top bar on desktop and a floating bottom tab bar on phones (Daily, Learn, Compare, Me). The mini player floats above the tab bar. All shown on `/dev/ui`.

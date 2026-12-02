@@ -387,25 +387,39 @@ body {
   }
 }
 
-/* ---------- Sound DNA prints (SoundDna.astro) ----------
+/* ---------- Sound DNA, the "Star" (SoundDna.astro, D45) ----------
+ * The one place for its colours and motion; the shape is `STAR` in src/core/dna-shape.ts.
  * Surface-aware colours: paper body on the dark page, ink body on panels. */
 :root {
   --dna-body: var(--color-paper);
-  --dna-back: var(--color-surface-overlay);
   --dna-line: var(--color-paper);
+  /* Compare overprint inks: first style, second style, both. */
+  --dna-a: var(--color-pink);
+  --dna-b: var(--color-green);
 }
 .panel-paper,
 .panel-pink,
 .panel-green {
   --dna-body: var(--color-ink);
-  --dna-back: var(--color-paper);
   --dna-line: var(--color-ink);
+}
+/* An ink that matches the panel would vanish: it turns paper there. */
+.panel-pink {
+  --dna-a: var(--color-paper);
+}
+.panel-green {
+  --dna-b: var(--color-paper);
+}
+.panel-paper {
+  --dna-a: var(--color-pink);
+  --dna-b: var(--color-green);
 }
 .dna {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
+  --beat: calc(60s / var(--bpm, 120));
 }
 .dna[data-tone='pink'] {
   --dna-print: var(--color-pink);
@@ -439,16 +453,32 @@ body {
   stroke: var(--dna-print);
   stroke-linecap: round;
 }
-.dna__back {
-  fill: var(--dna-back);
+.dna__grid {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-opacity: 0.22;
+  stroke-width: 1.5;
+  stroke-dasharray: 2 5;
+  stroke-linecap: round;
 }
-.dna__print--back {
-  --dna-print: var(--dna-line);
+.dna__ink-a {
+  fill: var(--dna-a);
 }
-.dna__outline {
+.dna__ink-b {
+  fill: var(--dna-b);
+}
+.dna__ink-both {
+  fill: var(--dna-body);
+}
+.dna__line-a,
+.dna__line-b {
   fill: none;
   stroke: var(--dna-line);
-  stroke-width: 6;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.dna__line-b {
+  stroke-dasharray: 9 7;
 }
 .dna__label {
   font: 600 20px var(--font-sans);
@@ -461,40 +491,77 @@ body {
   font-stretch: 85%;
   fill: var(--color-text);
 }
+/* The strongest dimension: pink on the dark page (7.2:1), plain text colour on panels. */
+.dna__label.is-lead,
+.dna__label.is-lead .dna__value {
+  fill: var(--dna-lead, var(--dna-print));
+}
+.panel-paper,
+.panel-pink,
+.panel-green {
+  --dna-lead: var(--color-text);
+}
 
-/* Motion: a beat pulse (scale from the centre at the BPM) and a slow breathe. Both are
+/* Motion. Each beat throws an echo outline out of the star; the shadow drifts slowly round its
+ * offset (loop length, direction, start and ellipse are seeded per style, see driftOf). Both are
  * multiplied by --live (0 = still, 1 = moving), so "when to move" is pure CSS, no JS. */
 @property --live {
   syntax: '<number>';
   inherits: true;
   initial-value: 1;
 }
-.dna__beat,
-.dna__breathe {
+.dna__echo {
+  fill: none;
+  stroke: var(--dna-shadow);
+  stroke-width: 5;
+  opacity: 0;
   transform-box: view-box;
-  transform-origin: center;
+  transform-origin: 0 0;
+  animation: dna-echo var(--beat) ease-out infinite;
 }
-.dna__beat {
-  animation: dna-beat calc(60s / var(--bpm, 120)) var(--ease-standard) infinite;
-}
-.dna__breathe {
-  animation: dna-breathe 7s ease-in-out infinite alternate;
-}
-@keyframes dna-beat {
+@keyframes dna-echo {
   0% {
-    scale: calc(1 + 0.045 * var(--live));
-  }
-  35%,
-  100% {
+    opacity: calc(0.9 * var(--live));
     scale: 1;
   }
-}
-@keyframes dna-breathe {
-  from {
-    scale: calc(1 + 0.02 * var(--live)) calc(1 - 0.015 * var(--live));
+  75%,
+  100% {
+    opacity: 0;
+    scale: 1.28;
   }
-  to {
-    scale: calc(1 - 0.015 * var(--live)) calc(1 + 0.02 * var(--live));
+}
+.dna__shadow {
+  --ex: calc(var(--drift-x, 3px) * var(--live));
+  --ey: calc(var(--drift-y, 3px) * var(--live));
+  animation: dna-drift calc(var(--beat) * var(--drift-loop, 4)) linear infinite
+    var(--drift-dir, normal);
+  animation-delay: calc(var(--beat) * var(--drift-loop, 4) * var(--drift-phase, 0) * -1);
+}
+@keyframes dna-drift {
+  0%,
+  100% {
+    translate: calc(16px + var(--ex)) 16px;
+  }
+  12.5% {
+    translate: calc(16px + 0.707 * var(--ex)) calc(16px + 0.707 * var(--ey));
+  }
+  25% {
+    translate: 16px calc(16px + var(--ey));
+  }
+  37.5% {
+    translate: calc(16px - 0.707 * var(--ex)) calc(16px + 0.707 * var(--ey));
+  }
+  50% {
+    translate: calc(16px - var(--ex)) 16px;
+  }
+  62.5% {
+    translate: calc(16px - 0.707 * var(--ex)) calc(16px - 0.707 * var(--ey));
+  }
+  75% {
+    translate: 16px calc(16px - var(--ey));
+  }
+  87.5% {
+    translate: calc(16px + 0.707 * var(--ex)) calc(16px - 0.707 * var(--ey));
   }
 }
 .dna[data-motion='none'],
@@ -518,7 +585,7 @@ body {
     }
   }
 }
-/* Only the blobs near the middle of the screen move on touch screens. */
+/* Only the prints near the middle of the screen move on touch screens. */
 @keyframes dna-live {
   0%,
   32%,
@@ -535,11 +602,41 @@ body {
   .dna {
     --live: 0 !important;
   }
-  .dna__beat,
-  .dna__breathe,
+  .dna__echo,
+  .dna__shadow,
   .dna[data-motion='row'] {
     animation: none !important;
   }
+}
+
+/* Compare legend (DnaKey.astro): same inks as the print. */
+.dna-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.dna-key li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.dna-key__swatch {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.35rem;
+  border: 2px solid var(--dna-line);
+}
+.dna-key__a {
+  background: var(--dna-a);
+}
+.dna-key__b {
+  background: var(--dna-b);
+  border-style: dashed;
+}
+.dna-key__both {
+  background: var(--dna-body);
 }
 
 /* ---------- Display width by size: condensed when big, opening up as it gets smaller ---------- */
