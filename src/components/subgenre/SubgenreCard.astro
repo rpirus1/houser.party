@@ -15,7 +15,7 @@ interface Props {
   tone?: 'pink' | 'green';
   /** Slight sticker tilt, for strips. */
   tilt?: 'left' | 'right';
-  /** One line under the name. Defaults to the summary's first sentence until taglines exist. */
+  /** One line under the name. Defaults to the tagline, then the summary's first sentence. */
   line?: string;
 }
 const { entry, tone = 'pink', tilt, line } = Astro.props;
@@ -42,6 +42,6 @@ const bpm = Math.round((data.bpm_min + data.bpm_max) / 2);
     </a>
   </h3>
   <p class="eyebrow mt-1">{bpmLabel(data)} BPM</p>
-  <p class="mt-2 text-sm">{line ?? firstSentence(data.summary)}</p>
+  <p class="mt-2 text-sm">{line ?? data.tagline ?? firstSentence(data.summary)}</p>
   {data.status === 'draft' && <DraftBadge />}
 </article>

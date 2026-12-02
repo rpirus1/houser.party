@@ -4,10 +4,11 @@ Audience: 20–40, goes out occasionally, not a DJ. English, global.
 
 ## Voice
 
-- Answer-first. The `summary` (≤ 60 words) says what it is, its BPM range, how to recognise it and 3 artists. AI answers will quote it, so make it factual and self-contained.
-- Show, don't define: concrete listening cues ("hand drums and shakers carry the groove from the first bar") beat genre history.
-- Plain words. Explain any jargon (e.g. "four-on-the-floor") once, inline. No hype ("banger", "the best").
-- British or US spelling: US.
+**Read `docs/voice.md` first.** It is the voice (the friend who takes you out), the slop list and the rules per field. In short:
+
+- `tagline` (≤ 45 characters): a feeling or a scene, the first line on the page and on cards.
+- `summary` (≤ 60 words): answer-first and factual. What it is, usual BPM, one way to recognise it, 2–3 artists. Google and AI answers quote it.
+- Body: one sensory image per page, short paragraphs, hearable details over history. Plain words; explain jargon once, inline. No hype. US spelling.
 
 ## Facts
 

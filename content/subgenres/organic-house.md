@@ -11,13 +11,14 @@ dna:
 bpm_min: 112
 bpm_max: 122
 era: Late 2010s onward
+tagline: Sunset, hand drums, nowhere to be
 summary: >-
-  Organic house is a slower, earthy style of house, usually 112-122 BPM, built on acoustic instruments, hand percussion and natural textures. Mellow, cinematic and sunset-friendly. Think Bedouin, Monolink and Lee Burridge.
+  Organic house is slow, earthy house music, usually 112-122 BPM. Hand drums, flutes and guitars sit over a soft, rolling kick, and tracks drift rather than drop. It's made for sunsets and open-air sets. Bedouin, Monolink and Lee Burridge are its best-known names.
 cues:
-  - text: Acoustic sounds, such as guitar, flute or hand drums, sit alongside the synths.
-  - text: The beat is soft and loose, closer to a heartbeat than a club thump.
-  - text: Slow, flowing melodies and long atmospheric pads create a wide, open feel.
-  - text: Vocals are rare and usually wordless or whispered.
+  - text: Hand drums, flute or guitar play right next to the synths.
+  - text: A soft, loose kick, more heartbeat than club thump.
+  - text: Slow melodies over long pads that make the room feel wide.
+  - text: Vocals are rare, and usually wordless or whispered.
 relations:
   related: []
   often_confused: [afro-house, melodic-house, deep-house]
@@ -38,16 +39,16 @@ status: draft
 
 ## What it sounds like
 
-It feels natural and unhurried. Instruments you can almost picture being played, with soft drums and warm bass, replace the sharp, synthetic sounds of most club music. Tracks drift and build slowly.
+Remember the last hour of a festival, when the sun drops and nobody wants to leave? That's organic house. Hand drums, a flute somewhere, a bassline you feel more than hear. Nothing's in a hurry, and neither are you.
 
-You hear it in sunrise and sunset sets, festivals and livestreams in scenic places.
+Tracks build slowly and rarely drop. You'll hear it in sunrise and sunset sets, in the desert, and on any livestream filmed from a cliff.
 
 ## Where it came from
 
-It grew in the late 2010s out of deep, melodic and Afro-influenced house, with a calmer, more reflective mood. Beatport added a genre for it around 2020.
+It grew out of deep, melodic and Afro-influenced house in the late 2010s, as DJs went looking for something calmer. Beatport gave it a genre of its own around 2020.
 
 ## How to tell it apart
 
-- **Afro house:** punchier and more rhythmic, with chanted vocals. Organic house floats.
-- **Melodic house:** more synthetic and emotional, with big builds. Organic house is more earthy.
-- **Deep house:** smoother and more synthetic; no acoustic or world-music colors.
+- **Afro house** is punchier and drum-led, often with chanted vocals. Organic house floats.
+- **Melodic house** is more synthetic and goes for big emotional builds. Organic house stays earthy.
+- **Deep house** is smoother and fully electronic, without the acoustic, hand-played colors.

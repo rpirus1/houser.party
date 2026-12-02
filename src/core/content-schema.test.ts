@@ -68,6 +68,15 @@ function triangle(): Record<string, Subgenre> {
 const messages = (issues: { message: string }[]) => issues.map((i) => i.message).join('\n');
 
 describe('subgenreSchema', () => {
+  it('accepts a tagline up to 45 characters and rejects a longer one', () => {
+    expect(
+      subgenreSchema.safeParse(subgenre({ tagline: 'Sunset, hand drums, nowhere to be.' })).success,
+    ).toBe(true);
+    const r = subgenreSchema.safeParse(subgenre({ tagline: 'x'.repeat(46) }));
+    expect(r.success).toBe(false);
+    if (!r.success) expect(JSON.stringify(formatZodError(r.error))).toMatch(/tagline/);
+  });
+
   it('accepts a valid subgenre and fills relation defaults', () => {
     const r = subgenreSchema.safeParse({ ...subgenre(), relations: {} });
     expect(r.success).toBe(true);
@@ -125,6 +134,13 @@ describe('comparisonSchema', () => {
     cues: [{ text: 'x', side: 'a' }, { text: 'y' }],
     status: 'draft',
   };
+
+  it('accepts an optional tagline', () => {
+    expect(
+      comparisonSchema.safeParse({ ...base, tagline: 'Different rooms, same club.' }).success,
+    ).toBe(true);
+    expect(comparisonSchema.safeParse({ ...base, tagline: 'x'.repeat(46) }).success).toBe(false);
+  });
 
   it('accepts a valid comparison and defaults cue side to both', () => {
     const r = comparisonSchema.safeParse(base);
