@@ -67,13 +67,8 @@ test('does not repeat a track in a dozen rounds', async ({ page }) => {
   const seen: string[] = [];
   for (let n = 0; n < 12; n++) {
     await playRound(page);
-    // The reveal names the track ("Track: Title – Artist"), so it is the identity of the round.
-    seen.push(
-      await page
-        .getByTestId('reveal')
-        .locator('p', { hasText: /^Track:/ })
-        .innerText(),
-    );
+    // The reveal names the track ("Title · Artist"), so it is the identity of the round.
+    seen.push(await page.getByTestId('reveal-track').locator('span').first().innerText());
     await page.getByTestId('next').click();
   }
   expect(new Set(seen).size).toBe(12);

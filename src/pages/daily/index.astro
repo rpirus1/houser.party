@@ -16,6 +16,7 @@ const subgenres = (await loadSubgenres()).map((e) => ({
   slug: e.id,
   name: e.data.name,
   dna: e.data.dna,
+  bpm: Math.round((e.data.bpm_min + e.data.bpm_max) / 2),
 }));
 
 // Compare pages arrive with W2-03 as `/compare/<a>-vs-<b>`. Link only to those that exist.
@@ -35,12 +36,12 @@ const compare = Object.fromEntries(
   image={SITE_CARD_PATH}
   imageAlt={SITE_CARD_ALT}
 >
-  <div class="mx-auto flex max-w-prose flex-col gap-6">
-    <header class="flex flex-col gap-2">
+  <div class="daily mx-auto flex max-w-3xl flex-col gap-6">
+    <header class="daily__head flex flex-col gap-3">
       {/* The static headline is the largest element, so LCP lands at first paint instead of
           after the island loads today's game (P-02, LCP budget). */}
-      <h1 class="m-0 text-display-lg">Name this subgenre</h1>
-      <p class="m-0 text-lg text-text-muted">A new set of five previews every day.</p>
+      <h1 class="m-0 text-display-md">Five tracks. Name the house.</h1>
+      <p class="m-0 text-lg text-text-muted">New every day. About 3 minutes.</p>
     </header>
     <DailyGame client:load subgenres={subgenres} compare={compare} siteUrl={siteUrl()} />
     <noscript>

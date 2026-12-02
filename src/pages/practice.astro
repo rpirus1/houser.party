@@ -16,6 +16,7 @@ const subgenres = (await loadSubgenres()).map((e) => ({
   slug: e.id,
   name: e.data.name,
   dna: e.data.dna,
+  bpm: Math.round((e.data.bpm_min + e.data.bpm_max) / 2),
   cues: e.data.cues.map((c) => c.text),
   related: e.data.relations.related,
   often_confused: e.data.relations.often_confused,

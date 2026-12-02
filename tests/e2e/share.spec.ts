@@ -40,7 +40,7 @@ async function playGame(page: Page) {
   const res = await page.request.get(`/daily/${utcToday()}.json`);
   const rounds = ((await res.json()) as { rounds: Round[] }).rounds;
   await page.goto('/daily');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: /^Play today/ }).click();
   const markers: string[] = [];
   const labels: string[] = [];
   for (const [i, round] of rounds.entries()) {
@@ -87,7 +87,7 @@ test.describe('result screen', () => {
     // Every round lists its answer and a link to the subgenre.
     for (let i = 1; i <= 5; i++) {
       await expect(
-        page.getByTestId(`result-${i}`).getByRole('link', { name: /^Learn about / }),
+        page.getByTestId(`result-${i}`).getByRole('link', { name: /^More on / }),
       ).toHaveAttribute('href', /^\/subgenres\/[a-z0-9-]+$/);
     }
 

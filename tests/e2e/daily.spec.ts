@@ -159,7 +159,7 @@ test.describe('full game, keyboard only', () => {
     await page.goto('/daily');
 
     // Intro: Start has focus, so Enter starts.
-    const start = page.getByRole('button', { name: 'Start' });
+    const start = page.getByRole('button', { name: /^Play today/ });
     await expect(start).toBeFocused();
     await page.keyboard.press('Enter');
 
@@ -204,8 +204,13 @@ test.describe('full game, keyboard only', () => {
       );
       await expect(page.getByTestId('dna-overlay')).toBeVisible();
       await expect(page.getByTestId('dna-overlay').locator('svg[role="img"]')).toHaveCount(1);
-      await expect(page.getByTestId('dna-table')).toHaveCount(1);
-      await expect(page.locator('[data-series="b"]')).toHaveCount(wanted[i] ? 0 : 1);
+      // Right: the answer's Star alone. Wrong: the answer over your pick, with its key.
+      await expect(page.getByTestId('dna-overlay').locator('svg.dna--pair')).toHaveCount(
+        wanted[i] ? 0 : 1,
+      );
+      await expect(page.getByTestId('dna-overlay').locator('.dna-key')).toHaveCount(
+        wanted[i] ? 0 : 1,
+      );
       await expect(page.getByTestId('reveal-links').getByRole('link')).toHaveCount(
         wanted[i] ? 1 : 2,
       );
@@ -237,7 +242,7 @@ test.describe('full game, keyboard only', () => {
     await trackAudioElements(page);
     const mocks = await mock(page);
     await page.goto('/daily');
-    await page.getByRole('button', { name: 'Start' }).click();
+    await page.getByRole('button', { name: /^Play today/ }).click();
     const game = mocks.games.get(utcToday()) as Game;
 
     await expect.poll(() => audibleCount(page)).toBe(1);

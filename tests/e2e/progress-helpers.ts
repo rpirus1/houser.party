@@ -111,7 +111,7 @@ export async function playDaily(
 ): Promise<DailyRound[]> {
   const rounds = await fetchToday(page);
   await page.goto('/daily');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: /^Play today/ }).click();
   for (const [i, round] of rounds.entries()) {
     await expect(page.getByTestId('round')).toBeVisible();
     const wrongPick = round.options.find((o) => o !== round.answer) as string;

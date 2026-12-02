@@ -41,7 +41,7 @@ test.describe('daily result persists', () => {
     await expect(page.getByTestId('score-value')).toHaveText('3');
     await expect(page.getByTestId('streak')).toHaveText('Streak: 1 day in a row');
     await expect(page.getByTestId('daily-intro')).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Start' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^Play today/ })).toHaveCount(0);
     // The two wrong rounds are listed with their answers.
     await expect(page.getByTestId('result-2')).toContainText('Wrong');
     await expect(page.getByTestId('result-1')).toContainText('Correct');
@@ -155,7 +155,7 @@ test.describe('/me', () => {
 
   test('the keyboard key L toggles a like during a game', async ({ page }) => {
     await page.goto('/daily');
-    await expect(page.getByRole('button', { name: 'Start' })).toBeFocused();
+    await expect(page.getByRole('button', { name: /^Play today/ })).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page.locator('#round-h')).toBeFocused();
     await page.keyboard.press('1');
