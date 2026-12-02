@@ -54,7 +54,9 @@
   /* ---------- Type ---------- */
   /* Display: Bricolage Grotesque, instanced to condensed width (scripts/build-fonts.ts). */
   --font-display: 'Houser Display', 'Arial Narrow', 'Roboto Condensed', system-ui, sans-serif;
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans:
+    'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   /* Reading scale (fluid between 360px and 1280px viewports) */

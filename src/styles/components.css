@@ -28,6 +28,17 @@
     U+A720-A7FF;
 }
 
+/* Inter's metrics on a local Arial, so the swap to the web font does not move text (CLS).
+   Values as used by common font tooling for Inter over Arial. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 90.49%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+  size-adjust: 107.06%;
+}
+
 /* The page is the dark "block": primary buttons are pink with a paper print shadow. */
 :root {
   --print: var(--color-paper);
