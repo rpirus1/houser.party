@@ -11,13 +11,14 @@ dna:
 bpm_min: 124
 bpm_max: 128
 era: 1990s onward
+tagline: Heads down, kick drum, no small talk
 summary: >-
-  Tech house blends house groove with techno's harder, more mechanical edge, usually at 124-128 BPM. Expect a punchy kick, a bouncing bassline, busy percussion and chopped vocal hooks instead of long melodies. Think Eats Everything, Patrick Topping and Fisher.
+  Tech house blends house groove with techno's harder, more mechanical edge, usually 124-128 BPM. A punchy kick, a bouncing bass riff, busy percussion and chopped vocal hooks take the place of long melodies. Eats Everything, Patrick Topping and Fisher are big names in it.
 cues:
-  - text: A short, rubbery bassline riff loops as the main hook.
-  - text: Layers of shakers, claps and percussion loops fill the gaps and keep the groove busy.
-  - text: There are few chords; the tune is mostly a repeated bass or synth riff.
-  - text: Vocals are short chopped phrases or spoken lines, repeated like another instrument.
+  - text: A short, rubbery bass riff loops as the main hook.
+  - text: Shakers, claps and percussion loops fill the gaps and keep it busy.
+  - text: Few chords. The tune is mostly a repeated bass or synth riff.
+  - text: Short chopped phrases or spoken lines, repeated like another instrument.
 relations:
   related: [deep-house, electro-house]
   often_confused: [minimal-deep-tech, jackin-house, bass-house, progressive-house]
@@ -38,17 +39,17 @@ status: draft
 
 ## What it sounds like
 
-The rhythm leads. A firm kick, a rubbery bassline and layers of percussion create a head-nodding groove that repeats with small changes. Tracks build by adding and removing parts, not by changing chords.
+Look across the floor and every head is nodding on the same beat. The rhythm leads: a firm kick, a rubbery bassline and layers of percussion, repeating with small changes. Tracks build by adding and removing parts, not by changing chords.
 
-The mood is club-ready and energetic without being harsh. It is simpler and more repetitive than melodic styles, so it is easy to dance to.
+It's club-ready and energetic without being harsh. It's also simpler and more repetitive than melodic styles, which makes it easy to dance to.
 
 ## Where it came from
 
-It grew in the 1990s as house producers borrowed techno's tighter drums and sparse, synthetic sounds. A new wave of producers pushed it into the mainstream clubs in the 2010s.
+It grew in the 1990s as house producers borrowed techno's tighter drums and sparse, synthetic sounds. In the 2010s a new wave of producers pushed it into mainstream clubs.
 
 ## How to tell it apart
 
-- **Minimal / deep tech:** much sparser and quieter, with tiny clicky sounds. Tech house is fuller and punchier.
-- **Jackin' house:** leans on sampled vocals and funky swing. Tech house is more machine-like.
-- **Bass house:** the bass is a heavy, distorted lead. In tech house it is more rolling.
-- **Progressive house:** longer builds and lush melodies. Tech house stays loop-based.
+- **Minimal / deep tech** is much sparser and quieter, with tiny clicky sounds. Tech house is fuller and punchier.
+- **Jackin' house** leans on sampled vocals and funky swing. Tech house is more machine-like.
+- **Bass house** turns the bass into a heavy, distorted lead. In tech house it rolls.
+- **Progressive house** has longer builds and lush melodies. Tech house stays loop-based.

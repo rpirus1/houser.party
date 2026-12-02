@@ -44,6 +44,15 @@ function wordCount(s: string): number {
 // ----------------------------------------------------------------- subgenres
 
 export const SUMMARY_MAX_WORDS = 60;
+/** The first line on a page and on cards: a feeling or a scene (docs/voice.md). */
+export const TAGLINE_MAX_CHARS = 45;
+
+const taglineSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(TAGLINE_MAX_CHARS, `tagline must be at most ${TAGLINE_MAX_CHARS} characters`)
+  .optional();
 
 export const subgenreSchema = z
   .object({
@@ -53,6 +62,7 @@ export const subgenreSchema = z
     bpm_min: z.number().int().min(60).max(220),
     bpm_max: z.number().int().min(60).max(220),
     era: z.string().trim().min(1),
+    tagline: taglineSchema,
     summary: z
       .string()
       .trim()
@@ -88,6 +98,7 @@ export const comparisonSchema = z
     subgenre_a: slugSchema,
     subgenre_b: slugSchema,
     title: z.string().trim().min(1),
+    tagline: taglineSchema,
     summary: z
       .string()
       .trim()

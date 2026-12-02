@@ -11,13 +11,14 @@ dna:
 bpm_min: 122
 bpm_max: 128
 era: 2000s onward
+tagline: Hour seven, and you hear every click
 summary: >-
-  Minimal and deep tech house strip dance music down to a few small sounds, usually 122-128 BPM. A deep, bouncy bass and tiny clicks and pops create a swinging groove, with almost no melody. Think Ricardo Villalobos, Luciano and Zip.
+  Minimal and deep tech house strip dance music down to a few small sounds, usually 122-128 BPM. Listen for a deep, bouncy bass and tiny clicks and pops that swing slightly off the grid, with almost no melody. Ricardo Villalobos, Luciano and Zip are the names to follow.
 cues:
-  - text: Very few sounds play at once; the track feels sparse and spacious.
+  - text: Very few sounds at once, so the track feels sparse and spacious.
   - text: Tiny clicks, pops and blips act as the percussion.
-  - text: A deep, bouncy bassline gives a swinging, slightly off-grid groove.
-  - text: There is almost no melody; changes come from small shifts in the pattern.
+  - text: A deep, bouncy bassline swings slightly off the grid.
+  - text: Almost no melody. Changes come from small shifts in the pattern.
 relations:
   related: []
   often_confused: [deep-house, tech-house]
@@ -38,15 +39,15 @@ status: draft
 
 ## What it sounds like
 
-Listen for the gaps. Small, dry sounds float around a deep bass, and the groove comes from slight swing in the timing. A track can run seven minutes or more with only a handful of changes.
+Listen for the gaps. Late in a long night, your ears start picking up the small stuff, and this music is made of small stuff. Dry little sounds float around a deep bass, and the groove comes from a slight swing in the timing.
 
-It rewards close listening and long, late nights.
+A track can run seven minutes or more with only a handful of changes. It rewards close listening.
 
 ## Where it came from
 
-Minimal techno emerged in the early 1990s. From the late 1990s a house-leaning version, called microhouse (house built from tiny, clicky sounds), grew in Europe, especially Germany, around labels such as Perlon and Playhouse.
+Minimal techno emerged in the early 1990s. From the late 1990s a house-leaning version grew in Europe, especially Germany, around labels such as Perlon and Playhouse. It's called microhouse: house built from tiny, clicky sounds.
 
 ## How to tell it apart
 
-- **Deep house:** warmer, with chords and a gentle melody. Minimal / deep tech has almost none.
-- **Tech house:** louder and punchier, with obvious hooks. Minimal / deep tech is quiet and subtle.
+- **Deep house** is warmer, with chords and a gentle melody. Minimal / deep tech has almost none.
+- **Tech house** is louder and punchier, with obvious hooks. Minimal / deep tech is quiet and subtle.

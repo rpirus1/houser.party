@@ -2,20 +2,21 @@
 subgenre_a: deep-house
 subgenre_b: soulful-house
 title: Deep house vs soulful house
+tagline: Humming along or singing your heart out
 summary: >-
-  The clearest difference is the voice: in soulful house a full-voiced, gospel-style singer carries the song, while in deep house vocals are smooth, repeated phrases kept low in the mix under soft jazzy chords. Both sit at similar tempos, deep house usually 118-124 BPM and soulful house 118-126.
+  The voice settles it. In soulful house, a full-voiced, gospel-style singer carries the song. In deep house, vocals are smooth, repeated phrases kept low in the mix under soft, jazzy chords. The tempos are close: deep house is usually 118-124 BPM, soulful house 118-126.
 cues:
-  - text: A full-voiced singer, often with gospel-style ad-libs (improvised sung lines), is the centerpiece of the track.
+  - text: A full-voiced singer with gospel-style ad-libs (improvised lines) leads the track.
     side: b
-  - text: Vocals, when present, are smooth, repeated phrases that sit low in the mix.
+  - text: Smooth, repeated vocal phrases, when there are any, sit low in the mix.
     side: a
-  - text: Soft, jazzy chords (often electric-piano or pad sounds) drift over the beat.
+  - text: Soft, jazzy chords, often electric piano or pads, drift over the beat.
     side: a
-  - text: Warm piano or organ chords play the harmony behind the singer.
+  - text: Warm piano or organ chords play behind the singer.
     side: b
-  - text: Verses and choruses give it a song structure that is easy to sing along with.
+  - text: Verses and choruses, a song structure that's easy to sing along with.
     side: b
-  - text: Both are warm and chord-led over a steady kick, so the mood alone will not settle it.
+  - text: Warm chords over a steady kick in both, so mood alone won't settle it.
     side: both
 track_a: kerri-chandler-dennis-quin-troy-denari-you-are-in-my-system
 track_b: louie-vega-the-martinez-brothers-marc-e-bassy-let-it-go
@@ -24,14 +25,14 @@ status: draft
 
 ## How to tell them apart
 
-Ask whether the voice is the song or a texture. In soulful house a lead singer sings over rich chords and the rhythm gives the voice room, often building to a sing-along chorus. In deep house the voice, when it appears, is a smooth, repeated phrase that sits low in the mix, and nothing is trying to build to a big moment.
+In deep house, the voice is someone humming at the next table. In soulful house, they've got the microphone. A lead singer carries the song over rich chords, the rhythm gives the voice room, and it often builds to a sing-along chorus.
 
-The instruments help too. Deep house has soft, jazzy chords and a round, rolling bassline. Soulful house leans on warm piano or organ and live-sounding percussion. The tempos overlap, so BPM will not settle it.
+Deep house keeps any voice to a smooth phrase low in the mix, and nothing builds to a big moment. The instruments help too: soft, jazzy chords and a rolling bass in deep house, warm piano or organ and live-sounding percussion in soulful house. The tempos overlap, so BPM won't settle it.
 
 ## Where they overlap
 
-Both are warm, chord-led and built on a steady kick. Both are warm, and both trace back to Chicago house, so a deep track with a strong vocal can sit close to the border.
+Both are warm and chord-led over a steady kick, and both trace back to Chicago house. A deep track with a strong vocal can sit close to the border.
 
 ## Quick test
 
-In the first 10 seconds, listen for a singer. If a full voice with verses and a hook leads, it is soulful house. If soft chords and a rolling bass lead and any voice is a low, repeated phrase, it is deep house.
+In the first 10 seconds, ask who's in front. A full voice with verses and a hook means soulful house. Soft chords and a rolling bass, with any voice tucked low, mean deep house.

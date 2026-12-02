@@ -2,20 +2,21 @@
 subgenre_a: chicago-house
 subgenre_b: jackin-house
 title: Chicago house vs jackin' house
+tagline: The original and its louder kid
 summary: >-
-  The easiest tell is the bounce: jackin' house has a springy, swinging bassline and chopped vocal samples re-cut like a drum pattern, while classic Chicago house is rawer, with a thin, boxy drum-machine beat and a simple looping hook. Chicago house is the 1980s original; jackin' house is its punchier modern revival, usually 122-128 BPM against 118-126.
+  Listen for the bounce. Jackin' house has a springy, swinging bassline and vocal samples chopped like a drum pattern. Classic Chicago house is rawer, with a thin, boxy drum machine and a simple looping hook. Chicago house is the 1980s original, usually 118-126 BPM; jackin' house is its punchier modern revival, usually 122-128.
 cues:
-  - text: Boxy, thin drum-machine kicks, claps and hi-hats play a steady beat with a kick on every beat.
+  - text: Thin, boxy drum-machine kicks, claps and hi-hats, a kick on every beat.
     side: a
-  - text: The bassline bounces and swings, with a slightly funky, springy feel.
+  - text: A bouncing, swinging bassline with a funky, springy feel.
     side: b
-  - text: Short chopped vocal samples are repeated and re-cut like a drum pattern.
+  - text: Short vocal samples, chopped and re-cut like a drum pattern.
     side: b
-  - text: Soulful or chanted vocals sit over a stripped-back arrangement.
+  - text: Soulful or chanted vocals over a stripped-back arrangement.
     side: a
-  - text: The recording sounds thin and raw, as if made on cheap gear.
+  - text: A thin, raw recording, as if made on cheap gear.
     side: a
-  - text: Both stay simple, with a short looping hook repeating all the way through.
+  - text: A short looping hook repeats all the way through in both.
     side: both
 track_a: frankie-knuckles-your-love
 track_b: cajmere-dajae-marco-lys-brighter-days-marco-lys-remix
@@ -24,12 +25,14 @@ status: draft
 
 ## How to tell them apart
 
-Listen to the swing. Classic Chicago house is stripped-down and mechanical: a cheap-sounding drum machine pounds a straight beat while a simple bassline or piano riff and a voice repeat on top. The records often sound thin and raw. Jackin' house is looser and more physical. A fat, springy bassline gives the track a "jack" (a rippling, body-rolling feel), and vocal snippets are chopped into rhythmic hooks. The production is sharper and the low end heavier.
+Classic Chicago house marches. Jackin' house struts. In Chicago house, a cheap-sounding drum machine pounds a straight beat while a simple bassline or piano riff and a voice repeat on top, and the records often sound thin and raw.
+
+Jackin' house is looser and more physical. A fat, springy bassline gives it a "jack" (a rippling, body-rolling feel), and vocal snippets are chopped into rhythmic hooks. The production is sharper and the low end heavier.
 
 ## Where they overlap
 
-Jackin' house takes its name and its roots from early Chicago house, and both keep the arrangement simple: a loop, a bass and a groove carry everything. Both use dry drum-machine sounds, and their tempos overlap at about 122-126 BPM.
+Jackin' house takes its name and its roots from early Chicago house. Both keep things simple, with a loop, a bass and a groove carrying everything, and both use dry drum-machine sounds. Their tempos meet at about 122-126 BPM.
 
 ## Quick test
 
-In the first 10 seconds, listen to the bass and the vocal. A bouncing bass with a chopped vocal sample means jackin' house. A thin, straight beat with a simple bass loop and a sung or chanted voice means classic Chicago house.
+Listen to the bass and the vocal. A bouncing bass with a chopped vocal sample means jackin' house. A thin, straight beat with a simple bass loop and a sung or chanted voice means classic Chicago house.

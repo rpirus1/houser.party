@@ -11,12 +11,13 @@ dna:
 bpm_min: 126
 bpm_max: 132
 era: 2000s onward
+tagline: The second before the whole field jumps
 summary: >-
-  Electro house is loud, aggressive big-room house, usually 126-132 BPM. Distorted, buzzing synth leads and hard-hitting kicks build to huge drops that suit festival stages. Think Benny Benassi, Wolfgang Gartner and Fedde Le Grand.
+  Electro house is loud, hard-hitting house music, usually 126-132 BPM. The giveaway is a distorted, buzzing synth lead that slams in after a tense build-up, over a hard kick. It's made for festival stages. Think Benny Benassi, Wolfgang Gartner and Fedde Le Grand.
 cues:
-  - text: A thick, buzzing synth lead (distorted and grainy) is the main hook.
-  - text: The track builds with rising noise and snare rolls, then drops into the full beat.
-  - text: The kick is hard and compressed, and the groove stays rigidly straight.
+  - text: A thick, buzzing synth lead, distorted and grainy, is the main hook.
+  - text: Rising noise and snare rolls build up, then the full beat drops.
+  - text: A hard, compressed kick in a rigidly straight groove.
 relations:
   related: [tech-house]
   often_confused: [bass-house, progressive-house]
@@ -35,15 +36,15 @@ status: draft
 
 ## What it sounds like
 
-It is built for impact. A track climbs through a tense build-up, then slams into a drop with a gritty, buzzing synth and a hammering kick. The sound is bright, crunchy and very loud.
+Everything is aimed at one moment. The track climbs through a tense build-up, the crowd holds its breath, then a gritty, buzzing synth and a hammering kick slam in together.
 
-Compared with most house, it has less swing and more force.
+It's crunchy and very loud. Next to most house, it has less swing and more force.
 
 ## Where it came from
 
-It took off in the 2000s and became a festival staple, with European and North American producers all contributing.
+It took off in the 2000s and became a festival staple, with producers from Europe and North America all contributing.
 
 ## How to tell it apart
 
-- **Bass house:** the low end is a growling, wobbling bassline in a more club-sized groove. Electro house is led by a buzzing synth lead.
-- **Progressive house:** smoother and more melodic, with a gradual build. Electro house is abrupt and distorted.
+- **Bass house** is led by a growling, wobbling bassline, in a more club-sized groove. Electro house is led by a buzzing synth.
+- **Progressive house** is smoother and more melodic, with a gradual build. Electro house is abrupt and distorted.

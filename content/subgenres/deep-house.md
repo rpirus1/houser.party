@@ -11,13 +11,14 @@ dna:
 bpm_min: 118
 bpm_max: 124
 era: 1980s onward
+tagline: The hour when the talking gets softer
 summary: >-
-  Deep house is a warm, mellow style of house, usually 118-124 BPM. A steady kick drum sits under soft jazzy chords and a round, rolling bassline, with vocals often kept low in the mix. Think Larry Heard, Kerri Chandler and Ron Trent.
+  Deep house is warm, mellow house music, usually 118-124 BPM. Listen for soft jazzy chords and a round, rolling bassline over a steady kick, with any vocals kept low in the mix. Larry Heard, Kerri Chandler and Ron Trent are where to start.
 cues:
-  - text: Soft, jazzy chords (often electric-piano or pad sounds) drift over the beat instead of stabbing at it.
-  - text: A round, rolling bassline does most of the work, not a hard-hitting kick.
-  - text: The drums stay quiet and steady; hi-hats and shakers tick along without big fills.
-  - text: Vocals, when present, are smooth, repeated phrases that sit low in the mix.
+  - text: Soft, jazzy chords, often electric piano or pads, drift over the beat.
+  - text: A round, rolling bassline does most of the work, not the kick.
+  - text: Quiet hi-hats and shakers tick along without big fills.
+  - text: Smooth, repeated vocal phrases, when there are any, sit low in the mix.
 relations:
   related: [tech-house, chicago-house, afro-house, uk-garage]
   often_confused: [soulful-house, melodic-house, minimal-deep-tech, lo-fi-house, organic-house]
@@ -36,18 +37,18 @@ status: draft
 
 ## What it sounds like
 
-The kick drum is a steady "four-on-the-floor" pulse (one kick on every beat), but it is soft and rounded. Over it you hear jazzy chords, a warm bassline and light percussion. Nothing is trying to build to a big drop.
+Late night, low lights, a bar where you can still hear your friends. A soft, rounded kick lands on every beat (four-on-the-floor), with jazzy chords, a warm bassline and light percussion on top.
 
-It is music for staying in the groove for a long time. The mood is relaxed and a little late-night, closer to a lounge than a peak-hour warehouse.
+Nothing builds to a big drop. It's music for settling into a groove and staying there for hours.
 
 ## Where it came from
 
-It took shape in the 1980s as early Chicago house slowed down and picked up soulful, jazz-tinged chords. Larry Heard, working as Mr. Fingers, is usually named as an early reference.
+It took shape in the 1980s, as early Chicago house slowed down and picked up soulful, jazz-tinged chords. Larry Heard, recording as Mr. Fingers, is usually named as an early reference.
 
 ## How to tell it apart
 
-- **Soulful house:** vocals lead. In deep house the voice is a texture; in soulful house it is the song.
-- **Melodic house:** has a clear, repeated lead melody with big emotional swells. Deep house stays more understated.
-- **Minimal / deep tech:** drier and sparser, with clicky percussion and almost no chords.
-- **Lo-fi house:** sounds deliberately rough, dusty and wonky. Deep house is smooth and clean.
-- **Organic house:** adds hand drums and acoustic instruments. Deep house stays on synthesizers and drum machines.
+- **Soulful house** puts the vocal in front. In deep house the voice is a texture; in soulful house it's the song.
+- **Melodic house** has a clear, repeated lead melody and big emotional swells. Deep house stays understated.
+- **Minimal / deep tech** is drier and sparser, with clicky percussion and almost no chords.
+- **Lo-fi house** sounds rough, dusty and wonky on purpose. Deep house is smooth and clean.
+- **Organic house** adds hand drums and acoustic instruments. Deep house sticks to synthesizers and drum machines.
