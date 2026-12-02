@@ -56,7 +56,6 @@ const jsonLd = [
   breadcrumbList(crumbs, Astro.site),
 ];
 const bpmA = Math.round((a.data.bpm_min + a.data.bpm_max) / 2);
-const [titleA = nameA, titleB = nameB] = data.title.split(/ vs /);
 const side = (t: typeof tracks.a, name: string) =>
   t ? { previewKey: t.previewKey, title: t.title, artist: t.artist, name } : null;
 ---
@@ -78,8 +77,8 @@ const side = (t: typeof tracks.a, name: string) =>
         {bpmLabel(a.data)} vs {bpmLabel(b.data)} BPM
       </p>
       <h1 class="sg__name text-display-lg mt-3">
-        <span class="cmp__a">{titleA}</span> <span class="cmp__vs">vs</span>{' '}
-        <span class="cmp__b">{titleB}</span>
+        <span class="cmp__a">{nameA}</span> <span class="cmp__vs">vs</span>{' '}
+        <span class="cmp__b">{nameB}</span>
       </h1>
       {data.tagline && <p class="mt-4 text-2xl font-medium text-balance">{data.tagline}</p>}
       {data.status === 'draft' && <DraftBadge />}

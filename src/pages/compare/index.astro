@@ -11,8 +11,8 @@ const items = await loadComparisons();
 const groups = [
   {
     id: 'house',
-    title: 'Close cousins inside house',
-    intro: 'Two house styles that are easy to mix up. Hear what separates them.',
+    title: null,
+    intro: null,
     items: items.filter((i) => i.a.data.family === 'house' && i.b.data.family === 'house'),
   },
   {
@@ -55,12 +55,20 @@ const crumbs = [
     )}
 
     {groups.map((g) => (
-      <section aria-labelledby={`${g.id}-h`} data-testid={`group-${g.id}`}>
-        <h2 id={`${g.id}-h`} class="text-display-sm">
-          {g.title}
-        </h2>
-        <p class="mt-1 text-text-muted">{g.intro}</p>
-        <ul class="mt-6 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+      <section
+        aria-labelledby={g.title ? `${g.id}-h` : undefined}
+        aria-label={g.title ? undefined : 'House pairs'}
+        data-testid={`group-${g.id}`}
+      >
+        {g.title && (
+          <>
+            <h2 id={`${g.id}-h`} class="text-display-sm">
+              {g.title}
+            </h2>
+            <p class="mt-1 mb-6 text-text-muted">{g.intro}</p>
+          </>
+        )}
+        <ul class="grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {g.items.map((i, n) => (
             <li>
               <CompareCard item={i} tilt={n % 2 ? 'right' : 'left'} />

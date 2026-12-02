@@ -491,6 +491,21 @@ body {
   font-stretch: 85%;
   fill: var(--color-text);
 }
+/* Compare values: A's number in A's ink, B's in B's, so each reads as its style. On the dark page
+ * that is pink and green; panels keep the text colour (pink or green type on a light panel would
+ * be too faint), where the order "A · B" and the key still say which is which. */
+.dna__value-a {
+  fill: var(--dna-value-a, var(--color-pink));
+}
+.dna__value-b {
+  fill: var(--dna-value-b, var(--color-green));
+}
+.panel-paper,
+.panel-pink,
+.panel-green {
+  --dna-value-a: var(--color-text);
+  --dna-value-b: var(--color-text);
+}
 /* The strongest dimension: pink on the dark page (7.2:1), plain text colour on panels. */
 .dna__label.is-lead,
 .dna__label.is-lead .dna__value {
@@ -1295,4 +1310,29 @@ body {
 }
 .cue-letter--b {
   color: var(--color-green);
+}
+/* Cue groups: the letter badge stays beside the first line of a name that wraps, and side by
+ * side the two names share one row, so both lists start on the same line. */
+.cues__group {
+  display: grid;
+  align-content: start;
+  row-gap: 0.75rem;
+}
+.cues__name {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: 0.6rem;
+}
+.cues__name .cue-letter {
+  margin-top: 0.05em;
+}
+@media (min-width: 640px) {
+  .cues__group {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+  .cues__group--both {
+    grid-column: 1 / -1;
+  }
 }

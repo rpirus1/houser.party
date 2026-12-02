@@ -42,6 +42,8 @@ export interface StarLabel {
   y: number;
   anchor: 'start' | 'middle' | 'end';
   lead: boolean;
+  /** Compare view: A's and B's values, drawn in their own colours ("A · B"). */
+  pair: readonly [number, number] | null;
 }
 
 export interface StarModel {
@@ -121,6 +123,7 @@ export function starModel(input: StarInput): StarModel {
             y: r * sin + (sin < -0.9 ? -22 : sin > 0.9 ? 6 : -10),
             anchor: cos > 0.1 ? 'start' : cos < -0.1 ? 'end' : 'middle',
             lead: dim === lead,
+            pair: other ? ([dna[dim], other.dna[dim]] as const) : null,
           };
         })
       : [],

@@ -48,6 +48,16 @@ const trackById = (slug: string, id: string | undefined): RawTrack => {
   return t;
 };
 
+/** A subgenre's display name (the H1 uses it, in title case). */
+const nameOf = (slug: string): string =>
+  (
+    parse(
+      readFileSync(path.join(ROOT, 'content/subgenres', `${slug}.md`), 'utf8').split(
+        /^---\s*$/m,
+      )[1] ?? '',
+    ) as { name: string }
+  ).name;
+
 const pairData = (() => {
   const p = PAIRS.find((x) => x.slug === PAIR);
   if (!p) throw new Error(`missing comparison ${PAIR}`);
@@ -239,7 +249,9 @@ test.describe('compare pages: content', () => {
     test(`/compare/${p.slug} renders its parts`, async ({ page }) => {
       const res = await page.goto(`/compare/${p.slug}`);
       expect(res?.status()).toBe(200);
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(p.data.title);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+        `${nameOf(p.data.subgenre_a)} vs ${nameOf(p.data.subgenre_b)}`,
+      );
       await expect(page.getByTestId('summary')).not.toBeEmpty();
       await expect(player(page)).toBeVisible();
       await expect(sideBtn(page, 'a')).toContainText(
