@@ -31,7 +31,7 @@ sources:
     url: https://en.wikipedia.org/wiki/Electro_house
   - title: Electro House (Discogs style)
     url: https://www.discogs.com/style/electro-house
-status: draft
+status: reviewed
 ---
 
 ## What it sounds like

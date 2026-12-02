@@ -13,7 +13,7 @@ bpm_max: 130
 era: 2010s onward
 tagline: Front row, ribcage buzzing
 summary: >-
-  Bass house is house music led by a heavy, growling bassline, usually 126-130 BPM. If the bass is louder than any melody, with hard kicks and short vocal hooks around it, you've found it. Jauz, AC Slater and Chris Lorenzo are the names to know.
+  Bass house is led by a heavy, growling bassline, usually 126-130 BPM. If the bass is louder than any melody, with hard kicks and short vocal hooks around it, you've found it. Jauz, AC Slater and Chris Lorenzo are the names to know.
 cues:
   - text: A growling or wobbling bassline is the hook, louder than any melody.
   - text: Kicks and claps hit hard and dry, with space between them.
@@ -32,7 +32,7 @@ sources:
     url: https://en.wikipedia.org/wiki/Bass_house_%28music%29
   - title: What the hell is bass house anyway? (UKF)
     url: https://ukf.com/read/what-the-hell-is-bass-house-anyway/
-status: draft
+status: reviewed
 ---
 
 ## What it sounds like

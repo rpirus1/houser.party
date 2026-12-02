@@ -13,7 +13,7 @@ bpm_max: 124
 era: 1980s onward
 tagline: The hour when the talking gets softer
 summary: >-
-  Deep house is warm, mellow house music, usually 118-124 BPM. Listen for soft jazzy chords and a round, rolling bassline over a steady kick, with any vocals kept low in the mix. Larry Heard, Kerri Chandler and Ron Trent are where to start.
+  Deep house is warm and mellow, usually 118-124 BPM. Listen for soft jazzy chords and a round, rolling bassline over a steady kick, with any vocals kept low in the mix. Larry Heard, Kerri Chandler and Ron Trent are where to start.
 cues:
   - text: Soft, jazzy chords, often electric piano or pads, drift over the beat.
   - text: A round, rolling bassline does most of the work, not the kick.
@@ -32,7 +32,7 @@ sources:
     url: https://en.wikipedia.org/wiki/Deep_house
   - title: Deep House (Discogs style)
     url: https://www.discogs.com/style/deep-house
-status: draft
+status: reviewed
 ---
 
 ## What it sounds like

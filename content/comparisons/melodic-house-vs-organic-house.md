@@ -20,7 +20,7 @@ cues:
     side: b
 track_a: lane-8-kasbo-bjoern-world-is-mine
 track_b: moblack-bedouin-feki-station-salif-keita-mandjou
-status: draft
+status: reviewed
 ---
 
 ## How to tell them apart

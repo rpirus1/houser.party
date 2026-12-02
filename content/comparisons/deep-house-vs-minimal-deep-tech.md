@@ -20,7 +20,7 @@ cues:
     side: both
 track_a: kerri-chandler-dennis-quin-troy-denari-you-are-in-my-system
 track_b: rhadoo-slagare-digital-edit
-status: draft
+status: reviewed
 ---
 
 ## How to tell them apart
