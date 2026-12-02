@@ -75,17 +75,23 @@
   --text-4xl: clamp(2.25rem, 1.5rem + 3.5vw, 3.75rem);
   --text-4xl--line-height: 1;
 
-  /* Display scale (headlines, names, scores). Tight leading: the type is condensed. */
+  /* Display scale (headlines, names, scores). The smaller the size, the wider and looser the
+     type (width is set per size in components.css): condensed only where it is big enough to read. */
   --text-display-sm: clamp(1.5rem, 1.3rem + 1vw, 1.875rem);
-  --text-display-sm--line-height: 1;
+  --text-display-sm--line-height: 1.05;
+  --text-display-sm--letter-spacing: -0.005em;
   --text-display-md: clamp(2.25rem, 1.4rem + 4.5vw, 4.5rem);
   --text-display-md--line-height: 0.95;
+  --text-display-md--letter-spacing: -0.02em;
   --text-display-lg: clamp(3.5rem, 1.6rem + 10vw, 9.5rem);
   --text-display-lg--line-height: 0.86;
+  --text-display-lg--letter-spacing: -0.03em;
   --text-display-xl: clamp(9rem, 4rem + 26vw, 18rem);
   --text-display-xl--line-height: 0.82;
+  --text-display-xl--letter-spacing: -0.04em;
 
-  --tracking-display: -0.035em;
+  /* Default for headings without a display-size class: moderately condensed. */
+  --tracking-display: -0.015em;
 
   /* Spacing base: p-4 = 1rem, etc. */
   --spacing: 0.25rem;
@@ -208,6 +214,7 @@
   h3 {
     font-family: var(--font-display);
     font-weight: 800;
+    font-stretch: 88%;
     letter-spacing: var(--tracking-display);
     text-wrap: balance;
   }

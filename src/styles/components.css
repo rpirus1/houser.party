@@ -8,7 +8,8 @@
   font-family: 'Houser Display';
   font-style: normal;
   font-display: swap;
-  font-weight: 600 800;
+  font-weight: 800;
+  font-stretch: 75% 100%;
   src: url('../assets/fonts/houser-display-latin.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
@@ -18,7 +19,8 @@
   font-family: 'Houser Display';
   font-style: normal;
   font-display: swap;
-  font-weight: 600 800;
+  font-weight: 800;
+  font-stretch: 75% 100%;
   src: url('../assets/fonts/houser-display-latin-ext.woff2') format('woff2');
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
@@ -160,6 +162,22 @@
     border: 1.5px dashed currentColor;
     border-radius: var(--radius-full);
     font: 500 0.85rem / 1.2 var(--font-sans);
+  }
+}
+
+/* ---------- Display width by size: condensed when big, opening up as it gets smaller ---------- */
+@layer utilities {
+  .text-display-xl {
+    font-stretch: 75%;
+  }
+  .text-display-lg {
+    font-stretch: 78%;
+  }
+  .text-display-md {
+    font-stretch: 85%;
+  }
+  .text-display-sm {
+    font-stretch: 94%;
   }
 }
 

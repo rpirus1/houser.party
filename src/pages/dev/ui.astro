@@ -70,10 +70,10 @@ const blocks = [
 ];
 
 const displaySizes = [
-  { cls: 'text-display-xl', token: 'display-xl', sample: '4/5' },
-  { cls: 'text-display-lg', token: 'display-lg', sample: 'Organic house' },
-  { cls: 'text-display-md', token: 'display-md', sample: 'Deep or tech?' },
-  { cls: 'text-display-sm', token: 'display-sm', sample: 'Minimal / Deep Tech' },
+  { cls: 'text-display-xl', token: 'display-xl · width 75%', sample: '4/5' },
+  { cls: 'text-display-lg', token: 'display-lg · width 78%', sample: 'Organic house' },
+  { cls: 'text-display-md', token: 'display-md · width 85%', sample: 'Deep or tech?' },
+  { cls: 'text-display-sm', token: 'display-sm · width 94%', sample: 'Minimal / Deep Tech' },
 ];
 const textSizes = ['text-2xl', 'text-xl', 'text-lg', 'text-base', 'text-sm', 'text-xs'];
 const radii = [
@@ -188,14 +188,15 @@ const play = 'M8 5v14l11-7z';
         Type
       </h2>
       <p class="max-w-prose text-text-muted">
-        Display: Bricolage Grotesque, condensed (built into “Houser Display”, 35 KB, preloaded).
-        Reading: Inter.
+        Display: Bricolage Grotesque, condensed (built into “Houser Display”, 39 KB, preloaded). Big
+        sizes are condensed; smaller sizes get wider and looser so they stay readable. Reading:
+        Inter.
       </p>
       <div class="space-y-6">
         {displaySizes.map((d) => (
           <div>
             <p class="eyebrow">{d.token}</p>
-            <p class:list={['font-display font-extrabold tracking-display', d.cls]}>{d.sample}</p>
+            <p class:list={['font-display font-extrabold', d.cls]}>{d.sample}</p>
           </div>
         ))}
       </div>

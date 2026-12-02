@@ -41,3 +41,6 @@ public/og/
 
 # script response cache (Deezer etc.)
 .cache/
+
+# Lighthouse CI local output
+.lighthouseci/
