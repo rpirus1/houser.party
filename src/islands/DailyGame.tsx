@@ -273,8 +273,7 @@ function Playing({
             Today&rsquo;s game
           </h2>
           <p className="mt-3 max-w-prose text-text-muted">
-            {total} short previews. Listen, then pick the subgenre from four options. Keys:
-            1&ndash;4 to answer, H for a hint, Enter for the next round, Space to play or pause.
+            {total} previews, 30 seconds each. Pick the style from four options.
           </p>
           <p className="mt-5">
             <button type="button" ref={startRef} className={btn} onClick={onStart}>

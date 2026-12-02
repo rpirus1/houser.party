@@ -44,6 +44,18 @@ const options = (over: Partial<BuildOptions> = {}): BuildOptions => ({
 });
 
 /** A content root with the real subgenres and one track file. */
+/** The real subgenres, all marked draft (the real ones are reviewed since P-02.3). */
+function draftsOnly(): string {
+  const root = tmp();
+  const dir = path.join(root, 'subgenres');
+  cpSync(path.join(CONTENT, 'subgenres'), dir, { recursive: true });
+  for (const f of readdirSync(dir)) {
+    const file = path.join(dir, f);
+    writeFileSync(file, readFileSync(file, 'utf8').replace(/^status: reviewed$/m, 'status: draft'));
+  }
+  return root;
+}
+
 function contentWithTracks(yaml: string): string {
   const root = tmp();
   cpSync(path.join(CONTENT, 'subgenres'), path.join(root, 'subgenres'), { recursive: true });
@@ -118,8 +130,11 @@ describe('with the real subgenres and no approved tracks', () => {
   });
 
   it('skips draft subgenres unless includeDrafts, and then writes nothing', () => {
-    expect(loadCatalogue(CONTENT, false).subgenres).toEqual([]);
-    const r = buildDailyGames(options({ fixtures: true, includeDrafts: false }));
+    const drafts = draftsOnly();
+    expect(loadCatalogue(drafts, false).subgenres).toEqual([]);
+    const r = buildDailyGames(
+      options({ contentDir: drafts, fixtures: true, includeDrafts: false }),
+    );
     expect(r.written).toBe(false);
     expect(r.warnings.join('\n')).toContain('at least 4 subgenres');
   });

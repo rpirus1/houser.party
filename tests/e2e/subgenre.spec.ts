@@ -1,9 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
+import { statusOf } from './content-status';
 
 /**
- * Every content file is still `status: draft` and `SHOW_DRAFTS` is true (src/lib/site-config.ts,
- * D23), so all 15 pages are built, badged and `noindex`. W2-12 flips SHOW_DRAFTS off for the
- * custom domain: then these tests need reviewed content (or fixtures) to keep passing.
+ * Each page is checked against its real status (content-status.ts): drafts are badged and
+ * `noindex`, reviewed pages are indexable (D23). `SHOW_DRAFTS` is true (src/lib/site-config.ts), so
+ * drafts are built too until W2-12.
  */
 const SLUGS = [
   'afro-house',
@@ -89,14 +90,22 @@ test.describe('subgenre pages', () => {
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
 
-  test('drafts are badged and noindex', async ({ page }) => {
+  test('a page is badged, noindex and outside the term set only while it is a draft', async ({
+    page,
+  }) => {
     await page.goto('/subgenres/afro-house');
-    await expect(page.getByTestId('draft-badge').first()).toHaveText(/Draft — not published/);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-    // A draft is not linked to the (not yet existing) DefinedTermSet.
     const term = (await jsonLd(page)).find((b) => b['@type'] === 'DefinedTerm');
     expect(term).toBeTruthy();
-    expect(term).not.toHaveProperty('inDefinedTermSet');
+    const robots = page.locator('meta[name="robots"]');
+    if (statusOf('subgenres', 'afro-house') === 'draft') {
+      await expect(page.getByTestId('draft-badge').first()).toHaveText(/Draft — not published/);
+      await expect(robots).toHaveAttribute('content', 'noindex');
+      expect(term).not.toHaveProperty('inDefinedTermSet');
+    } else {
+      await expect(page.getByTestId('draft-badge')).toHaveCount(0);
+      await expect(robots).toHaveCount(0);
+      expect(term).toHaveProperty('inDefinedTermSet');
+    }
   });
 
   test('titles, descriptions are unique and canonical is the page path', async ({ page }) => {
@@ -160,15 +169,22 @@ test.describe('/subgenres index', () => {
     expect(house_y).toBeLessThan(neigh_y);
   });
 
-  test('is noindex and its JSON-LD set leaves drafts out', async ({ page }) => {
+  test('is noindex while any subgenre is a draft, and its JSON-LD set leaves drafts out', async ({
+    page,
+  }) => {
+    const drafts = SLUGS.filter((s) => statusOf('subgenres', s) === 'draft');
     for (const path of ['/subgenres', '/learn']) {
       await page.goto(path);
-      await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute('content', 'noindex');
+      const robots = page.locator('meta[name="robots"]');
+      if (drafts.length > 0) await expect(robots, path).toHaveAttribute('content', 'noindex');
+      else await expect(robots, path).toHaveCount(0);
     }
     await page.goto('/subgenres');
-    const types = (await jsonLd(page)).map((b) => b['@type']);
-    expect(types).toContain('BreadcrumbList');
-    expect(types).not.toContain('DefinedTermSet'); // all 15 are drafts
+    const blocks = await jsonLd(page);
+    expect(blocks.map((b) => b['@type'])).toContain('BreadcrumbList');
+    const set = blocks.find((b) => b['@type'] === 'DefinedTermSet');
+    if (drafts.length === SLUGS.length) expect(set).toBeUndefined();
+    else expect(set).toBeTruthy();
   });
 });
 
