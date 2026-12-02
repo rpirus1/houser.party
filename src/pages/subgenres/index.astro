@@ -56,18 +56,18 @@ const jsonLd = [...(set ? [set] : []), breadcrumbList(crumbs, Astro.site)];
     )}
 
     {groups.map((g) => (
-      <section
-        aria-labelledby={g.title ? `${g.id}-h` : undefined}
-        aria-label={g.title ? undefined : 'House styles'}
-        data-testid={`group-${g.id}`}
-      >
-        {g.title && (
+      <section aria-labelledby={`${g.id}-h`} data-testid={`group-${g.id}`}>
+        {g.title ? (
           <>
             <h2 id={`${g.id}-h`} class="text-display-sm">
               {g.title}
             </h2>
             <p class="mt-1 mb-6 text-text-muted">{g.intro}</p>
           </>
+        ) : (
+          <h2 id={`${g.id}-h`} class="sr-only">
+            House styles
+          </h2>
         )}
         <ul class="grid list-none grid-cols-2 gap-4 p-0 sm:gap-6 lg:grid-cols-3">
           {g.items.map((e, i) => (

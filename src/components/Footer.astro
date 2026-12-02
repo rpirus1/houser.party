@@ -2,7 +2,7 @@
 /**
  * Site footer (P-02): copyright and the About / Privacy links, the data attribution (BRIEF §7),
  * then the "houser" wordmark, huge and cut off at half the height of its small letters, a shade
- * lighter than the page. The footer runs to the bottom of the page; on phones it holds the space
+ * lighter than the page (drawn from CSS `content`: a logotype, not text to read). The footer runs to the bottom of the page; on phones it holds the space
  * the floating tab bar covers, so nothing in it sits under the bar.
  */
 const sources = [
@@ -47,7 +47,5 @@ const FEEDBACK = 'feedback@houser.party';
       .
     </p>
   </div>
-  <div class="site-footer__mark" aria-hidden="true">
-    <span>houser</span>
-  </div>
+  <div class="site-footer__mark" aria-hidden="true"></div>
 </footer>
