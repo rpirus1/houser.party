@@ -61,10 +61,10 @@ const jsonLd = [...(set ? [set] : []), breadcrumbList(crumbs, Astro.site)];
           {g.title}
         </h2>
         <p class="mt-1 text-text-muted">{g.intro}</p>
-        <ul class="mt-5 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
-          {g.items.map((e) => (
+        <ul class="mt-5 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          {g.items.map((e, i) => (
             <li>
-              <SubgenreCard entry={e} />
+              <SubgenreCard entry={e} tone={i % 2 ? 'green' : 'pink'} />
             </li>
           ))}
         </ul>

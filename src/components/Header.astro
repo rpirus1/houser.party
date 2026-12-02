@@ -1,29 +1,60 @@
 ---
+/**
+ * Site header (P-02, D42). One nav, two layouts, no JS: on desktop the links sit in the top
+ * bar; on phones the same list becomes a floating tab bar at the bottom (thumb reach, app
+ * feel when installed). Practice is reached from the daily result and from /me.
+ */
 const nav = [
-  { href: '/learn', label: 'Learn' },
-  { href: '/daily', label: 'Daily' },
-  { href: '/practice', label: 'Practice' },
-  { href: '/compare', label: 'Compare' },
-  { href: '/me', label: 'Me' },
-];
+  { href: '/daily', label: 'Daily', icon: 'disc', also: ['/practice'] },
+  { href: '/learn', label: 'Learn', icon: 'grid', also: ['/subgenres'] },
+  { href: '/compare', label: 'Compare', icon: 'pair', also: [] },
+  { href: '/me', label: 'Me', icon: 'me', also: [] },
+] as const;
 const path = Astro.url.pathname;
+const under = (href: string) => path === href || path.startsWith(`${href}/`);
+const current = (href: string, also: readonly string[]) => under(href) || also.some(under);
 ---
 
-<header class="border-b border-border bg-surface-raised">
-  <div class="mx-auto flex max-w-page items-center justify-between gap-4 px-4 py-3">
-    <a href="/" class="text-xl font-bold tracking-tight text-text no-underline hover:text-text">
-      Houser
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="/" class="site-logo" aria-label="Houser home">
+      <span class="site-logo__mark" aria-hidden="true"></span>
+      <span aria-hidden="true">houser</span>
     </a>
-    <nav aria-label="Main">
-      <ul class="flex items-center gap-1">
-        {nav.map(({ href, label }) => (
+    <nav aria-label="Main" class="site-nav">
+      <ul>
+        {nav.map(({ href, label, icon, also }) => (
           <li>
-            <a
-              href={href}
-              aria-current={path === href || path.startsWith(`${href}/`) ? 'page' : undefined}
-              class="inline-block rounded-md px-3 py-2 text-sm font-medium text-text-muted no-underline hover:text-text aria-[current=page]:bg-surface-overlay aria-[current=page]:text-text"
-            >
-              {label}
+            <a href={`${href}/`} aria-current={current(href, also) ? 'page' : undefined}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                {icon === 'disc' && (
+                  <>
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="2.5" />
+                  </>
+                )}
+                {icon === 'grid' && (
+                  <>
+                    <rect x="4" y="4" width="7" height="7" rx="3" />
+                    <rect x="13" y="4" width="7" height="7" rx="3" />
+                    <rect x="4" y="13" width="7" height="7" rx="3" />
+                    <rect x="13" y="13" width="7" height="7" rx="3" />
+                  </>
+                )}
+                {icon === 'pair' && (
+                  <>
+                    <circle cx="9" cy="12" r="6" />
+                    <circle cx="15" cy="12" r="6" />
+                  </>
+                )}
+                {icon === 'me' && (
+                  <>
+                    <circle cx="12" cy="9" r="4" />
+                    <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+                  </>
+                )}
+              </svg>
+              <span>{label}</span>
             </a>
           </li>
         ))}

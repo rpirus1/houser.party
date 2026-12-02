@@ -153,6 +153,81 @@
     cursor: not-allowed;
   }
 
+  /* ---------- Print cards ---------- */
+  .card-print {
+    --card-print: var(--color-surface-overlay);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    height: 100%;
+    padding: 1.25rem 1.25rem 1.5rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    box-shadow: 6px 6px 0 var(--card-print);
+    transition:
+      translate var(--duration-base) var(--ease-standard),
+      rotate var(--duration-base) var(--ease-standard),
+      box-shadow var(--duration-base) var(--ease-standard);
+  }
+  .panel-paper .card-print,
+  .panel-pink .card-print,
+  .panel-green .card-print {
+    --card-print: var(--color-ink);
+  }
+  .card-tilt-left {
+    rotate: -1deg;
+  }
+  .card-tilt-right {
+    rotate: 1.2deg;
+  }
+  /* The name is the link; its ::after covers the card so the whole card is one target. */
+  .card-link {
+    text-decoration: none;
+  }
+  .card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .card-print:has(.card-link:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+  .card-link:focus-visible {
+    outline: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-print:hover {
+      rotate: 0deg;
+      translate: var(--lift);
+      box-shadow: 10px 10px 0 var(--card-print);
+    }
+  }
+  .card-print:active {
+    translate: 3px 3px;
+    box-shadow: 2px 2px 0 var(--card-print);
+  }
+
+  /* ---------- Track rows ---------- */
+  .track-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.75rem 0.75rem 0.75rem 1.1rem;
+    border-radius: var(--radius-lg);
+    background-color: color-mix(in srgb, currentColor 7%, transparent);
+  }
+  .track-row__n {
+    min-width: 1.6rem;
+    font: 800 1rem / 1 var(--font-display);
+    font-stretch: 94%;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+  }
+
   /* ---------- Chips: labels, never buttons (dashed, so they don't read as pressable) ---------- */
   .chip {
     display: inline-flex;
@@ -165,8 +240,293 @@
   }
 }
 
+/* ---------- Site header and tab bar (Header.astro) ----------
+ * Phones: logo on top, the nav floats at the bottom as a tab bar. Desktop: one top bar. */
+:root {
+  --tabbar-space: calc(5.5rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  :root {
+    --tabbar-space: 0px;
+  }
+}
+body {
+  padding-bottom: var(--tabbar-space);
+}
+.site-header {
+  padding-top: env(safe-area-inset-top);
+  background-color: var(--color-surface);
+}
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding: 0.9rem 1rem;
+}
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font: 800 1.6rem / 1 var(--font-display);
+  font-stretch: 85%;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.site-logo__mark {
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 46% 54% 60% 40% / 45% 40% 60% 55%;
+  background: var(--color-pink);
+  box-shadow: 3px 3px 0 var(--color-green);
+}
+.site-nav ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-nav a {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-height: 3.25rem;
+  padding: 0.5rem 0 0.4rem;
+  border-radius: var(--radius-full);
+  font: 600 0.72rem / 1.1 var(--font-sans);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+.site-nav svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.site-nav a[aria-current='page'] {
+  background-color: var(--color-pink);
+  color: var(--color-ink);
+}
+@media (max-width: 767px) {
+  .site-nav {
+    position: fixed;
+    inset-inline: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    z-index: 40;
+    padding: 0.35rem;
+    border: 2px solid var(--color-paper);
+    border-radius: var(--radius-full);
+    background-color: var(--color-black);
+    --color-focus: var(--color-paper);
+  }
+}
+@media (min-width: 768px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .site-nav ul {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    font-size: 0.95rem;
+  }
+  .site-nav svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .site-nav a:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface-raised);
+  }
+  .site-nav a[aria-current='page'] {
+    background-color: var(--color-surface-overlay);
+    color: var(--color-text);
+  }
+}
+
+/* ---------- Sound DNA prints (SoundDna.astro) ----------
+ * Surface-aware colours: paper body on the dark page, ink body on panels. */
+:root {
+  --dna-body: var(--color-paper);
+  --dna-back: var(--color-surface-overlay);
+  --dna-line: var(--color-paper);
+}
+.panel-paper,
+.panel-pink,
+.panel-green {
+  --dna-body: var(--color-ink);
+  --dna-back: var(--color-paper);
+  --dna-line: var(--color-ink);
+}
+.dna {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.dna[data-tone='pink'] {
+  --dna-print: var(--color-pink);
+  --dna-shadow: var(--dna-shadow-panel, var(--color-green));
+}
+.dna[data-tone='green'] {
+  --dna-print: var(--color-green);
+  --dna-shadow: var(--dna-shadow-panel, var(--color-pink));
+}
+/* On pink and green the shadow is paper; the nearest surface wins (a paper card on a pink
+   panel resets it). */
+.panel-pink,
+.panel-green {
+  --dna-shadow-panel: var(--color-paper);
+}
+.panel-paper {
+  --dna-shadow-panel: initial;
+}
+.dna__body {
+  fill: var(--dna-body);
+}
+.dna__shadow {
+  fill: var(--dna-shadow);
+  translate: 16px 16px;
+}
+.dna__print {
+  fill: var(--dna-print);
+}
+.dna__print .dna__stroke {
+  fill: none;
+  stroke: var(--dna-print);
+  stroke-linecap: round;
+}
+.dna__back {
+  fill: var(--dna-back);
+}
+.dna__print--back {
+  --dna-print: var(--dna-line);
+}
+.dna__outline {
+  fill: none;
+  stroke: var(--dna-line);
+  stroke-width: 6;
+}
+.dna__label {
+  font: 600 20px var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--color-text-muted);
+}
+.dna__value {
+  font: 800 28px var(--font-display);
+  font-stretch: 85%;
+  fill: var(--color-text);
+}
+
+/* Motion: a beat pulse (scale from the centre at the BPM) and a slow breathe. Both are
+ * multiplied by --live (0 = still, 1 = moving), so "when to move" is pure CSS, no JS. */
+@property --live {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+.dna__beat,
+.dna__breathe {
+  transform-box: view-box;
+  transform-origin: center;
+}
+.dna__beat {
+  animation: dna-beat calc(60s / var(--bpm, 120)) var(--ease-standard) infinite;
+}
+.dna__breathe {
+  animation: dna-breathe 7s ease-in-out infinite alternate;
+}
+@keyframes dna-beat {
+  0% {
+    scale: calc(1 + 0.045 * var(--live));
+  }
+  35%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes dna-breathe {
+  from {
+    scale: calc(1 + 0.02 * var(--live)) calc(1 - 0.015 * var(--live));
+  }
+  to {
+    scale: calc(1 - 0.015 * var(--live)) calc(1 + 0.02 * var(--live));
+  }
+}
+.dna[data-motion='none'],
+.dna[data-motion='row'] {
+  --live: 0;
+}
+.dna[data-motion='row'] {
+  transition: --live var(--duration-slow) var(--ease-standard);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dna-host:hover .dna[data-motion='row'] {
+    --live: 1;
+  }
+}
+@media not ((hover: hover) and (pointer: fine)) {
+  @supports (animation-timeline: view()) {
+    .dna[data-motion='row'] {
+      animation: dna-live linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+/* Only the blobs near the middle of the screen move on touch screens. */
+@keyframes dna-live {
+  0%,
+  32%,
+  68%,
+  100% {
+    --live: 0;
+  }
+  42%,
+  58% {
+    --live: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dna {
+    --live: 0 !important;
+  }
+  .dna__beat,
+  .dna__breathe,
+  .dna[data-motion='row'] {
+    animation: none !important;
+  }
+}
+
 /* ---------- Display width by size: condensed when big, opening up as it gets smaller ---------- */
 @layer utilities {
+  .text-display-xl,
+  .text-display-lg,
+  .text-display-md,
+  .text-display-sm {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-wrap: balance;
+  }
   .text-display-xl {
     font-stretch: 75%;
   }
@@ -198,4 +558,22 @@
       animation-range: entry 0% entry 55%;
     }
   }
+}
+
+/* Horizontal snap strip (cards on the home page and /dev/ui). */
+.strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(13.5rem, 16rem);
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0.5rem 0.25rem 1.25rem;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.25rem;
+  scrollbar-width: none;
+}
+.strip > li {
+  scroll-snap-align: start;
 }

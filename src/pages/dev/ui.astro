@@ -4,7 +4,10 @@
  * a 404 in production builds unless HOUSER_DEV_PAGES=1 (the Playwright webServer sets it).
  * Every colour pair is measured here, so the contrast table cannot drift from tokens.css.
  */
+import SoundDna from '../../components/dna/SoundDna.astro';
+import SubgenreCard from '../../components/subgenre/SubgenreCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadSubgenres, type SubgenreEntry } from '../subgenres/_data';
 
 if (!import.meta.env.DEV && process.env.HOUSER_DEV_PAGES !== '1') {
   return new Response(null, { status: 404, statusText: 'Not Found' });
@@ -85,6 +88,25 @@ const radii = [
   'rounded-full',
 ];
 const play = 'M8 5v14l11-7z';
+
+const entries = await loadSubgenres();
+const find = (id: string) => {
+  const e = entries.find((x) => x.id === id);
+  if (!e) throw new Error(`/dev/ui needs the ${id} subgenre`);
+  return e;
+};
+const [organic, soulful, deep, tech] = [
+  'organic-house',
+  'soulful-house',
+  'deep-house',
+  'tech-house',
+].map(find) as [SubgenreEntry, SubgenreEntry, SubgenreEntry, SubgenreEntry];
+const mid = (e: SubgenreEntry) => Math.round((e.data.bpm_min + e.data.bpm_max) / 2);
+const sampleTracks = [
+  { title: 'Mandjou', artist: 'MoBlack, Bedouin, Feki Station, Salif Keita' },
+  { title: 'Lingala', artist: 'Lee Burridge, Lost Desert, Junior' },
+  { title: 'Hologram', artist: 'Bedouin' },
+];
 ---
 
 <BaseLayout title="Houser UI kit" description="Dev only: the P-02 Flyer foundations." noindex>
@@ -267,6 +289,124 @@ const play = 'M8 5v14l11-7z';
         <p class="text-text-muted">
           Every colour block carries a faint print grain. The page itself stays clean.
         </p>
+      </div>
+    </section>
+
+    <section class="space-y-6" aria-labelledby="dna">
+      <h2 id="dna" class="text-display-md">
+        Sound DNA prints
+      </h2>
+      <p class="max-w-prose text-text-muted">
+        The shape comes from the six values; the print says what leads the sound: dots percussion,
+        stripes melody, waves groove, rings vocals, rays energy, dashes tempo. The fade starts on
+        the runner-up's side, density follows tempo. Lone prints pulse at the style's BPM; prints in
+        a row move on hover (desktop) or near the middle of the screen (touch).
+      </p>
+      <div class="grid items-center gap-8 lg:grid-cols-2">
+        <div class="panel panel-paper">
+          <p class="eyebrow">On paper, with labels</p>
+          <SoundDna
+            dna={organic.data.dna}
+            bpm={mid(organic)}
+            label={organic.data.name}
+            labels
+            tone="green"
+            class="mx-auto max-w-md"
+          />
+        </div>
+        <div class="space-y-3">
+          <p class="eyebrow">On the dark page</p>
+          <SoundDna
+            dna={soulful.data.dna}
+            bpm={mid(soulful)}
+            label={soulful.data.name}
+            class="mx-auto max-w-sm"
+          />
+        </div>
+      </div>
+      <div class="panel panel-green grid items-center gap-6 md:grid-cols-2">
+        <div>
+          <p class="eyebrow">Compare: two stickers</p>
+          <p class="text-display-md">Deep or tech?</p>
+          <ul class="mt-4 flex flex-wrap gap-4 text-sm font-semibold" role="list">
+            <li class="flex items-center gap-2">
+              <span class="size-4 rounded-full bg-ink" aria-hidden="true"></span>
+              {deep.data.name}
+            </li>
+            <li class="flex items-center gap-2">
+              <span
+                class="size-4 rounded-full border-2 border-ink bg-paper"
+                aria-hidden="true"
+              ></span>
+              {tech.data.name}
+            </li>
+          </ul>
+        </div>
+        <SoundDna
+          dna={deep.data.dna}
+          bpm={mid(deep)}
+          label={deep.data.name}
+          other={{ dna: tech.data.dna, label: tech.data.name }}
+          class="mx-auto max-w-sm"
+        />
+      </div>
+    </section>
+
+    <section class="space-y-6" aria-labelledby="cards">
+      <h2 id="cards" class="text-display-md">
+        Cards
+      </h2>
+      <p class="max-w-prose text-text-muted">
+        Paper print cards. The whole card is the link; it straightens and lifts on hover.
+      </p>
+      <div class="panel panel-pink">
+        <ul class="strip" role="list">
+          {entries.map((e, i) => (
+            <li>
+              <SubgenreCard
+                entry={e}
+                tone={i % 2 ? 'green' : 'pink'}
+                tilt={i % 2 ? 'right' : 'left'}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="space-y-6" aria-labelledby="tracks">
+      <h2 id="tracks" class="text-display-md">
+        Track rows
+      </h2>
+      <p class="max-w-prose text-text-muted">
+        A tinted strip, no outline: the round play button is the only thing that looks pressable.
+        (The real rows use the shared audio controller; these are static.)
+      </p>
+      <div class="grid gap-6 lg:grid-cols-2">
+        {['', 'panel panel-paper'].map((surface) => (
+          <ol class:list={['flex list-none flex-col gap-2', surface || 'p-0']}>
+            {sampleTracks.map((t, i) => (
+              <li class="track-row">
+                <span class="track-row__n" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="m-0 truncate font-bold">{t.title}</p>
+                  <p class="m-0 truncate text-sm text-text-muted">{t.artist}</p>
+                </div>
+                <button
+                  type="button"
+                  class="inline-flex size-11 items-center justify-center rounded-full bg-accent text-on-accent"
+                  aria-label={`Play preview: ${t.title}`}
+                >
+                  <svg viewBox="0 0 24 24" class="size-5 fill-current" aria-hidden="true">
+                    <path d={play} />
+                  </svg>
+                </button>
+              </li>
+            ))}
+          </ol>
+        ))}
       </div>
     </section>
 

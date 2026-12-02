@@ -21,7 +21,7 @@ export default function MiniPlayer() {
     <section
       aria-label="Audio player"
       data-testid="mini-player"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface-overlay px-4 py-3"
+      className="fixed inset-x-3 bottom-[calc(var(--tabbar-space)+0.5rem)] z-40 rounded-2xl border border-border bg-surface-overlay px-4 py-3 md:inset-x-0 md:bottom-0 md:rounded-none md:border-x-0 md:border-b-0"
     >
       <div className="mx-auto flex w-full max-w-page flex-wrap items-center gap-x-4 gap-y-2">
         <button

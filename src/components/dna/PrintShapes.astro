@@ -1,0 +1,33 @@
+---
+/** The print pattern's SVG elements (one ink; fill and stroke come from the parent's CSS). */
+import type { PrintElement } from '../../core/dna-shape';
+
+interface Props {
+  elements: readonly PrintElement[];
+}
+const { elements } = Astro.props;
+---
+
+{elements.map((el) => {
+  switch (el.kind) {
+    case 'circle':
+      return <circle cx={el.cx} cy={el.cy} r={el.r} />;
+    case 'ring':
+      return <circle class="dna__stroke" cx={el.cx} cy={el.cy} r={el.r} stroke-width={el.width} />;
+    case 'line':
+      return (
+        <line
+          class="dna__stroke"
+          x1={el.x1}
+          y1={el.y1}
+          x2={el.x2}
+          y2={el.y2}
+          stroke-width={el.width}
+        />
+      );
+    case 'polyline':
+      return <polyline class="dna__stroke" points={el.points} stroke-width={el.width} />;
+    case 'polygon':
+      return <polygon points={el.points} />;
+  }
+})}

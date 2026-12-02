@@ -1,36 +1,47 @@
 ---
-import DnaChart from '../DnaChart.astro';
+/**
+ * A subgenre as a paper "print" card (P-02, D42): its Sound DNA print, the name, the BPM range
+ * and one line. The whole card is the link (stretched link), it lifts on hover, and its print
+ * only moves while hovered (desktop) or near the middle of the screen (touch).
+ */
+import SoundDna from '../dna/SoundDna.astro';
 import { bpmLabel, firstSentence, subgenrePath } from '../../lib/seo';
 import type { SubgenreEntry } from '../../pages/subgenres/_data';
 import DraftBadge from './DraftBadge.astro';
 
 interface Props {
   entry: SubgenreEntry;
+  /** Print ink; alternate it in a row for rhythm. */
+  tone?: 'pink' | 'green';
+  /** Slight sticker tilt, for strips. */
+  tilt?: 'left' | 'right';
+  /** One line under the name. Defaults to the summary's first sentence until taglines exist. */
+  line?: string;
 }
-const { entry } = Astro.props;
+const { entry, tone = 'pink', tilt, line } = Astro.props;
 const { id, data } = entry;
+const bpm = Math.round((data.bpm_min + data.bpm_max) / 2);
 ---
 
 <article
-  class="flex h-full flex-col gap-3 rounded-lg border border-border bg-surface-raised p-4"
+  class:list={['card-print panel-paper dna-host', tilt && `card-tilt-${tilt}`]}
   data-testid="subgenre-card"
   data-slug={id}
 >
-  <div class="flex flex-wrap items-start justify-between gap-2">
-    <h3 class="m-0 text-lg font-semibold">
-      <a href={subgenrePath(id)} class="no-underline hover:underline">
-        {data.name}
-      </a>
-    </h3>
-    {data.status === 'draft' && <DraftBadge />}
-  </div>
-  <p class="m-0 text-sm text-text-muted">
-    {bpmLabel(data)} BPM · {data.era}
-  </p>
-  <DnaChart
-    series={[{ label: data.name, dna: data.dna, style: 'a' }]}
-    size="sm"
-    class="self-center"
+  <SoundDna
+    dna={data.dna}
+    bpm={bpm}
+    label={data.name}
+    motion="row"
+    tone={tone}
+    class="mx-auto w-11/12"
   />
-  <p class="m-0 text-sm">{firstSentence(data.summary)}</p>
+  <h3 class="mt-2 text-display-sm">
+    <a href={subgenrePath(id)} class="card-link">
+      {data.name}
+    </a>
+  </h3>
+  <p class="eyebrow mt-1">{bpmLabel(data)} BPM</p>
+  <p class="mt-2 text-sm">{line ?? firstSentence(data.summary)}</p>
+  {data.status === 'draft' && <DraftBadge />}
 </article>
