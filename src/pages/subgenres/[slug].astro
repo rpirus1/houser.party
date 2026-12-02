@@ -1,12 +1,24 @@
 ---
+/**
+ * A subgenre page (P-02 step 4b). The Star is the hero: on desktop it stays in view (sticky, left)
+ * while the name, the two actions, the reference tracks and the cues scroll past on the right; on
+ * phones it sits between the name and the actions. The full story, the styles it gets mixed up
+ * with, and the sources follow at full width.
+ *  - Primary: play the #1 reference track (the same controller as the track list).
+ *  - Secondary: "vs" one of the styles it is often confused with: the comparison page when there is one, otherwise
+ *    that style's page.
+ * JS: only the player islands (D34); the Star moves with CSS.
+ */
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import DnaChart from '../../components/DnaChart.astro';
+import SoundDna from '../../components/dna/SoundDna.astro';
 import Breadcrumbs from '../../components/subgenre/Breadcrumbs.astro';
 import DraftBadge from '../../components/subgenre/DraftBadge.astro';
 import JsonLd from '../../components/subgenre/JsonLd.astro';
 import ReferenceTracks from '../../components/subgenre/ReferenceTracks.astro';
 import RelatedLinks from '../../components/subgenre/RelatedLinks.astro';
+import SubgenreCard from '../../components/subgenre/SubgenreCard.astro';
+import PlayButton from '../../islands/PlayButton';
 import {
   SUBGENRE_INDEX,
   bpmLabel,
@@ -19,6 +31,7 @@ import {
 } from '../../lib/seo';
 import { subgenreCardAlt, subgenreCardPath } from '../../lib/og';
 import { referenceTracksItemList } from '../../core/reference-tracks';
+import { loadComparisons } from '../compare/_data';
 import { loadReferenceTracks, loadSubgenreEntries, loadSubgenres } from './_data';
 
 export async function getStaticPaths() {
@@ -40,6 +53,7 @@ const crumbs = [
   { name: sg.name, path: subgenrePath(slug) },
 ];
 const referenceTracks = await loadReferenceTracks(slug);
+const top = referenceTracks.at(0);
 const trackList = referenceTracksItemList(sg.name, referenceTracks);
 const jsonLd = [
   definedTerm(slug, sg, Astro.site),
@@ -47,11 +61,25 @@ const jsonLd = [
   breadcrumbList(crumbs, Astro.site),
   ...(trackList ? [trackList] : []),
 ];
+
+// The styles it gets mixed up with, as cards; the first one with a comparison is the "vs" action.
+const confused = sg.relations.often_confused.flatMap((s) => available.get(s) ?? []);
+const comparisons = (await loadComparisons()).filter((c) => c.a.id === slug || c.b.id === slug);
+const otherOf = (c: (typeof comparisons)[number]) => (c.a.id === slug ? c.b : c.a);
+const vsCompare =
+  confused.flatMap((e) => comparisons.find((c) => otherOf(c).id === e.id) ?? []).at(0) ??
+  comparisons.at(0);
+const vs = vsCompare
+  ? { name: otherOf(vsCompare).data.name, href: `/compare/${vsCompare.id}/`, compare: true }
+  : confused[0]
+    ? { name: confused[0].data.name, href: `${subgenrePath(confused[0].id)}/`, compare: false }
+    : null;
+
 const links = [
   { label: 'Related styles', slugs: sg.relations.related },
-  { label: 'Often confused with', slugs: sg.relations.often_confused },
   { label: 'Evolved from', slugs: sg.relations.evolved_from },
 ].filter((g) => g.slugs.some((s) => available.has(s)));
+const bpm = Math.round((sg.bpm_min + sg.bpm_max) / 2);
 ---
 
 <BaseLayout
@@ -64,96 +92,163 @@ const links = [
 >
   <JsonLd slot="head" data={jsonLd} />
 
-  <article class="mx-auto flex max-w-3xl flex-col gap-10">
-    <header class="flex flex-col gap-4">
+  <article class="sg">
+    <header class="sg__title">
       <Breadcrumbs crumbs={crumbs} />
-      <div class="flex flex-wrap items-center gap-3">
-        <h1 class="m-0 text-4xl font-bold tracking-tight">{sg.name}</h1>
-        {sg.status === 'draft' && <DraftBadge />}
-      </div>
-      <p class="m-0 text-lg" data-testid="summary">
-        {sg.summary}
+      <p class="eyebrow mt-6">
+        {bpmLabel(sg)} BPM · {sg.era}
       </p>
+      <h1 class="sg__name text-display-lg mt-3">{sg.name}</h1>
+      {sg.tagline && <p class="mt-4 text-2xl font-medium text-balance">{sg.tagline}</p>}
+      {sg.status === 'draft' && <DraftBadge />}
     </header>
 
-    <section aria-labelledby="dna-h" class="grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center">
-      <div>
-        <h2 id="dna-h" class="mb-3 text-2xl font-semibold">
-          Sound DNA
-        </h2>
-        <DnaChart series={[{ label: sg.name, dna: sg.dna, style: 'a' }]} size="md" />
-      </div>
-      <dl class="m-0 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3" data-testid="facts">
-        <dt class="text-text-muted">Typical BPM</dt>
-        <dd class="m-0 font-semibold">{bpmLabel(sg)}</dd>
-        <dt class="text-text-muted">Era</dt>
-        <dd class="m-0 font-semibold">{sg.era}</dd>
-        <dt class="text-text-muted">Family</dt>
-        <dd class="m-0 font-semibold">
-          {sg.family === 'house' ? 'House subgenre' : 'Neighbouring style'}
-        </dd>
+    <div class="sg__print" data-testid="sg-print">
+      <SoundDna dna={sg.dna} bpm={bpm} label={sg.name} labels class="mx-auto w-full max-w-xl" />
+      <dl class="sg__facts" data-testid="facts">
+        <div>
+          <dt>BPM</dt>
+          <dd>{bpmLabel(sg)}</dd>
+        </div>
+        <div>
+          <dt>Era</dt>
+          <dd>{sg.era}</dd>
+        </div>
+        <div>
+          <dt>Family</dt>
+          <dd>{sg.family === 'house' ? 'House' : 'Neighbour'}</dd>
+        </div>
       </dl>
-    </section>
+    </div>
 
-    <section aria-labelledby="cues-h" data-testid="cues">
-      <h2 id="cues-h" class="text-2xl font-semibold">
-        How to recognise {sg.name}
-      </h2>
-      <ol class="mt-3 flex list-decimal flex-col gap-2 pl-6">
-        {sg.cues.map((c) => (
-          <li>{c.text}</li>
-        ))}
-      </ol>
-    </section>
-
-    <section
-      class="flex flex-col gap-3 [&_h2]:mt-4 [&_h2]:text-2xl [&_h2]:font-semibold [&_li]:ml-5 [&_li]:list-disc [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2"
-      data-testid="body"
-    >
-      <Content />
-    </section>
-
-    <ReferenceTracks name={sg.name} tracks={referenceTracks} />
-
-    {(sg.anchors.artists.length > 0 || sg.anchors.labels.length > 0) && (
-      <section aria-labelledby="anchors-h" data-testid="anchors">
-        <h2 id="anchors-h" class="text-2xl font-semibold">
-          Artists and labels to start with
-        </h2>
-        <div class="mt-3 grid gap-6 sm:grid-cols-2">
-          {sg.anchors.artists.length > 0 && (
-            <div>
-              <h3 class="m-0 text-base font-semibold">Artists</h3>
-              <ul class="mt-2 flex list-disc flex-col gap-1 pl-5">
-                {sg.anchors.artists.map((a) => (
-                  <li>{a}</li>
-                ))}
-              </ul>
-            </div>
+    <div class="sg__intro">
+      {(top || vs) && (
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-testid="sg-actions">
+          {top && (
+            <PlayButton
+              client:load
+              trackId={top.previewKey}
+              title={top.title}
+              artist={top.artist}
+              label="Play the #1 track"
+              prefetchWhenVisible={false}
+              bare
+              className="btn btn-primary"
+            />
           )}
-          {sg.anchors.labels.length > 0 && (
-            <div>
-              <h3 class="m-0 text-base font-semibold">Labels</h3>
-              <ul class="mt-2 flex list-disc flex-col gap-1 pl-5">
-                {sg.anchors.labels.map((l) => (
-                  <li>{l}</li>
-                ))}
-              </ul>
-            </div>
+          {vs && (
+            <a
+              class="btn btn-secondary"
+              href={vs.href}
+              aria-label={vs.compare ? `Compare ${sg.name} with ${vs.name}` : `Open ${vs.name}`}
+              data-testid="sg-vs"
+            >
+              vs {vs.name}
+            </a>
           )}
         </div>
+      )}
+      {top && (
+        <p class="mt-3 text-sm text-text-muted">
+          #1: {top.title} · {top.artist}
+        </p>
+      )}
+      <p class="mt-6 max-w-[52ch] text-lg" data-testid="summary">
+        {sg.summary}
+      </p>
+    </div>
+
+    <div class="sg__rest">
+      <ReferenceTracks name={sg.name} tracks={referenceTracks} />
+
+      <section class="panel panel-pink" aria-labelledby="cues-h" data-testid="cues">
+        <h2 id="cues-h" class="text-display-md">
+          What to listen for
+        </h2>
+        <ol class="sg__cues">
+          {sg.cues.map((c) => (
+            <li>{c.text}</li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  </article>
+
+  <div class="mt-16 flex flex-col gap-16 md:mt-24">
+    <section
+      class="sg__story grid gap-10 md:grid-cols-[minmax(0,1fr)_18rem] md:gap-16"
+      aria-label={`The story of ${sg.name}`}
+    >
+      <div class="sg__body" data-testid="body">
+        <Content />
+      </div>
+      {(sg.anchors.artists.length > 0 || sg.anchors.labels.length > 0) && (
+        <aside aria-labelledby="anchors-h" data-testid="anchors">
+          <h2 id="anchors-h" class="text-display-sm">
+            Start with
+          </h2>
+          {sg.anchors.artists.length > 0 && (
+            <>
+              <h3 class="eyebrow mt-5">Artists</h3>
+              <ul class="sg__chips">
+                {sg.anchors.artists.map((a) => (
+                  <li class="chip">{a}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          {sg.anchors.labels.length > 0 && (
+            <>
+              <h3 class="eyebrow mt-5">Labels</h3>
+              <ul class="sg__chips">
+                {sg.anchors.labels.map((l) => (
+                  <li class="chip">{l}</li>
+                ))}
+              </ul>
+            </>
+          )}
+        </aside>
+      )}
+    </section>
+
+    {confused.length > 0 && (
+      <section class="reveal panel panel-green" aria-labelledby="confused-h" data-testid="confused">
+        <h2 id="confused-h" class="text-display-md">
+          Easy to mix up with
+        </h2>
+        {vs?.compare && (
+          <p class="mt-4 max-w-[40ch] text-lg">
+            Hear two side by side:{' '}
+            <a href={vs.href}>
+              {sg.name} vs {vs.name}
+            </a>
+            .
+          </p>
+        )}
+        <ul class="strip strip-bleed mt-6" role="list">
+          {confused.map((e, i) => (
+            <li>
+              <SubgenreCard
+                entry={e}
+                tone={i % 2 ? 'pink' : 'green'}
+                tilt={i % 2 ? 'right' : 'left'}
+                compact
+              />
+            </li>
+          ))}
+        </ul>
       </section>
     )}
 
     {links.length > 0 && (
       <section aria-labelledby="related-h" data-testid="related">
-        <h2 id="related-h" class="text-2xl font-semibold">
-          Explore related styles
+        <h2 id="related-h" class="text-display-sm">
+          Keep exploring
         </h2>
-        <div class="mt-3 flex flex-col gap-4">
+        <div class="mt-4 grid gap-6 sm:grid-cols-2">
           {links.map((g) => (
             <div>
-              <h3 class="m-0 mb-2 text-base font-semibold">{g.label}</h3>
+              <h3 class="eyebrow mb-3">{g.label}</h3>
               <RelatedLinks slugs={g.slugs} available={available} />
             </div>
           ))}
@@ -161,13 +256,13 @@ const links = [
       </section>
     )}
 
-    <section aria-labelledby="sources-h" data-testid="sources">
-      <h2 id="sources-h" class="text-2xl font-semibold">
+    <section aria-labelledby="sources-h" data-testid="sources" class="text-sm text-text-muted">
+      <h2 id="sources-h" class="eyebrow">
         Sources
       </h2>
-      <ul class="mt-3 flex list-disc flex-col gap-1 pl-5">
+      <ul class="mt-3 flex flex-col gap-1 pl-5">
         {sg.sources.map((s) => (
-          <li>
+          <li class="list-disc">
             <a href={s.url} rel="noopener">
               {s.title}
             </a>
@@ -175,5 +270,5 @@ const links = [
         ))}
       </ul>
     </section>
-  </article>
+  </div>
 </BaseLayout>

@@ -12,6 +12,8 @@ interface Props {
   label?: string;
   /** Look up the preview URL as soon as the button scrolls into view (default). */
   prefetchWhenVisible?: boolean;
+  /** Drop the default pill styles, so `className` alone styles it (e.g. `btn btn-primary`). */
+  bare?: boolean;
   className?: string;
 }
 
@@ -30,6 +32,7 @@ export default function PlayButton({
   cover,
   label,
   prefetchWhenVisible = true,
+  bare = false,
   className,
 }: Props) {
   const cur = useAtom(current);
@@ -70,7 +73,7 @@ export default function PlayButton({
         aria-busy={mine && st === 'loading'}
         aria-label={label ? undefined : name}
         aria-describedby={failed ? `${trackId}-err` : undefined}
-        className={className ? `${base} ${className}` : base}
+        className={bare ? className : className ? `${base} ${className}` : base}
         onClick={() => {
           if (pressed) pause();
           else void play({ id: trackId, title, artist, cover });

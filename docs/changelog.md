@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ### Changed
 
+- P-02.4b: new subgenre page (D46). The Star with its grid and labels is the hero, sticky on the left on desktop while the name, actions, reference tracks and cues scroll past. Primary "Play the #1 track" (same player as the list), secondary "vs <style>" to the comparison with an often-confused style. Below: the story with "Start with" artist and label chips, an "Easy to mix up with" strip of print cards, related links and sources. The radar is gone from this page.
 - P-02 Sound DNA: the "Star" replaces the blob (D45). Six arms on a true 0–10 scale with an optional grid and labels, an echo outline on every beat, a slow shadow drift seeded per style, an overprint compare with a `DnaKey` legend, and a `/dev/sound-dna` preview of every place it is used. Shape knobs live in `STAR` (`src/core/dna-shape.ts`).
 
 - P-02.4a: new home page in four flyer panels: the Daily entry (paper, primary "Play today's five" and secondary "Learn the styles first"), a strip of print cards for every subgenre (pink), the deep vs tech teaser with the two-sticker DNA (green), and an about section with a coffee button that appears once `COFFEE_URL` is set (`src/lib/site-config.ts`). 0 KB JS.
