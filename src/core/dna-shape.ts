@@ -1,13 +1,15 @@
 /**
- * Sound DNA as a shape (P-02, D42): the six DNA values become a smooth closed blob, and a
- * print pattern inside it says what leads the sound. Pure and deterministic; rendering lives in
- * `src/components/dna/SoundDna.astro` (and a React twin for the game screens).
+ * Sound DNA as a shape (P-02, D42, D45): the "Star". Six arms, one per DNA dimension (tempo at
+ * the top, then clockwise in DIMENSIONS order); each arm is as long as its value, on a true scale,
+ * so a grid or labels behind it can be read. A print pattern inside says what leads the sound.
+ * Pure and deterministic; rendering lives in `src/components/dna/SoundDna.astro`.
  *
- * Shape: each dimension pushes one control point outwards (tempo at the top, then clockwise in
- * DIMENSIONS order), joined by a closed Catmull-Rom spline. Values are stretched away from the
- * style's own mean so similar styles still get different silhouettes, then scaled so the
- * strongest dimension always reaches the edge: the shape is an identity, the exact numbers live
- * in the labels and the table next to it.
+ * To change the look everywhere, tune `STAR` (shape) here and the `.dna` styles in
+ * `src/styles/components.css` (colours, motion). Every page draws the DNA through `SoundDna`, and
+ * `/dev/sound-dna` previews it in each place it is used.
+ *
+ * Frame: centred on (0, 0) with radius `DNA_R`. The print (`printElements`) is drawn in a
+ * `size` × `size` frame from (0, 0); shift it by -size / 2 to centre it.
  *
  * Print: the motif comes from the strongest dimension, the fade starts on the runner-up's side
  * and dies out across the shape (halftone: elements shrink, there is no colour gradient), and
@@ -15,14 +17,21 @@
  */
 import { DIMENSIONS, clampDna, type Dimension, type Dna } from './types';
 
-/** Radii as a share of the frame size. */
-export const BLOB_MIN = 0.22;
-export const BLOB_MAX = 0.46;
-/** How far values are pushed away from the style's mean before scaling. */
-const STRETCH = 1.5;
-const FLOOR = 0.6;
-/** Spline tension: 1 is plain Catmull-Rom, higher is rounder. */
-const TENSION = 1.1;
+/** Frame radius (user units). */
+export const DNA_R = 200;
+
+/** Every knob of the star's look, as shares of DNA_R where they are lengths. */
+export const STAR = {
+  /** Radius of value 0 (the arms start here). */
+  hub: 0.28,
+  /** Radius of value 10. */
+  rim: 0.9,
+  /** How deep the valleys between arms cut: 0 is a rounded hexagon, 1 a spiky star. */
+  pointy: 0.3,
+  /** Spline handle at the tips (0 = sharp point) and in the valleys (about 0.17 = round). */
+  tipRound: 0.06,
+  valleyRound: 0.15,
+} as const;
 
 export type Point = readonly [number, number];
 export type Motif = 'dots' | 'stripes' | 'waves' | 'rings' | 'rays' | 'dashes';
@@ -36,37 +45,120 @@ export const MOTIFS: Readonly<Record<Dimension, Motif>> = {
   tempo: 'dashes',
 };
 
-const angleOf = (i: number) => -Math.PI / 2 + (i * 2 * Math.PI) / DIMENSIONS.length;
-const round1 = (n: number) => Math.round(n * 10) / 10;
+/** Angle of dimension `i` (radians): tempo straight up, then clockwise. */
+export const angleOf = (i: number) => -Math.PI / 2 + (i * 2 * Math.PI) / DIMENSIONS.length;
+const round1 = (n: number) => {
+  const r = Math.round(n * 10) / 10;
+  return Object.is(r, -0) ? 0 : r;
+};
+const polar = (a: number, r: number): Point => [r * Math.cos(a), r * Math.sin(a)];
 
-/** Control points of the blob in a `size` × `size` frame, centred. */
-export function blobPoints(dna: Dna, size = 400): Point[] {
-  const v = clampDna(dna);
-  const c = size / 2;
-  const mean = DIMENSIONS.reduce((s, d) => s + v[d], 0) / DIMENSIONS.length;
-  const stretched = DIMENSIONS.map((d) => Math.max(FLOOR, mean + (v[d] - mean) * STRETCH));
-  const scale = 10 / Math.max(...stretched);
-  return stretched.map((s, i) => {
-    const r = size * (BLOB_MIN + (BLOB_MAX - BLOB_MIN) * Math.min(1, (s * scale) / 10));
-    const a = angleOf(i);
-    return [c + r * Math.cos(a), c + r * Math.sin(a)] as const;
-  });
+/** Distance from the centre for a value (0–10, clamped). Linear, so the shape is a measure. */
+export function radiusOf(value: number): number {
+  const v = Math.min(10, Math.max(0, Number.isNaN(value) ? 5 : value));
+  return DNA_R * (STAR.hub + ((STAR.rim - STAR.hub) * v) / 10);
 }
 
-/** SVG path data for the blob: a closed Catmull-Rom spline as six cubic Béziers. */
-export function blobPath(dna: Dna, size = 400): string {
-  const p = blobPoints(dna, size);
-  const n = p.length;
-  const k = TENSION / 6;
-  const at = (i: number) => p[(i + n) % n] as Point;
-  let d = `M${round1(at(0)[0])},${round1(at(0)[1])}`;
+/** The point on axis `i` at `value`. */
+export const axisPoint = (i: number, value: number): Point => polar(angleOf(i), radiusOf(value));
+
+/** Tip of each arm, in DIMENSIONS order. */
+export function starTips(dna: Dna): Point[] {
+  const v = clampDna(dna);
+  return DIMENSIONS.map((d, i) => axisPoint(i, v[d]));
+}
+
+/** Closed spline through `pts`; `k[i]` is the handle length at point i. */
+function spline(pts: readonly Point[], k: readonly number[]): string {
+  const n = pts.length;
+  const at = (i: number) => pts[(i + n) % n] as Point;
+  const kt = (i: number) => k[(i + n) % n] as number;
+  const p = (x: number, y: number) => `${round1(x)},${round1(y)}`;
+  let d = `M${p(...at(0))}`;
   for (let i = 0; i < n; i++) {
     const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
-    const c1: Point = [p1[0] + (p2[0] - p0[0]) * k, p1[1] + (p2[1] - p0[1]) * k];
-    const c2: Point = [p2[0] - (p3[0] - p1[0]) * k, p2[1] - (p3[1] - p1[1]) * k];
-    d += ` C${round1(c1[0])},${round1(c1[1])} ${round1(c2[0])},${round1(c2[1])} ${round1(p2[0])},${round1(p2[1])}`;
+    const c1x = p1[0] + (p2[0] - p0[0]) * kt(i);
+    const c1y = p1[1] + (p2[1] - p0[1]) * kt(i);
+    const c2x = p2[0] - (p3[0] - p1[0]) * kt(i + 1);
+    const c2y = p2[1] - (p3[1] - p1[1]) * kt(i + 1);
+    d += ` C${p(c1x, c1y)} ${p(c2x, c2y)} ${p(...p2)}`;
   }
   return `${d}Z`;
+}
+
+/**
+ * The star outline: six rounded tips with a soft valley between each pair. A valley sits halfway
+ * between two axes, cut in from the shorter neighbour by `STAR.pointy`.
+ */
+export function starPath(dna: Dna): string {
+  const v = clampDna(dna);
+  const r = DIMENSIONS.map((d) => radiusOf(v[d]));
+  const pts: Point[] = [];
+  const k: number[] = [];
+  r.forEach((t, i) => {
+    const next = r[(i + 1) % r.length] as number;
+    pts.push(polar(angleOf(i), t));
+    k.push(STAR.tipRound);
+    const valley = Math.max(
+      DNA_R * STAR.hub * 1.1,
+      Math.min(t, next) * (0.86 - 0.42 * STAR.pointy),
+    );
+    pts.push(polar(angleOf(i) + Math.PI / DIMENSIONS.length, valley));
+    k.push(STAR.valleyRound);
+  });
+  return spline(pts, k);
+}
+
+/** Grid ring at `value` (a hexagon through the six axes). */
+export function gridRing(value: number): string {
+  return (
+    DIMENSIONS.map((_, i) => {
+      const [x, y] = axisPoint(i, value);
+      return `${i ? 'L' : 'M'}${round1(x)},${round1(y)}`;
+    }).join(' ') + 'Z'
+  );
+}
+
+/** Largest arm radius: how far the shape reaches from the centre. */
+export function starReach(dna: Dna): number {
+  return Math.max(...starTips(dna).map(([x, y]) => Math.hypot(x, y)));
+}
+
+/** Deterministic 0–1 noise. */
+const noise = (a: number, b: number) => {
+  const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+  return s - Math.floor(s);
+};
+
+export interface Drift {
+  /** Beats per loop. */
+  loop: number;
+  direction: 'normal' | 'reverse';
+  /** Where in the loop it starts, 0–1. */
+  phase: number;
+  /** Ellipse radii in user units. */
+  rx: number;
+  ry: number;
+}
+
+/**
+ * How the offset shadow drifts: seeded from the DNA and a name, so every style moves a little
+ * differently and the same style always the same way. About one loop per 4 beats.
+ */
+export function driftOf(dna: Dna, name: string): Drift {
+  const v = clampDna(dna);
+  const seed =
+    DIMENSIONS.reduce((s, d, i) => s + v[d] * (i + 1) * 7.3, 0) +
+    [...name].reduce((s, ch) => s + (ch.codePointAt(0) ?? 0), 0);
+  const h = (n: number) => noise(seed, n);
+  const r2 = (n: number) => Math.round(n * 100) / 100;
+  return {
+    loop: r2(3 + h(1) * 2.5),
+    direction: h(2) > 0.5 ? 'reverse' : 'normal',
+    phase: r2(h(3)),
+    rx: r2(2 + h(4) * 2),
+    ry: r2(2 + h(5) * 2),
+  };
 }
 
 export interface PrintSpec {
@@ -94,7 +186,8 @@ export type PrintElement =
   | { kind: 'polygon'; points: string };
 
 /**
- * The print, in the same frame as `blobPath`. It covers the whole frame; clip it to the blob.
+ * The print, in a `size` × `size` frame from (0, 0) (centre it with a -size / 2 shift). It covers
+ * the whole frame; clip it to the star.
  * Fills and strokes are left to the renderer (one ink).
  */
 export function printElements(dna: Dna, size = 400): PrintElement[] {

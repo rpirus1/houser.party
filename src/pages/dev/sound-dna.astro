@@ -1,0 +1,233 @@
+---
+/**
+ * Sound DNA preview (D45): the real `SoundDna` in every place it is used, so a change to the
+ * component, `STAR` (src/core/dna-shape.ts) or the `.dna` styles can be judged everywhere at once.
+ * Dev only: a 404 in production builds unless HOUSER_DEV_PAGES=1.
+ * The subgenre chips and Playing / Silent switch on the page (a tiny dev-only script).
+ */
+import DnaKey from '../../components/dna/DnaKey.astro';
+import SoundDna from '../../components/dna/SoundDna.astro';
+import SubgenreCard from '../../components/subgenre/SubgenreCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { bpmLabel } from '../../lib/seo';
+import { loadSubgenres, type SubgenreEntry } from '../subgenres/_data';
+
+if (!import.meta.env.DEV && process.env.HOUSER_DEV_PAGES !== '1') {
+  return new Response(null, { status: 404, statusText: 'Not Found' });
+}
+
+const all = await loadSubgenres();
+const pick = (slugs: string[]) =>
+  slugs.map((s) => all.find((e) => e.id === s)).filter((e): e is SubgenreEntry => !!e);
+const heroes = pick([
+  'afro-house',
+  'deep-house',
+  'melodic-house',
+  'uk-garage',
+  'bass-house',
+  'tech-house',
+]);
+const strip = pick([
+  'deep-house',
+  'afro-house',
+  'tech-house',
+  'melodic-house',
+  'uk-garage',
+  'bass-house',
+]);
+const pairs = [
+  pick(['deep-house', 'tech-house']),
+  pick(['melodic-house', 'progressive-house']),
+].filter((p) => p.length === 2) as [SubgenreEntry, SubgenreEntry][];
+const mid = (e: SubgenreEntry) => Math.round((e.data.bpm_min + e.data.bpm_max) / 2);
+const reveal = heroes[0];
+---
+
+<BaseLayout title="Sound DNA" description="Sound DNA preview (dev only)" noindex>
+  <div class="sd-page" data-motion-state="playing">
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-3">
+      <p class="eyebrow">Dev · Sound DNA in every place it is used</p>
+      <div class="flex gap-2">
+        <button type="button" class="chip is-on" data-motion-set="playing">
+          Playing
+        </button>
+        <button type="button" class="chip" data-motion-set="silent">
+          Silent
+        </button>
+      </div>
+    </div>
+
+    <section class="grid items-center gap-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-12">
+      <div class="mx-auto w-full max-w-xl">
+        {heroes.map((h, i) => (
+          <div data-hero-of={h.id} hidden={i > 0}>
+            <SoundDna dna={h.data.dna} bpm={mid(h)} label={h.data.name} labels />
+          </div>
+        ))}
+      </div>
+      <div>
+        {heroes.map((h, i) => (
+          <div data-hero-of={h.id} hidden={i > 0}>
+            <p class="eyebrow">Subgenre first fold · {bpmLabel(h.data)} BPM</p>
+            <h1 class="text-display-lg mt-2">{h.data.name}</h1>
+            <p class="mt-4 text-xl">{h.data.tagline}</p>
+          </div>
+        ))}
+        <div class="mt-6 flex flex-wrap gap-2">
+          {heroes.map((h, i) => (
+            <button type="button" class:list={['chip', i === 0 && 'is-on']} data-hero-set={h.id}>
+              {h.data.name}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel-pink mt-16">
+      <p class="eyebrow">Home strip · compact cards (hover to play)</p>
+      <div class="sd-strip mt-6">
+        {strip.map((e, i) => (
+          <SubgenreCard entry={e} tone={i % 2 ? 'green' : 'pink'} compact />
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-16 grid gap-6 md:grid-cols-2">
+      {pairs.map(([a, b], i) => (
+        <figure class:list={['panel m-0', i ? 'panel-paper' : 'panel-green']}>
+          <p class="eyebrow">Compare · {i ? 'paper' : 'green'} panel</p>
+          <SoundDna
+            dna={a.data.dna}
+            bpm={mid(a)}
+            label={a.data.name}
+            other={{ dna: b.data.dna, label: b.data.name }}
+            labels={i === 1}
+            class="mx-auto mt-4 max-w-md"
+          />
+          <DnaKey class="mt-4 justify-center" a={{ name: a.data.name }} b={{ name: b.data.name }} />
+        </figure>
+      ))}
+      {pairs[0] && (
+        <figure class="m-0 md:col-span-2">
+          <p class="eyebrow">Compare · dark page</p>
+          <SoundDna
+            dna={pairs[0][0].data.dna}
+            bpm={120}
+            label={pairs[0][0].data.name}
+            other={{ dna: pairs[0][1].data.dna, label: pairs[0][1].data.name }}
+            class="mx-auto mt-4 max-w-sm"
+          />
+          <DnaKey
+            class="mt-4 justify-center"
+            a={{ name: pairs[0][0].data.name }}
+            b={{ name: pairs[0][1].data.name }}
+          />
+        </figure>
+      )}
+    </section>
+
+    {reveal && (
+      <section class="mt-16 grid gap-6 md:grid-cols-2">
+        <div class="panel panel-green">
+          <p class="eyebrow">Game reveal</p>
+          <div class="mt-4 flex items-center gap-5">
+            <div class="w-28 shrink-0">
+              <SoundDna dna={reveal.data.dna} bpm={mid(reveal)} label={reveal.data.name} />
+            </div>
+            <p class="text-display-sm">It was {reveal.data.name}.</p>
+          </div>
+        </div>
+        <div class="panel panel-paper">
+          <p class="eyebrow">Tiny · 48 px</p>
+          <div class="mt-4 flex flex-wrap items-center gap-4">
+            {strip.map((e, i) => (
+              <span class="flex items-center gap-2 text-sm font-semibold">
+                <span class="w-12">
+                  <SoundDna
+                    dna={e.data.dna}
+                    bpm={mid(e)}
+                    label={e.data.name}
+                    motion="none"
+                    tone={i % 2 ? 'green' : 'pink'}
+                  />
+                </span>
+                {e.data.name}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="mt-16">
+      <p class="eyebrow">All {all.length} (hover to play)</p>
+      <div class="sd-all mt-6">
+        {all.map((e, i) => (
+          <div class="dna-host text-center">
+            <SoundDna
+              dna={e.data.dna}
+              bpm={mid(e)}
+              label={e.data.name}
+              motion="row"
+              tone={i % 2 ? 'green' : 'pink'}
+            />
+            <p class="mt-1 text-sm font-semibold">{e.data.name}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const page = document.querySelector<HTMLElement>('.sd-page');
+  const mark = (attr: string, value: string) =>
+    document.querySelectorAll<HTMLElement>(`[${attr}]`).forEach((b) => {
+      b.classList.toggle('is-on', b.getAttribute(attr) === value);
+    });
+  document.querySelectorAll<HTMLElement>('[data-motion-set]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const state = b.dataset.motionSet ?? 'playing';
+      if (page) page.dataset.motionState = state;
+      mark('data-motion-set', state);
+    }),
+  );
+  document.querySelectorAll<HTMLElement>('[data-hero-set]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const id = b.dataset.heroSet ?? '';
+      document.querySelectorAll<HTMLElement>('[data-hero-of]').forEach((el) => {
+        el.hidden = el.dataset.heroOf !== id;
+      });
+      mark('data-hero-set', id);
+    }),
+  );
+</script>
+
+<style is:global>
+  .sd-page .chip.is-on {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border-style: solid;
+  }
+  .sd-page[data-motion-state='silent'] .dna {
+    --live: 0 !important;
+  }
+  .sd-strip {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(11rem, 1fr);
+    gap: 1.25rem;
+    overflow-x: auto;
+    padding: 0.5rem 0.5rem 1.25rem;
+  }
+  .sd-all {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+  @media (min-width: 768px) {
+    .sd-all {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+</style>

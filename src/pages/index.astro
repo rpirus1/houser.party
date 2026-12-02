@@ -8,6 +8,7 @@
  * 0 KB JS: the prints move with CSS only. Panels 2–4 rise in on scroll; the first screen never
  * does (LCP). Internal links use the slash form, so no redirect.
  */
+import DnaKey from '../components/dna/DnaKey.astro';
 import SoundDna from '../components/dna/SoundDna.astro';
 import SubgenreCard from '../components/subgenre/SubgenreCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -107,16 +108,11 @@ const play = 'M8 5v14l11-7z';
             {short(teaser.a.data.name)} or {short(teaser.b.data.name).toLowerCase()}?
           </h2>
           {teaser.data.tagline && <p class="mt-4 text-lg">{teaser.data.tagline}.</p>}
-          <ul class="mt-6 flex flex-wrap gap-5 text-sm font-semibold" role="list">
-            <li class="flex items-center gap-2">
-              <span class="size-4 rounded-full bg-ink" aria-hidden="true" />
-              <a href={`${subgenrePath(teaser.a.id)}/`}>{teaser.a.data.name}</a>
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="size-4 rounded-full border-2 border-ink bg-paper" aria-hidden="true" />
-              <a href={`${subgenrePath(teaser.b.id)}/`}>{teaser.b.data.name}</a>
-            </li>
-          </ul>
+          <DnaKey
+            class="mt-6"
+            a={{ name: teaser.a.data.name, href: `${subgenrePath(teaser.a.id)}/` }}
+            b={{ name: teaser.b.data.name, href: `${subgenrePath(teaser.b.id)}/` }}
+          />
           <div class="mt-8">
             <a class="btn btn-primary" href={`/compare/${teaser.id}/`}>
               Hear the difference

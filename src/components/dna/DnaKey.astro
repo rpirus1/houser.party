@@ -1,0 +1,30 @@
+---
+/**
+ * Legend for the compare view of `SoundDna` (D45). The swatches read the same CSS variables as
+ * the print, so they follow it on every surface and whenever the print's colours change.
+ */
+interface Item {
+  name: string;
+  href?: string;
+}
+interface Props {
+  a: Item;
+  b: Item;
+  class?: string;
+}
+const { a, b, class: cls } = Astro.props;
+const items = [
+  { ...a, swatch: 'dna-key__a' },
+  { ...b, swatch: 'dna-key__b' },
+  { name: 'Both', swatch: 'dna-key__both' },
+];
+---
+
+<ul class:list={['dna-key', cls]} role="list">
+  {items.map((it) => (
+    <li>
+      <span class:list={['dna-key__swatch', it.swatch]} aria-hidden="true" />
+      {it.href ? <a href={it.href}>{it.name}</a> : it.name}
+    </li>
+  ))}
+</ul>

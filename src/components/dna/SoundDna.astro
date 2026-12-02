@@ -1,11 +1,15 @@
 ---
 /**
- * Sound DNA as a print (P-02, D42): a smooth blob shaped by the six values, with a halftone
- * pattern that says what leads the sound (see src/core/dna-shape.ts). 0 KB JS: the beat pulse
- * and the slow breathe are CSS, timed to the subgenre's BPM, and scale from the centre.
+ * Sound DNA, the "Star" (P-02, D42, D45): six arms, one per dimension, each as long as its value
+ * (geometry in src/core/dna-shape.ts), with a halftone print that says what leads the sound.
+ * Every page draws the DNA through this component: change the look here, in `STAR`
+ * (dna-shape.ts) and in the `.dna` styles (components.css), and preview it at /dev/sound-dna.
+ * 0 KB JS.
  *
- * Motion (`motion`):
- *  - `solo` (default): a lone, big blob. Always moves.
+ * Motion (CSS only, timed to `bpm`): the star stays still; every beat throws an echo outline out
+ * of it, and its offset shadow drifts slowly round (about one loop per 4 beats, seeded per style
+ * so no two move alike).
+ *  - `solo` (default): a lone, big print. Always moves.
  *  - `row`: one of several (cards, grids). Desktop: moves while its card (`.dna-host`) is
  *    hovered. Touch: moves only while near the middle of the screen (scroll timeline; static
  *    where unsupported).
@@ -16,10 +20,22 @@
  * `tone` picks the print ink (pink or green); the offset shadow takes the other one, or paper
  * on pink and green panels so it never disappears into the background.
  *
- * Pass `other` for the compare view: two offset stickers, the second one behind as an outlined
- * print, so both silhouettes stay readable (an overlay of similar shapes hid the back one).
+ * `labels` adds the six names and values around it, plus the grid (`grid` to set it apart).
+ * `other` is the compare view, an overprint: the first style in pink (solid outline), the second
+ * in green (dashed outline), and what both share in the body colour. Panels swap an ink that
+ * would vanish into them for paper (see `.dna` in components.css).
  */
-import { blobPath, printElements } from '../../core/dna-shape';
+import {
+  DNA_R,
+  angleOf,
+  driftOf,
+  gridRing,
+  printElements,
+  printSpec,
+  radiusOf,
+  starPath,
+  starReach,
+} from '../../core/dna-shape';
 import { DIMENSIONS, type Dna } from '../../core/types';
 import { DIMENSION_LABELS } from './geometry';
 import PrintShapes from './PrintShapes.astro';
@@ -27,12 +43,14 @@ import { nextDnaId } from './uid';
 
 interface Props {
   dna: Dna;
-  /** Beats per minute for the pulse; use the middle of the subgenre's range. */
+  /** Beats per minute for the motion; use the middle of the subgenre's range. */
   bpm: number;
-  /** Subgenre name, for the accessible description. */
+  /** Subgenre name, for the accessible description (and the shadow's drift seed). */
   label: string;
   /** Show the six dimension names and values around the shape. */
   labels?: boolean;
+  /** Show the value grid behind the shape. Defaults to `labels`. */
+  grid?: boolean;
   motion?: 'solo' | 'row' | 'none';
   tone?: 'pink' | 'green';
   /** Second subgenre for the compare view. */
@@ -45,20 +63,24 @@ const {
   bpm,
   label,
   labels = false,
+  grid = labels,
   motion = 'solo',
   tone = 'pink',
   other,
   class: cls,
 } = Astro.props;
 
-const SIZE = 400;
 const id = nextDnaId();
-const path = blobPath(dna, SIZE);
-const print = printElements(dna, SIZE);
-const otherPath = other ? blobPath(other.dna, SIZE) : '';
-const otherPrint = other ? printElements(other.dna, SIZE) : [];
-const pad = labels && !other ? 150 : 16;
-const viewBox = `${-pad} ${-pad} ${SIZE + pad * 2} ${SIZE + pad * 2}`;
+const path = starPath(dna);
+const otherPath = other ? starPath(other.dna) : '';
+const print = printElements(dna, 2 * DNA_R);
+const drift = driftOf(dna, label);
+const lead = other ? null : printSpec(dna).lead;
+
+// Labelled or gridded prints show the whole scale; bare ones crop to their own reach.
+const reach = other ? Math.max(starReach(dna), starReach(other.dna)) : starReach(dna);
+const half = labels ? DNA_R + 124 : grid ? radiusOf(10) + 18 : reach + 24;
+const viewBox = `${-half} ${-half} ${half * 2} ${half * 2}`;
 
 const values = (d: Dna) => DIMENSIONS.map((dim) => `${DIMENSION_LABELS[dim]} ${d[dim]}`).join(', ');
 const description = other
@@ -66,21 +88,26 @@ const description = other
   : `${label} sound DNA, out of 10: ${values(dna)}.`;
 
 const labelSpots = DIMENSIONS.map((dim, i) => {
-  const a = -Math.PI / 2 + (i * 2 * Math.PI) / DIMENSIONS.length;
+  const a = angleOf(i);
   const cos = Math.cos(a);
   const sin = Math.sin(a);
-  const r = SIZE * 0.53;
+  const r = radiusOf(10) + 20;
   return {
     dim,
-    x: SIZE / 2 + r * cos,
-    y: SIZE / 2 + r * sin + (sin < -0.9 ? -30 : sin > 0.9 ? 10 : -12),
+    x: r * cos,
+    y: r * sin + (sin < -0.9 ? -22 : sin > 0.9 ? 6 : -10),
     anchor: cos > 0.1 ? 'start' : cos < -0.1 ? 'end' : 'middle',
   };
 });
-
-// Compare view: front sticker lower left, back sticker upper right, both at 64%.
-const back = `translate(${SIZE * 0.33} ${SIZE * 0.06}) scale(0.64)`;
-const front = `translate(${SIZE * 0.04} ${SIZE * 0.3}) scale(0.64)`;
+const spokeEnd = radiusOf(10);
+const style = [
+  `--bpm:${bpm}`,
+  `--drift-loop:${drift.loop}`,
+  `--drift-dir:${drift.direction}`,
+  `--drift-phase:${drift.phase}`,
+  `--drift-x:${drift.rx}px`,
+  `--drift-y:${drift.ry}px`,
+].join(';');
 ---
 
 <svg
@@ -91,45 +118,60 @@ const front = `translate(${SIZE * 0.04} ${SIZE * 0.3}) scale(0.64)`;
   data-testid="sound-dna"
   data-motion={motion}
   data-tone={tone}
-  style={`--bpm:${bpm}`}
+  style={style}
 >
   <defs>
     <clipPath id={`${id}a`}>
       <path d={path}></path>
     </clipPath>
-    {other && (
-      <clipPath id={`${id}b`}>
-        <path d={otherPath} />
-      </clipPath>
-    )}
   </defs>
-  <g class="dna__beat">
-    <g class="dna__breathe">
-      {other && (
-        <g transform={back}>
-          <path class="dna__back" d={otherPath} />
-          <g class="dna__print dna__print--back" clip-path={`url(#${id}b)`}>
-            <PrintShapes elements={otherPrint} />
-          </g>
-          <path class="dna__outline" d={otherPath} />
-        </g>
-      )}
-      <g transform={other ? front : undefined}>
-        <path class="dna__shadow" d={path}></path>
-        <path class="dna__body" d={path}></path>
-        <g class="dna__print" clip-path={`url(#${id}a)`}>
+  {grid && (
+    <g class="dna__grid">
+      {[2.5, 5, 7.5, 10].map((v) => (
+        <path d={gridRing(v)} />
+      ))}
+      {DIMENSIONS.map((_, i) => (
+        <line
+          x1="0"
+          y1="0"
+          x2={spokeEnd * Math.cos(angleOf(i))}
+          y2={spokeEnd * Math.sin(angleOf(i))}
+        />
+      ))}
+    </g>
+  )}
+  {other ? (
+    <g>
+      <path class="dna__ink-a" d={path} />
+      <path class="dna__ink-b" d={otherPath} />
+      <path class="dna__ink-both" d={otherPath} clip-path={`url(#${id}a)`} />
+      <path class="dna__line-a" d={path} />
+      <path class="dna__line-b" d={otherPath} />
+    </g>
+  ) : (
+    <g>
+      <path class="dna__echo" d={path} />
+      <path class="dna__shadow" d={path} />
+      <path class="dna__body" d={path} />
+      <g class="dna__print" clip-path={`url(#${id}a)`}>
+        <g transform={`translate(${-DNA_R} ${-DNA_R})`}>
           <PrintShapes elements={print} />
         </g>
       </g>
     </g>
-  </g>
+  )}
   {labels &&
-    !other &&
     labelSpots.map((l) => (
-      <text class="dna__label" x={l.x} y={l.y} text-anchor={l.anchor} dominant-baseline="middle">
+      <text
+        class:list={['dna__label', l.dim === lead && 'is-lead']}
+        x={l.x}
+        y={l.y}
+        text-anchor={l.anchor}
+        dominant-baseline="middle"
+      >
         <tspan>{DIMENSION_LABELS[l.dim]}</tspan>
-        <tspan class="dna__value" x={l.x} dy="1.25em">
-          {dna[l.dim]}
+        <tspan class="dna__value" x={l.x} dy="1.2em">
+          {other ? `${dna[l.dim]} · ${other.dna[l.dim]}` : dna[l.dim]}
         </tspan>
       </text>
     ))}
