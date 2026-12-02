@@ -69,6 +69,21 @@
     padding: var(--panel-pad);
     background-image: var(--grain);
   }
+  /* A panel can draw its grain as inline SVG instead (`PanelGrain`): same noise, but not an
+     image, so a big first-screen panel is not timed as a late image for LCP (D53). */
+  .panel:has(> .panel-grain) {
+    isolation: isolate;
+    background-image: none;
+  }
+  .panel-grain {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    pointer-events: none;
+  }
   .panel-paper,
   .panel-pink,
   .panel-green {
@@ -349,7 +364,8 @@
   z-index: -1;
   pointer-events: none;
 }
-.site-footer__mark span {
+.site-footer__mark::before {
+  content: 'houser';
   display: block;
   text-box: trim-both ex alphabetic;
 }

@@ -29,7 +29,10 @@ const subgenres = (await loadSubgenres()).map((e) => ({
         Kept on this device only. No account, nothing uploaded.
       </p>
     </header>
-    <MyProgress client:only="react" subgenres={subgenres} />
+    {/* Room held for the panels, so the footer doesn't jump when they load (CLS, D53). */}
+    <div class="min-h-[60svh]">
+      <MyProgress client:only="react" subgenres={subgenres} />
+    </div>
     <noscript>
       <p>Your progress needs JavaScript to be read from this device.</p>
     </noscript>

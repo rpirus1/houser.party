@@ -14,6 +14,7 @@ import { progress } from '../lib/progress/store';
 import SoundDna from './dna/SoundDna';
 import { makeInfo, type SubgenreInfo } from './game/info';
 import EarTable, { percent } from './me/EarTable';
+import PanelGrain from './PanelGrain';
 import ResetProgress from './me/ResetProgress';
 import StarPill from './me/StarPill';
 
@@ -72,6 +73,7 @@ export default function MyProgress({ subgenres }: Props) {
 
       {empty ? (
         <section className="panel panel-paper" aria-labelledby="empty-h" data-testid="me-empty">
+          <PanelGrain />
           <h2 id="empty-h" className="text-display-md m-0">
             Nothing here yet
           </h2>
@@ -93,6 +95,7 @@ export default function MyProgress({ subgenres }: Props) {
         <>
           {/* 1. The streak, big. */}
           <section className="panel panel-pink" aria-labelledby="stats-h" data-testid="me-stats">
+            <PanelGrain />
             <h2 id="stats-h" className="text-display-md m-0">
               Your streak
             </h2>
@@ -125,6 +128,7 @@ export default function MyProgress({ subgenres }: Props) {
 
           {/* 2. The ear. */}
           <section className="panel panel-paper" aria-labelledby="ear-h" data-testid="me-ear">
+            <PanelGrain />
             <h2 id="ear-h" className="text-display-md m-0">
               Your ear
             </h2>
@@ -146,6 +150,7 @@ export default function MyProgress({ subgenres }: Props) {
 
           {/* 3. The taste. */}
           <section className="panel panel-green" aria-labelledby="taste-h" data-testid="me-taste">
+            <PanelGrain />
             {state.taste.dna ? (
               <div className="me-taste">
                 <div className="me-taste__star" data-testid="taste-star">

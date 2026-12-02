@@ -9,7 +9,15 @@
  *
  * Keys are the daily's: `1`–`4` pick, `H` hint, `L` like, `Enter` start / next, Space play/pause.
  */
-import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import {
   parsePair,
   playablePairs,
@@ -29,6 +37,7 @@ import Reveal from './game/Reveal';
 import RoundPanel from './game/RoundPanel';
 import { makeDnaLookup, makeInfo, type SubgenreInfo } from './game/info';
 import SoundDna from './dna/SoundDna';
+import PanelGrain from './PanelGrain';
 import { useGameKeys } from './game/useGameKeys';
 import { loadCatalog, type CatalogResult } from './practice/catalog';
 import {
@@ -68,9 +77,11 @@ export default function Practice({ subgenres, compare }: Props) {
   return (
     <div data-testid="practice" data-state={load.kind}>
       {load.kind === 'loading' && (
-        <p role="status" className="text-text-muted">
-          Loading practice&hellip;
-        </p>
+        <>
+          <p role="status" className="sr-only">
+            Loading practice&hellip;
+          </p>
+        </>
       )}
 
       {load.kind === 'none' && (
@@ -79,6 +90,7 @@ export default function Practice({ subgenres, compare }: Props) {
           data-testid="practice-empty"
           aria-labelledby="empty-h"
         >
+          <PanelGrain />
           <h2 id="empty-h" className="text-display-md m-0">
             Practice is not ready yet
           </h2>
@@ -117,8 +129,16 @@ export default function Practice({ subgenres, compare }: Props) {
         </section>
       )}
 
-      {load.kind === 'ok' && (
-        <Session tracks={load.tracks} subgenres={subgenres} compare={compare} />
+      {/* One Session from first paint: while the catalogue loads it shows the setup card, inert,
+          and keeps the same nodes once it arrives, so nothing moves (CLS) and the card painted
+          first stays the largest paint (LCP, D53). */}
+      {(load.kind === 'loading' || load.kind === 'ok') && (
+        <Session
+          tracks={load.kind === 'ok' ? load.tracks : NO_TRACKS}
+          loading={load.kind === 'loading'}
+          subgenres={subgenres}
+          compare={compare}
+        />
       )}
     </div>
   );
@@ -141,12 +161,17 @@ function pairFromUrl(known: readonly string[]): { a: string; b: string } | null 
   return parsePair(new URLSearchParams(location.search).get('pair'), known);
 }
 
+const NO_TRACKS: readonly PracticeTrack[] = [];
+
 function Session({
   tracks,
+  loading = false,
   subgenres,
   compare,
 }: {
   tracks: readonly PracticeTrack[];
+  /** The catalogue is still on its way: the setup card is shown, disabled. */
+  loading?: boolean;
   subgenres: readonly PracticeSubgenreInfo[];
   compare: Readonly<Record<string, string>>;
 }) {
@@ -167,7 +192,7 @@ function Session({
   const [extraPair, setExtraPair] = useState<PracticePair | null>(null);
   useEffect(() => {
     const wanted = new URLSearchParams(location.search).get('pair');
-    if (!wanted) return;
+    if (loading || !wanted) return;
     const hit = pairFromUrl(subgenres.map((x) => x.slug));
     const have = new Set(tracks.map((t) => t.answer));
     if (!hit || !have.has(hit.a) || !have.has(hit.b)) {
@@ -178,7 +203,7 @@ function Session({
     linked.current = { a: hit.a, b: hit.b, id };
     if (!pairs.some((p) => p.id === id)) setExtraPair(linked.current);
     setChoice(id);
-  }, [subgenres, tracks, pairs]);
+  }, [loading, subgenres, tracks, pairs]);
 
   const options: PracticePair[] = extraPair ? [extraPair, ...pairs] : pairs;
   const filterOf = (value: string): PracticeFilter => {
@@ -206,7 +231,7 @@ function Session({
   };
 
   const onStart = () => {
-    if (s.phase !== 'setup') return;
+    if (loading || s.phase !== 'setup') return;
     const after = act({ type: 'start', filter: filterOf(choice), now: Date.now() });
     if (after.phase === 'round') startPlaying(after);
   };
@@ -245,7 +270,7 @@ function Session({
   useEffect(() => {
     if (s.phase === 'setup') startRef.current?.focus();
     else headingRef.current?.focus();
-  }, [s.phase, s.number]);
+  }, [loading, s.phase, s.number]);
 
   // Record each answer once: the ear profile (not the streak) and one coarse event. Derived from
   // state, so a double click cannot count twice.
@@ -296,93 +321,35 @@ function Session({
       )}
 
       {s.phase === 'setup' && (
-        <section
-          className="panel panel-paper"
-          aria-labelledby="setup-h"
-          data-testid="practice-setup"
-        >
-          <div className="flex items-center gap-5 md:gap-8">
-            <div className="relative w-24 shrink-0 md:w-36" data-testid="setup-star">
-              {chosen ? (
-                <SoundDna
-                  dna={info(chosen.a).dna}
-                  bpm={info(chosen.a).bpm ?? 120}
-                  label={info(chosen.a).name}
-                  other={{ dna: info(chosen.b).dna, label: info(chosen.b).name }}
-                />
-              ) : (
-                <>
-                  <SoundDna dna={MYSTERY} bpm={122} label="Any style" />
-                  <span className="sticker" aria-hidden="true" style={STICKER}>
-                    ?
-                  </span>
-                </>
-              )}
-            </div>
-            <div>
-              <p className="eyebrow">Practice</p>
-              <h2 id="setup-h" className="text-display-md mt-1">
-                Choose what to practise
-              </h2>
-            </div>
-          </div>
-          <p className="mt-5 max-w-[48ch] text-lg">
-            Unlimited rounds. Each answer trains your ear profile; your daily streak stays as it is.
-          </p>
-
-          <div className="mt-5 flex flex-col gap-2">
-            <label htmlFor="practice-filter" className="eyebrow">
-              Subgenres
-            </label>
-            <select
-              id="practice-filter"
-              data-testid="practice-filter"
-              value={choice}
-              onChange={(e) => setChoice(e.target.value)}
-              className="game-select"
-            >
-              <option value="all">All subgenres</option>
-              {options.length > 0 && (
-                <optgroup label="Often-confused pairs">
-                  {options.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {info(p.a).name} vs {info(p.b).name}
-                    </option>
-                  ))}
-                </optgroup>
-              )}
-            </select>
-            {linkNote ? (
+        <SetupCard
+          star={
+            chosen ? (
+              <SoundDna
+                dna={info(chosen.a).dna}
+                bpm={info(chosen.a).bpm ?? 120}
+                label={info(chosen.a).name}
+                other={{ dna: info(chosen.b).dna, label: info(chosen.b).name }}
+              />
+            ) : undefined
+          }
+          choice={choice}
+          onChoice={setChoice}
+          pairs={options.map((p) => (
+            <option key={p.id} value={p.id}>
+              {info(p.a).name} vs {info(p.b).name}
+            </option>
+          ))}
+          note={
+            linkNote ? (
               <p role="status" className="m-0 text-sm" data-testid="pair-note">
                 {linkNote}
               </p>
-            ) : null}
-          </div>
-
-          {s.empty ? (
-            <p role="alert" className="mt-4 mb-0 font-semibold text-danger" data-testid="no-pool">
-              There are no tracks for that choice yet. Pick another.
-            </p>
-          ) : null}
-
-          <p className="mt-6 mb-0 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              ref={startRef}
-              className="btn btn-primary"
-              data-testid="practice-start"
-              onClick={onStart}
-            >
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-              Start
-            </button>
-            <a href="/me" className="btn btn-secondary">
-              My progress
-            </a>
-          </p>
-        </section>
+            ) : null
+          }
+          empty={s.empty}
+          startRef={startRef}
+          onStart={loading ? undefined : onStart}
+        />
       )}
 
       {(s.phase === 'round' || s.phase === 'reveal') && round && (
@@ -454,5 +421,108 @@ function Session({
         </>
       )}
     </div>
+  );
+}
+
+// ---------------------------------------------------------------------------------- setup card
+
+interface SetupCardProps {
+  /** The chosen pair's overprint; the mystery Star when absent. */
+  star?: ReactNode;
+  choice?: string;
+  onChoice?: (value: string) => void;
+  /** `<option>`s for the often-confused pairs. */
+  pairs?: ReactNode[];
+  note?: ReactNode;
+  empty?: boolean;
+  startRef?: RefObject<HTMLButtonElement | null>;
+  /** Absent while the catalogue loads: the card is then a disabled stand-in. */
+  onStart?: () => void;
+}
+
+function SetupCard({
+  star,
+  choice = 'all',
+  onChoice,
+  pairs = [],
+  note,
+  empty = false,
+  startRef,
+  onStart,
+}: SetupCardProps) {
+  const loading = !onStart;
+  return (
+    <section
+      className="panel panel-paper"
+      aria-labelledby="setup-h"
+      aria-busy={loading || undefined}
+      data-testid={loading ? 'practice-setup-loading' : 'practice-setup'}
+    >
+      <PanelGrain />
+      <div className="flex items-center gap-5 md:gap-8">
+        <div className="relative w-24 shrink-0 md:w-36" data-testid="setup-star">
+          {star ?? (
+            <>
+              <SoundDna dna={MYSTERY} bpm={122} label="Any style" />
+              <span className="sticker" aria-hidden="true" style={STICKER}>
+                ?
+              </span>
+            </>
+          )}
+        </div>
+        <div>
+          <p className="eyebrow">Practice</p>
+          <h2 id="setup-h" className="text-display-md mt-1">
+            Choose what to practise
+          </h2>
+        </div>
+      </div>
+      <p className="mt-5 max-w-[48ch] text-lg">
+        Unlimited rounds. Each answer trains your ear profile; your daily streak stays as it is.
+      </p>
+
+      <div className="mt-5 flex flex-col gap-2">
+        <label htmlFor="practice-filter" className="eyebrow">
+          Subgenres
+        </label>
+        <select
+          id="practice-filter"
+          data-testid="practice-filter"
+          value={choice}
+          disabled={loading}
+          onChange={(e) => onChoice?.(e.target.value)}
+          className="game-select"
+        >
+          <option value="all">All subgenres</option>
+          {pairs.length > 0 && <optgroup label="Often-confused pairs">{pairs}</optgroup>}
+        </select>
+        {note}
+      </div>
+
+      {empty ? (
+        <p role="alert" className="mt-4 mb-0 font-semibold text-danger" data-testid="no-pool">
+          There are no tracks for that choice yet. Pick another.
+        </p>
+      ) : null}
+
+      <p className="mt-6 mb-0 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          ref={startRef}
+          className="btn btn-primary"
+          data-testid="practice-start"
+          disabled={loading}
+          onClick={onStart}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          Start
+        </button>
+        <a href="/me" className="btn btn-secondary">
+          My progress
+        </a>
+      </p>
+    </section>
   );
 }

@@ -9,6 +9,7 @@
  * does (LCP). Internal links use the slash form, so no redirect.
  */
 import DnaKey from '../components/dna/DnaKey.astro';
+import PanelGrain from '../islands/PanelGrain';
 import SoundDna from '../components/dna/SoundDna.astro';
 import SubgenreCard from '../components/subgenre/SubgenreCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -40,6 +41,7 @@ const play = 'M8 5v14l11-7z';
       class="panel panel-paper grid items-center gap-3 md:grid-cols-[1.15fr_1fr] md:gap-8 md:py-20"
       aria-labelledby="home-h"
     >
+      <PanelGrain />
       <div>
         <p class="eyebrow">Houser Daily · new every day</p>
         <h1 id="home-h" class="mt-3 text-display-lg max-md:text-[3rem] md:mt-4">

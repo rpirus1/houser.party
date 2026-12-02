@@ -44,7 +44,10 @@ const compare = Object.fromEntries(
         Unlimited rounds. Train on everything, or on one pair you keep mixing up.
       </p>
     </header>
-    <Practice client:load subgenres={subgenres} compare={compare} />
+    {/* Room held for the game, so the footer doesn't jump when it loads (CLS, D53). */}
+    <div class="min-h-[60svh]">
+      <Practice client:load subgenres={subgenres} compare={compare} />
+    </div>
     <noscript>
       <p>Practice needs JavaScript to play audio and keep score.</p>
     </noscript>

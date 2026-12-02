@@ -31,6 +31,7 @@ import Reveal from './game/Reveal';
 import RoundPanel from './game/RoundPanel';
 import { makeDnaLookup, makeInfo, type SubgenreInfo } from './game/info';
 import { restoreSession, toRecords } from './game/restore';
+import PanelGrain from './PanelGrain';
 import SoundDna from './dna/SoundDna';
 import { useGameKeys } from './game/useGameKeys';
 
@@ -391,6 +392,7 @@ function IntroCard({
       aria-busy={ready ? undefined : true}
       data-testid={ready ? 'daily-intro' : 'daily-intro-loading'}
     >
+      <PanelGrain />
       <div className="flex items-center gap-5 md:gap-8">
         <div className="relative w-24 shrink-0 md:w-40">
           <SoundDna dna={MYSTERY} bpm={122} label="Today’s first track" />
