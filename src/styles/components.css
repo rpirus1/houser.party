@@ -275,8 +275,76 @@
     --tabbar-space: 0px;
   }
 }
-body {
+/* The footer holds the tab bar's space (see .site-footer), so the page ends in footer colour. */
+
+/* ---------- Site footer (Footer.astro) ---------- */
+.site-footer {
+  margin-top: 6rem;
   padding-bottom: var(--tabbar-space);
+  border-top: 1px solid var(--color-border);
+  overflow: hidden;
+}
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: var(--container-page);
+  margin: 0 auto;
+  padding: 3rem 1rem 0;
+}
+@media (min-width: 640px) {
+  .site-footer__inner {
+    padding-inline: 1.5rem;
+  }
+}
+.site-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.site-footer__copy {
+  margin: 0;
+  font: 800 1.35rem / 1.1 var(--font-display);
+  font-stretch: 94%;
+}
+.site-footer__links {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+.site-footer__data {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+/* The wordmark: as wide as the page, a shade lighter than the background, cut off halfway
+ * down its small letters. The inner line is trimmed to the x-height (text-box), so the box is
+ * exactly the "ouser" height; the outer box keeps the top half and lets the "h" rise above. */
+.site-footer__mark {
+  height: 0.5ex;
+  margin-top: clamp(2.5rem, 8vw, 5rem);
+  font: 800 44vw / 1 var(--font-display);
+  font-stretch: 75%;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: color-mix(in srgb, var(--color-text) 7%, var(--color-surface));
+  clip-path: inset(-1em 0 0 0);
+  user-select: none;
+}
+.site-footer__mark span {
+  display: block;
+  text-box: trim-both ex alphabetic;
+}
+/* Phones: a little air between the wordmark and the floating tab bar above the page bottom. */
+@media (max-width: 767px) {
+  .site-footer {
+    padding-bottom: calc(var(--tabbar-space) + 0.75rem);
+  }
 }
 .site-header {
   padding-top: env(safe-area-inset-top);

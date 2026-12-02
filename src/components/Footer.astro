@@ -1,15 +1,35 @@
 ---
+/**
+ * Site footer (P-02): copyright and the About / Privacy links, the data attribution (BRIEF §7),
+ * then the "houser" wordmark, huge and cut off at half the height of its small letters, a shade
+ * lighter than the page. The footer runs to the bottom of the page; on phones it holds the space
+ * the floating tab bar covers, so nothing in it sits under the bar.
+ */
 const sources = [
   { href: 'https://www.discogs.com', label: 'Discogs' },
   { href: 'https://musicbrainz.org', label: 'MusicBrainz' },
   { href: 'https://www.deezer.com', label: 'Deezer' },
   { href: 'https://www.apple.com/itunes/', label: 'Apple' },
 ];
+const year = 2026;
 ---
 
-<footer class="mt-16 border-t border-border bg-surface-raised">
-  <div class="mx-auto flex max-w-page flex-col gap-2 px-4 py-6 text-sm text-text-muted sm:flex-row sm:items-center sm:justify-between">
-    <p>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__row">
+      <p class="site-footer__copy">&copy; {year} Ruslan Pirus</p>
+      <nav aria-label="About Houser">
+        <ul class="site-footer__links">
+          <li>
+            <a href="/about/">About</a>
+          </li>
+          <li>
+            <a href="/privacy/">Privacy</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <p class="site-footer__data">
       Data from{' '}
       {sources.map(({ href, label }, i) => (
         <>
@@ -21,15 +41,8 @@ const sources = [
       ))}
       .
     </p>
-    <nav aria-label="About Houser">
-      <ul class="m-0 flex list-none gap-4 p-0">
-        <li>
-          <a href="/about/">About</a>
-        </li>
-        <li>
-          <a href="/privacy/">Privacy</a>
-        </li>
-      </ul>
-    </nav>
+  </div>
+  <div class="site-footer__mark" aria-hidden="true">
+    <span>houser</span>
   </div>
 </footer>
