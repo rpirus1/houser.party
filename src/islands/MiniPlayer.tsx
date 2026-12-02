@@ -9,8 +9,8 @@ function fmt(s: number) {
  * Persistent bar for whatever is playing: title, play/pause, a seek slider, close. Mount it once
  * on pages that have play buttons. It renders nothing until a track has been chosen.
  *
- * Phones: a compact card above the tab bar: play, title and artist, close in the first row, the
- * seek slider in the second. From 768 px: one row along the bottom edge. Behind it, a fade from
+ * Phones: a compact card above the tab bar: play, title and artist, close in the first row; in the
+ * second, the times sit under the two buttons and the slider spans the title column (subgrid). From 768 px: one row along the bottom edge. Behind it, a fade from
  * transparent to the page colour keeps the page from showing through as noise.
  */
 export default function MiniPlayer() {
@@ -68,9 +68,9 @@ export default function MiniPlayer() {
             </p>
           </div>
 
-          <label className="col-span-3 row-start-2 flex min-w-0 items-center gap-3 text-xs text-text-muted md:col-span-1 md:col-start-3 md:row-start-1 md:text-sm">
+          <label className="col-span-3 row-start-2 grid min-w-0 grid-cols-subgrid items-center text-xs text-text-muted md:col-span-1 md:col-start-3 md:row-start-1 md:flex md:gap-3 md:text-sm">
             <span className="sr-only">Seek</span>
-            <span aria-hidden="true" className="w-8 tabular-nums">
+            <span aria-hidden="true" className="text-center tabular-nums md:w-8 md:text-left">
               {fmt(where)}
             </span>
             <input
@@ -83,7 +83,7 @@ export default function MiniPlayer() {
               className="h-6 w-full accent-[var(--color-accent)] md:h-11"
               onChange={(e) => seek(Number(e.currentTarget.value))}
             />
-            <span aria-hidden="true" className="w-8 text-right tabular-nums">
+            <span aria-hidden="true" className="text-center tabular-nums md:w-8 md:text-right">
               {fmt(duration)}
             </span>
           </label>
