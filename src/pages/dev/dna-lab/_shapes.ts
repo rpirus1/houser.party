@@ -87,7 +87,7 @@ export function starPath(dna: Dna, pointy = 0.6): string {
     const t = radiusOf(x);
     const next = radiusOf(v[(i + 1) % 6] as number);
     pts.push(polar(angleOf(i), t));
-    k.push(0.045);
+    k.push(0.06);
     const valley = Math.max(R * HUB * 1.1, Math.min(t, next) * (0.86 - 0.42 * pointy));
     pts.push(polar(angleOf(i) + Math.PI / 6, valley));
     k.push(0.15);

@@ -1,7 +1,8 @@
 ---
 /**
  * Lab direction 1 · Star: six pointed arms, one per dimension, on an optional hex grid.
- * Motion: the star itself stays still; every kick throws an echo outline out of it.
+ * Motion: the star itself stays still; every kick throws an echo outline out of it, and the
+ * shadow drifts slowly round it (one loop per 4 beats).
  * Compare: overprint, the shared area in ink, what sticks out is the difference.
  */
 import { printElements } from '../../../core/dna-shape';
@@ -32,7 +33,7 @@ const {
   motion = 'solo',
   tone = 'pink',
   other,
-  pointy = 0.45,
+  pointy = 0.3,
   class: cls,
 } = Astro.props;
 

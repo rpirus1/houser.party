@@ -44,7 +44,8 @@ const read: Record<Variant, { title: string; body: string; motion: string; pair:
   star: {
     title: 'Six arms, one per ingredient',
     body: 'The longer the arm, the more of it. The grid gives the scale, so the shape reads as a measure, not decoration.',
-    motion: 'The star stays still; every kick throws an echo outline out of it.',
+    motion:
+      'The star stays still; every kick throws an echo outline out of it, and the shadow drifts slowly round it (one loop per bar).',
     pair: 'Overprint: the black core is what both share, the colour that sticks out is the difference.',
   },
   petals: {
@@ -522,6 +523,37 @@ const legend = [
   }
 
   /* ---------- 1 · Star ---------- */
+  /* Shadow drifts slowly round its offset, one loop per 4 beats (a quarter of the echo speed). */
+  .lab-star .dna__shadow {
+    animation: lab-drift calc(var(--beat) * 4) linear infinite;
+  }
+  @keyframes lab-drift {
+    0%,
+    100% {
+      translate: calc(16px + 6px * var(--live)) 16px;
+    }
+    12.5% {
+      translate: calc(16px + 4.2px * var(--live)) calc(16px + 4.2px * var(--live));
+    }
+    25% {
+      translate: 16px calc(16px + 6px * var(--live));
+    }
+    37.5% {
+      translate: calc(16px - 4.2px * var(--live)) calc(16px + 4.2px * var(--live));
+    }
+    50% {
+      translate: calc(16px - 6px * var(--live)) 16px;
+    }
+    62.5% {
+      translate: calc(16px - 4.2px * var(--live)) calc(16px - 4.2px * var(--live));
+    }
+    75% {
+      translate: 16px calc(16px - 6px * var(--live));
+    }
+    87.5% {
+      translate: calc(16px + 4.2px * var(--live)) calc(16px - 4.2px * var(--live));
+    }
+  }
   .lab-echo {
     fill: none;
     stroke: var(--dna-shadow);
