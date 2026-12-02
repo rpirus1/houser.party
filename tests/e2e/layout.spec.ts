@@ -25,6 +25,27 @@ test('header nav and footer attribution are present', async ({ page }) => {
   }
 });
 
+test('the footer wordmark never covers a footer link, at any width', async ({ page }) => {
+  for (const width of [375, 768, 1024, 1280, 1600]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/about/');
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const covered = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLAnchorElement>('footer a')]
+        .filter((a) => {
+          const r = a.getBoundingClientRect();
+          const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return !(hit && (hit === a || a.contains(hit)));
+        })
+        .map((a) => a.textContent?.trim()),
+    );
+    expect(covered, `width ${width}`).toEqual([]);
+  }
+  await expect(
+    page.getByRole('contentinfo').getByRole('link', { name: 'feedback@houser.party' }),
+  ).toHaveAttribute('href', 'mailto:feedback@houser.party');
+});
+
 test('focus is visible on interactive elements', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Tab');

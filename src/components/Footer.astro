@@ -12,6 +12,8 @@ const sources = [
   { href: 'https://www.apple.com/itunes/', label: 'Apple' },
 ];
 const year = 2026;
+/** Not receiving mail yet; set up with the custom domain (W2-12). */
+const FEEDBACK = 'feedback@houser.party';
 ---
 
 <footer class="site-footer">
@@ -29,6 +31,9 @@ const year = 2026;
         </ul>
       </nav>
     </div>
+    <p class="site-footer__feedback">
+      Feedback: <a href={`mailto:${FEEDBACK}`}>{FEEDBACK}</a>
+    </p>
     <p class="site-footer__data">
       Data from{' '}
       {sources.map(({ href, label }, i) => (

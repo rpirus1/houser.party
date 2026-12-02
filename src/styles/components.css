@@ -279,6 +279,10 @@
 
 /* ---------- Site footer (Footer.astro) ---------- */
 .site-footer {
+  position: relative;
+  /* Its own stacking context, so the wordmark can sit behind the links without going behind
+     the page itself. */
+  isolation: isolate;
   margin-top: 6rem;
   padding-bottom: var(--tabbar-space);
   border-top: 1px solid var(--color-border);
@@ -317,6 +321,10 @@
   list-style: none;
   font-weight: 600;
 }
+.site-footer__feedback {
+  margin: 0;
+  font-weight: 600;
+}
 .site-footer__data {
   margin: 0;
   font-size: 0.9rem;
@@ -335,6 +343,11 @@
   color: color-mix(in srgb, var(--color-text) 7%, var(--color-surface));
   clip-path: inset(-1em 0 0 0);
   user-select: none;
+  /* Behind everything in the footer, and never in the way of a click or tap: the "h" rises
+     well above the box and can reach the links. */
+  position: relative;
+  z-index: -1;
+  pointer-events: none;
 }
 .site-footer__mark span {
   display: block;
