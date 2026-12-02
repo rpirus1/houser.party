@@ -523,35 +523,39 @@ const legend = [
   }
 
   /* ---------- 1 · Star ---------- */
-  /* Shadow drifts slowly round its offset, one loop per 4 beats (a quarter of the echo speed). */
+  /* Shadow drifts slowly round its offset, about one loop per 4 beats (a quarter of the echo
+     speed). Each star gets its own loop length, direction, start point and ellipse (driftOf). */
   .lab-star .dna__shadow {
-    animation: lab-drift calc(var(--beat) * 4) linear infinite;
+    --ex: calc(var(--rx, 3px) * var(--live));
+    --ey: calc(var(--ry, 3px) * var(--live));
+    animation: lab-drift calc(var(--beat) * var(--loop, 4)) linear infinite var(--dir, normal);
+    animation-delay: calc(var(--beat) * var(--loop, 4) * var(--phase, 0) * -1);
   }
   @keyframes lab-drift {
     0%,
     100% {
-      translate: calc(16px + 6px * var(--live)) 16px;
+      translate: calc(16px + var(--ex)) 16px;
     }
     12.5% {
-      translate: calc(16px + 4.2px * var(--live)) calc(16px + 4.2px * var(--live));
+      translate: calc(16px + 0.707 * var(--ex)) calc(16px + 0.707 * var(--ey));
     }
     25% {
-      translate: 16px calc(16px + 6px * var(--live));
+      translate: 16px calc(16px + var(--ey));
     }
     37.5% {
-      translate: calc(16px - 4.2px * var(--live)) calc(16px + 4.2px * var(--live));
+      translate: calc(16px - 0.707 * var(--ex)) calc(16px + 0.707 * var(--ey));
     }
     50% {
-      translate: calc(16px - 6px * var(--live)) 16px;
+      translate: calc(16px - var(--ex)) 16px;
     }
     62.5% {
-      translate: calc(16px - 4.2px * var(--live)) calc(16px - 4.2px * var(--live));
+      translate: calc(16px - 0.707 * var(--ex)) calc(16px - 0.707 * var(--ey));
     }
     75% {
-      translate: 16px calc(16px - 6px * var(--live));
+      translate: 16px calc(16px - var(--ey));
     }
     87.5% {
-      translate: calc(16px + 4.2px * var(--live)) calc(16px - 4.2px * var(--live));
+      translate: calc(16px + 0.707 * var(--ex)) calc(16px - 0.707 * var(--ey));
     }
   }
   .lab-echo {

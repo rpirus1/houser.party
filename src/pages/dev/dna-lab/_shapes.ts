@@ -221,3 +221,22 @@ export function labelSpots(pad = 20) {
     } as const;
   });
 }
+
+/**
+ * A star's own shadow drift, seeded from its DNA and name so every style moves a little
+ * differently, and the same style always the same way: loop length (beats), direction, start
+ * point and the ellipse it traces (px).
+ */
+export function driftOf(dna: Dna, label: string) {
+  const seed =
+    values(dna).reduce((s, x, i) => s + x * (i + 1) * 7.3, 0) +
+    [...label].reduce((s, ch) => s + (ch.codePointAt(0) ?? 0), 0);
+  const h = (n: number) => hash(seed, n);
+  return {
+    loop: Math.round((3 + h(1) * 2.5) * 100) / 100,
+    dir: h(2) > 0.5 ? 'reverse' : 'normal',
+    phase: Math.round(h(3) * 100) / 100,
+    rx: Math.round((2 + h(4) * 2) * 10) / 10,
+    ry: Math.round((2 + h(5) * 2) * 10) / 10,
+  };
+}

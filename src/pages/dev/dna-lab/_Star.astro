@@ -10,7 +10,7 @@ import { DIMENSIONS, type Dna } from '../../../core/types';
 import PrintShapes from '../../../components/dna/PrintShapes.astro';
 import { nextDnaId } from '../../../components/dna/uid';
 import Labels from './_Labels.astro';
-import { R, angleOf, hexRing, polar, radiusOf, starPath } from './_shapes';
+import { R, angleOf, driftOf, hexRing, polar, radiusOf, starPath } from './_shapes';
 
 interface Props {
   dna: Dna;
@@ -45,6 +45,8 @@ const half = labels || other ? R + 124 : reach + 24;
 const vb = `${-half} ${-half} ${2 * half} ${2 * half}`;
 const spokeEnd = radiusOf(10);
 const name = other ? `${label} and ${other.label}` : label;
+const drift = driftOf(dna, label);
+const driftVars = `--loop:${drift.loop};--dir:${drift.dir};--phase:${drift.phase};--rx:${drift.rx}px;--ry:${drift.ry}px`;
 ---
 
 <svg
@@ -54,7 +56,7 @@ const name = other ? `${label} and ${other.label}` : label;
   aria-label={`${name} sound DNA`}
   data-motion={motion}
   data-tone={tone}
-  style={`--bpm:${bpm}`}
+  style={`--bpm:${bpm};${driftVars}`}
 >
   <defs>
     <clipPath id={`${id}a`}>
