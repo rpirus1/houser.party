@@ -7,6 +7,7 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { slugsOf, statusOf } from './content-status';
 
 const DIST = join(process.cwd(), 'dist', 'client');
 // Same default as src/lib/site-config.ts (no HOUSER_SITE_URL in e2e).
@@ -195,9 +196,15 @@ test.describe('served files', () => {
     const text = await res.text();
     expect(text.startsWith('# Houser\n')).toBe(true);
     expect(text).toContain(`${SITE}/daily/`);
-    // Every subgenre and comparison is still a draft: none is listed.
-    expect(text).not.toContain('/subgenres/');
-    expect(text).not.toContain('/compare/');
+    // Reviewed content is listed (slash form), drafts are not.
+    for (const slug of slugsOf('subgenres')) {
+      const listed = text.includes(`/subgenres/${slug}/`);
+      expect(listed, slug).toBe(statusOf('subgenres', slug) === 'reviewed');
+    }
+    for (const slug of slugsOf('comparisons')) {
+      const listed = text.includes(`/compare/${slug}/`);
+      expect(listed, slug).toBe(statusOf('comparisons', slug) === 'reviewed');
+    }
     for (const [, url] of text.matchAll(/\]\((https?:[^)]+)\)/g)) {
       expect(url?.endsWith('/'), url).toBe(true);
     }

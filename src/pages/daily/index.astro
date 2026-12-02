@@ -37,8 +37,10 @@ const compare = Object.fromEntries(
 >
   <div class="mx-auto flex max-w-prose flex-col gap-6">
     <header class="flex flex-col gap-2">
-      <h1 class="m-0 text-3xl font-bold tracking-tight">Name this subgenre</h1>
-      <p class="m-0 text-text-muted">A new set of five previews every day.</p>
+      {/* The static headline is the largest element, so LCP lands at first paint instead of
+          after the island loads today's game (P-02, LCP budget). */}
+      <h1 class="m-0 text-display-lg">Name this subgenre</h1>
+      <p class="m-0 text-lg text-text-muted">A new set of five previews every day.</p>
     </header>
     <DailyGame client:load subgenres={subgenres} compare={compare} siteUrl={siteUrl()} />
     <noscript>
