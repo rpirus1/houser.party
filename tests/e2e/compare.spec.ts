@@ -3,6 +3,7 @@ import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
 import { parse } from 'yaml';
+import { statusOf } from './content-status';
 
 /**
  * Compare pages (W2-03). Expected pairs and tracks are read straight from `content/`. The network
@@ -252,8 +253,13 @@ test.describe('compare pages: content', () => {
       await expect(page.getByTestId('subgenre-links').getByRole('link')).toHaveCount(2);
       await expect(page.getByTestId('attribution')).toContainText('Deezer');
       await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible();
-      // Drafts stay out of search engines (D23).
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+      // Drafts stay out of search engines (D23); reviewed pages are indexable.
+      const robots = page.locator('meta[name="robots"]');
+      if (statusOf('comparisons', p.slug) === 'draft') {
+        await expect(robots).toHaveAttribute('content', /noindex/);
+      } else {
+        await expect(robots).toHaveCount(0);
+      }
     });
   }
 
