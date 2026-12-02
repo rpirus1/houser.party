@@ -57,7 +57,7 @@ test.describe('subgenre pages', () => {
       expect(res?.status(), slug).toBe(200);
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.getByTestId('summary')).not.toBeEmpty();
-      await expect(page.getByTestId('dna-chart')).toBeVisible();
+      await expect(page.getByTestId('sg-print').getByTestId('sound-dna')).toBeVisible();
       await expect(page.getByTestId('facts')).toContainText('BPM');
       const cues = await page.getByTestId('cues').locator('li').count();
       expect(cues, slug).toBeGreaterThanOrEqual(3);
@@ -67,17 +67,18 @@ test.describe('subgenre pages', () => {
     }
   });
 
-  test('sections follow the card order: summary → DNA → cues → tracks → anchors → related → sources', async ({
+  test('sections follow the page order: actions → summary → tracks → cues → story → mix-ups → related → sources', async ({
     page,
   }) => {
     await page.goto('/subgenres/deep-house');
     const order = await page.evaluate(() => {
       const ids = [
+        'sg-actions',
         'summary',
-        'dna-chart',
-        'cues',
         'reference-tracks',
-        'anchors',
+        'cues',
+        'body',
+        'confused',
         'related',
         'sources',
       ];
@@ -88,6 +89,40 @@ test.describe('subgenre pages', () => {
     });
     expect(order.every((n) => Number.isFinite(n))).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+
+  test('first screen: one action, it plays the #1 track; comparisons sit under the mix-ups', async ({
+    page,
+  }) => {
+    await page.goto('/subgenres/deep-house');
+    const primary = page
+      .getByTestId('sg-actions')
+      .getByRole('button', { name: /Play the #1 track/ });
+    const first = page.getByTestId('reference-track').first().getByRole('button');
+    await expect(primary).toHaveAttribute(
+      'data-track-id',
+      (await first.getAttribute('data-track-id')) ?? '',
+    );
+    await expect(page.getByTestId('sg-actions').locator('a, button')).toHaveCount(1);
+    const hrefs = await page
+      .getByTestId('sg-compare')
+      .getByRole('link')
+      .evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(hrefs.length).toBeGreaterThanOrEqual(1);
+    for (const href of hrefs) expect(href).toMatch(/^\/compare\/[a-z-]*deep-house[a-z-]*\/$/);
+    // The play button is on the first screen, above the phone tab bar.
+    const viewport = page.viewportSize()?.height ?? 0;
+    const bottom = await primary.evaluate((el) => el.getBoundingClientRect().bottom);
+    expect(bottom).toBeLessThan(viewport - 90);
+  });
+
+  test('desktop: the Star stays in view while the page scrolls', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'one column on phones');
+    await page.goto('/subgenres/deep-house');
+    await page.getByTestId('reference-track').nth(5).scrollIntoViewIfNeeded();
+    const top = await page.getByTestId('sg-print').evaluate((el) => el.getBoundingClientRect().top);
+    expect(top).toBeGreaterThanOrEqual(0);
+    expect(top).toBeLessThan(200);
   });
 
   test('a page is badged, noindex and outside the term set only while it is a draft', async ({

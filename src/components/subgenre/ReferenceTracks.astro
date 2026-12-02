@@ -27,7 +27,8 @@ const { name, tracks } = Astro.props;
   ) : (
     <>
       <p class="mt-3 text-text-muted">
-        Typical {name} tracks, most representative first. Press play to hear a 30-second preview.
+        Picked by ear, so this list is my taste as much as anything. The most typical ones come
+        first.
       </p>
       <ol class="mt-5 flex list-none flex-col gap-2 p-0" data-testid="reference-track-list">
         {tracks.map((t) => (
