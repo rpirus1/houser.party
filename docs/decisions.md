@@ -457,3 +457,11 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - **Cues** are grouped A, B and Both. Side by side, the two names share one grid row (subgrid), so the lists start on the same line however the names wrap.
   - **`/compare`** shows the pairs as tilted paper cards with a small overprint Star, "A vs B" and the tagline. The house pairs come first without a heading; the neighbouring-style pairs keep theirs.
 - **Consequences:** the compare pages no longer use `DnaChart`; `/me` still uses the radar until its redesign. On phones the A/B player sits below the Star and the title, a short scroll down.
+
+## D49 — Learn hub and subgenre index: panels for the lesson, Stars as icons (2 Dec 2026)
+
+- **Context:** P-02 step 4e. `/learn` and `/subgenres` still had the pre-flyer headings and plain lists. Ruslan reviewed the redesign on localhost and asked for display-type dimension names, a bigger Star on desktop, and Star icons instead of BPMs in the style pills.
+- **Decision:**
+  - **`/learn`** is three blocks: "Four things to listen for" as numbered paper cards on a pink panel; "Sound DNA: six dimensions" on paper, a labelled Deep House Star taking the wider column on desktop beside the six dimensions (names in the display type); "Pick a style to explore" as pill links, each starting with that style's tiny still Star (hidden from screen readers, so the link says only the name), then "See all subgenres side by side".
+  - **`/subgenres`** gets the big title and tilted print cards, two to a row on phones so the list stays short. The house styles have no heading, as on `/compare`; the neighbouring styles keep theirs.
+- **Consequences:** the BPM is no longer on `/learn` (it is on every card and subgenre page). Both pages still ship 0 KB JS.
