@@ -577,3 +577,33 @@ body {
 .strip > li {
   scroll-snap-align: start;
 }
+
+/* Round sticker badge (e.g. the "?" on the home hero's mystery print). */
+.sticker {
+  position: absolute;
+  top: 6%;
+  right: 4%;
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-green);
+  color: var(--color-ink);
+  font: 800 2rem / 1 var(--font-display);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  rotate: 10deg;
+}
+
+/* Organic avatar shape (placeholder until Ruslan's photo). */
+.avatar {
+  display: grid;
+  place-items: center;
+  width: clamp(8.5rem, 30vw, 13rem);
+  aspect-ratio: 1;
+  border-radius: 46% 54% 60% 40% / 45% 40% 60% 55%;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font: 800 4rem / 1 var(--font-display);
+  box-shadow: 8px 8px 0 var(--color-pink);
+}

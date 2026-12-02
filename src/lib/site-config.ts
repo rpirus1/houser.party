@@ -65,3 +65,10 @@ export function indexingAllowed(): boolean {
 /** True for the Lighthouse build: page-level `noindex` is ignored so the SEO audits can run. */
 export const seoAudit = (): boolean =>
   typeof process !== 'undefined' && process.env.HOUSER_SEO_AUDIT === '1';
+
+/**
+ * Ruslan's "buy me a coffee" page, linked from the home page's about section. A plain link, no
+ * widget script (no third-party code or data flow). Empty = the button is not shown.
+ * TODO(P-02): Ruslan provides the URL.
+ */
+export const COFFEE_URL: string = '';
