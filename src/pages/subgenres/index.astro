@@ -11,8 +11,8 @@ const entries = await loadSubgenres();
 const groups = [
   {
     id: 'house',
-    title: 'House subgenres',
-    intro: 'Styles that sit inside house music itself.',
+    title: null,
+    intro: null,
     items: entries.filter((e) => e.data.family === 'house'),
   },
   {
@@ -44,8 +44,8 @@ const jsonLd = [...(set ? [set] : []), breadcrumbList(crumbs, Astro.site)];
   <div class="flex flex-col gap-10">
     <header class="flex flex-col gap-4">
       <Breadcrumbs crumbs={crumbs} />
-      <h1 class="m-0 text-4xl font-bold tracking-tight">House music subgenres</h1>
-      <p class="m-0 max-w-prose text-lg text-text-muted">
+      <h1 class="m-0 mt-2 text-display-lg">House music subgenres</h1>
+      <p class="m-0 max-w-[52ch] text-lg text-text-muted">
         Each style has a sound DNA chart: six dimensions on a 0–10 scale, the same everywhere, so
         you can compare any two at a glance. Open one to learn what to listen for.
       </p>
@@ -56,15 +56,27 @@ const jsonLd = [...(set ? [set] : []), breadcrumbList(crumbs, Astro.site)];
     )}
 
     {groups.map((g) => (
-      <section aria-labelledby={`${g.id}-h`} data-testid={`group-${g.id}`}>
-        <h2 id={`${g.id}-h`} class="text-2xl font-semibold">
-          {g.title}
-        </h2>
-        <p class="mt-1 text-text-muted">{g.intro}</p>
-        <ul class="mt-5 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+      <section
+        aria-labelledby={g.title ? `${g.id}-h` : undefined}
+        aria-label={g.title ? undefined : 'House styles'}
+        data-testid={`group-${g.id}`}
+      >
+        {g.title && (
+          <>
+            <h2 id={`${g.id}-h`} class="text-display-sm">
+              {g.title}
+            </h2>
+            <p class="mt-1 mb-6 text-text-muted">{g.intro}</p>
+          </>
+        )}
+        <ul class="grid list-none grid-cols-2 gap-4 p-0 sm:gap-6 lg:grid-cols-3">
           {g.items.map((e, i) => (
             <li>
-              <SubgenreCard entry={e} tone={i % 2 ? 'green' : 'pink'} />
+              <SubgenreCard
+                entry={e}
+                tone={i % 2 ? 'green' : 'pink'}
+                tilt={i % 2 ? 'right' : 'left'}
+              />
             </li>
           ))}
         </ul>
