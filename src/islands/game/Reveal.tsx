@@ -89,7 +89,7 @@ export default function Reveal({
 
   return (
     <section
-      className={`panel ${correct ? 'panel-green' : 'panel-paper'} grid items-start gap-x-10 gap-y-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]`}
+      className={`panel ${correct ? 'panel-green' : 'panel-paper'} grid items-start gap-x-10 gap-y-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]`}
       aria-labelledby="reveal-h"
       data-testid="reveal"
       data-correct={correct}
@@ -105,7 +105,6 @@ export default function Reveal({
         <p className="mt-4 text-lg" data-testid="verdict-detail">
           It was <strong>{answer.name}</strong>
           {correct ? '.' : `. You said ${pick.name}.`}
-          {hintUsed ? <span className="opacity-75"> (hint used)</span> : null}
         </p>
         {track ? (
           <p className="mt-1 text-sm opacity-75" data-testid="reveal-track">
@@ -124,7 +123,7 @@ export default function Reveal({
           label={answer.name}
           labels
           {...(correct ? {} : { other: { dna: pick.dna, label: pick.name } })}
-          className="mx-auto w-full max-w-sm"
+          className="mx-auto w-full max-w-sm max-sm:max-w-[15rem]"
         />
         {correct ? null : (
           <DnaKey
@@ -138,8 +137,13 @@ export default function Reveal({
       <div className="md:col-start-2 md:row-start-2">
         {children}
 
-        <div className="flex flex-wrap gap-3">
-          <button type="button" className="btn btn-primary" data-testid="next" onClick={onNext}>
+        <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+          <button
+            type="button"
+            className="btn btn-primary max-sm:order-2 max-sm:px-3"
+            data-testid="next"
+            onClick={onNext}
+          >
             {nextLabel}
           </button>
           <button
@@ -148,7 +152,7 @@ export default function Reveal({
             aria-pressed={liked}
             aria-keyshortcuts="L"
             onClick={onToggleLike}
-            className="btn btn-secondary"
+            className="btn btn-secondary max-sm:order-1 max-sm:px-3"
           >
             <Heart filled={liked} />
             {liked ? 'Liked' : 'I like this'}

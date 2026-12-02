@@ -84,11 +84,15 @@ test.describe('result screen', () => {
     await expect(emoji.locator('[aria-hidden="true"]')).toHaveText(row);
     await expect(emoji.locator('.sr-only')).toHaveText(label);
 
-    // Every round lists its answer and a link to the subgenre.
+    // Every round lists its answer; a missed one also links to the subgenre.
     for (let i = 1; i <= 5; i++) {
-      await expect(
-        page.getByTestId(`result-${i}`).getByRole('link', { name: /^More on / }),
-      ).toHaveAttribute('href', /^\/subgenres\/[a-z0-9-]+$/);
+      const row = page.getByTestId(`result-${i}`);
+      const more = row.getByRole('link', { name: /^More on / });
+      if ((await row.textContent())?.includes('Wrong')) {
+        await expect(more).toHaveAttribute('href', /^\/subgenres\/[a-z0-9-]+$/);
+      } else {
+        await expect(more).toHaveCount(0);
+      }
     }
 
     await expect(page.getByTestId('share-preview')).toHaveText(

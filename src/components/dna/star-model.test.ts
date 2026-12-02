@@ -20,6 +20,8 @@ describe('starModel', () => {
 
   it('labels bring the grid, six labels and one lead', () => {
     const m = starModel({ dna: deep, bpm: 121, label: 'Deep House', labels: true });
+    const [, , w, h] = m.viewBox.split(' ').map(Number);
+    expect(h).toBeLessThan(w ?? 0);
     expect(m.grid?.rings).toHaveLength(4);
     expect(m.grid?.spokes).toHaveLength(6);
     expect(m.labels.map((l) => l.dim)).toEqual([

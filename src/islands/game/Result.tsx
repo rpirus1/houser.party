@@ -119,13 +119,24 @@ export default function Result({
     });
 
   const line = scoreLine(score, total);
+  // A style from today's game fills the corner of the score card (the day picks which).
+  const cornerSlug = game.rounds[dayNumber(game.date) % Math.max(1, total)]?.answer;
+  const corner = cornerSlug ? info(cornerSlug) : null;
 
   return (
     <section className="flex flex-col gap-6" aria-labelledby="score-h" data-testid="score">
       {/* 1. The number. */}
-      <div className="panel panel-pink">
-        <p className="eyebrow">Houser Daily #{dayNumber(game.date)}</p>
-        <h2 id="score-h" ref={headingRef} tabIndex={-1} className="mt-3 outline-none">
+      <div className="panel panel-pink relative overflow-hidden">
+        {corner ? (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-[12%] -right-[14%] w-[58%] max-w-[22rem]"
+          >
+            <SoundDna dna={corner.dna} bpm={corner.bpm ?? 120} label={corner.name} tone="green" />
+          </div>
+        ) : null}
+        <p className="eyebrow relative">Houser Daily #{dayNumber(game.date)}</p>
+        <h2 id="score-h" ref={headingRef} tabIndex={-1} className="relative mt-3 outline-none">
           <span className="sr-only">
             You scored {score} out of {total}.{' '}
           </span>
@@ -135,7 +146,7 @@ export default function Result({
           </span>
           <span className="text-display-md mt-4 block">{line}</span>
         </h2>
-        <div className="mt-6 grid max-w-md grid-cols-2 gap-4">
+        <div className="relative mt-6 grid max-w-md grid-cols-2 gap-4">
           <div>
             <p className="eyebrow" aria-hidden="true">
               Streak
@@ -167,7 +178,7 @@ export default function Result({
           </div>
         </div>
         {!persistent ? (
-          <p className="mt-4 mb-0 text-sm" role="note" data-testid="not-saved">
+          <p className="relative mt-4 mb-0 text-sm" role="note" data-testid="not-saved">
             Your progress won&rsquo;t be saved: this browser blocks storage on the device, so the
             streak starts again next visit.
           </p>
@@ -190,7 +201,7 @@ export default function Result({
                 data-testid={`result-${i + 1}`}
                 className="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1"
               >
-                <div className="row-span-2 dna-host">
+                <div className={r.correct ? undefined : 'row-span-2'}>
                   <SoundDna
                     dna={answer.dna}
                     bpm={answer.bpm ?? 120}
@@ -209,28 +220,27 @@ export default function Result({
                   {r.correct ? null : (
                     <span className="font-normal opacity-75">you said {pick.name}</span>
                   )}
-                  {r.hintUsed ? <span className="font-normal opacity-75">· hint</span> : null}
                 </p>
-                <p className="m-0 flex flex-wrap gap-x-4 text-sm">
-                  <a href={`/subgenres/${answer.slug}`} target="_blank" rel="noopener">
-                    More on {answer.name}
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                  {compareHref ? (
-                    <a href={compareHref} target="_blank" rel="noopener">
-                      Hear {answer.name} vs {pick.name}
+                {r.correct ? null : (
+                  <p className="m-0 flex flex-wrap gap-x-4 text-sm">
+                    <a href={`/subgenres/${answer.slug}`} target="_blank" rel="noopener">
+                      More on {answer.name}
                       <span className="sr-only"> (opens in a new tab)</span>
                     </a>
-                  ) : null}
-                  {r.correct ? null : (
+                    {compareHref ? (
+                      <a href={compareHref} target="_blank" rel="noopener">
+                        Hear {answer.name} vs {pick.name}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : null}
                     <a
                       href={`/practice?pair=${pairId(r.picked, g.answer)}`}
                       data-testid={`practice-pair-${i + 1}`}
                     >
                       Practice the two
                     </a>
-                  )}
-                </p>
+                  </p>
+                )}
               </li>
             );
           })}
@@ -277,7 +287,7 @@ export default function Result({
       {/* 4. Tomorrow. */}
       <div className="px-2">
         <Countdown date={game.date} />
-        <p className="mt-5 mb-0 flex flex-wrap gap-3">
+        <p className="mt-5 mb-0 flex flex-wrap items-center gap-x-5 gap-y-3">
           <a href="/practice" className="btn btn-secondary">
             Keep practising
           </a>

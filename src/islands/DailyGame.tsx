@@ -299,10 +299,7 @@ function Playing({
               </h2>
             </div>
           </div>
-          <p className="mt-5 max-w-[44ch] text-lg">
-            {total} tracks, 30 seconds each, 4 choices. After every guess you see how close you
-            were.
-          </p>
+          <p className="mt-5 max-w-[44ch] text-lg">{total} tracks, 30 seconds each, 4 choices.</p>
           <p className="mt-6 mb-0">
             <button type="button" ref={startRef} className="btn btn-primary" onClick={onStart}>
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">

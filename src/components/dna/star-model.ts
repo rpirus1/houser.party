@@ -78,10 +78,14 @@ export function starModel(input: StarInput): StarModel {
   // Labelled or gridded prints show the whole scale; bare ones crop to their own reach.
   const reach = other ? Math.max(starReach(dna), starReach(other.dna)) : starReach(dna);
   const half = labels ? DNA_R + 124 : grid ? radiusOf(10) + 18 : reach + 24;
+  // Labels need the width (left and right names) but less height: the top name sits at about
+  // -232 and the bottom value ends near +254, so a labelled box is wider than tall.
+  const top = labels ? -244 : -half;
+  const height = labels ? 244 + 264 : half * 2;
   const spokeEnd = radiusOf(10);
 
   return {
-    viewBox: `${-half} ${-half} ${half * 2} ${half * 2}`,
+    viewBox: `${-half} ${top} ${half * 2} ${height}`,
     description: starDescription(input),
     vars: {
       '--bpm': String(bpm),
