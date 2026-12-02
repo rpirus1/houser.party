@@ -211,11 +211,18 @@ const bpm = Math.round((sg.bpm_min + sg.bpm_max) / 2);
           ))}
         </ul>
         <div class="mt-6 grid gap-6 md:grid-cols-2 md:items-end" data-testid="sg-compare">
-          <p class="m-0 max-w-[46ch] text-lg">
-            They share a tempo, a mood, sometimes the same DJs. To hear where {sg.name} ends and the
-            next one starts, play two side by side: one player, one tap to switch at the same
-            moment, and cues that tell you what to listen for.
-          </p>
+          {comparisons.length > 0 ? (
+            <p class="m-0 max-w-[46ch] text-lg">
+              They share a tempo, a mood, sometimes the same DJs. To hear where {sg.name} ends and
+              the next one starts, play two side by side: one player, one tap to switch at the same
+              moment, and cues that tell you what to listen for.
+            </p>
+          ) : (
+            <p class="m-0 max-w-[46ch] text-lg">
+              They share a tempo, a mood, sometimes the same DJs. Open one and play its #1 track
+              straight after this one: the difference is easier to hear back to back.
+            </p>
+          )}
           {comparisons.length > 0 && (
             <div>
               <h3 class="eyebrow">Side by side</h3>
