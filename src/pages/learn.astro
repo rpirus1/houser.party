@@ -1,17 +1,16 @@
 ---
+/**
+ * The learn hub (P-02 step 4e): how to listen (four step cards on a pink panel), what the Sound
+ * DNA measures (an example Star with labels beside the six dimensions, on paper), and every style
+ * as a pill link. 0 KB JS.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/subgenre/Breadcrumbs.astro';
 import JsonLd from '../components/subgenre/JsonLd.astro';
+import SoundDna from '../components/dna/SoundDna.astro';
 import { DIMENSION_LABELS } from '../components/dna/geometry';
 import { DIMENSIONS, type Dimension } from '../core/types';
-import {
-  LEARN,
-  SUBGENRE_INDEX,
-  bpmLabel,
-  breadcrumbList,
-  firstSentence,
-  subgenrePath,
-} from '../lib/seo';
+import { LEARN, SUBGENRE_INDEX, bpmLabel, breadcrumbList, subgenrePath } from '../lib/seo';
 import { SITE_CARD_ALT, SITE_CARD_PATH } from '../lib/og';
 import { hasDraft, loadSubgenres } from './subgenres/_data';
 
@@ -20,6 +19,9 @@ const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'Learn', path: LEARN.path },
 ];
+
+// The example Star: deep house, the style most people start from.
+const example = entries.find((e) => e.id === 'deep-house') ?? entries[0];
 
 const dimensionHelp: Record<Dimension, string> = {
   tempo: 'How fast it is, from about 110 BPM (0) to 135 BPM (10).',
@@ -60,71 +62,94 @@ const steps = [
 >
   <JsonLd slot="head" data={breadcrumbList(crumbs, Astro.site)} />
 
-  <div class="mx-auto flex max-w-3xl flex-col gap-12">
+  <div class="flex flex-col gap-10">
     <header class="flex flex-col gap-4">
       <Breadcrumbs crumbs={crumbs} />
-      <h1 class="m-0 text-4xl font-bold tracking-tight">Learn to hear house music</h1>
-      <p class="m-0 text-lg text-text-muted">
+      <h1 class="m-0 mt-2 text-display-lg">Learn to hear house</h1>
+      <p class="m-0 max-w-[52ch] text-lg text-text-muted">
         House is a family of dozens of styles that all share a steady beat. You do not need to be a
         DJ to tell them apart: you need to know what to listen for. Start here, then open a subgenre
         to hear the details.
       </p>
     </header>
 
-    <section aria-labelledby="steps-h" data-testid="steps">
-      <h2 id="steps-h" class="text-2xl font-semibold">
+    <section class="panel panel-pink" aria-labelledby="steps-h" data-testid="steps">
+      <h2 id="steps-h" class="m-0 text-display-md">
         Four things to listen for
       </h2>
-      <ol class="mt-4 flex list-decimal flex-col gap-4 pl-6">
-        {steps.map((s) => (
-          <li>
-            <strong>{s.title}.</strong> {s.text}
+      <ol class="learn-steps">
+        {steps.map((s, i) => (
+          <li class="learn-step">
+            <span class="learn-step__n" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="m-0 text-display-sm">{s.title}</h3>
+            <p class="m-0">{s.text}</p>
           </li>
         ))}
       </ol>
     </section>
 
-    <section aria-labelledby="dna-h" data-testid="dna-explainer">
-      <h2 id="dna-h" class="text-2xl font-semibold">
-        Sound DNA: six dimensions
-      </h2>
-      <p class="mt-2 text-text-muted">
-        Every style on Houser is described on the same six dimensions, each scored 0–10. The scores
-        are Houser's take on typical sound, not hard rules.
-      </p>
-      <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
-        {DIMENSIONS.map((d) => (
-          <>
-            <dt class="font-semibold">{DIMENSION_LABELS[d]}</dt>
-            <dd class="m-0 text-text-muted">{dimensionHelp[d]}</dd>
-          </>
-        ))}
-      </dl>
+    <section
+      class="panel panel-paper learn-dna"
+      aria-labelledby="dna-h"
+      data-testid="dna-explainer"
+    >
+      {example && (
+        <figure class="learn-dna__star m-0">
+          <SoundDna
+            dna={example.data.dna}
+            bpm={Math.round((example.data.bpm_min + example.data.bpm_max) / 2)}
+            label={example.data.name}
+            labels
+          />
+          <figcaption class="mt-3 text-center text-sm text-text-muted">
+            <a href={subgenrePath(example.id)}>{example.data.name}</a>, for example. The longer the
+            arm, the more of it.
+          </figcaption>
+        </figure>
+      )}
+      <div>
+        <h2 id="dna-h" class="m-0 text-display-md">
+          Sound DNA: six dimensions
+        </h2>
+        <p class="mt-3 mb-0 text-text-muted">
+          Every style on Houser is described on the same six dimensions, each scored 0–10. The
+          scores are Houser's take on typical sound, not hard rules.
+        </p>
+        <dl class="learn-dims">
+          {DIMENSIONS.map((d) => (
+            <div>
+              <dt class="eyebrow">{DIMENSION_LABELS[d]}</dt>
+              <dd class="m-0">{dimensionHelp[d]}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
 
     <section aria-labelledby="styles-h" data-testid="style-list">
-      <h2 id="styles-h" class="text-2xl font-semibold">
+      <h2 id="styles-h" class="m-0 text-display-md">
         Pick a style to explore
       </h2>
       {entries.length === 0 ? (
         <p class="mt-3 text-text-muted">Subgenre pages are on their way.</p>
       ) : (
-        <ul class="mt-4 flex list-none flex-col gap-3 p-0">
+        <ul class="learn-styles">
           {entries.map((e) => (
             <li>
-              <a href={subgenrePath(e.id)} class="font-semibold">
+              <a href={subgenrePath(e.id)} class="btn btn-secondary btn-sm">
                 {e.data.name}
+                <span class="learn-styles__bpm">{bpmLabel(e.data)} BPM</span>
               </a>
-              <span class="text-text-muted">
-                {' '}
-                · {bpmLabel(e.data)} BPM · {firstSentence(e.data.summary)}
-              </span>
             </li>
           ))}
         </ul>
       )}
-      <p class="mt-6">
-        <a href={SUBGENRE_INDEX.path}>See all subgenres side by side →</a>
+      <p class="mt-8 mb-0">
+        <a href={SUBGENRE_INDEX.path} class="btn btn-primary">
+          See all subgenres side by side
+        </a>
       </p>
     </section>
   </div>
