@@ -1,19 +1,165 @@
 ---
+/**
+ * Home (P-02 step 4a, D42/D43): four flyer panels, one job each, one primary action each.
+ *  1. Daily (paper): the entry to the game, primary + secondary.
+ *  2. Learn (pink): a strip of print cards, one per subgenre.
+ *  3. Compare (green): the deep vs tech teaser with the two-sticker DNA.
+ *  4. About (the dark page): who made it, and a coffee link when COFFEE_URL is set.
+ * 0 KB JS: the prints move with CSS only. Panels 2–4 rise in on scroll; the first screen never
+ * does (LCP). Internal links use the slash form, so no redirect.
+ */
+import SoundDna from '../components/dna/SoundDna.astro';
+import SubgenreCard from '../components/subgenre/SubgenreCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_CARD_ALT, SITE_CARD_PATH } from '../lib/og';
+import { subgenrePath } from '../lib/seo';
+import { COFFEE_URL } from '../lib/site-config';
+import { loadComparisons } from './compare/_data';
+import { loadSubgenres } from './subgenres/_data';
+
+const subgenres = await loadSubgenres();
+const comparisons = await loadComparisons();
+const teaser =
+  comparisons.find((c) => c.id === 'deep-house-vs-tech-house') ?? comparisons.at(0) ?? null;
+const mystery = subgenres.find((s) => s.id === 'deep-house') ?? subgenres.at(0) ?? null;
+const mid = (d: { bpm_min: number; bpm_max: number }) => Math.round((d.bpm_min + d.bpm_max) / 2);
+const short = (name: string) => name.replace(/ house$/i, '');
+const play = 'M8 5v14l11-7z';
 ---
 
 <BaseLayout
   title="Hear the difference between house subgenres"
-  description="Learn to hear the difference between house subgenres with sound DNA charts, A/B comparisons and a daily game, then know which night out is for you."
+  description="Learn to hear the difference between house subgenres with sound DNA prints, A/B comparisons and a daily game, then know which night out is for you."
   canonical="/"
   image={SITE_CARD_PATH}
   imageAlt={SITE_CARD_ALT}
 >
-  <section class="mx-auto max-w-prose py-10 text-center">
-    <h1 class="text-4xl font-bold tracking-tight">Houser</h1>
-    <p class="mt-4 text-text-muted">
-      Learn to hear the difference between house subgenres — coming soon.
-    </p>
-  </section>
+  <div class="flex flex-col gap-6 md:gap-8">
+    <section
+      class="panel panel-paper grid items-center gap-3 md:grid-cols-[1.15fr_1fr] md:gap-8 md:py-20"
+      aria-labelledby="home-h"
+    >
+      <div>
+        <p class="eyebrow">Houser Daily · new every day</p>
+        <h1 id="home-h" class="mt-3 text-display-lg max-md:text-[3rem] md:mt-4">
+          Five tracks. Name the house.
+        </h1>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a class="btn btn-primary" href="/daily/" data-testid="home-play">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={play}></path>
+            </svg>
+            Play today’s five
+          </a>
+          <a class="btn btn-secondary" href="/learn/">
+            Learn the styles first
+          </a>
+        </div>
+      </div>
+      {mystery && (
+        <div class="hero-art relative mx-auto max-md:order-first">
+          <SoundDna
+            dna={mystery.data.dna}
+            bpm={mid(mystery.data)}
+            label="Today’s first track"
+            class="w-full"
+          />
+          <span class="sticker" aria-hidden="true">
+            ?
+          </span>
+        </div>
+      )}
+    </section>
+
+    {subgenres.length > 0 && (
+      <section class="reveal panel panel-pink" aria-labelledby="learn-h">
+        <h2 id="learn-h" class="text-display-md">
+          {subgenres.length} kinds of house. Each has a shape.
+        </h2>
+        <p class="mt-4 max-w-[38ch] text-lg">Drawn from how it sounds. Open one and press play.</p>
+        <ul class="strip strip-bleed mt-6" role="list" data-testid="home-learn-strip">
+          {subgenres.map((s, i) => (
+            <li>
+              <SubgenreCard
+                entry={s}
+                tone={i % 2 ? 'green' : 'pink'}
+                tilt={i % 2 ? 'right' : 'left'}
+                compact
+              />
+            </li>
+          ))}
+        </ul>
+        <div class="mt-4">
+          <a class="btn btn-primary" href="/learn/">
+            See all {subgenres.length}
+          </a>
+        </div>
+      </section>
+    )}
+
+    {teaser && (
+      <section
+        class="reveal panel panel-green grid items-center gap-8 md:grid-cols-2"
+        aria-labelledby="compare-h"
+      >
+        <div>
+          <h2 id="compare-h" class="text-display-md">
+            {short(teaser.a.data.name)} or {short(teaser.b.data.name).toLowerCase()}?
+          </h2>
+          {teaser.data.tagline && <p class="mt-4 text-lg">{teaser.data.tagline}.</p>}
+          <ul class="mt-6 flex flex-wrap gap-5 text-sm font-semibold" role="list">
+            <li class="flex items-center gap-2">
+              <span class="size-4 rounded-full bg-ink" aria-hidden="true" />
+              <a href={`${subgenrePath(teaser.a.id)}/`}>{teaser.a.data.name}</a>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="size-4 rounded-full border-2 border-ink bg-paper" aria-hidden="true" />
+              <a href={`${subgenrePath(teaser.b.id)}/`}>{teaser.b.data.name}</a>
+            </li>
+          </ul>
+          <div class="mt-8">
+            <a class="btn btn-primary" href={`/compare/${teaser.id}/`}>
+              Hear the difference
+            </a>
+          </div>
+        </div>
+        <SoundDna
+          dna={teaser.a.data.dna}
+          bpm={mid(teaser.a.data)}
+          label={teaser.a.data.name}
+          other={{ dna: teaser.b.data.dna, label: teaser.b.data.name }}
+          class="mx-auto w-full max-w-md"
+        />
+      </section>
+    )}
+
+    <section
+      class="reveal grid items-center gap-8 px-2 py-10 md:grid-cols-[auto_1fr] md:gap-14 md:px-10"
+      aria-labelledby="about-h"
+    >
+      <div class="avatar" aria-hidden="true">
+        R
+      </div>
+      <div>
+        <h2 id="about-h" class="text-display-md">
+          Hi, I’m Ruslan.
+        </h2>
+        <p class="mt-4 max-w-[46ch] text-lg text-text-muted">
+          I’ve been into electronic music for years, but I fell for house about ten years ago, in a
+          Berlin club. It put me in a flow I never wanted to end.
+        </p>
+        <p class="mt-3 max-w-[46ch] text-lg text-text-muted">
+          Houser is my hobby project: a way to learn more about house myself, and to help you find
+          its flavors. It’s early days, and more curated content is on the way.
+        </p>
+        {COFFEE_URL && (
+          <div class="mt-8">
+            <a class="btn btn-primary" href={COFFEE_URL} rel="noopener">
+              Buy me a coffee
+            </a>
+          </div>
+        )}
+      </div>
+    </section>
+  </div>
 </BaseLayout>
