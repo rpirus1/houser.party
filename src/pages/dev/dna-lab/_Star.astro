@@ -1,16 +1,15 @@
 ---
-/* eslint-disable @typescript-eslint/no-non-null-assertion -- throwaway lab (P-02) */
 /**
  * Lab direction 1 · Star: six pointed arms, one per dimension, on an optional hex grid.
- * Motion: the kick punches the star and throws an echo outline; the offbeat hi-hat sparks at the
- * tips. Compare: overprint, the shared area in ink, what sticks out is the difference.
+ * Motion: the star itself stays still; every kick throws an echo outline out of it.
+ * Compare: overprint, the shared area in ink, what sticks out is the difference.
  */
 import { printElements } from '../../../core/dna-shape';
 import { DIMENSIONS, type Dna } from '../../../core/types';
 import PrintShapes from '../../../components/dna/PrintShapes.astro';
 import { nextDnaId } from '../../../components/dna/uid';
 import Labels from './_Labels.astro';
-import { R, angleOf, degOf, hexRing, polar, radiusOf, starPath, starTips } from './_shapes';
+import { R, angleOf, hexRing, polar, radiusOf, starPath } from './_shapes';
 
 interface Props {
   dna: Dna;
@@ -43,7 +42,6 @@ const otherPath = other ? starPath(other.dna, pointy) : '';
 const reach = radiusOf(Math.max(...DIMENSIONS.map((d) => dna[d])));
 const half = labels || other ? R + 124 : reach + 24;
 const vb = `${-half} ${-half} ${2 * half} ${2 * half}`;
-const tips = starTips(dna);
 const spokeEnd = radiusOf(10);
 const name = other ? `${label} and ${other.label}` : label;
 ---
@@ -95,18 +93,5 @@ const name = other ? `${label} and ${other.label}` : label;
       </>
     )}
   </g>
-  {!other &&
-    tips.map(([x, y], i) => {
-      const len = 10 + (dna[DIMENSIONS[i]!] ?? 5) * 2.2;
-      return (
-        <g transform={`translate(${x} ${y}) rotate(${degOf(i)})`}>
-          <g class="lab-spark">
-            <line x1="16" y1="0" x2={16 + len} y2="0" />
-            <line x1="16" y1="0" x2={16 + len * 0.7} y2="0" transform="rotate(-34)" />
-            <line x1="16" y1="0" x2={16 + len * 0.7} y2="0" transform="rotate(34)" />
-          </g>
-        </g>
-      );
-    })}
   {labels && <Labels dna={dna} other={other?.dna} />}
 </svg>

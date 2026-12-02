@@ -44,7 +44,7 @@ const read: Record<Variant, { title: string; body: string; motion: string; pair:
   star: {
     title: 'Six arms, one per ingredient',
     body: 'The longer the arm, the more of it. The grid gives the scale, so the shape reads as a measure, not decoration.',
-    motion: 'Kick: the star punches and throws an echo. Offbeat hi-hat: the tips spark.',
+    motion: 'The star stays still; every kick throws an echo outline out of it.',
     pair: 'Overprint: the black core is what both share, the colour that sticks out is the difference.',
   },
   petals: {
@@ -457,7 +457,6 @@ const legend = [
   }
   .lab .lab-kick,
   .lab .lab-petal,
-  .lab .lab-spark,
   .lab .lab-echo,
   .lab .lab-ring {
     transform-box: view-box;
@@ -523,9 +522,6 @@ const legend = [
   }
 
   /* ---------- 1 · Star ---------- */
-  .lab-star .lab-kick {
-    animation: lab-kick var(--beat) cubic-bezier(0.15, 0.8, 0.3, 1) infinite;
-  }
   .lab-echo {
     fill: none;
     stroke: var(--dna-shadow);
@@ -543,28 +539,6 @@ const legend = [
       opacity: 0;
       scale: 1.28;
     }
-  }
-  .lab-spark {
-    stroke: var(--dna-print);
-    stroke-width: 7;
-    stroke-linecap: round;
-    opacity: 0;
-    animation: lab-spark var(--beat) ease-out infinite;
-    animation-delay: calc(var(--beat) / 2);
-  }
-  @keyframes lab-spark {
-    0% {
-      opacity: var(--live);
-      translate: 0 0;
-    }
-    50%,
-    100% {
-      opacity: 0;
-      translate: 16px 0;
-    }
-  }
-  .lab-star.lab-pair .lab-kick {
-    animation: none;
   }
 
   /* ---------- 2 · Petals ---------- */
