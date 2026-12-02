@@ -280,9 +280,7 @@ function Session({
             Choose what to practise
           </h2>
           <p className="mt-3 max-w-prose text-text-muted">
-            Unlimited rounds. Each answer builds your ear profile, but it does not touch the daily
-            game or its streak. Keys: 1&ndash;4 to answer, H for a hint, L to like a track, Enter
-            for the next round, Space to play or pause.
+            Unlimited rounds. Each answer trains your ear profile; your daily streak stays as it is.
           </p>
 
           <div className="mt-5 flex flex-col gap-2">

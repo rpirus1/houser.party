@@ -28,11 +28,23 @@
     U+A720-A7FF;
 }
 
-/* Inter's metrics on a local Arial, so the swap to the web font does not move text (CLS).
-   Values as used by common font tooling for Inter over Arial. */
+/* Body font: Inter (OFL, src/assets/fonts), Latin only, preloaded. font-display: optional, so it never
+   swaps in late: if it is not there within ~100 ms, that page view keeps the system font and
+   nothing moves (CLS); the next view has it cached. The fallback face has Inter's metrics on the
+   Arial-compatible fonts most systems have, so even that first view looks close. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 100 900;
+  src: url('../assets/fonts/inter-latin-wght.woff2') format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 @font-face {
   font-family: 'Inter Fallback';
-  src: local('Arial'), local('ArialMT');
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
   ascent-override: 90.49%;
   descent-override: 22.56%;
   line-gap-override: 0%;
