@@ -919,3 +919,36 @@ body {
     display: none;
   }
 }
+
+/* Story headings get a sticker icon (all 17 pages share the three headings, so the Markdown ids
+   pick the icon): a waveform for the sound, a pin for the roots, an ear for telling it apart. */
+.sg__body h2[id] {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.sg__body h2[id]::before {
+  content: '';
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-full);
+  background: var(--sticker, var(--color-pink)) var(--icon) center / 1.6rem no-repeat;
+  box-shadow: 3px 3px 0 var(--sticker-shadow, var(--color-green));
+  rotate: var(--tilt, -6deg);
+}
+.sg__body h2#what-it-sounds-like {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314110f' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3'/%3E%3C/svg%3E");
+}
+.sg__body h2#where-it-came-from {
+  --sticker: var(--color-green);
+  --sticker-shadow: var(--color-pink);
+  --tilt: 5deg;
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314110f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+}
+.sg__body h2#how-to-tell-it-apart {
+  --sticker: var(--color-paper);
+  --sticker-shadow: var(--color-pink);
+  --tilt: -3deg;
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314110f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0'/%3E%3Cpath d='M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4'/%3E%3C/svg%3E");
+}

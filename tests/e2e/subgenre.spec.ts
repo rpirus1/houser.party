@@ -59,7 +59,6 @@ test.describe('subgenre pages', () => {
       await expect(page.getByTestId('summary')).not.toBeEmpty();
       await expect(page.getByTestId('sg-print').getByTestId('sound-dna')).toBeVisible();
       await expect(page.getByTestId('facts')).toContainText('BPM');
-      await expect(page.getByTestId('sg-vs'), slug).toBeVisible();
       const cues = await page.getByTestId('cues').locator('li').count();
       expect(cues, slug).toBeGreaterThanOrEqual(3);
       expect(cues, slug).toBeLessThanOrEqual(5);
@@ -92,7 +91,7 @@ test.describe('subgenre pages', () => {
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
 
-  test('first screen: the primary plays the #1 track, the secondary goes to a comparison', async ({
+  test('first screen: one action, it plays the #1 track; comparisons sit under the mix-ups', async ({
     page,
   }) => {
     await page.goto('/subgenres/deep-house');
@@ -104,11 +103,16 @@ test.describe('subgenre pages', () => {
       'data-track-id',
       (await first.getAttribute('data-track-id')) ?? '',
     );
-    const vs = page.getByTestId('sg-vs');
-    await expect(vs).toHaveAttribute('href', /^\/compare\/[a-z-]*deep-house[a-z-]*\/$/);
-    // Both actions are on the first screen, above the phone tab bar.
+    await expect(page.getByTestId('sg-actions').locator('a, button')).toHaveCount(1);
+    const hrefs = await page
+      .getByTestId('sg-compare')
+      .getByRole('link')
+      .evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(hrefs.length).toBeGreaterThanOrEqual(1);
+    for (const href of hrefs) expect(href).toMatch(/^\/compare\/[a-z-]*deep-house[a-z-]*\/$/);
+    // The play button is on the first screen, above the phone tab bar.
     const viewport = page.viewportSize()?.height ?? 0;
-    const bottom = await vs.evaluate((el) => el.getBoundingClientRect().bottom);
+    const bottom = await primary.evaluate((el) => el.getBoundingClientRect().bottom);
     expect(bottom).toBeLessThan(viewport - 90);
   });
 

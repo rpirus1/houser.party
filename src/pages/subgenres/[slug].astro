@@ -1,12 +1,10 @@
 ---
 /**
  * A subgenre page (P-02 step 4b). The Star is the hero: on desktop it stays in view (sticky, left)
- * while the name, the two actions, the reference tracks and the cues scroll past on the right; on
- * phones it sits between the name and the actions. The full story, the styles it gets mixed up
- * with, and the sources follow at full width.
- *  - Primary: play the #1 reference track (the same controller as the track list).
- *  - Secondary: "vs" one of the styles it is often confused with: the comparison page when there is one, otherwise
- *    that style's page.
+ * while the name, the #1 track, the reference tracks and the cues scroll past on the right; on
+ * phones it sits between the name and the play button. The full story, the styles it gets mixed
+ * up with (and the comparisons that tell them apart), and the sources follow at full width.
+ * One action on the first screen: play the #1 reference track (same controller as the list).
  * JS: only the player islands (D34); the Star moves with CSS.
  */
 import { render } from 'astro:content';
@@ -62,18 +60,16 @@ const jsonLd = [
   ...(trackList ? [trackList] : []),
 ];
 
-// The styles it gets mixed up with, as cards; the first one with a comparison is the "vs" action.
+// The styles it gets mixed up with, as cards, then every comparison of this style: the
+// often-confused ones first, in their order.
 const confused = sg.relations.often_confused.flatMap((s) => available.get(s) ?? []);
-const comparisons = (await loadComparisons()).filter((c) => c.a.id === slug || c.b.id === slug);
-const otherOf = (c: (typeof comparisons)[number]) => (c.a.id === slug ? c.b : c.a);
-const vsCompare =
-  confused.flatMap((e) => comparisons.find((c) => otherOf(c).id === e.id) ?? []).at(0) ??
-  comparisons.at(0);
-const vs = vsCompare
-  ? { name: otherOf(vsCompare).data.name, href: `/compare/${vsCompare.id}/`, compare: true }
-  : confused[0]
-    ? { name: confused[0].data.name, href: `${subgenrePath(confused[0].id)}/`, compare: false }
-    : null;
+const own = (await loadComparisons()).filter((c) => c.a.id === slug || c.b.id === slug);
+const otherOf = (c: (typeof own)[number]) => (c.a.id === slug ? c.b : c.a);
+const rank = (c: (typeof own)[number]) => {
+  const i = sg.relations.often_confused.indexOf(otherOf(c).id);
+  return i < 0 ? Infinity : i;
+};
+const comparisons = [...own].sort((x, y) => rank(x) - rank(y));
 
 const links = [
   { label: 'Related styles', slugs: sg.relations.related },
@@ -122,36 +118,22 @@ const bpm = Math.round((sg.bpm_min + sg.bpm_max) / 2);
     </div>
 
     <div class="sg__intro">
-      {(top || vs) && (
-        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-testid="sg-actions">
-          {top && (
-            <PlayButton
-              client:load
-              trackId={top.previewKey}
-              title={top.title}
-              artist={top.artist}
-              label="Play the #1 track"
-              prefetchWhenVisible={false}
-              bare
-              className="btn btn-primary"
-            />
-          )}
-          {vs && (
-            <a
-              class="btn btn-secondary"
-              href={vs.href}
-              aria-label={vs.compare ? `Compare ${sg.name} with ${vs.name}` : `Open ${vs.name}`}
-              data-testid="sg-vs"
-            >
-              vs {vs.name}
-            </a>
-          )}
-        </div>
-      )}
       {top && (
-        <p class="mt-3 text-sm text-text-muted">
-          #1: {top.title} · {top.artist}
-        </p>
+        <div data-testid="sg-actions">
+          <PlayButton
+            client:load
+            trackId={top.previewKey}
+            title={top.title}
+            artist={top.artist}
+            label="Play the #1 track"
+            prefetchWhenVisible={false}
+            bare
+            className="btn btn-primary"
+          />
+          <p class="mt-3 text-sm text-text-muted">
+            #1: {top.title} · {top.artist}
+          </p>
+        </div>
       )}
       <p class="mt-6 max-w-[52ch] text-lg" data-testid="summary">
         {sg.summary}
@@ -216,15 +198,6 @@ const bpm = Math.round((sg.bpm_min + sg.bpm_max) / 2);
         <h2 id="confused-h" class="text-display-md">
           Easy to mix up with
         </h2>
-        {vs?.compare && (
-          <p class="mt-4 max-w-[40ch] text-lg">
-            Hear two side by side:{' '}
-            <a href={vs.href}>
-              {sg.name} vs {vs.name}
-            </a>
-            .
-          </p>
-        )}
         <ul class="strip strip-bleed mt-6" role="list">
           {confused.map((e, i) => (
             <li>
@@ -237,6 +210,27 @@ const bpm = Math.round((sg.bpm_min + sg.bpm_max) / 2);
             </li>
           ))}
         </ul>
+        <div class="mt-6 grid gap-6 md:grid-cols-2 md:items-end" data-testid="sg-compare">
+          <p class="m-0 max-w-[46ch] text-lg">
+            They share a tempo, a mood, sometimes the same DJs. To hear where {sg.name} ends and the
+            next one starts, play two side by side: one player, one tap to switch at the same
+            moment, and cues that tell you what to listen for.
+          </p>
+          {comparisons.length > 0 && (
+            <div>
+              <h3 class="eyebrow">Side by side</h3>
+              <ul class="mt-3 flex list-none flex-wrap gap-2 p-0" role="list">
+                {comparisons.map((c) => (
+                  <li>
+                    <a class="btn btn-secondary btn-sm" href={`/compare/${c.id}/`}>
+                      {sg.name} vs {otherOf(c).data.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       </section>
     )}
 

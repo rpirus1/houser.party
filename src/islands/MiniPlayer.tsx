@@ -46,10 +46,10 @@ export default function MiniPlayer() {
             {current.title ?? 'Preview'}
           </p>
           <p className="truncate text-sm text-text-muted">
-            {current.artist ? `${current.artist} · ` : ''}30 s preview via {source}
+            {current.artist ?? ''}
             {attribution?.link ? (
               <>
-                {' · '}
+                {current.artist ? ' · ' : ''}
                 <a href={attribution.link} rel="noopener noreferrer" target="_blank">
                   Listen on {source}
                 </a>
