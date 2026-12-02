@@ -248,7 +248,7 @@ test.describe('compare pages: content', () => {
       await expect(sideBtn(page, 'b')).toContainText(
         trackById(p.data.subgenre_b, p.data.track_b).title,
       );
-      await expect(page.getByTestId('dna-chart')).toHaveCount(1);
+      await expect(page.getByTestId('dna').locator('svg.dna--pair')).toHaveCount(1);
       await expect(page.getByTestId('cue')).toHaveCount(p.data.cues.length);
       await expect(page.getByTestId('subgenre-links').getByRole('link')).toHaveCount(2);
       await expect(page.getByTestId('attribution')).toContainText('Deezer');
@@ -263,14 +263,30 @@ test.describe('compare pages: content', () => {
     });
   }
 
-  test('the DNA overlay draws both styles, A solid and B dashed (not colour alone)', async ({
+  test('the DNA overprint draws both styles, A solid and B dashed (not colour alone)', async ({
     page,
   }) => {
     await page.goto(`/compare/${PAIR}`);
-    const chart = page.getByTestId('dna-chart');
-    await expect(chart.locator('[data-legend="a"]')).toContainText('Deep House');
-    await expect(chart.locator('[data-legend="b"]')).toContainText('Tech House');
-    await expect(chart.locator('line[stroke-dasharray]').first()).toBeAttached();
+    const dna = page.getByTestId('dna');
+    const star = dna.locator('svg.dna--pair');
+    // Both styles' values are in the accessible description, and the labels show "A · B".
+    await expect(star).toHaveAttribute('aria-label', /Deep House: .*Tech House: /);
+    await expect(star.locator('.dna__value').first()).toHaveText(/^\d+ · \d+$/);
+    // B's outline is dashed, so the two never rely on colour alone.
+    const dash = await star
+      .locator('.dna__line-b')
+      .evaluate((el) => getComputedStyle(el).strokeDasharray);
+    expect(dash).not.toBe('none');
+    // The key names both styles and links to their pages.
+    const key = dna.locator('.dna-key');
+    await expect(key.getByRole('link', { name: 'Deep House' })).toHaveAttribute(
+      'href',
+      /\/subgenres\/deep-house\/?$/,
+    );
+    await expect(key.getByRole('link', { name: 'Tech House' })).toHaveAttribute(
+      'href',
+      /\/subgenres\/tech-house\/?$/,
+    );
   });
 
   test('FAQ and breadcrumb JSON-LD are well formed', async ({ page }) => {
@@ -419,9 +435,17 @@ test.describe('A/B player', () => {
     await expect(sideBtn(page, 'b')).toHaveAttribute('aria-pressed', 'true');
     await expect(sideBtn(page, 'b')).toContainText(/Playing|Selected/);
     await expect(sideBtn(page, 'a')).toContainText('Switch to');
-    // The active marker is a filled disc with a tick; the other is a dashed ring.
-    await expect(sideBtn(page, 'b').locator('svg path')).toHaveCount(1);
-    await expect(sideBtn(page, 'a').locator('svg path')).toHaveCount(0);
+    // Besides the text, the active side gets an outline and an offset print shadow; the other none.
+    const look = (side: 'a' | 'b') =>
+      sideBtn(page, side).evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { border: s.borderTopColor, shadow: s.boxShadow };
+      });
+    // Polled: the shadow eases in and out.
+    await expect.poll(async () => (await look('b')).shadow).not.toBe('none');
+    await expect.poll(async () => (await look('a')).shadow).toBe('none');
+    expect((await look('a')).border).toBe('rgba(0, 0, 0, 0)');
+    expect((await look('b')).border).not.toBe('rgba(0, 0, 0, 0)');
   });
 
   test('letters typed into a field do not switch sides', async ({ page }) => {

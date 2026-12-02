@@ -1,28 +1,42 @@
 ---
+/**
+ * A comparison as a paper print card (P-02 step 4d): the small overprint Star (A pink, B green),
+ * "A vs B" and the tagline. The whole card is the link (stretched link, like SubgenreCard), and its
+ * Star moves only while hovered (desktop) or near the middle of the screen (touch).
+ */
+import SoundDna from '../dna/SoundDna.astro';
 import DraftBadge from '../subgenre/DraftBadge.astro';
 import type { ComparisonView } from '../../pages/compare/_data';
 import { firstSentence } from '../../lib/seo';
 
 interface Props {
   item: ComparisonView;
+  tilt?: 'left' | 'right';
 }
-const { item } = Astro.props;
+const { item, tilt } = Astro.props;
 const { id, data, a, b } = item;
+const bpm = Math.round((a.data.bpm_min + a.data.bpm_max) / 2);
 ---
 
 <article
-  class="flex h-full flex-col gap-3 rounded-lg border border-border bg-surface-raised p-4"
+  class:list={['card-print panel-paper dna-host', tilt && `card-tilt-${tilt}`]}
   data-testid="compare-card"
   data-slug={id}
 >
-  <div class="flex flex-wrap items-start justify-between gap-2">
-    <h3 class="m-0 text-lg font-semibold">
-      <a href={`/compare/${id}`} class="no-underline hover:underline">
-        {a.data.name} <span class="font-normal text-text-muted">vs</span>
-        {b.data.name}
-      </a>
-    </h3>
-    {data.status === 'draft' && <DraftBadge />}
+  <div class="mx-auto w-1/2">
+    <SoundDna
+      dna={a.data.dna}
+      bpm={bpm}
+      label={a.data.name}
+      other={{ dna: b.data.dna, label: b.data.name }}
+      motion="row"
+    />
   </div>
-  <p class="m-0 text-sm">{firstSentence(data.summary)}</p>
+  <h3 class="mt-3 text-display-sm">
+    <a href={`/compare/${id}/`} class="card-link">
+      {a.data.name} <span class="opacity-60">vs</span> {b.data.name}
+    </a>
+  </h3>
+  <p class="mt-2 text-sm">{data.tagline ?? firstSentence(data.summary)}</p>
+  {data.status === 'draft' && <DraftBadge />}
 </article>

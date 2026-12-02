@@ -1146,3 +1146,153 @@ body {
     font-size: 0.8rem;
   }
 }
+
+/* ---------- Compare page (P-02 step 4d; [pair].astro, ABPlayer.tsx) ----------
+ * Same layout as a subgenre page (.sg): the overprint Star sticky on the left, the A/B player as
+ * the first action on the right. A is pink and B green everywhere, as in the overprint. */
+.ab {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.ab__side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0.9rem 1rem 1rem;
+  border: 3px solid transparent;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.72;
+  transition:
+    translate var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    opacity var(--duration-base) var(--ease-standard);
+}
+.ab__side--a {
+  --side: var(--color-pink);
+}
+.ab__side--b {
+  --side: var(--color-green);
+}
+.ab__side[aria-pressed='true'] {
+  border-color: var(--color-ink);
+  box-shadow: 6px 6px 0 var(--side);
+  opacity: 1;
+}
+@media (hover: hover) {
+  .ab__side:hover {
+    opacity: 1;
+    translate: -2px -2px;
+  }
+}
+.ab__letter {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-full);
+  background-color: var(--side);
+  font: 800 1.1rem / 1 var(--font-display);
+}
+.ab__status {
+  font: 600 0.72rem / 1.3 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+.ab__name {
+  padding-right: 2rem;
+  font: 800 1.35rem / 1 var(--font-display);
+  font-stretch: 90%;
+}
+.ab__track {
+  margin-top: 0.5rem;
+  max-width: 100%;
+  overflow: hidden;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ab__artist {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ab__transport {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.ab__play {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-pink);
+  color: var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-paper);
+  cursor: pointer;
+}
+.ab__play:active {
+  translate: 2px 2px;
+  box-shadow: 1px 1px 0 var(--color-paper);
+}
+
+/* Compare name: A in pink, B in green, a small "vs" between. */
+.cmp__a {
+  color: var(--color-pink);
+}
+.cmp__b {
+  color: var(--color-green);
+}
+.cmp__vs {
+  font-size: 0.45em;
+  color: var(--color-text-muted);
+  vertical-align: 0.4em;
+}
+
+/* Compare story headings: same stickers as the subgenre story. */
+.sg__body h2#how-to-tell-them-apart {
+  --sticker: var(--color-paper);
+  --sticker-shadow: var(--color-pink);
+  --tilt: -3deg;
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314110f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0'/%3E%3Cpath d='M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4'/%3E%3C/svg%3E");
+}
+.sg__body h2#quick-test {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314110f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11l3 3L22 4'/%3E%3Cpath d='M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'/%3E%3C/svg%3E");
+}
+.sg__body h2#where-they-overlap {
+  --sticker: var(--color-green);
+  --sticker-shadow: var(--color-pink);
+  --tilt: 5deg;
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314110f' stroke-width='2.2'%3E%3Ccircle cx='9' cy='12' r='6'/%3E%3Ccircle cx='15' cy='12' r='6'/%3E%3C/svg%3E");
+}
+.cue-letter {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-ink);
+  color: var(--color-pink);
+  font: 800 1rem / 1 var(--font-display);
+}
+.cue-letter--b {
+  color: var(--color-green);
+}
