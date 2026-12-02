@@ -36,16 +36,15 @@ const play = 'M8 5v14l11-7z';
 >
   <div class="flex flex-col gap-6 md:gap-8">
     <section
-      class="panel panel-paper grid items-center gap-8 md:grid-cols-[1.15fr_1fr] md:py-20"
+      class="panel panel-paper grid items-center gap-3 md:grid-cols-[1.15fr_1fr] md:gap-8 md:py-20"
       aria-labelledby="home-h"
     >
       <div>
         <p class="eyebrow">Houser Daily · new every day</p>
-        <h1 id="home-h" class="mt-4 text-display-lg">
+        <h1 id="home-h" class="mt-3 text-display-lg max-md:text-[3rem] md:mt-4">
           Five tracks. Name the house.
         </h1>
-        <p class="mt-5 max-w-[34ch] text-xl text-text-muted">30 seconds each. No Shazam.</p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a class="btn btn-primary" href="/daily/" data-testid="home-play">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d={play}></path>
@@ -58,7 +57,7 @@ const play = 'M8 5v14l11-7z';
         </div>
       </div>
       {mystery && (
-        <div class="relative mx-auto w-full max-w-md">
+        <div class="hero-art relative mx-auto max-md:order-first">
           <SoundDna
             dna={mystery.data.dna}
             bpm={mid(mystery.data)}
@@ -78,13 +77,14 @@ const play = 'M8 5v14l11-7z';
           {subgenres.length} kinds of house. Each has a shape.
         </h2>
         <p class="mt-4 max-w-[38ch] text-lg">Drawn from how it sounds. Open one and press play.</p>
-        <ul class="strip mt-6" role="list" data-testid="home-learn-strip">
+        <ul class="strip strip-bleed mt-6" role="list" data-testid="home-learn-strip">
           {subgenres.map((s, i) => (
             <li>
               <SubgenreCard
                 entry={s}
                 tone={i % 2 ? 'green' : 'pink'}
                 tilt={i % 2 ? 'right' : 'left'}
+                compact
               />
             </li>
           ))}
@@ -145,8 +145,12 @@ const play = 'M8 5v14l11-7z';
           Hi, I’m Ruslan.
         </h2>
         <p class="mt-4 max-w-[46ch] text-lg text-text-muted">
-          I made Houser because I wanted to know what I was dancing to. No gatekeeping, no jargon.
-          Your ears, five tracks a day.
+          I’ve been into electronic music for years, but I fell for house about ten years ago, in a
+          Berlin club. It put me in a flow I never wanted to end.
+        </p>
+        <p class="mt-3 max-w-[46ch] text-lg text-text-muted">
+          Houser is my hobby project: a way to learn more about house myself, and to help you find
+          its flavors. It’s early days, and more curated content is on the way.
         </p>
         {COFFEE_URL && (
           <div class="mt-8">

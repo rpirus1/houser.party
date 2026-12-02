@@ -17,14 +17,20 @@ interface Props {
   tilt?: 'left' | 'right';
   /** One line under the name. Defaults to the tagline, then the summary's first sentence. */
   line?: string;
+  /** Shorter card for strips: smaller print, no BPM line, tighter spacing. */
+  compact?: boolean;
 }
-const { entry, tone = 'pink', tilt, line } = Astro.props;
+const { entry, tone = 'pink', tilt, line, compact = false } = Astro.props;
 const { id, data } = entry;
 const bpm = Math.round((data.bpm_min + data.bpm_max) / 2);
 ---
 
 <article
-  class:list={['card-print panel-paper dna-host', tilt && `card-tilt-${tilt}`]}
+  class:list={[
+    'card-print panel-paper dna-host',
+    tilt && `card-tilt-${tilt}`,
+    compact && 'card-compact',
+  ]}
   data-testid="subgenre-card"
   data-slug={id}
 >
@@ -34,14 +40,14 @@ const bpm = Math.round((data.bpm_min + data.bpm_max) / 2);
     label={data.name}
     motion="row"
     tone={tone}
-    class="mx-auto w-11/12"
+    class={compact ? 'mx-auto w-3/4' : 'mx-auto w-11/12'}
   />
   <h3 class="mt-2 text-display-sm">
     <a href={subgenrePath(id)} class="card-link">
       {data.name}
     </a>
   </h3>
-  <p class="eyebrow mt-1">{bpmLabel(data)} BPM</p>
+  {!compact && <p class="eyebrow mt-1">{bpmLabel(data)} BPM</p>}
   <p class="mt-2 text-sm">{line ?? data.tagline ?? firstSentence(data.summary)}</p>
   {data.status === 'draft' && <DraftBadge />}
 </article>

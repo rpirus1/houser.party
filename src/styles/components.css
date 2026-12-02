@@ -41,7 +41,8 @@
   .panel {
     position: relative;
     border-radius: var(--radius-xl);
-    padding: clamp(1.5rem, 5vw, 4rem);
+    --panel-pad: clamp(1.5rem, 5vw, 4rem);
+    padding: var(--panel-pad);
     background-image: var(--grain);
   }
   .panel-paper,
@@ -606,4 +607,49 @@ body {
   color: var(--color-ink);
   font: 800 4rem / 1 var(--font-display);
   box-shadow: 8px 8px 0 var(--color-pink);
+}
+
+/* A strip that runs to the panel's edges, so the next card disappears under the edge instead of
+   being cut inside the panel. The first card still lines up with the panel's text. */
+.strip-bleed {
+  margin-inline: calc(-1 * var(--panel-pad, 1.5rem));
+  padding-inline: var(--panel-pad, 1.5rem);
+  scroll-padding-inline: var(--panel-pad, 1.5rem);
+}
+
+/* Shorter cards for strips: smaller print, no BPM line, tighter spacing. */
+.card-compact {
+  padding: 1rem 1.1rem 1.2rem;
+}
+.card-compact > h3 {
+  margin-top: 0.35rem;
+}
+.card-compact > p {
+  margin-top: 0.35rem;
+}
+
+/* Home hero print: above the headline on phones, small enough that both buttons stay on the
+   first screen; beside the headline from 768 px. */
+.hero-art {
+  width: min(50vw, 18svh);
+}
+.hero-art .sticker {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.4rem;
+  top: 0;
+  right: -0.75rem;
+}
+@media (min-width: 768px) {
+  .hero-art {
+    width: 100%;
+    max-width: 28rem;
+  }
+  .hero-art .sticker {
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 2rem;
+    top: 6%;
+    right: 4%;
+  }
 }

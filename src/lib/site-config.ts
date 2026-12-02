@@ -69,6 +69,5 @@ export const seoAudit = (): boolean =>
 /**
  * Ruslan's "buy me a coffee" page, linked from the home page's about section. A plain link, no
  * widget script (no third-party code or data flow). Empty = the button is not shown.
- * TODO(P-02): Ruslan provides the URL.
  */
-export const COFFEE_URL: string = '';
+export const COFFEE_URL: string = 'https://buymeacoffee.com/ruslan.p';
