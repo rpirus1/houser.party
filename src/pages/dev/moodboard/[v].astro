@@ -12,6 +12,7 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/700.css';
 import { getCollection } from 'astro:content';
 import Blob from './_Blob.astro';
+import { MOTIF, patternFor } from './_blob';
 
 export function getStaticPaths() {
   return [{ params: { v: 'a' } }, { params: { v: 'b' } }];
@@ -162,7 +163,14 @@ const tracks = [
           </div>
         </div>
         <div class="hero__art">
-          <Blob dna={deep.dna} bpm={bpm(deep)} uid="hero" label="Today’s first track" size={400} />
+          <Blob
+            dna={deep.dna}
+            bpm={bpm(deep)}
+            uid="hero"
+            label="Today’s first track"
+            size={400}
+            solo
+          />
           <span class="sticker" aria-hidden="true">
             ?
           </span>
@@ -266,6 +274,7 @@ const tracks = [
             label="Organic house"
             size={400}
             labels
+            solo
           />
         </div>
         <div class="sub__text">
@@ -354,6 +363,43 @@ const tracks = [
         </div>
       </section>
 
+      <p class="tag">Sound DNA · all 15 prints</p>
+      <section class="screen gallery reveal">
+        <div class="section-head">
+          <h2 class="display display--md">Every style, its own print.</h2>
+          <p class="lede">
+            The pattern shows what leads the sound. The fade starts where the runner-up sits.
+          </p>
+        </div>
+        <ul class="motifs" role="list">
+          {Object.entries(MOTIF).map(([axis, motif]) => (
+            <li>
+              <strong>{motif}</strong> {axis}
+            </li>
+          ))}
+        </ul>
+        <ul class="gallery__grid" role="list">
+          {all.map((s, i) => {
+            const p = patternFor(s.data.dna);
+            return (
+              <li class:list={['gallery__item', i % 2 ? 'is-green' : 'is-pink']}>
+                <Blob
+                  dna={s.data.dna}
+                  bpm={bpm(s.data)}
+                  uid={`g-${s.id}`}
+                  label={s.data.name}
+                  size={200}
+                />
+                <h3>{s.data.name}</h3>
+                <p>
+                  {MOTIF[p.lead]} · {p.lead} leads, fades from {p.runner}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
       <p class="tag">Kit</p>
       <section class="kit">
         <ul class="swatches" role="list">
@@ -416,6 +462,35 @@ const tracks = [
         Me
       </a>
     </nav>
+    <script is:inline>
+      // Blob motion rules: lone big blobs move while in view; blobs shown in a row
+      // move on hover (desktop) or while mostly in view (touch). Reduced motion: never.
+      (() => {
+        const blobs = [...document.querySelectorAll('svg.blob')];
+        const set = (svg, on) => {
+          svg.classList.toggle('is-live', on);
+          on ? svg.unpauseAnimations() : svg.pauseAnimations();
+        };
+        blobs.forEach((svg) => set(svg, false));
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const io = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((e) => {
+              if (!fine || 'solo' in e.target.dataset) set(e.target, e.isIntersecting);
+            }),
+          { threshold: 0.6 },
+        );
+        blobs.forEach((svg) => {
+          io.observe(svg);
+          if (fine && !('solo' in svg.dataset)) {
+            const host = svg.closest('li') || svg;
+            host.addEventListener('pointerenter', () => set(svg, true));
+            host.addEventListener('pointerleave', () => set(svg, false));
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
 
@@ -856,6 +931,10 @@ const tracks = [
     transform-box: view-box;
     transform-origin: center;
     animation: kick calc(60s / var(--bpm)) var(--ease) infinite;
+    animation-play-state: paused;
+  }
+  .blob.is-live .blob__kick {
+    animation-play-state: running;
   }
   @keyframes kick {
     0% {
@@ -891,6 +970,20 @@ const tracks = [
   [data-v='b'] .blob__glow,
   [data-v='b'] .blob__shine {
     display: none;
+  }
+  [data-v='a'] .blob__pattern {
+    display: none;
+  }
+  [data-v='b'] .blob__pattern {
+    --p: var(--pattern, var(--shadow, var(--pink)));
+    fill: var(--p);
+  }
+  [data-v='b'] .blob__pattern line,
+  [data-v='b'] .blob__pattern polyline,
+  [data-v='b'] .blob__pattern circle[fill='none'] {
+    fill: none;
+    stroke: var(--p);
+    stroke-linecap: round;
   }
   [data-v='b'] .blob__body {
     fill: var(--ink, var(--black));
@@ -1054,6 +1147,19 @@ const tracks = [
   }
   [data-v='b'] .card:nth-child(odd) {
     rotate: -1deg;
+  }
+  [data-v='b'] .card {
+    transition:
+      rotate 0.3s var(--ease),
+      translate 0.3s var(--ease),
+      box-shadow 0.3s var(--ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-v='b'] .card:hover {
+      rotate: 0deg;
+      translate: 0 -6px;
+      box-shadow: 10px 10px 0 var(--black);
+    }
   }
   [data-v='b'] .card__bpm {
     color: rgb(20 17 15 / 0.65);
@@ -1393,6 +1499,59 @@ const tracks = [
     font-size: clamp(4rem, 16vw, 10rem) !important;
   }
 
+  /* ---------- Gallery: all 15 prints ---------- */
+  .motifs {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .motifs li {
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    border: 2px solid currentColor;
+    font-size: 0.85rem;
+  }
+  .gallery__grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 28px 20px;
+  }
+  .gallery__item {
+    text-align: center;
+  }
+  .gallery__item h3 {
+    margin: 4px 0 0;
+    font: var(--display-weight) 1.4rem / 1 var(--display);
+    font-stretch: var(--display-stretch);
+    letter-spacing: var(--display-track);
+  }
+  .gallery__item p {
+    margin: 6px 0 0;
+    font-size: 0.78rem;
+    opacity: 0.7;
+  }
+  .is-pink {
+    --pattern: var(--pink);
+    --shadow: var(--green);
+  }
+  .is-green {
+    --pattern: var(--green);
+    --shadow: var(--pink);
+  }
+  [data-v='b'] .gallery {
+    background: var(--beige);
+    color: var(--black);
+  }
+  [data-v='b'] .gallery .lede {
+    color: rgb(20 17 15 / 0.72);
+  }
+
   /* ---------- Scroll reveal (CSS only, progressive) ---------- */
   @supports (animation-timeline: view()) {
     .reveal {
@@ -1403,7 +1562,7 @@ const tracks = [
     @keyframes rise {
       from {
         opacity: 0;
-        transform: translateY(60px) scale(0.96);
+        transform: translateY(72px) scale(0.952);
       }
     }
   }
