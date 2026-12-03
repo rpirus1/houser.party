@@ -18,10 +18,11 @@ import { createGitHubStore } from './github-store';
 
 export const ADMIN_API = '/api/admin';
 
-/** The Worker's vars and secret. The names are the keys in `wrangler.jsonc`. */
+/** The Worker's vars (`wrangler.jsonc`) and secrets (`ADMIN_EMAILS`, `GITHUB_TOKEN`: dashboard). */
 export interface AdminEnv {
   ACCESS_TEAM_DOMAIN?: string;
   ACCESS_AUD?: string;
+  /** A Worker secret: the allowed sign-in email(s), comma separated. Missing denies everything. */
   ADMIN_EMAILS?: string;
   GITHUB_REPO?: string;
   CURATION_BRANCH?: string;

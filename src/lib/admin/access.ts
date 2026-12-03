@@ -11,7 +11,8 @@
  *   `exp` and `nbf` valid, `email` on the allow-list.
  *
  * Anything else is a failure, and callers answer a bare 401: no detail on why. A deployment whose
- * settings are still the placeholders in `wrangler.jsonc` denies everything.
+ * settings are still the placeholders in `wrangler.jsonc`, or have no ADMIN_EMAILS secret, denies
+ * everything.
  */
 
 export interface AccessConfig {
