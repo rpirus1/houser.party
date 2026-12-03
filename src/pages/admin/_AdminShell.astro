@@ -16,7 +16,11 @@ interface Props {
 const { title } = Astro.props;
 ---
 
-<BaseLayout title={title} description="Curation panel." noindex>
+<BaseLayout
+  title={title}
+  description="Private curation panel for Houser: review the reference tracks of every subgenre as they are on GitHub and play their previews. Needs a Cloudflare sign-in."
+  noindex
+>
   <p
     id="admin-token-banner"
     role="status"

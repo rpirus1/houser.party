@@ -6,9 +6,10 @@
  *   GET /api/admin/curate/<slug>   → snapshot (tracks, summary, subgenre list)
  *   GET /api/admin/status          → { email, branch, fallback, tokenExpires? }
  *
- * Same shapes as the dev-only `/api/dev/curate`, so the curation islands read both. The Access
- * check comes first and covers every path and method: a request that fails it gets a bare 401,
- * whatever it asked for (so an unknown URL does not reveal what exists). Saving is P-01b.
+ * Same shapes as the dev-only curation API (`src/lib/curate/handler.ts`), so the curation islands
+ * read both. The Access check comes first and covers every path and method: a request that fails
+ * it gets a bare 401, whatever it asked for (so an unknown URL does not reveal what exists).
+ * Saving is P-01b.
  */
 import { TARGET_APPROVED } from '../../core/curate';
 import { CurateError } from '../curate/snapshot';
