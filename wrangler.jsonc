@@ -30,6 +30,17 @@
       "dataset": "houser_events",
     },
   ],
+  // Admin panel (P-01a, D59). None of these is a secret. Ruslan fills in the three placeholders
+  // from the Zero Trust dashboard (team domain, application AUD tag) and his sign-in email; until
+  // then every /api/admin/* request answers 401. GITHUB_TOKEN is a Worker secret, set in the
+  // dashboard (Worker houser → Settings → Variables and Secrets), never here.
+  "vars": {
+    "GITHUB_REPO": "rpirus1/houser.party",
+    "CURATION_BRANCH": "curation",
+    "ACCESS_TEAM_DOMAIN": "REPLACE_WITH_TEAM.cloudflareaccess.com",
+    "ACCESS_AUD": "REPLACE_WITH_APPLICATION_AUD_TAG",
+    "ADMIN_EMAILS": "REPLACE_WITH_ADMIN_EMAIL",
+  },
   "observability": {
     "enabled": true,
   },

@@ -1,0 +1,45 @@
+---
+/**
+ * Shared frame of the /admin/ pages (P-01a, D59): a static shell with no data in it. Cloudflare
+ * Access guards the URL on houser.party; on workers.dev the shell is public but empty, and the API
+ * it calls answers 401 without an Access token. The pages are `noindex` (BaseLayout), left out of
+ * the sitemap (the filter reads that tag) and disallowed in robots.txt.
+ *
+ * The inline script shows a warning when the GitHub token is close to expiring. The server reads
+ * the date from GitHub's answers; see `/api/admin/status`.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<BaseLayout title={title} description="Curation panel." noindex>
+  <p
+    id="admin-token-banner"
+    role="status"
+    hidden
+    class="mb-4 rounded-md border-2 border-accent px-3 py-2 font-semibold"
+  ></p>
+  <slot />
+</BaseLayout>
+
+<script>
+  const DAY = 24 * 60 * 60 * 1000;
+  const banner = document.getElementById('admin-token-banner');
+  fetch('/api/admin/status', { headers: { Accept: 'application/json' } })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((s: { tokenExpires?: string } | null) => {
+      if (!banner || !s?.tokenExpires) return;
+      const days = Math.floor((Date.parse(s.tokenExpires) - Date.now()) / DAY);
+      if (Number.isNaN(days) || days >= 14) return;
+      banner.textContent =
+        days < 0
+          ? 'The GitHub token has expired. Create a new one and replace the GITHUB_TOKEN secret.'
+          : `The GitHub token expires in ${days} day${days === 1 ? '' : 's'}. Create a new one and replace the GITHUB_TOKEN secret.`;
+      banner.hidden = false;
+    })
+    .catch(() => {});
+</script>

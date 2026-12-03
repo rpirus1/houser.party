@@ -150,8 +150,8 @@ export const LEARN = {
 
 /**
  * `/robots.txt`. With indexing off (any origin but the custom domain, see `indexingAllowed`)
- * everything is disallowed and no sitemap is listed. With it on: allow the site, keep `/dev/` and
- * `/api/` out, and link the sitemap.
+ * everything is disallowed and no sitemap is listed. With it on: allow the site, keep `/dev/`,
+ * `/admin/` and `/api/` out, and link the sitemap.
  *
  * Every crawler is welcome, AI ones included (D58: Ruslan wants Houser found and quoted). The
  * `Content-Signal` line says so explicitly for search, AI answers and AI training (Cloudflare's
@@ -165,6 +165,7 @@ export function robotsTxt(opts: { allowIndexing: boolean; siteUrl: string }): st
     'Content-Signal: search=yes, ai-input=yes, ai-train=yes',
     'Allow: /',
     'Disallow: /dev/',
+    'Disallow: /admin/',
     'Disallow: /api/',
     '',
     `Sitemap: ${site}/sitemap-index.xml`,

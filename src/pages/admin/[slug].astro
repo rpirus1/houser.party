@@ -1,0 +1,23 @@
+---
+/**
+ * /admin/<slug>/: the tracks of one subgenre (P-01a, D59). One static shell per track file, found
+ * at build time; the data is fetched from `/api/admin/curate/<slug>` when the page opens.
+ */
+import { readdirSync } from 'node:fs';
+import AdminSubgenre from '../../lib/admin/islands/AdminSubgenre';
+import { trackSlugs } from '../../lib/curate/snapshot';
+import MiniPlayer from '../../islands/MiniPlayer';
+import AdminShell from './_AdminShell.astro';
+
+export function getStaticPaths() {
+  return trackSlugs(readdirSync('content/tracks')).map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+---
+
+<AdminShell title={`Curate ${slug}`}>
+  <AdminSubgenre client:only="react" slug={slug} />
+  <div class="h-32" aria-hidden="true"></div>
+  <MiniPlayer client:only="react" />
+</AdminShell>

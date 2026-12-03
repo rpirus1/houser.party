@@ -12,3 +12,11 @@
 # (Cloudflare adds the same header to version preview URLs by itself.)
 https://houser.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
+
+# The admin panel (P-01a, D59): static shells with no data, still never indexed or cached.
+/admin
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
+/admin/*
+  X-Robots-Tag: noindex
+  Cache-Control: no-store

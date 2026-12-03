@@ -1,0 +1,16 @@
+---
+/**
+ * /admin/: progress per subgenre, read from the `curation` branch on GitHub (P-01a, D59).
+ * Prerendered: the HTML holds no data. See `_AdminShell.astro`.
+ */
+import AdminIndex from '../../lib/admin/islands/AdminIndex';
+import AdminShell from './_AdminShell.astro';
+---
+
+<AdminShell title="Curate tracks">
+  <h1 class="text-3xl font-bold">Curate reference tracks</h1>
+  <p class="mt-2 text-text-muted">
+    View only for now: the list comes from GitHub and previews play here. Saving changes comes next.
+  </p>
+  <AdminIndex client:only="react" />
+</AdminShell>

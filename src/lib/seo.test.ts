@@ -191,10 +191,11 @@ describe('robotsTxt', () => {
     expect(t).not.toContain('Sitemap');
     expect(t).not.toContain('Allow:');
   });
-  it('allows the site, blocks /dev/ and /api/ and links the sitemap when indexing is on', () => {
+  it('allows the site, blocks /dev/, /admin/ and /api/ and links the sitemap when indexing is on', () => {
     const t = robotsTxt({ allowIndexing: true, siteUrl: 'https://houser.party' });
     expect(t).toContain('Allow: /\n');
     expect(t).toContain('Disallow: /dev/\n');
+    expect(t).toContain('Disallow: /admin/\n');
     expect(t).toContain('Disallow: /api/\n');
     expect(t).not.toMatch(/^Disallow: \/$/m);
     expect(t).toContain('Sitemap: https://houser.party/sitemap-index.xml\n');

@@ -8,6 +8,8 @@ export interface Added {
 }
 
 interface Props {
+  /** The curation API: `/api/dev/curate` or, for the hosted panel, `/api/admin/curate`. */
+  apiBase: string;
   slug: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -24,7 +26,7 @@ const mmss = (s?: number) => (s ? `${Math.floor(s / 60)}:${String(s % 60).padSta
  * "Add a track": paste a Deezer link, an ISRC or a Deezer id, or type "artist - title". Each hit
  * has its own play button, so you can listen before adding it as a candidate or as approved.
  */
-export default function CurateAddTrack({ slug, open, onOpenChange, onAdded }: Props) {
+export default function CurateAddTrack({ apiBase, slug, open, onOpenChange, onAdded }: Props) {
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState<SearchResponse | null>(null);
@@ -34,7 +36,7 @@ export default function CurateAddTrack({ slug, open, onOpenChange, onAdded }: Pr
     setBusy(true);
     setError(null);
     try {
-      const r = await fetch(`/api/dev/curate/_search?q=${encodeURIComponent(q)}`);
+      const r = await fetch(`${apiBase}/_search?q=${encodeURIComponent(q)}`);
       const body = (await r.json()) as SearchResponse & { error?: string };
       if (!r.ok) throw new Error(body.error ?? `HTTP ${r.status}`);
       setRes(body);
@@ -49,7 +51,7 @@ export default function CurateAddTrack({ slug, open, onOpenChange, onAdded }: Pr
     setBusy(true);
     setError(null);
     try {
-      const r = await fetch(`/api/dev/curate/${slug}/tracks`, {
+      const r = await fetch(`${apiBase}/${slug}/tracks`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ deezer_id: hit.id, approve }),

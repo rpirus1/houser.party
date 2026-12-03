@@ -83,6 +83,8 @@ const pwaIntegration = AstroPWAIntegration({
     // Dev showcase pages, generated JSON and OG images stay out of the precache.
     globIgnores: [
       'dev/**',
+      // The admin shells (P-01a) are empty without Access and the API; nothing to cache.
+      'admin/**',
       'daily/**',
       'og/**',
       '_headers',
@@ -179,6 +181,9 @@ function isIndexablePage(page) {
     const pathname = page.replace(/^[a-z][a-z0-9+.-]*:\/\/[^/]+/i, '').split(/[?#]/)[0] ?? '';
     // Dev showcase pages exist only in the e2e build (`HOUSER_DEV_PAGES=1`) and carry no noindex.
     if (pathname.startsWith('/dev/')) return false;
+    // The admin panel (P-01a) is noindex too; named here so the sitemap never lists it even if a
+    // page ever lost the tag.
+    if (pathname === '/admin' || pathname.startsWith('/admin/')) return false;
     return !isNoindexHtml(readFileSync(join(clientDir, pathname, 'index.html'), 'utf8'));
   } catch {
     return false;
