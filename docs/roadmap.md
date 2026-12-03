@@ -87,4 +87,4 @@ Task cards for Week 2 are written by the coordinator just-in-time (end of Week 1
 - [ ] iPhone audio test (W1-03, W1-11) and PWA install on iPhone (W2-09; Android installed via the Chrome menu, 3 Dec)
 - [ ] Read the Deezer developer terms (W1-03)
 - [ ] P-01a setup: Zero Trust Free plan + Access app for `/admin` (email code, only your email), fine-grained GitHub token as Worker secret `GITHUB_TOKEN` (guided)
-- [ ] Before the panel goes live: commit the local curation edits (`content/tracks/deep-house.yaml`) so nothing is left on this computer
+- [x] Local curation edits (`deep-house.yaml`) saved to main (PR #53, 3 Dec)
