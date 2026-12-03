@@ -6,6 +6,8 @@
  * text to read). The footer runs to the bottom of the page; on phones it holds the space
  * the floating tab bar covers, so nothing in it sits under the bar.
  */
+import { CONTACT_EMAIL as FEEDBACK, OWNER_NAME } from '../lib/site-config';
+
 const sources = [
   { href: 'https://www.discogs.com', label: 'Discogs' },
   { href: 'https://musicbrainz.org', label: 'MusicBrainz' },
@@ -13,14 +15,14 @@ const sources = [
   { href: 'https://www.apple.com/itunes/', label: 'Apple' },
 ];
 const year = 2026;
-/** Not receiving mail yet; set up with the custom domain (W2-12). */
-const FEEDBACK = 'feedback@houser.party';
 ---
 
 <footer class="site-footer">
   <div class="site-footer__inner">
     <div class="site-footer__row">
-      <p class="site-footer__copy">&copy; {year} Ruslan Pirus</p>
+      <p class="site-footer__copy">
+        &copy; {year} {OWNER_NAME}
+      </p>
       <nav aria-label="About Houser">
         <ul class="site-footer__links">
           <li>

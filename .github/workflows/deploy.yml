@@ -1,6 +1,6 @@
 name: Deploy
 
-# main  → `wrangler deploy` (production, https://houser.<account>.workers.dev)
+# main  → `wrangler deploy` (production, https://houser.party; also houser.<account>.workers.dev)
 # PRs   → `wrangler versions upload` (a preview version; URL is commented on the PR)
 # Credentials come only from the repo secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID.
 

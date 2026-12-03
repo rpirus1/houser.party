@@ -152,12 +152,17 @@ export const LEARN = {
  * `/robots.txt`. With indexing off (any origin but the custom domain, see `indexingAllowed`)
  * everything is disallowed and no sitemap is listed. With it on: allow the site, keep `/dev/` and
  * `/api/` out, and link the sitemap.
+ *
+ * Every crawler is welcome, AI ones included (D58: Ruslan wants Houser found and quoted). The
+ * `Content-Signal` line says so explicitly for search, AI answers and AI training (Cloudflare's
+ * Content Signals format; crawlers that do not know it ignore the line).
  */
 export function robotsTxt(opts: { allowIndexing: boolean; siteUrl: string }): string {
   if (!opts.allowIndexing) return 'User-agent: *\nDisallow: /\n';
   const site = opts.siteUrl.replace(/\/+$/, '');
   return [
     'User-agent: *',
+    'Content-Signal: search=yes, ai-input=yes, ai-train=yes',
     'Allow: /',
     'Disallow: /dev/',
     'Disallow: /api/',
@@ -251,6 +256,41 @@ export function breadcrumbList(crumbs: readonly Crumb[], site?: URL | string): J
       item: canonicalUrl(c.path, site),
     })),
   };
+}
+
+/**
+ * The home page's `WebSite` and `Organization` (D58): who publishes Houser, its logo, contact and
+ * social profiles (`sameAs`), so search engines and AI answers can tie the site to its accounts.
+ */
+export function siteJsonLd(
+  site: URL | string | undefined,
+  info: { description: string; owner: string; email: string; sameAs: readonly string[] },
+): JsonLd[] {
+  const home = canonicalUrl('/', site);
+  const orgId = `${home}#organization`;
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${home}#website`,
+      name: SITE_NAME,
+      url: home,
+      description: info.description,
+      inLanguage: 'en',
+      publisher: { '@id': orgId },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      '@id': orgId,
+      name: SITE_NAME,
+      url: home,
+      logo: absoluteUrl('/icons/icon-512.png', site),
+      email: info.email,
+      founder: { '@type': 'Person', name: info.owner },
+      sameAs: [...info.sameAs],
+    },
+  ];
 }
 
 export const subgenrePath = (slug: string): string => `/subgenres/${slug}`;

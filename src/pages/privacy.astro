@@ -2,14 +2,13 @@
 /**
  * `/privacy` (W2-11): plain-language, matches BRIEF §14 and the data flows of D12, D24, D31, D35
  * and W2-07 (progress in localStorage). Static, 0 KB JS. Not legal advice: Ruslan owns the wording.
- *
- * TODO(Ruslan): add the name of whoever runs Houser and a contact address. GDPR expects the
- * controller to be identifiable; nothing here invents one.
+ * "Who runs Houser" names the controller and a contact (W2-12, D58), as GDPR expects.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/subgenre/Breadcrumbs.astro';
 import JsonLd from '../components/subgenre/JsonLd.astro';
 import { breadcrumbList } from '../lib/seo';
+import { CONTACT_EMAIL, OWNER_NAME } from '../lib/site-config';
 
 const crumbs = [
   { name: 'Home', path: '/' },
@@ -89,7 +88,7 @@ const crumbs = [
         What Houser does not do
       </h2>
       <ul class="page-doc__nots">
-        <li>No accounts or logins, and no email addresses collected.</li>
+        <li>No accounts or logins, and no sign-up that asks for your email.</li>
         <li>No cookies, and no third-party trackers, pixels or ad networks.</li>
         <li>No selling or sharing of data.</li>
         <li>No downloading or re-hosting of audio.</li>
@@ -97,6 +96,18 @@ const crumbs = [
       <p class="mb-0">
         If that ever changes (for example with optional accounts), this page will change first and
         say so.
+      </p>
+    </section>
+
+    <section aria-labelledby="who-h">
+      <h2 id="who-h" class="text-display-md m-0">
+        Who runs Houser
+      </h2>
+      <p>
+        Houser is a hobby project by {OWNER_NAME}, who is responsible for this site and the data
+        described here. For questions or requests about it, write to{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. If you do, your address and message
+        are used only to reply to you. Cloudflare forwards the mail to {OWNER_NAME}&rsquo;s inbox.
       </p>
     </section>
 

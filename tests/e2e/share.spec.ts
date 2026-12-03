@@ -7,10 +7,7 @@ import { expect, test, type Page } from '@playwright/test';
  */
 
 // Same default as `SITE_URL` in src/lib/site-config.ts.
-const SITE = (process.env.HOUSER_SITE_URL ?? 'https://houser.ruslan-pirus.workers.dev').replace(
-  /\/+$/,
-  '',
-);
+const SITE = (process.env.HOUSER_SITE_URL ?? 'https://houser.party').replace(/\/+$/, '');
 const EPOCH = '2026-11-01'; // GAME_EPOCH; day #1
 
 interface Round {

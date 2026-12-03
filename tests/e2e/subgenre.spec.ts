@@ -3,8 +3,8 @@ import { statusOf } from './content-status';
 
 /**
  * Each page is checked against its real status (content-status.ts): drafts are badged and
- * `noindex`, reviewed pages are indexable (D23). `SHOW_DRAFTS` is true (src/lib/site-config.ts), so
- * drafts are built too until W2-12.
+ * `noindex`, reviewed pages are indexable (D23). `SHOW_DRAFTS` is false since W2-12 (D58), so a
+ * draft is not built at all; the draft branches stay for the day it is turned back on.
  */
 const SLUGS = [
   'afro-house',

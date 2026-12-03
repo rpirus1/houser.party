@@ -7,23 +7,20 @@
  * not just `astro dev`. Drafts render with a "Draft — not published" badge and `noindex`, and are
  * kept out of the DefinedTermSet JSON-LD.
  *
- * `true` for now: Ruslan is the only visitor of the workers.dev site and reviews drafts there.
- * TODO(W2-12): set to `false` when the custom domain launches, so only `reviewed` content ships.
- * See decision D23.
+ * `false` since the custom domain launched (W2-12, D58): only `reviewed` content ships. It was
+ * `true` while Ruslan reviewed drafts on the workers.dev site (D23).
  */
-export const SHOW_DRAFTS = true;
+export const SHOW_DRAFTS = false;
 
 /**
  * The public origin: one value for canonical-ish absolute URLs (`og:image`), the share text and
  * the OG card footer. No trailing slash.
  *
- * The workers.dev URL for now, so link previews (`og:image`, the shared link) work on the only site
- * that exists. A build for another origin sets `HOUSER_SITE_URL` (Node only; the client gets the
- * value as a prop, never from the environment).
- * TODO(W2-12): set to `https://houser.party` when the custom domain launches, together with
- * `SHOW_DRAFTS` above. See decision D37.
+ * The custom domain since W2-12 (D58; the workers.dev URL before, D37). A build for another origin
+ * sets `HOUSER_SITE_URL` (Node only; the client gets the value as a prop, never from the
+ * environment).
  */
-export const SITE_URL = 'https://houser.ruslan-pirus.workers.dev';
+export const SITE_URL = 'https://houser.party';
 
 /** `SITE_URL`, or `HOUSER_SITE_URL` when the build sets it. Build-time (Node) use only. */
 export function siteUrl(): string {
@@ -31,14 +28,14 @@ export function siteUrl(): string {
   return (fromEnv?.trim() || SITE_URL).replace(/\/+$/, '');
 }
 
-/** Host part of `siteUrl()`, e.g. `houser.ruslan-pirus.workers.dev`. */
+/** Host part of `siteUrl()`, e.g. `houser.party`. */
 export const siteHost = (): string => new URL(siteUrl()).host;
 
 /**
  * The custom domain's host (W2-11). One switch for crawlers: when `siteUrl()` is this host the
  * site may be indexed (`robots.txt` allows it and lists the sitemap); on any other origin
- * (workers.dev, localhost) `robots.txt` disallows everything. W2-12 flips it by setting `SITE_URL`
- * above; nothing else changes. See decision D40.
+ * (workers.dev, localhost) `robots.txt` disallows everything. W2-12 flipped it by setting `SITE_URL`
+ * above. See decisions D40, D58.
  */
 export const PRODUCTION_HOST = 'houser.party';
 
@@ -65,6 +62,18 @@ export function indexingAllowed(): boolean {
 /** True for the Lighthouse build: page-level `noindex` is ignored so the SEO audits can run. */
 export const seoAudit = (): boolean =>
   typeof process !== 'undefined' && process.env.HOUSER_SEO_AUDIT === '1';
+
+/** Who runs Houser (D58): named on the privacy page and in the home page's JSON-LD. */
+export const OWNER_NAME = 'Ruslan Pirus';
+
+/**
+ * The one public mailbox (footer, privacy page, JSON-LD). Cloudflare Email Routing forwards it to
+ * Ruslan (W2-12).
+ */
+export const CONTACT_EMAIL = 'feedback@houser.party';
+
+/** Houser's own social profiles, for the JSON-LD `sameAs` (D58). */
+export const SOCIAL_PROFILES: readonly string[] = ['https://www.instagram.com/houser.party/'];
 
 /**
  * Ruslan's "buy me a coffee" page, linked from the home page's about section. A plain link, no

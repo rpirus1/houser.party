@@ -12,13 +12,16 @@ import DnaKey from '../components/dna/DnaKey.astro';
 import PanelGrain from '../islands/PanelGrain';
 import SoundDna from '../components/dna/SoundDna.astro';
 import SubgenreCard from '../components/subgenre/SubgenreCard.astro';
+import JsonLd from '../components/subgenre/JsonLd.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_CARD_ALT, SITE_CARD_PATH } from '../lib/og';
-import { subgenrePath } from '../lib/seo';
-import { COFFEE_URL } from '../lib/site-config';
+import { siteJsonLd, subgenrePath } from '../lib/seo';
+import { CONTACT_EMAIL, COFFEE_URL, OWNER_NAME, SOCIAL_PROFILES } from '../lib/site-config';
 import { loadComparisons } from './compare/_data';
 import { loadSubgenres } from './subgenres/_data';
 
+const description =
+  'Learn to hear the difference between house subgenres with sound DNA prints, A/B comparisons and a daily game, then know which night out is for you.';
 const subgenres = await loadSubgenres();
 const comparisons = await loadComparisons();
 const teaser =
@@ -31,11 +34,20 @@ const play = 'M8 5v14l11-7z';
 
 <BaseLayout
   title="Hear the difference between house subgenres"
-  description="Learn to hear the difference between house subgenres with sound DNA prints, A/B comparisons and a daily game, then know which night out is for you."
+  description={description}
   canonical="/"
   image={SITE_CARD_PATH}
   imageAlt={SITE_CARD_ALT}
 >
+  <JsonLd
+    slot="head"
+    data={siteJsonLd(Astro.site, {
+      description,
+      owner: OWNER_NAME,
+      email: CONTACT_EMAIL,
+      sameAs: SOCIAL_PROFILES,
+    })}
+  />
   <div class="flex flex-col gap-6 md:gap-8">
     <section
       class="panel panel-paper corner-host grid items-center gap-3 md:grid-cols-[1.15fr_1fr] md:gap-8 md:py-20"
