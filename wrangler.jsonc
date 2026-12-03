@@ -4,6 +4,14 @@
   "compatibility_flags": ["global_fetch_strictly_public"],
   "name": "houser",
   "main": "@astrojs/cloudflare/entrypoints/server",
+  // The public site (W2-12, D58). The deploy attaches the domain; the API token needs
+  // Zone > Workers Routes > Edit on houser.party for that. www is redirected to it by a Redirect
+  // Rule in the dashboard, not here.
+  "routes": [{ "pattern": "houser.party", "custom_domain": true }],
+  // Kept on: old shared links to houser.<account>.workers.dev keep working (pages there say
+  // noindex, see public/_headers), and PRs keep their preview URLs.
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

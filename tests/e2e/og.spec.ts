@@ -6,10 +6,7 @@ import { expect, test, type APIRequestContext } from '@playwright/test';
  * card with another content page. Reads the built HTML over HTTP, so it needs no browser.
  */
 
-const SITE = (process.env.HOUSER_SITE_URL ?? 'https://houser.ruslan-pirus.workers.dev').replace(
-  /\/+$/,
-  '',
-);
+const SITE = (process.env.HOUSER_SITE_URL ?? 'https://houser.party').replace(/\/+$/, '');
 const SITE_CARD = `${SITE}/og/site.png`;
 
 /** `content` of the first `<meta property|name="key">`, with the HTML entities Astro writes undone. */

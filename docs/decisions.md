@@ -413,6 +413,14 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - `.text-display-*` now also sets the display family, so non-heading elements (a `<p>` used as a big line) get the face.
 - **Consequences:** `/subgenres` and the subgenre pages already show the new cards and track rows. The full page layouts change in step 4. The radar and bar charts (`DnaChart`, D20/D21) stay on subgenre, compare, game and `/me` pages until step 4 swaps them. The DNA bar colours go with them. `subgenre.spec.ts` now counts `sound-dna` in cards.
 
+## D44 — One Houser voice: the friend who takes you out (2 Dec 2026; entry written 3 Dec)
+
+- **Context:** P-02 step 3, the copy pass over all 25 subgenre and comparison texts. The texts were correct but read like an encyclopedia, and buttons and game lines had no shared tone. Ruslan picked one of four sample voices. The rules were written into `docs/voice.md` at the time; this entry was missing from the log and is added later (W2-12).
+- **Decision:**
+  - **One voice everywhere, the tone shifts with the moment:** warm and sensory in Learn (one image per page), cheeky and Wrapped-style in the game, plain and short in UX copy. `docs/voice.md` holds the five rules, the "never" list (slop words and shapes, hype, emoji in content) and examples. Writers (people and sessions) read it before any copy; `content/CLAUDE.md` points to it.
+  - **Content fields:** every subgenre and comparison gets a `tagline` and an answer-first `summary`; cues are at most 14 words; the body is rewritten with one sensory image. Facts, DNA values, anchors, sources and tracks were not touched by the pass.
+- **Consequences:** the share lines (D56) and the result screen's score lines follow the game tone. Every text went back to Ruslan for review (`status: reviewed` is his, PR #35).
+
 ## D45 — Sound DNA is the "Star": a true measure, an echo on the beat, one place to change it (2 Dec 2026)
 
 - **Context:** Ruslan found the D43 blob hard to read ("what does it represent?") and asked for three directions in a dev lab, shown in real scenarios. He picked the Star over Petals (one patterned petal per dimension) and Wave (a body ringed by level-meter bars), then tuned it: softer points, no tip sparks, a still body, and a seeded shadow drift. He also asked that the component be easy to change globally.
@@ -544,3 +552,14 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - Its size comes from the footer (`container-type: inline-size`, 96 cqw), not from `vw`. The cut halfway down the small letters and the "h" rising behind the links are kept by the outline's measured proportions, noted next to the CSS.
   - The display font stack gains `sans-serif-condensed` (Android's condensed system face) for every other display text that falls back.
 - **Consequences:** if the display face or the word changes, re-run the script and update the proportions in the CSS comment and rules. Desktop looks as before.
+
+## D58 — houser.party goes live: one switch, crawlers welcome, the old address kept but not indexed (3 Dec 2026)
+
+- **Context:** W2-12. Ruslan bought houser.party and is fine with the site being public on it now, before he spreads the word (more curation first). All 15 subgenres and 10 comparisons are `reviewed`; only the four parked `_` files are drafts. W2-11 (D40) and the share work (D37) left one switch for this.
+- **Decision:**
+  - **The switch:** `SITE_URL` is `https://houser.party` and `SHOW_DRAFTS` is `false` (`src/lib/site-config.ts`). Canonicals, `og:image`, share links, the sitemap (34 pages), `robots.txt` and `/llms.txt` follow from it. Indexing is on from day one: the texts are reviewed, and early crawling gives Search Console time before launch; curation only changes tracks.
+  - **The domain is config:** `routes: [{ pattern: "houser.party", custom_domain: true }]` in `wrangler.jsonc`, so the deploy attaches it and creates the certificate. The CI token needs Zone > Workers Routes > Edit on the zone (Ruslan adds it). `www` goes to the bare domain with a dashboard Redirect Rule, not a second Worker domain.
+  - **The workers.dev address stays on** (`workers_dev` and `preview_urls` set explicitly), so links shared before today keep working and PRs keep their previews. `public/_headers` sends `X-Robots-Tag: noindex` for `https://houser.:subdomain.workers.dev/*`; canonicals already point at houser.party. A redirect was not used: static assets are served before the Worker, and running the Worker first on every request would spend the free quota.
+  - **AI crawlers are welcome** (Ruslan's call: Houser should be found and quoted). `robots.txt` allows everyone and says so in a `Content-Signal: search=yes, ai-input=yes, ai-train=yes` line; Cloudflare's AI Crawl Control is set to match in the dashboard.
+  - **Who runs it:** `OWNER_NAME`, `CONTACT_EMAIL` (feedback@houser.party, forwarded to Ruslan by Cloudflare Email Routing) and `SOCIAL_PROFILES` (Instagram) live in `site-config.ts`. The privacy page names Ruslan as responsible, with the address (the GDPR gap D40 left as `TODO(Ruslan)`); the home page carries `WebSite` and `Organization` JSON-LD with the logo, contact, founder and `sameAs`.
+- **Consequences:** the e2e build now uses the custom domain, so its `robots.txt` allows indexing (the unit test covers other origins). The Cache API starts working for `/api/previews` on the custom domain (it is a no-op on workers.dev, D24). Not verified until the first deploy: the certificate, the `_headers` host rule, mail forwarding, and link previews on the real domain.

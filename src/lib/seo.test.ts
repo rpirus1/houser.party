@@ -20,10 +20,47 @@ import {
   faqPage,
   firstSentence,
   serializeJsonLd,
+  siteJsonLd,
   subgenreDescription,
   subgenrePageTitle,
   truncate,
 } from './seo';
+
+describe('siteJsonLd (D58)', () => {
+  const [site, org] = siteJsonLd('https://houser.party', {
+    description: 'Learn house subgenres by ear.',
+    owner: 'Ruslan Pirus',
+    email: 'feedback@houser.party',
+    sameAs: ['https://www.instagram.com/houser.party/'],
+  }) as [Record<string, unknown>, Record<string, unknown>];
+
+  it('describes the website, published by the organization', () => {
+    expect(site).toMatchObject({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': 'https://houser.party/#website',
+      name: 'Houser',
+      url: 'https://houser.party/',
+      description: 'Learn house subgenres by ear.',
+      inLanguage: 'en',
+      publisher: { '@id': 'https://houser.party/#organization' },
+    });
+  });
+
+  it('describes Houser with its logo, contact, founder and social profiles', () => {
+    expect(org).toMatchObject({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      '@id': 'https://houser.party/#organization',
+      name: 'Houser',
+      url: 'https://houser.party/',
+      logo: 'https://houser.party/icons/icon-512.png',
+      email: 'feedback@houser.party',
+      founder: { '@type': 'Person', name: 'Ruslan Pirus' },
+      sameAs: ['https://www.instagram.com/houser.party/'],
+    });
+  });
+});
 
 const dna = { tempo: 4, groove: 4, percussion: 3, melody: 6, vocals: 4, energy: 3 };
 const sg: Subgenre = {
@@ -161,6 +198,13 @@ describe('robotsTxt', () => {
     expect(t).toContain('Disallow: /api/\n');
     expect(t).not.toMatch(/^Disallow: \/$/m);
     expect(t).toContain('Sitemap: https://houser.party/sitemap-index.xml\n');
+  });
+  it('welcomes search, AI answers and AI training explicitly (D58)', () => {
+    const t = robotsTxt({ allowIndexing: true, siteUrl: 'https://houser.party' });
+    expect(t).toContain(
+      'User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n',
+    );
+    expect(robotsTxt({ allowIndexing: false, siteUrl: 'https://x' })).not.toContain('Content');
   });
 });
 

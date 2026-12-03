@@ -11,10 +11,7 @@ import { slugsOf, statusOf } from './content-status';
 
 const DIST = join(process.cwd(), 'dist', 'client');
 // Same default as src/lib/site-config.ts (no HOUSER_SITE_URL in e2e).
-const SITE = (process.env.HOUSER_SITE_URL || 'https://houser.ruslan-pirus.workers.dev').replace(
-  /\/+$/,
-  '',
-);
+const SITE = (process.env.HOUSER_SITE_URL || 'https://houser.party').replace(/\/+$/, '');
 
 interface Page {
   /** URL path in slash form, e.g. `/learn/`; `/404.html` for the 404 page. */
@@ -112,9 +109,9 @@ test.describe('built pages', () => {
 
   test('every page has a description; content pages are 120–160 characters', () => {
     for (const p of pages) expect(p.description.trim(), p.path).not.toBe('');
-    // Drafts are noindex today, so "content pages" means every page that is not a utility page.
+    // "Content pages" means every page that is not a utility page, indexable or not.
     const content = pages.filter((p) => !/^\/(404\.html|offline\/|daily\/share\/)/.test(p.path));
-    expect(content.length).toBeGreaterThan(indexable.length);
+    expect(content.length).toBeGreaterThanOrEqual(indexable.length);
     for (const p of content) {
       expect(p.description.length, `${p.path}: "${p.description}"`).toBeGreaterThanOrEqual(120);
       expect(p.description.length, `${p.path}: "${p.description}"`).toBeLessThanOrEqual(160);
@@ -171,20 +168,26 @@ test.describe('sitemap', () => {
       expect(path).not.toMatch(/^\/(dev|daily\/share|offline|api)\//);
       expect(path).not.toContain('404');
     }
-    // Drafts are noindex, so while SHOW_DRAFTS is on no subgenre or compare page is listed.
+    // Reviewed subgenre pages are indexable, so they are listed.
     expect(listed.some((u) => u.includes('/subgenres/'))).toBe(
       pages.some((p) => p.path.startsWith('/subgenres/') && !p.noindex),
     );
+    expect(listed.some((u) => u.includes('/subgenres/'))).toBe(true);
   });
 });
 
 test.describe('served files', () => {
-  test('robots.txt disallows everything off the custom domain', async ({ request }) => {
+  test('robots.txt allows the site and links the sitemap on the custom domain', async ({
+    request,
+  }) => {
     const res = await request.get('/robots.txt');
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toContain('text/plain');
-    // The e2e build uses the workers.dev origin (the unit test covers the custom domain).
-    expect(await res.text()).toBe('User-agent: *\nDisallow: /\n');
+    // The e2e build uses the custom domain (the unit test covers other origins).
+    const text = await res.text();
+    expect(text).toMatch(/^Allow: \/$/m);
+    expect(text).not.toMatch(/^Disallow: \/$/m);
+    expect(text).toContain(`Sitemap: ${SITE}/sitemap-index.xml\n`);
   });
 
   test('llms.txt is markdown, lists published content only and links in slash form', async ({

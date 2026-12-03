@@ -4,23 +4,30 @@ import { SITE_URL, indexingAllowed, isProductionSite, siteHost, siteUrl } from '
 afterEach(() => vi.unstubAllEnvs());
 
 describe('site URL', () => {
-  it('defaults to the workers.dev origin until the custom domain (W2-12)', () => {
+  it('defaults to the custom domain (W2-12)', () => {
     vi.stubEnv('HOUSER_SITE_URL', '');
-    expect(SITE_URL).toBe('https://houser.ruslan-pirus.workers.dev');
+    expect(SITE_URL).toBe('https://houser.party');
     expect(siteUrl()).toBe(SITE_URL);
-    expect(siteHost()).toBe('houser.ruslan-pirus.workers.dev');
+    expect(siteHost()).toBe('houser.party');
   });
 
   it('HOUSER_SITE_URL overrides it, without a trailing slash', () => {
-    vi.stubEnv('HOUSER_SITE_URL', ' https://houser.party/ ');
-    expect(siteUrl()).toBe('https://houser.party');
-    expect(siteHost()).toBe('houser.party');
+    vi.stubEnv('HOUSER_SITE_URL', ' https://houser.ruslan-pirus.workers.dev/ ');
+    expect(siteUrl()).toBe('https://houser.ruslan-pirus.workers.dev');
+    expect(siteHost()).toBe('houser.ruslan-pirus.workers.dev');
   });
 });
 
 describe('indexing switch (W2-11)', () => {
-  it('is off on the workers.dev origin', () => {
+  it('is on by default: the site URL is the custom domain', () => {
     vi.stubEnv('HOUSER_SITE_URL', '');
+    vi.stubEnv('HOUSER_SEO_AUDIT', '');
+    expect(isProductionSite()).toBe(true);
+    expect(indexingAllowed()).toBe(true);
+  });
+
+  it('is off on the workers.dev origin', () => {
+    vi.stubEnv('HOUSER_SITE_URL', 'https://houser.ruslan-pirus.workers.dev');
     vi.stubEnv('HOUSER_SEO_AUDIT', '');
     expect(isProductionSite()).toBe(false);
     expect(indexingAllowed()).toBe(false);
