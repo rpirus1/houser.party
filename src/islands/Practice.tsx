@@ -409,7 +409,7 @@ function Session({
                   data-testid="change-filter"
                   onClick={onChangeFilter}
                 >
-                  Change subgenres
+                  Finish practising
                 </button>
               }
             >

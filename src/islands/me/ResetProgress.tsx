@@ -31,7 +31,7 @@ export default function ResetProgress({ onReset }: Props) {
       <p id="reset-q" className="mt-0 max-w-prose font-semibold">
         Delete your streak, ear profile, taste and likes from this device? This cannot be undone.
       </p>
-      <p className="mb-0 flex flex-wrap gap-3">
+      <p className="mt-5 mb-0 flex flex-wrap gap-3">
         <button
           type="button"
           ref={yesRef}

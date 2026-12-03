@@ -32,16 +32,28 @@ async function captureBeacons(page: Page): Promise<Record<string, unknown>[]> {
   return beacons;
 }
 
+/** The first-person line per score (src/core/share.ts, D56). */
+const LINES = [
+  'Bold choices today.',
+  'I got lost in music.',
+  'I’m still warming up.',
+  'I can hear the house.',
+  'My ears went out dancing.',
+  'I know my house.',
+];
+const shareTextFor = (score: number) =>
+  `${LINES[score]} ${score}/5 on Houser Daily #${dayNumber(utcToday())}`;
+
 /**
  * Plays today's game by pointer: right (with the hint when there is one), wrong, right, wrong,
- * right. Returns the row and the label the result screen must show.
+ * right. Returns the sticker kinds and the label the result screen must show.
  */
 async function playGame(page: Page) {
   const res = await page.request.get(`/daily/${utcToday()}.json`);
   const rounds = ((await res.json()) as { rounds: Round[] }).rounds;
   await page.goto('/daily');
   await page.getByRole('button', { name: /^Play today/ }).click();
-  const markers: string[] = [];
+  const kinds: string[] = [];
   const labels: string[] = [];
   for (const [i, round] of rounds.entries()) {
     await expect(page.getByTestId('round')).toBeVisible();
@@ -54,16 +66,16 @@ async function playGame(page: Page) {
     const wrong = round.options.find((o) => o !== round.answer) as string;
     await page.getByTestId(`option-${right ? round.answer : wrong}`).click();
     await page.getByTestId('next').click();
-    markers.push(!right ? '🟥' : hinted ? '🟨' : '🟩');
+    kinds.push(!right ? 'wrong' : hinted ? 'hint' : 'correct');
     labels.push(
       `${i === 0 ? 'Round' : 'round'} ${i + 1} ${!right ? 'wrong' : hinted ? 'correct with hint' : 'correct'}`,
     );
   }
   await expect(page.getByTestId('score')).toBeVisible();
   return {
-    row: markers.join(''),
+    kinds,
     label: labels.join(', '),
-    score: markers.filter((m) => m !== '🟥').length,
+    score: kinds.filter((k) => k !== 'wrong').length,
   };
 }
 
@@ -71,18 +83,25 @@ test.describe('result screen', () => {
   test.skip(!!process.env.E2E_BASE_URL, 'needs the fixture games from the local e2e build');
   test.use({ timezoneId: 'UTC' });
 
-  test('shows the score, the emoji row with a text equivalent, and the share text', async ({
+  test('shows the score, a sticker per round with a text equivalent, and the share text', async ({
     page,
   }) => {
     await captureBeacons(page);
-    const { row, label, score } = await playGame(page);
+    const { kinds, label, score } = await playGame(page);
 
     await expect(page.getByTestId('score-value')).toHaveText(String(score));
-    const emoji = page.getByTestId('emoji-row');
-    await expect(emoji).toContainText(row);
-    // Screen readers get words: the squares are aria-hidden, the label is in the text.
-    await expect(emoji.locator('[aria-hidden="true"]')).toHaveText(row);
-    await expect(emoji.locator('.sr-only')).toHaveText(label);
+    const stickers = page.getByTestId('round-stickers');
+    // One aria-hidden sticker per round, in order; screen readers get the words instead.
+    const drawn = stickers.locator('svg[aria-hidden="true"]');
+    await expect(drawn).toHaveCount(5);
+    expect(await drawn.evaluateAll((els) => els.map((e) => e.getAttribute('data-kind')))).toEqual(
+      kinds,
+    );
+    await expect(stickers.locator('.sr-only')).toHaveText(label);
+    // No emoji anywhere in the share panel (D56).
+    expect(await page.getByTestId('share-panel').textContent()).not.toMatch(
+      /\p{Extended_Pictographic}/u,
+    );
 
     // Every round lists its answer; a missed one also links to the subgenre.
     for (let i = 1; i <= 5; i++) {
@@ -96,7 +115,7 @@ test.describe('result screen', () => {
     }
 
     await expect(page.getByTestId('share-preview')).toHaveText(
-      `Houser Daily #${dayNumber(utcToday())} · ${score}/5\n${row}\n${SITE}/daily/share/${score}`,
+      `${shareTextFor(score)}\n${SITE}/daily/share/${score}`,
     );
     await expect(page.getByTestId('countdown')).toHaveText(/^(\d+ h )?\d+ min$/);
   });
@@ -111,16 +130,14 @@ test.describe('result screen', () => {
       Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
     });
     const beacons = await captureBeacons(page);
-    const { row, score } = await playGame(page);
+    const { score } = await playGame(page);
 
-    await page.getByRole('button', { name: 'Share result' }).click();
+    await page.getByRole('button', { name: 'Share', exact: true }).click();
     await expect(page.getByTestId('share-status')).toHaveText('Copied to clipboard.');
     // Windows clipboards turn LF into CRLF.
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     const copied = clip.split('\r\n').join('\n');
-    expect(copied).toBe(
-      `Houser Daily #${dayNumber(utcToday())} · ${score}/5\n${row}\n${SITE}/daily/share/${score}`,
-    );
+    expect(copied).toBe(`${shareTextFor(score)}\n${SITE}/daily/share/${score}`);
     await expect
       .poll(() => beacons.filter((b) => b['e'] === 'share_tap'))
       .toEqual([
@@ -133,31 +150,75 @@ test.describe('result screen', () => {
       ]);
   });
 
-  test('Share uses the share sheet when there is one, with text and url', async ({ page }) => {
+  test('Share uses the share sheet with text and url when files cannot be shared', async ({
+    page,
+  }) => {
     await page.addInitScript(() => {
       const w = window as unknown as { __shared: unknown[] };
       w.__shared = [];
+      Object.defineProperty(navigator, 'canShare', { value: undefined, configurable: true });
       navigator.share = (data) => {
         w.__shared.push(data);
         return Promise.resolve();
       };
     });
     const beacons = await captureBeacons(page);
-    const { row, score } = await playGame(page);
+    const { score } = await playGame(page);
 
-    await page.getByRole('button', { name: 'Share result' }).click();
+    await page.getByRole('button', { name: 'Share', exact: true }).click();
+    await expect(page.getByTestId('share-status')).toHaveText('Shared.');
+    expect(
+      await page.evaluate(() => (window as unknown as { __shared: unknown[] }).__shared),
+    ).toEqual([{ text: shareTextFor(score), url: `${SITE}/daily/share/${score}` }]);
+    await expect
+      .poll(() => beacons.filter((b) => b['e'] === 'share_tap').map((b) => b['method']))
+      .toEqual(['web_share']);
+  });
+
+  test('Share attaches the card image, with the text and link, when files can be shared', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as { __shared: { files: string[]; text?: string }[] };
+      w.__shared = [];
+      navigator.canShare = () => true;
+      navigator.share = (data) => {
+        w.__shared.push({ files: (data?.files ?? []).map((f) => f.name), text: data?.text });
+        return Promise.resolve();
+      };
+    });
+    await captureBeacons(page);
+    const { score } = await playGame(page);
+    await page.getByRole('button', { name: 'Share', exact: true }).click();
     await expect(page.getByTestId('share-status')).toHaveText('Shared.');
     expect(
       await page.evaluate(() => (window as unknown as { __shared: unknown[] }).__shared),
     ).toEqual([
       {
-        text: `Houser Daily #${dayNumber(utcToday())} · ${score}/5\n${row}`,
-        url: `${SITE}/daily/share/${score}`,
+        files: [`houser-daily-${score}.png`],
+        text: `${shareTextFor(score)}\n${SITE}/daily/share/${score}`,
       },
     ]);
-    await expect
-      .poll(() => beacons.filter((b) => b['e'] === 'share_tap').map((b) => b['method']))
-      .toEqual(['web_share']);
+    // The image is the score's background with this game's stickers drawn in, not the plain file:
+    // the preview shows it, and its pixels differ from the background's in the sticker strip.
+    const differs = await page.evaluate(async (s) => {
+      const draw = async (src: string) => {
+        const img = new Image();
+        img.src = src;
+        await img.decode();
+        const c = document.createElement('canvas');
+        c.width = 1080;
+        c.height = 1920;
+        const ctx = c.getContext('2d') as CanvasRenderingContext2D;
+        ctx.drawImage(img, 0, 0);
+        return ctx.getImageData(96, 1372, 800, 140).data;
+      };
+      const shown = document.querySelector<HTMLImageElement>('[data-testid="story-preview"] img');
+      if (!shown) return false;
+      const [a, b] = await Promise.all([draw(shown.src), draw(`/og/daily-score-${s}-story.png`)]);
+      return a.some((v, i) => v !== b[i]);
+    }, score);
+    expect(differs).toBe(true);
   });
 
   test('a dismissed share sheet copies nothing and sends nothing', async ({ page }) => {
@@ -166,13 +227,13 @@ test.describe('result screen', () => {
     });
     const beacons = await captureBeacons(page);
     await playGame(page);
-    await page.getByRole('button', { name: 'Share result' }).click();
+    await page.getByRole('button', { name: 'Share', exact: true }).click();
     await page.waitForTimeout(300);
     await expect(page.getByTestId('share-status')).toHaveText('');
     expect(beacons.filter((b) => b['e'] === 'share_tap')).toEqual([]);
   });
 
-  test('Save story image downloads the 9:16 PNG when files cannot be shared', async ({ page }) => {
+  test('Save image downloads the 9:16 PNG when files cannot be shared', async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'canShare', { value: undefined, configurable: true });
     });
@@ -180,15 +241,15 @@ test.describe('result screen', () => {
     const { score } = await playGame(page);
 
     const download = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'Save story image' }).click();
+    await page.getByRole('button', { name: 'Save image' }).click();
     expect((await download).suggestedFilename()).toBe(`houser-daily-${score}.png`);
-    await expect(page.getByTestId('share-status')).toHaveText('Story image saved.');
+    await expect(page.getByTestId('share-status')).toHaveText('Image saved.');
     await expect
       .poll(() => beacons.filter((b) => b['e'] === 'share_tap').map((b) => b['method']))
       .toEqual(['story']);
   });
 
-  test('Save story image shares the file when the browser can', async ({ page }) => {
+  test('Save image shares the file when the browser can', async ({ page }) => {
     await page.addInitScript(() => {
       const w = window as unknown as { __files: { name: string; type: string }[] };
       w.__files = [];
@@ -200,7 +261,7 @@ test.describe('result screen', () => {
     });
     await captureBeacons(page);
     const { score } = await playGame(page);
-    await page.getByRole('button', { name: 'Save story image' }).click();
+    await page.getByRole('button', { name: 'Save image' }).click();
     await expect(page.getByTestId('share-status')).toHaveText('Shared.');
     expect(
       await page.evaluate(() => (window as unknown as { __files: unknown[] }).__files),
@@ -231,7 +292,7 @@ test.describe('result screen', () => {
       throw new Error(`Tab never reached "${name}"`);
     };
 
-    await reach('Share result');
+    await reach('Share');
     await page.keyboard.press('Enter');
     // The status sits in a polite live region that exists before the text appears.
     const status = page.getByTestId('share-status');
@@ -239,8 +300,8 @@ test.describe('result screen', () => {
     await expect(status).toHaveAttribute('role', 'status');
     await expect(status).toHaveText('Copied to clipboard.');
 
-    await reach('Save story image');
-    await expect(page.getByRole('button', { name: 'Save story image' })).toBeFocused();
+    await reach('Save image');
+    await expect(page.getByRole('button', { name: 'Save image' })).toBeFocused();
   });
 });
 
@@ -251,12 +312,12 @@ test.describe('share pages', () => {
       request,
     }) => {
       await page.goto(`/daily/share/${score}`);
-      await expect(page.getByRole('heading', { level: 1 })).toContainText(
-        `I scored ${score}/5 on today’s Houser Daily.`,
-      );
-      await expect(page.getByText('Can you name the subgenre?')).toBeVisible();
-      const play = page.getByRole('link', { name: 'Play today’s game' });
-      await expect(play).toHaveAttribute('href', '/daily');
+      const h1 = page.getByRole('heading', { level: 1 });
+      await expect(h1).toContainText(`I scored ${score}/5 on today’s Houser Daily.`);
+      await expect(h1).toContainText(LINES[score] ?? '');
+      await expect(page.getByText(/^Can you name the house\?/)).toBeVisible();
+      const play = page.getByRole('link', { name: 'Play today’s five' });
+      await expect(play).toHaveAttribute('href', '/daily/');
 
       const meta = (sel: string) => page.locator(sel).getAttribute('content');
       expect(await meta('meta[property="og:image"]')).toBe(`${SITE}/og/daily-score-${score}.png`);

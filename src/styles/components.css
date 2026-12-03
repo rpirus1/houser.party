@@ -1743,3 +1743,57 @@
   color: var(--color-pink);
   text-shadow: 8px 8px 0 var(--color-green);
 }
+
+/* ---------- "Brag a little" (daily result, D56) ----------
+ * The share card as a tilted print beside the stickers, the message and the actions. Phones: the
+ * card sits small above, so the buttons stay close to the heading. */
+.brag {
+  display: grid;
+  gap: 1.75rem;
+  align-items: center;
+}
+.brag__card {
+  width: min(42vw, 10rem);
+  aspect-ratio: 9 / 16;
+  rotate: -4deg;
+  justify-self: center;
+}
+.brag__card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+.brag__rounds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.brag__rounds svg {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+.brag__message {
+  margin: 1.25rem 0 0;
+  max-width: 34rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  rotate: -0.6deg;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+@media (min-width: 768px) {
+  .brag {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: 3rem;
+  }
+  .brag__card {
+    width: 100%;
+  }
+}

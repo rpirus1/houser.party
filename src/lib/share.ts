@@ -2,8 +2,8 @@
  * Share actions for the result screen (W2-06). Everything the browser provides comes in through
  * `ShareDeps`, so the decision logic is unit-tested without a DOM.
  *
- *   Share        navigator.share({ text, url })  →  else the clipboard (the caller shows "Copied")
- *   Save story   share the 9:16 PNG as a file     →  else a download
+ *   Share        navigator.share({ files: [card], text }) or ({ text, url })  →  else the clipboard
+ *   Save image   share the 9:16 PNG as a file  →  else a download
  *
  * Each success fires `share_tap` with the method and the score. A player who dismisses the share
  * sheet is not an error and not a tap: nothing is sent and nothing is copied behind their back.
@@ -30,11 +30,24 @@ export interface ShareDeps {
 
 const isAbort = (e: unknown): boolean => e instanceof DOMException && e.name === 'AbortError';
 
-/** Share the text and link; fall back to the clipboard when there is no share sheet. */
-export async function shareResult(message: ShareMessage, deps: ShareDeps): Promise<ShareOutcome> {
+/**
+ * Share the result: with the card image attached when the browser can share files (the text and
+ * link then travel in the message, as some apps drop `url` next to a file), else the text and
+ * link; fall back to the clipboard when there is no share sheet.
+ */
+export async function shareResult(
+  message: ShareMessage,
+  deps: ShareDeps,
+  image?: File | null,
+): Promise<ShareOutcome> {
   if (deps.share) {
+    const withImage: ShareData | null = image ? { files: [image], text: message.full } : null;
+    const data =
+      withImage && deps.canShare?.(withImage)
+        ? withImage
+        : { text: message.text, url: message.url };
     try {
-      await deps.share({ text: message.text, url: message.url });
+      await deps.share(data);
       deps.tap('web_share', message.score);
       return { status: 'shared', method: 'web_share' };
     } catch (e) {

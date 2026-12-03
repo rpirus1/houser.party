@@ -1,6 +1,7 @@
 /**
- * The result screen after round 5 (W2-06): score, the emoji row (with a text equivalent), what
- * each round was, Share and Save story actions, and a countdown to tomorrow's game.
+ * The result screen after round 5 (W2-06, D56): the score, what each round was, "Brag a little"
+ * (a sticker per round with a text equivalent, the share card, the message, Share and Save image),
+ * and a countdown to tomorrow's game.
  *
  * Share text and day number come from the pure `src/core/share.ts`; the browser side (Web Share,
  * clipboard, download, `share_tap`) is `src/lib/share.ts`. The streak and the "progress is not
@@ -11,11 +12,12 @@ import type { DailyGame as Game } from '../../core/game';
 import {
   dayNumber,
   formatCountdown,
-  markerRow,
   markersLabel,
   msUntilNextLocalDay,
+  roundKind,
   shareMessage,
 } from '../../core/share';
+import { STICKER_VIEWBOX, stickerShapes } from '../../components/stickers';
 import { pairId } from '../../core/practice';
 import type { Streak } from '../../core/progress';
 import { localDate } from '../../lib/game/date';
@@ -27,6 +29,7 @@ import {
   shareStory,
   type ShareOutcome,
 } from '../../lib/share';
+import { composeStory, storyBasePath } from '../../lib/story-card';
 import SoundDna from '../dna/SoundDna';
 import { Icon } from './Icon';
 import { pairKey, type SubgenreInfo } from './info';
@@ -45,6 +48,13 @@ interface Props {
   persistent: boolean;
 }
 
+/** Sticker inks on the green panel: pink wins, paper losses, ink lines (as the share card). */
+const STICKER_INKS = {
+  ink: 'var(--color-ink)',
+  fill: 'var(--color-pink)',
+  paper: 'var(--color-paper)',
+};
+
 /** One Wrapped-style line per score (D44: cheeky, short, numbers). */
 export function scoreLine(score: number, total: number): string {
   if (score >= total) return 'A clean sweep. Were you the DJ?';
@@ -62,12 +72,12 @@ function statusText(o: ShareOutcome): string {
     case 'copied':
       return 'Copied to clipboard.';
     case 'saved':
-      return 'Story image saved.';
+      return 'Image saved.';
     case 'cancelled':
       return '';
     case 'failed':
       return o.method === 'story'
-        ? 'Could not prepare the story image.'
+        ? 'Could not prepare the image.'
         : 'Could not copy. Select the text above and copy it yourself.';
   }
 }
@@ -89,13 +99,30 @@ export default function Result({
     [game.date, results, siteUrl],
   );
 
-  // The story PNG is fetched once the screen shows, so the tap can call navigator.share right away
-  // (Safari needs the call inside the user gesture).
+  // The story PNG is made once the screen shows (the score's background with this game's stickers
+  // drawn in, D56), so the tap can call navigator.share right away (Safari needs the call inside
+  // the user gesture). If drawing fails, the plain background is shared instead.
   const storyName = `houser-daily-${score}.png`;
+  const kinds = useMemo(() => results.map(roundKind), [results]);
   const story = useRef<Promise<File | null> | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
   useEffect(() => {
-    story.current = loadStoryFile(`/og/daily-score-${score}-story.png`, storyName);
-  }, [score, storyName]);
+    let url: string | null = null;
+    let live = true;
+    const made = composeStory(score, kinds, storyName).then(
+      (file) => file ?? loadStoryFile(storyBasePath(score), storyName),
+    );
+    story.current = made;
+    void made.then((file) => {
+      if (!live || !file) return;
+      url = URL.createObjectURL(file);
+      setPreview(url);
+    });
+    return () => {
+      live = false;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [score, kinds, storyName]);
 
   const [status, setStatus] = useState('');
   const busy = useRef(false);
@@ -109,7 +136,9 @@ export default function Result({
       busy.current = false;
     }
   };
-  const onShare = () => void run(() => shareResult(message, browserDeps()));
+  // Share attaches the card image when the browser can share files (D56).
+  const onShare = () =>
+    void run(async () => shareResult(message, browserDeps(), await story.current));
   const onStory = () =>
     void run(async () => {
       const file = await story.current;
@@ -248,40 +277,51 @@ export default function Result({
       </div>
 
       {/* 3. Share. */}
-      <div className="panel panel-green" data-testid="share-panel">
-        <h3 className="text-display-md m-0">Brag a little.</h3>
-        <p className="mt-3 mb-0">No answers or track names in it, so nobody gets spoiled.</p>
-        <p className="mt-4 mb-0 text-4xl leading-none" data-testid="emoji-row">
-          <span aria-hidden="true">{markerRow(results)}</span>
-          <span className="sr-only">{markersLabel(results)}</span>
-        </p>
-        <pre
-          className="mt-4 overflow-x-auto rounded-lg bg-[color-mix(in_srgb,currentColor_8%,transparent)] p-4 font-sans text-sm whitespace-pre-wrap"
-          data-testid="share-preview"
-        >
-          {message.full}
-        </pre>
-        <p className="mt-5 mb-0 flex flex-wrap gap-3">
-          <button type="button" className="btn btn-primary" data-testid="share" onClick={onShare}>
-            Share result
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            data-testid="share-story"
-            onClick={onStory}
+      <div className="panel panel-green brag" data-testid="share-panel">
+        {/* The exact image Share sends; the box holds its room until it is drawn. */}
+        <div className="brag__card" aria-hidden="true" data-testid="story-preview">
+          {preview ? <img src={preview} alt="" width={1080} height={1920} /> : null}
+        </div>
+        <div className="brag__body">
+          <h3 className="text-display-md m-0">Brag a little.</h3>
+          <p className="mt-3 mb-0">No answers or track names in it, so nobody gets spoiled.</p>
+          <div className="brag__rounds" data-testid="round-stickers">
+            {results.map((r, i) => (
+              <svg
+                key={i}
+                viewBox={STICKER_VIEWBOX}
+                aria-hidden="true"
+                data-kind={roundKind(r)}
+                dangerouslySetInnerHTML={{ __html: stickerShapes(roundKind(r), STICKER_INKS) }}
+              />
+            ))}
+            <span className="sr-only">{markersLabel(results)}</span>
+          </div>
+          <p className="brag__message" data-testid="share-preview">
+            {message.full}
+          </p>
+          <p className="mt-5 mb-0 flex flex-wrap gap-3">
+            <button type="button" className="btn btn-primary" data-testid="share" onClick={onShare}>
+              Share
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              data-testid="share-story"
+              onClick={onStory}
+            >
+              Save image
+            </button>
+          </p>
+          <p
+            role="status"
+            aria-live="polite"
+            className="mt-3 mb-0 min-h-6 font-semibold"
+            data-testid="share-status"
           >
-            Save story image
-          </button>
-        </p>
-        <p
-          role="status"
-          aria-live="polite"
-          className="mt-3 mb-0 min-h-6 font-semibold"
-          data-testid="share-status"
-        >
-          {status}
-        </p>
+            {status}
+          </p>
+        </div>
       </div>
 
       {/* 4. Tomorrow. */}
