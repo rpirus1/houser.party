@@ -12,9 +12,12 @@ export function moveNoticeText(moved: NonNullable<ActResult['moved']>): string {
 /** Confirmation after "Move to another subgenre", with a link to the target list. */
 export default function MoveNotice({
   moved,
+  pageBase,
   onDismiss,
 }: {
   moved: NonNullable<ActResult['moved']>;
+  /** Where the subgenre lists live: `/dev/curate` or `/admin`. */
+  pageBase: string;
   onDismiss: () => void;
 }) {
   const text = moveNoticeText(moved);
@@ -31,7 +34,7 @@ export default function MoveNotice({
       <span>
         <span aria-hidden="true">✓ </span>
         {before}
-        <a href={`/dev/curate/${moved.slug}`}>{moved.name}</a>
+        <a href={`${pageBase}/${moved.slug}`}>{moved.name}</a>
         {after}
       </span>
       <button type="button" className="text-sm font-normal underline" onClick={onDismiss}>

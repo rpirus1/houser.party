@@ -30,6 +30,17 @@
       "dataset": "houser_events",
     },
   ],
+  // Admin panel (P-01a, D59). These are not secrets. The two placeholders are filled in from the
+  // Zero Trust dashboard (team domain, application AUD tag); until then every /api/admin/* request
+  // answers 401. ADMIN_EMAILS (the sign-in email) and GITHUB_TOKEN are Worker secrets, set in the
+  // dashboard (Worker houser → Settings → Variables and Secrets, Type: Secret), never here: a var
+  // and a secret with the same name conflict at deploy.
+  "vars": {
+    "GITHUB_REPO": "rpirus1/houser.party",
+    "CURATION_BRANCH": "curation",
+    "ACCESS_TEAM_DOMAIN": "restless-forest-60af.cloudflareaccess.com",
+    "ACCESS_AUD": "dc1ddaef6d7fb83a0b7609aa7cb3153d3660eaf5754301eed9da87bb2a7ffa8d",
+  },
   "observability": {
     "enabled": true,
   },

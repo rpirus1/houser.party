@@ -10,6 +10,7 @@ import {
   type CurateAction,
   type ReorderAction,
 } from '../core/curate';
+import { DEFAULT_API_BASE, DEFAULT_PAGE_BASE } from '../lib/admin/paths';
 import { current as playing, play, toggle } from '../lib/audio';
 import CurateAddTrack from './CurateAddTrack';
 import MoveNotice from './curate/MoveNotice';
@@ -99,15 +100,35 @@ class CrashGuard extends Component<{ children: ReactNode }, { error: Error | nul
   }
 }
 
-export default function CurateSubgenre({ slug }: { slug: string }) {
+interface Props {
+  slug: string;
+  /** Where the data comes from and goes to; see `src/lib/admin/paths.ts` for the default. */
+  apiBase?: string;
+  /** Where the subgenre pages live, for the links. */
+  pageBase?: string;
+  /** Hides every control that changes something: browse and play only (P-01a). */
+  readOnly?: boolean;
+}
+
+export default function CurateSubgenre({
+  slug,
+  apiBase = DEFAULT_API_BASE,
+  pageBase = DEFAULT_PAGE_BASE,
+  readOnly = false,
+}: Props) {
   return (
     <CrashGuard>
-      <CurateList slug={slug} />
+      <CurateList slug={slug} apiBase={apiBase} pageBase={pageBase} readOnly={readOnly} />
     </CrashGuard>
   );
 }
 
-function CurateList({ slug }: { slug: string }) {
+function CurateList({
+  slug,
+  apiBase,
+  pageBase,
+  readOnly,
+}: Required<Pick<Props, 'slug' | 'apiBase' | 'pageBase' | 'readOnly'>>) {
   const [snap, setSnap] = useState<Snapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>('all');
@@ -153,7 +174,7 @@ function CurateList({ slug }: { slug: string }) {
   // ---------------------------------------------------------------- load
   useEffect(() => {
     let cancelled = false;
-    fetch(`/api/dev/curate/${slug}`)
+    fetch(`${apiBase}/${slug}`)
       .then(async (r) => {
         const body = (await r.json()) as Snapshot & { error?: string };
         if (!r.ok) throw new Error(body.error ?? `HTTP ${r.status}`);
@@ -168,7 +189,7 @@ function CurateList({ slug }: { slug: string }) {
     return () => {
       cancelled = true;
     };
-  }, [slug]);
+  }, [apiBase, slug]);
 
   // Keep the changed row in view after a reorder (the list re-sorts under the pointer).
   useEffect(() => {
@@ -198,7 +219,7 @@ function CurateList({ slug }: { slug: string }) {
       // answer carries the file's new version, which the next request sends back.
       const run = queue.current.then(async (): Promise<ActResult | null> => {
         try {
-          const r = await fetch(`/api/dev/curate/${slug}`, {
+          const r = await fetch(`${apiBase}/${slug}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ id, action, version: version.current || undefined }),
@@ -220,7 +241,7 @@ function CurateList({ slug }: { slug: string }) {
       queue.current = run;
       return run;
     },
-    [slug],
+    [apiBase, slug],
   );
 
   /** A rank change of one approved track; announces where it ended up. */
@@ -296,6 +317,7 @@ function CurateList({ slug }: { slug: string }) {
 
       // Alt+↑ / Alt+↓ move the selected approved track one place, Alt+Home to #1.
       if (e.altKey) {
+        if (readOnly) return;
         const action = e.shiftKey ? undefined : RANK_KEYS[e.key];
         if (!action || isTyping(el)) return;
         e.preventDefault();
@@ -335,16 +357,20 @@ function CurateList({ slug }: { slug: string }) {
           playTrack(sel, true);
           return handled();
         case 'a':
+          if (readOnly) return;
           if (sel) approve(sel);
           return handled();
         case 'r':
+          if (readOnly) return;
           if (sel) decide(sel, { type: 'reject' });
           return handled();
         case 'u':
+          if (readOnly) return;
           if (sel) decide(sel, { type: 'reset' });
           return handled();
         case '[':
         case ']':
+          if (readOnly) return;
           if (sel) {
             const next = clampConfidence(live.current.confOf(sel) + (key === ']' ? STEP : -STEP));
             setConfs((c) => ({ ...c, [sel.id]: next }));
@@ -352,6 +378,7 @@ function CurateList({ slug }: { slug: string }) {
           return handled();
         case 'n':
         case 'm': {
+          if (readOnly) return;
           const row = sel && document.querySelector(`[data-track-id="${CSS.escape(sel.id)}"]`);
           const field = row?.querySelector<HTMLElement>(
             key === 'n' ? '[data-field="notes"]' : '[data-field="belongs"]',
@@ -360,6 +387,7 @@ function CurateList({ slug }: { slug: string }) {
           return handled();
         }
         case '/':
+          if (readOnly) return;
           setAddOpen(true);
           // The field exists once the panel is open: focus it on the next tick.
           setTimeout(() => document.getElementById('curate-add-input')?.focus(), 0);
@@ -370,7 +398,7 @@ function CurateList({ slug }: { slug: string }) {
     // that are already handled.
     document.addEventListener('keydown', onKey, true);
     return () => document.removeEventListener('keydown', onKey, true);
-  }, [select, playTrack, approve, decide, rank, announce]);
+  }, [select, playTrack, approve, decide, rank, announce, readOnly]);
 
   // --------------------------------------------------------------- render
   if (error && !snap) {
@@ -380,7 +408,7 @@ function CurateList({ slug }: { slug: string }) {
           Could not load {slug}: {error}
         </p>
         <p className="mt-2">
-          <a href="/dev/curate">Back to the list</a>
+          <a href={pageBase}>Back to the list</a>
         </p>
       </div>
     );
@@ -397,7 +425,7 @@ function CurateList({ slug }: { slug: string }) {
     <div>
       <div className="sticky top-0 z-30 -mx-4 border-b border-border bg-surface px-4 pb-3 pt-2">
         <p className="text-sm">
-          <a href="/dev/curate">← All subgenres</a>
+          <a href={pageBase}>← All subgenres</a>
         </p>
         <h1 className="mt-1 text-2xl font-bold">{snap.name}</h1>
         <p data-testid="curate-progress" aria-live="polite" className="mt-1 font-semibold">
@@ -445,13 +473,20 @@ function CurateList({ slug }: { slug: string }) {
             />
             Auto-play on move
           </label>
-          <p className="text-sm text-text-muted">
-            <kbd>J</kbd>/<kbd>K</kbd> move · <kbd>Space</kbd> play · <kbd>A</kbd> approve ·{' '}
-            <kbd>R</kbd> reject · <kbd>U</kbd> undo · <kbd>[</kbd>/<kbd>]</kbd> confidence ·{' '}
-            <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> rank up/down · <kbd>Alt</kbd>+<kbd>Home</kbd>{' '}
-            rank #1 · <kbd>N</kbd> notes · <kbd>M</kbd> move to subgenre · <kbd>/</kbd> add a track
-            · <kbd>Esc</kbd> leave field
-          </p>
+          {readOnly ? (
+            <p className="text-sm text-text-muted">
+              View only: <kbd>J</kbd>/<kbd>K</kbd> move · <kbd>Space</kbd> play. Saving changes
+              comes next.
+            </p>
+          ) : (
+            <p className="text-sm text-text-muted">
+              <kbd>J</kbd>/<kbd>K</kbd> move · <kbd>Space</kbd> play · <kbd>A</kbd> approve ·{' '}
+              <kbd>R</kbd> reject · <kbd>U</kbd> undo · <kbd>[</kbd>/<kbd>]</kbd> confidence ·{' '}
+              <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> rank up/down · <kbd>Alt</kbd>+<kbd>Home</kbd>{' '}
+              rank #1 · <kbd>N</kbd> notes · <kbd>M</kbd> move to subgenre · <kbd>/</kbd> add a
+              track · <kbd>Esc</kbd> leave field
+            </p>
+          )}
         </div>
         {error ? (
           <p role="alert" data-testid="curate-error" className="mt-2 text-danger">
@@ -470,7 +505,9 @@ function CurateList({ slug }: { slug: string }) {
             ) : null}
           </p>
         ) : null}
-        {moved ? <MoveNotice moved={moved} onDismiss={() => setMoved(null)} /> : null}
+        {moved ? (
+          <MoveNotice moved={moved} pageBase={pageBase} onDismiss={() => setMoved(null)} />
+        ) : null}
         <p
           className="sr-only"
           role="status"
@@ -482,17 +519,20 @@ function CurateList({ slug }: { slug: string }) {
         </p>
       </div>
 
-      <CurateAddTrack
-        slug={slug}
-        open={addOpen}
-        onOpenChange={setAddOpen}
-        onAdded={(snapshot, trackId) => {
-          version.current = (snapshot as Snapshot).version;
-          setSnap(snapshot as Snapshot);
-          setFilter('all');
-          setSelectedId(trackId);
-        }}
-      />
+      {readOnly ? null : (
+        <CurateAddTrack
+          apiBase={apiBase}
+          slug={slug}
+          open={addOpen}
+          onOpenChange={setAddOpen}
+          onAdded={(snapshot, trackId) => {
+            version.current = (snapshot as Snapshot).version;
+            setSnap(snapshot as Snapshot);
+            setFilter('all');
+            setSelectedId(trackId);
+          }}
+        />
+      )}
 
       {visible.length === 0 ? (
         <p className="mt-6 text-text-muted">Nothing to show for this filter.</p>
@@ -504,7 +544,7 @@ function CurateList({ slug }: { slug: string }) {
             const eligible = isGameEligible(t, slug);
             const conf = confOf(t);
             const rankNo = rankOfId(t.id);
-            const ranked = showRanks && rankNo !== undefined;
+            const ranked = !readOnly && showRanks && rankNo !== undefined;
             const isOver = drag?.overId === t.id && drag.id !== t.id;
             const dropShadow = isOver
               ? drag.after
@@ -628,11 +668,11 @@ function CurateList({ slug }: { slug: string }) {
                     </li>
                   ))}
                 </ul>
-                {!isSel && t.notes ? (
+                {(!isSel || readOnly) && t.notes ? (
                   <p className="mt-2 text-sm text-text-muted">Notes: {t.notes}</p>
                 ) : null}
 
-                {isSel ? (
+                {isSel && !readOnly ? (
                   <div className="mt-3 flex flex-wrap items-end gap-x-5 gap-y-3">
                     <label className="flex flex-col gap-1 text-sm">
                       <span>

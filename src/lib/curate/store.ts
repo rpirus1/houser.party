@@ -12,15 +12,23 @@ import {
   planAction,
   rankOf,
   reorderTracks,
-  summarize,
-  type CurateAction,
   type CurateStatus,
-  type CurateSummary,
 } from '../../core/curate';
 import type { Track } from '../../core/content-schema';
 import { KnownTracks } from '../../../scripts/lib/candidates';
 import { AddTrackError, buildAddedTrack, type SearchHit, type SearchResponse } from './add-track';
 import type { DeezerLookup } from './deezer-lookup';
+import {
+  CurateError,
+  SLUG_RE,
+  buildOverviewRow,
+  buildSnapshot,
+  subgenreName,
+  trackSlugs,
+  type ActResult,
+  type CurateStore,
+  type Snapshot,
+} from './snapshot';
 import {
   YamlEditError,
   appendTrack,
@@ -34,77 +42,19 @@ import {
   setTrackOrder,
 } from './yaml-edit';
 
-export class CurateError extends Error {
-  constructor(
-    readonly status: number,
-    message: string,
-    /** `stale`: the file changed since the page loaded (the page offers a reload). */
-    readonly code?: 'stale',
-  ) {
-    super(message);
-  }
-}
-
-export interface SubgenreInfo {
-  slug: string;
-  name: string;
-}
-export interface SubgenreOverview extends SubgenreInfo {
-  summary: CurateSummary;
-}
-export interface Snapshot extends SubgenreInfo {
-  summary: CurateSummary;
-  /**
-   * In file-layout order (`normalizeOrder`): approved in rank order, then candidates, then
-   * rejected. The rank of a track is its position among the approved ones, so the list reads the
-   * same before and after the first write normalizes the file.
-   */
-  tracks: Track[];
-  /** Every subgenre with a track file, for the "Belongs to" menu. `_` files are left out. */
-  subgenres: SubgenreInfo[];
-  /**
-   * Opaque token of the file this snapshot was read from. Writes send it back; a different
-   * token means the file changed on disk since the page loaded, and the write is refused.
-   */
-  version: string;
-}
-
-/** Where a moved track landed. */
-export interface MovedTo {
-  slug: string;
-  name: string;
-  status: CurateStatus;
-  /** Rank in the target's list; only for an approved track. */
-  rank?: number;
-}
-
-export interface ActResult extends Snapshot {
-  /** Rank of the acted-on track after the action (approved tracks of this file only). */
-  rank?: number;
-  /** Rank before the action; only for reorder actions. */
-  fromRank?: number;
-  /** Set for `move`. */
-  moved?: MovedTo;
-}
-
-export interface WriteOptions {
-  /** The snapshot `version` the caller last saw; a mismatch refuses the write (409, `stale`). */
-  version?: string | undefined;
-}
-
-export interface CurateStore {
-  overview(): Promise<SubgenreOverview[]>;
-  snapshot(slug: string): Promise<Snapshot>;
-  act(slug: string, id: string, action: CurateAction, opts?: WriteOptions): Promise<ActResult>;
-  /** Deezer search for "Add a track"; each hit is marked if a track file already has the song. */
-  search(input: string): Promise<SearchResponse>;
-  /** Adds a Deezer track to the `slug` file; `added` in the result is the new track's id. */
-  addTrack(
-    slug: string,
-    deezerId: number,
-    opts: { approve?: boolean; confidence?: number } & WriteOptions,
-  ): Promise<Snapshot & { added: string }>;
-}
+// The contract and the snapshot logic live in `snapshot.ts` (Node-free, shared with the Worker's
+// GitHubStore); re-exported so existing imports keep working.
+export { CurateError, SLUG_RE } from './snapshot';
+export type {
+  ActResult,
+  CurateStore,
+  MovedTo,
+  ReadStore,
+  Snapshot,
+  SubgenreInfo,
+  SubgenreOverview,
+  WriteOptions,
+} from './snapshot';
 
 export interface StoreOptions {
   /** Directory holding `<slug>.yaml` files. */
@@ -115,39 +65,28 @@ export interface StoreOptions {
   lookup?: DeezerLookup;
 }
 
-export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-
-const titleize = (slug: string) =>
-  slug
-    .split('-')
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
-
 export function createCurateStore({ tracksDir, contentDir, lookup }: StoreOptions): CurateStore {
   const fileOf = (slug: string) => path.join(tracksDir, `${slug}.yaml`);
 
   async function slugs(): Promise<string[]> {
-    const names = await fs.readdir(tracksDir);
-    return names
-      .filter((n) => n.endsWith('.yaml') && !n.startsWith('_'))
-      .map((n) => n.slice(0, -'.yaml'.length))
-      .filter((s) => SLUG_RE.test(s))
-      .sort();
+    return trackSlugs(await fs.readdir(tracksDir));
   }
 
   async function nameOf(slug: string): Promise<string> {
+    let markdown: string | undefined;
     if (contentDir) {
       try {
-        const head = (await fs.readFile(path.join(contentDir, 'subgenres', `${slug}.md`), 'utf8'))
-          .split(/\r?\n/, 12)
-          .join('\n');
-        const m = /^name:\s*(.+?)\s*$/m.exec(head);
-        if (m?.[1]) return m[1].replace(/^(['"])(.*)\1$/, '$2');
+        markdown = await fs.readFile(path.join(contentDir, 'subgenres', `${slug}.md`), 'utf8');
       } catch {
         // no content file: fall through to the slug
       }
     }
-    return titleize(slug);
+    return subgenreName(slug, markdown);
+  }
+
+  async function names(): Promise<Map<string, string>> {
+    const all = await slugs();
+    return new Map(await Promise.all(all.map(async (s) => [s, await nameOf(s)] as const)));
   }
 
   async function requireSlug(slug: string): Promise<void> {
@@ -204,17 +143,8 @@ export function createCurateStore({ tracksDir, contentDir, lookup }: StoreOption
 
   async function snapshot(slug: string): Promise<Snapshot> {
     await requireSlug(slug);
-    const all = await slugs();
-    const { doc, text } = await load(slug);
-    const tracks = normalizeOrder(readTracks(doc));
-    return {
-      slug,
-      name: await nameOf(slug),
-      summary: summarize(tracks, slug, new Set(all)),
-      tracks,
-      subgenres: await Promise.all(all.map(async (s) => ({ slug: s, name: await nameOf(s) }))),
-      version: versionOf(text),
-    };
+    const { text } = await load(slug);
+    return buildSnapshot(slug, text, versionOf(text), await names());
   }
 
   /** Where a song already is (by Deezer id, ISRC or artist + title, in any file), if anywhere. */
@@ -270,17 +200,9 @@ export function createCurateStore({ tracksDir, contentDir, lookup }: StoreOption
 
   return {
     async overview() {
-      const all = await slugs();
-      const known = new Set(all);
+      const all = await names();
       return Promise.all(
-        all.map(async (slug) => {
-          const { doc } = await load(slug);
-          return {
-            slug,
-            name: await nameOf(slug),
-            summary: summarize(readTracks(doc), slug, known),
-          };
-        }),
+        [...all.keys()].map(async (slug) => buildOverviewRow(slug, (await load(slug)).text, all)),
       );
     },
 

@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ## [Unreleased]
 
+### Added
+
+- P-01a: admin panel, read side (D59). `houser.party/admin/` lists every subgenre's tracks (overview, then one subgenre, previews playable) from the `curation` branch on GitHub, falling back to `main`. Sign-in is Cloudflare Access with an email code; the Worker also checks the Access token itself, so the workers.dev and preview addresses answer a bare 401. View only for now (saving is P-01b). The pages are `noindex`, left out of the sitemap and disallowed in `robots.txt`; a banner warns when the GitHub token has fewer than 14 days left. Setup still to do by Ruslan: Zero Trust application, `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `ADMIN_EMAILS`, and the `GITHUB_TOKEN` secret.
+
 ### Changed
 
 - W2-12: houser.party (D58). The site address is now https://houser.party and only reviewed content ships; search engines and AI crawlers are welcome (robots.txt, sitemap of 33 pages, llms.txt). The deploy attaches the domain; the old workers.dev address keeps working but tells search engines not to index it. The privacy page says who runs Houser and how to reach them, and the home page describes Houser, its logo, contact and Instagram for search engines. Also: the missing D44 entry (the Houser voice) is in the decision log.

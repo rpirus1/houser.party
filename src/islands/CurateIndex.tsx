@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { CurateSummary } from '../core/curate';
+import { DEFAULT_API_BASE, DEFAULT_PAGE_BASE } from '../lib/admin/paths';
 
 interface Row {
   slug: string;
@@ -7,20 +8,33 @@ interface Row {
   summary: CurateSummary;
 }
 
-/** /dev/curate: one line per subgenre with approved/10, game-eligible and what is left to hear. */
-export default function CurateIndex() {
+interface Props {
+  /** Where the data comes from; see `src/lib/admin/paths.ts` for the default. */
+  apiBase?: string;
+  /** Where the subgenre pages live, for the links. */
+  pageBase?: string;
+}
+
+/**
+ * `/dev/curate` and `/admin/`: one line per subgenre with approved/10, game-eligible and what is
+ * left to hear. Read-only already, so it has no `readOnly` flag.
+ */
+export default function CurateIndex({
+  apiBase = DEFAULT_API_BASE,
+  pageBase = DEFAULT_PAGE_BASE,
+}: Props) {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch('/api/dev/curate')
+    fetch(apiBase)
       .then(async (r) => {
         const body = (await r.json()) as { subgenres?: Row[]; error?: string };
         if (!r.ok || !body.subgenres) throw new Error(body.error ?? `HTTP ${r.status}`);
         setRows(body.subgenres);
       })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
-  }, []);
+  }, [apiBase]);
 
   if (error) {
     return (
@@ -66,7 +80,7 @@ export default function CurateIndex() {
             return (
               <tr key={r.slug} className="border-b border-border" data-testid="curate-row">
                 <th scope="row" className="py-3 pr-4 font-semibold">
-                  <a href={`/dev/curate/${r.slug}`}>{r.name}</a>
+                  <a href={`${pageBase}/${r.slug}`}>{r.name}</a>
                 </th>
                 <td className="py-3 pr-4 tabular-nums">
                   <span className="mr-2">
