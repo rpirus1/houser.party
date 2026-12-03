@@ -29,19 +29,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Moodymann'
-  - id: ron-trent-khruangbin-flos-potentia-sugar-cotton-tabacco-feat
-    title: Flos Potentia (Sugar, Cotton, Tabacco) (feat. Khruangbin)
-    artist_display: Ron Trent, Khruangbin
-    providers:
-      deezer_id: 2950353961
-      isrc: GB5EM2201977
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Ron Trent'
   - id: kerri-chandler-on-my-way
     title: On My Way
     artist_display: Kerri Chandler
@@ -257,6 +244,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: vhyce-just-to-make-me
+    title: Just to Make Me
+    artist_display: Vhyce
+    providers:
+      deezer_id: 372787741
+      isrc: BEK451577775
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: dj-boring-luuk-van-dijk-precious-diamond
     title: Precious Diamond
     artist_display: DJ Boring, Luuk Van Dijk
@@ -270,6 +270,19 @@ tracks:
         source: curator
     status: candidate
     notes: 'Anchor artist: DJ Boring'
+  - id: ron-trent-khruangbin-flos-potentia-sugar-cotton-tabacco-feat
+    title: Flos Potentia (Sugar, Cotton, Tabacco) (feat. Khruangbin)
+    artist_display: Ron Trent, Khruangbin
+    providers:
+      deezer_id: 2950353961
+      isrc: GB5EM2201977
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: rejected
+    notes: 'Anchor artist: Ron Trent'
   - id: tony-allen-theo-parrish-eska-andrew-ashong-day-like-this-rew
     title: Day Like This Rework
     artist_display: Tony Allen, Theo Parrish, ESKA, Andrew Ashong
