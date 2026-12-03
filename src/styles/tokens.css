@@ -52,8 +52,12 @@
   --color-dna-energy: #ff7ac6;
 
   /* ---------- Type ---------- */
-  /* Display: Bricolage Grotesque, instanced to condensed width (scripts/build-fonts.ts). */
-  --font-display: 'Houser Display', 'Arial Narrow', 'Roboto Condensed', system-ui, sans-serif;
+  /* Display: Bricolage Grotesque, instanced to condensed width (scripts/build-fonts.ts). When it
+     has not loaded (font-display: optional), a condensed system face: Arial Narrow, Roboto
+     Condensed, or Android's sans-serif-condensed. */
+  --font-display:
+    'Houser Display', 'Arial Narrow', 'Roboto Condensed', sans-serif-condensed, system-ui,
+    sans-serif;
   --font-sans:
     'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
     sans-serif;

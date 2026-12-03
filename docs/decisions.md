@@ -535,3 +535,12 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - **Score-only places** (the 1200×630 link card and `/daily/share/N`) cannot know the order, so they show the wins first as checks, then crosses, in the same stickers.
   - **Share** sends `{ files: [image], text: text + link }` where `navigator.canShare` allows files (some apps drop `url` next to a file), else `{ text, url }`, else the clipboard.
 - **Consequences:** building the 38 cards takes ~20 s instead of a few (the grain); the OG tests check guard bands for ink instead of a flat colour. Real-device check of sharing to an Instagram story is Ruslan's (Android after merge).
+
+## D57 — The footer wordmark is an outline, not text (3 Dec 2026)
+
+- **Context:** on Ruslan's Android phone the footer "houser" (D52, D53) ran off the screen. The display face loads with `font-display: optional`, so a slow first visit keeps the fallback; Android has neither Arial Narrow nor a font called Roboto Condensed, so the stack fell through to wide Roboto, and the word, sized for the condensed face, overflowed. In a desktop window it also ran under the scrollbar, because `vw` counts the scrollbar.
+- **Decision:**
+  - The word is outlined once from the same static instance the cards use (`loadDisplayFont`, satori text to paths) by `scripts/build-wordmark.ts` into `public/images/wordmark.svg` (3 KB, committed; nothing runs at build). The footer draws it as a CSS mask on a `::before`, coloured as before, so it is still a picture and not text (no contrast or reading-order cost).
+  - Its size comes from the footer (`container-type: inline-size`, 96 cqw), not from `vw`. The cut halfway down the small letters and the "h" rising behind the links are kept by the outline's measured proportions, noted next to the CSS.
+  - The display font stack gains `sans-serif-condensed` (Android's condensed system face) for every other display text that falls back.
+- **Consequences:** if the display face or the word changes, re-run the script and update the proportions in the CSS comment and rules. Desktop looks as before.

@@ -302,6 +302,9 @@
   padding-bottom: var(--tabbar-space);
   border-top: 1px solid var(--color-border);
   overflow: hidden;
+  /* The wordmark is sized from the footer's width (cqw), which leaves out a classic scrollbar;
+     vw counts it, and the word ran under it. */
+  container-type: inline-size;
 }
 .site-footer__inner {
   display: flex;
@@ -346,18 +349,18 @@
   color: var(--color-text-muted);
 }
 /* The wordmark: as wide as the page, a shade lighter than the background, cut off halfway
- * down its small letters. The inner line is trimmed to the x-height (text-box), so the box is
- * exactly the "ouser" height; the outer box keeps the top half and lets the "h" rise above. */
+ * down its small letters. Drawn from outlines (public/images/wordmark.svg, made by
+ * scripts/build-wordmark.ts) used as a mask, not from text, so it is the same on every device
+ * even when the display font has not loaded (it is `font-display: optional`).
+ * Proportions of the outline, as shares of its width W: height 0.3183; the x-height starts at
+ * 0.0699 from the top and is 0.2429 tall. The box runs from the x-height down half of it
+ * (0.1214 W); the "h" rises above the box. */
 .site-footer__mark {
-  height: 0.5ex;
-  margin-top: clamp(2.5rem, 8vw, 5rem);
-  font: 800 44vw / 1 var(--font-display);
-  font-stretch: 75%;
-  letter-spacing: -0.02em;
-  text-align: center;
-  color: color-mix(in srgb, var(--color-text) 7%, var(--color-surface));
-  clip-path: inset(-1em 0 0 0);
-  user-select: none;
+  --wm-w: 96cqw;
+  width: var(--wm-w);
+  height: calc(var(--wm-w) * 0.1214);
+  margin: clamp(2.5rem, 8vw, 5rem) auto 0;
+  clip-path: inset(-50vw 0 0 0);
   /* Behind everything in the footer, and never in the way of a click or tap: the "h" rises
      well above the box and can reach the links. */
   position: relative;
@@ -365,9 +368,14 @@
   pointer-events: none;
 }
 .site-footer__mark::before {
-  content: 'houser';
-  display: block;
-  text-box: trim-both ex alphabetic;
+  content: '';
+  position: absolute;
+  top: calc(var(--wm-w) * -0.0699);
+  left: 0;
+  width: 100%;
+  aspect-ratio: 2174 / 692;
+  background-color: color-mix(in srgb, var(--color-text) 7%, var(--color-surface));
+  mask: url('/images/wordmark.svg') 0 0 / 100% 100% no-repeat;
 }
 /* Phones: a little air between the wordmark and the floating tab bar above the page bottom. */
 @media (max-width: 767px) {
