@@ -38,8 +38,8 @@
   "vars": {
     "GITHUB_REPO": "rpirus1/houser.party",
     "CURATION_BRANCH": "curation",
-    "ACCESS_TEAM_DOMAIN": "REPLACE_WITH_TEAM.cloudflareaccess.com",
-    "ACCESS_AUD": "REPLACE_WITH_APPLICATION_AUD_TAG",
+    "ACCESS_TEAM_DOMAIN": "restless-forest-60af.cloudflareaccess.com",
+    "ACCESS_AUD": "dc1ddaef6d7fb83a0b7609aa7cb3153d3660eaf5754301eed9da87bb2a7ffa8d",
   },
   "observability": {
     "enabled": true,
