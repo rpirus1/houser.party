@@ -1,13 +1,20 @@
 ---
 /**
- * `/daily/share/0…5`: the page a shared result links to (W2-06, D10, PLAN C11). Six static pages,
- * one per possible score, not one per player: the OG image is the score card built by
- * `scripts/build-og.ts`. No JS and no redirect; the big link starts today's game. `noindex`
- * (and kept out of the sitemap, W2-11): these are landing pages for a shared link, not content.
+ * `/daily/share/0…5`: the page a shared result links to (W2-06, D10, PLAN C11; flyer style in
+ * D56). Six static pages, one per possible score, not one per player: the OG image is the score
+ * card built by `scripts/build-og.ts`, and the page repeats it: the brand Star cut by the corner,
+ * the big score, the player's first-person line, and the wins as checks then crosses. No JS and no
+ * redirect; the button starts today's game. `noindex` (and kept out of the sitemap, W2-11): these
+ * are landing pages for a shared link, not content.
  */
 import type { GetStaticPaths } from 'astro';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SoundDna from '../../../components/dna/SoundDna.astro';
+import { STICKER_VIEWBOX, stickerShapes } from '../../../components/stickers';
+import { MARK } from '../../../core/brand-mark';
 import { ROUNDS_PER_DAY } from '../../../core/game';
+import { shareLine } from '../../../core/share';
+import PanelGrain from '../../../islands/PanelGrain';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 export const getStaticPaths = (() =>
   Array.from({ length: ROUNDS_PER_DAY + 1 }, (_, n) => ({
@@ -17,6 +24,11 @@ export const getStaticPaths = (() =>
 
 const { score } = Astro.props;
 const total = ROUNDS_PER_DAY;
+const inks = { ink: 'var(--color-ink)', fill: 'var(--color-pink)', paper: 'var(--color-paper)' };
+const stickers = Array.from({ length: total }, (_, i) =>
+  stickerShapes(i < score ? 'correct' : 'wrong', inks),
+);
+const play = 'M8 5v14l11-7z';
 ---
 
 <BaseLayout
@@ -26,25 +38,40 @@ const total = ROUNDS_PER_DAY;
   image={`/og/daily-score-${score}.png`}
   imageAlt={`Houser Daily score card: ${score} out of ${total}.`}
 >
-  <div class="mx-auto flex max-w-prose flex-col items-start gap-6 py-6">
-    <p class="m-0 text-sm font-bold uppercase tracking-widest text-accent">Houser Daily</p>
-    <h1 class="m-0 text-4xl font-bold tracking-tight">
-      I scored{' '}
-      <span data-testid="share-score">
-        {score}/{total}
-      </span>{' '}
-      on today&rsquo;s Houser Daily.
-    </h1>
-    <p class="m-0 text-xl text-text-muted">Can you name the subgenre?</p>
-    <p class="m-0 text-text-muted">
-      Five 30-second previews, a new set every day. Listen, pick the subgenre, see how its sound
-      differs from your guess.
-    </p>
-    <a
-      href="/daily"
-      class="inline-flex min-h-14 items-center justify-center rounded-full bg-accent px-8 text-xl font-bold text-on-accent no-underline transition-colors hover:bg-accent-hover"
-    >
-      Play today&rsquo;s game
-    </a>
-  </div>
+  <section
+    class="panel panel-green corner-host grid items-center gap-3 md:grid-cols-[1.15fr_1fr] md:gap-8 md:py-16"
+    aria-labelledby="share-h"
+  >
+    <PanelGrain />
+    <div class="corner-text">
+      <p class="eyebrow">Houser Daily</p>
+      <h1 id="share-h" class="mt-3">
+        <span class="sr-only">
+          I scored {score}/{total} on today’s Houser Daily.{' '}
+        </span>
+        <!-- prettier-ignore -->
+        <span class="game-score" aria-hidden="true"><span data-testid="share-score">{score}</span><span class="game-score__of">/{total}</span></span>
+        <span class="text-display-md mt-4 block">{shareLine(score, total)}</span>
+      </h1>
+      <div class="brag__rounds" aria-hidden="true">
+        {stickers.map((s) => (
+          <svg viewBox={STICKER_VIEWBOX} set:html={s} />
+        ))}
+      </div>
+      <p class="mt-6 max-w-[36ch] text-lg">
+        Can you name the house? Five 30-second previews, a new set every day.
+      </p>
+      <div class="mt-7">
+        <a class="btn btn-primary" href="/daily/">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={play}></path>
+          </svg>
+          Play today’s five
+        </a>
+      </div>
+    </div>
+    <div class="corner-art max-md:order-first">
+      <SoundDna dna={MARK.dna} bpm={122} label="Houser" />
+    </div>
+  </section>
 </BaseLayout>

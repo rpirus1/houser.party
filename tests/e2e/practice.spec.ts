@@ -186,7 +186,7 @@ test('keyboard only: Enter starts, 1 answers, L likes, Enter goes on, H gives a 
   expect(doc.likes).toHaveLength(1);
 });
 
-test('"Change subgenres" returns to the filter', async ({ page }) => {
+test('"Finish practising" returns to the setup card', async ({ page }) => {
   await page.goto('/practice');
   await page.getByTestId('practice-start').click();
   await playRound(page);

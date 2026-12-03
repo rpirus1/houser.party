@@ -1,6 +1,12 @@
-/** Default site card (W2-08): the wordmark and the tagline, for pages without a card of their own. */
+/**
+ * Default site card (W2-08, restyled for P-02 in D56), for pages without a card of their own: the
+ * flyer frame on pink, the brand Star cut by the top-right corner, and the tagline.
+ */
+import { MARK } from '../../src/core/brand-mark';
+import { starSvg } from './art';
 import { h, type Template } from './card';
-import { frame } from './frame';
+import { flyer, toneColours } from './frame';
+import { CORNER } from './subgenre';
 
 export interface SiteCardData {
   host: string;
@@ -9,25 +15,34 @@ export interface SiteCardData {
 export const SITE_TAGLINE = 'Hear the difference between house subgenres.';
 export const SITE_SUB = 'Sound DNA, A/B listening pairs and a daily game, all by ear.';
 
-export const siteCard: Template<SiteCardData> = (data, size, brand) =>
-  frame(
+export const siteCard: Template<SiteCardData> = (data, size, brand) => {
+  const { shadow } = toneColours('pink', brand);
+  return flyer(
     size,
     brand,
-    data.host,
+    {
+      tone: 'pink',
+      art: {
+        svg: starSvg(MARK.dna, { body: brand.ink, print: brand.green, shadow }),
+        ...CORNER,
+      },
+      host: data.host,
+    },
     h(
       'div',
-      { display: 'flex', flexDirection: 'column', justifyContent: 'center' },
+      {
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'flex-end',
+        width: 700,
+        paddingBottom: 18,
+      },
       h(
         'div',
-        { display: 'flex', fontSize: 190, fontWeight: 800, letterSpacing: -8, lineHeight: 1 },
-        'Houser',
-      ),
-      h(
-        'div',
-        { display: 'flex', fontSize: 44, fontWeight: 700, marginTop: 24, color: brand.accent },
+        { display: 'flex', fontFamily: brand.displayFamily, fontSize: 92, lineHeight: 0.92 },
         SITE_TAGLINE,
       ),
-      h('div', { display: 'flex', fontSize: 28, color: brand.textMuted, marginTop: 14 }, SITE_SUB),
+      h('div', { display: 'flex', fontSize: 25, fontWeight: 700, marginTop: 18 }, SITE_SUB),
     ),
-    '',
   );
+};

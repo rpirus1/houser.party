@@ -5,11 +5,12 @@ import {
   dayNumber,
   formatCountdown,
   localDayNumber,
-  markerRow,
   markersLabel,
+  roundKind,
   msUntilNextLocalDay,
   scoreOf,
   sharePath,
+  shareLine,
   shareMessage,
   shareText,
   type ShareRound,
@@ -20,17 +21,13 @@ const hinted: ShareRound = { correct: true, hintUsed: true };
 const wrong: ShareRound = { correct: false, hintUsed: false };
 const wrongHinted: ShareRound = { correct: false, hintUsed: true };
 
-describe('markers', () => {
-  it('maps each combination to one square', () => {
-    expect(markerRow([ok])).toBe('🟩');
-    expect(markerRow([hinted])).toBe('🟨');
-    expect(markerRow([wrong])).toBe('🟥');
-    // A hint on a wrong answer is still a wrong answer.
-    expect(markerRow([wrongHinted])).toBe('🟥');
-  });
-
-  it('keeps round order', () => {
-    expect(markerRow([ok, hinted, wrong, ok, ok])).toBe('🟩🟨🟥🟩🟩');
+describe('round stickers', () => {
+  it('maps each combination to one kind', () => {
+    expect(roundKind(ok)).toBe('correct');
+    expect(roundKind(hinted)).toBe('hint');
+    expect(roundKind(wrong)).toBe('wrong');
+    // A hint on a wrong answer is still just wrong.
+    expect(roundKind(wrongHinted)).toBe('wrong');
   });
 
   it('has a text equivalent for screen readers', () => {
@@ -70,14 +67,26 @@ describe('day number', () => {
   });
 });
 
+describe('share line', () => {
+  it('says it in the first person, one line per score', () => {
+    expect([0, 1, 2, 3, 4, 5].map((n) => shareLine(n, 5))).toEqual([
+      'Bold choices today.',
+      'I got lost in music.',
+      'I’m still warming up.',
+      'I can hear the house.',
+      'My ears went out dancing.',
+      'I know my house.',
+    ]);
+  });
+});
+
 describe('share text', () => {
   const rounds = [ok, hinted, wrong, ok, ok];
   const text = shareText({ day: 12, rounds, siteUrl: 'https://houser.party' });
 
-  it('has the three lines of the spec', () => {
+  it('has the two lines of the spec', () => {
     expect(text.split('\n')).toEqual([
-      'Houser Daily #12 · 4/5',
-      '🟩🟨🟥🟩🟩',
+      'My ears went out dancing. 4/5 on Houser Daily #12',
       'https://houser.party/daily/share/4',
     ]);
   });
@@ -88,9 +97,9 @@ describe('share text', () => {
       rounds: [wrong, wrong, wrong, wrong, wrong],
       siteUrl: 'https://x.test',
     });
-    expect(none).toBe('Houser Daily #1 · 0/5\n🟥🟥🟥🟥🟥\nhttps://x.test/daily/share/0');
+    expect(none).toBe('Bold choices today. 0/5 on Houser Daily #1\nhttps://x.test/daily/share/0');
     const all = shareText({ day: 1, rounds: [ok, ok, ok, ok, ok], siteUrl: 'https://x.test' });
-    expect(all).toContain('· 5/5');
+    expect(all).toContain('I know my house. 5/5');
     expect(all.endsWith('/daily/share/5')).toBe(true);
   });
 
@@ -100,15 +109,16 @@ describe('share text', () => {
     );
   });
 
-  it('carries no subgenre or track name: only fixed words, digits, squares and the URL', () => {
+  it('carries no subgenre or track name and no emoji: a fixed line, digits and the URL', () => {
     // The function has no way to receive a name; the output is limited to this shape.
     const body = text.replace(/https:\/\/\S+/, '');
-    expect(body).toMatch(/^Houser Daily #\d+ · \d\/\d\n[🟩🟨🟥]+\n$/u);
+    expect(body).toMatch(/^[A-Za-z’. ]+ \d\/\d on Houser Daily #\d+\n$/u);
+    expect(text).not.toMatch(/\p{Extended_Pictographic}/u);
   });
 
   it('splits into text and url for navigator.share, and the full text for the clipboard', () => {
     const m = shareMessage({ day: 12, rounds, siteUrl: 'https://houser.party' });
-    expect(m.text).toBe('Houser Daily #12 · 4/5\n🟩🟨🟥🟩🟩');
+    expect(m.text).toBe('My ears went out dancing. 4/5 on Houser Daily #12');
     expect(m.url).toBe('https://houser.party/daily/share/4');
     expect(m.full).toBe(text);
     expect(m.score).toBe(4);

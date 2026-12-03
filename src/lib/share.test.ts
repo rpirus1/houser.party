@@ -35,19 +35,49 @@ describe('shareResult', () => {
     const { d, taps } = deps({ share, writeText });
     expect(await shareResult(message, d)).toEqual({ status: 'shared', method: 'web_share' });
     expect(share).toHaveBeenCalledWith({
-      text: 'Houser Daily #3 · 4/5\n🟩🟨🟥🟩🟩',
+      text: 'My ears went out dancing. 4/5 on Houser Daily #3',
       url: 'https://houser.test/daily/share/4',
     });
     expect(writeText).not.toHaveBeenCalled();
     expect(taps).toEqual([['web_share', 4]]);
   });
 
-  it('copies the full three-line text when there is no share sheet', async () => {
+  it('attaches the card image, with the text and link in the message, when files can be shared', async () => {
+    const share = vi.fn().mockResolvedValue(undefined);
+    const canShare = vi.fn().mockReturnValue(true);
+    const { d, taps } = deps({ share, canShare });
+    const file = new File(['png'], 'houser-daily-4.png', { type: 'image/png' });
+    expect(await shareResult(message, d, file)).toEqual({ status: 'shared', method: 'web_share' });
+    expect(share).toHaveBeenCalledWith({ files: [file], text: message.full });
+    expect(taps).toEqual([['web_share', 4]]);
+  });
+
+  it('shares text and link without the image when files cannot be shared', async () => {
+    const share = vi.fn().mockResolvedValue(undefined);
+    const { d } = deps({ share, canShare: () => false });
+    const file = new File(['png'], 'x.png', { type: 'image/png' });
+    await shareResult(message, d, file);
+    expect(share).toHaveBeenCalledWith({ text: message.text, url: message.url });
+  });
+
+  it('does not fall back to a second sheet when the image share is dismissed', async () => {
+    const share = vi.fn().mockRejectedValue(abort());
+    const { d, taps } = deps({ share, canShare: () => true });
+    const file = new File(['png'], 'x.png', { type: 'image/png' });
+    expect(await shareResult(message, d, file)).toEqual({
+      status: 'cancelled',
+      method: 'web_share',
+    });
+    expect(share).toHaveBeenCalledTimes(1);
+    expect(taps).toEqual([]);
+  });
+
+  it('copies the two-line text when there is no share sheet', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     const { d, taps } = deps({ writeText });
     expect(await shareResult(message, d)).toEqual({ status: 'copied', method: 'clipboard' });
     expect(writeText).toHaveBeenCalledWith(
-      'Houser Daily #3 · 4/5\n🟩🟨🟥🟩🟩\nhttps://houser.test/daily/share/4',
+      'My ears went out dancing. 4/5 on Houser Daily #3\nhttps://houser.test/daily/share/4',
     );
     expect(taps).toEqual([['clipboard', 4]]);
   });

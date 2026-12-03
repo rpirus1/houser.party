@@ -15,7 +15,6 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
-import { siteHost } from '../src/lib/site-config';
 import { ROUNDS_PER_DAY } from '../src/core/game';
 import { SITE_CARD_NAME, compareCardName, subgenreCardName } from '../src/lib/og';
 import { loadOgContent, type OgContent } from './lib/og-content';
@@ -23,7 +22,9 @@ import {
   OG_SIZE,
   STORY_SIZE,
   loadBrand,
+  loadDisplayFont,
   loadFonts,
+  type FontOptions,
   type Brand,
   type CardSize,
   type Template,
@@ -33,12 +34,16 @@ import { dailyScore } from './og/daily-score';
 import { siteCard } from './og/site';
 import { subgenreCard } from './og/subgenre';
 
-let shared: { brand: Brand; fonts: ReturnType<typeof loadFonts> } | undefined;
-const assets = () => (shared ??= { brand: loadBrand(), fonts: loadFonts() });
+let shared: Promise<{ brand: Brand; fonts: FontOptions[] }> | undefined;
+const assets = () =>
+  (shared ??= loadDisplayFont().then((display) => ({
+    brand: loadBrand(),
+    fonts: [...loadFonts(), display],
+  })));
 
 /** Render one card to a resvg image (PNG bytes via `asPng()`, RGBA via `pixels`). */
 export async function renderCardImage<D>(template: Template<D>, data: D, size: CardSize) {
-  const { brand, fonts } = assets();
+  const { brand, fonts } = await assets();
   const svg = await satori(template(data, size, brand), {
     width: size.width,
     height: size.height,
@@ -104,11 +109,17 @@ export function pageJobs(content: OgContent, host: string): CardJob[] {
   ];
 }
 
+/**
+ * The address printed on every card. The cards are made once and shared for a long time, so they
+ * carry the real domain even before it serves the site (Ruslan, P-02), not the build's host.
+ */
+export const CARD_HOST = 'houser.party';
+
 const CONTENT_DIR = fileURLToPath(new URL('../content', import.meta.url));
 
 export const defaultJobs = (): CardJob[] => [
-  ...dailyScoreJobs(siteHost()),
-  ...pageJobs(loadOgContent(CONTENT_DIR), siteHost()),
+  ...dailyScoreJobs(CARD_HOST),
+  ...pageJobs(loadOgContent(CONTENT_DIR), CARD_HOST),
 ];
 
 /** Render every job into `publicDir/<name>.png`. Returns the files written. */
