@@ -398,12 +398,11 @@
   color: var(--color-text);
   text-decoration: none;
 }
+/* The brand mark (D55): the deep house Star with its green print shadow. */
 .site-logo__mark {
-  width: 0.85em;
-  height: 0.85em;
-  border-radius: 46% 54% 60% 40% / 45% 40% 60% 55%;
-  background: var(--color-pink);
-  box-shadow: 3px 3px 0 var(--color-green);
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
 }
 .site-nav ul {
   display: grid;

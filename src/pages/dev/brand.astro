@@ -1,0 +1,63 @@
+---
+/**
+ * The brand mark (D55, src/core/brand-mark.ts) at every size it is used: favicon 16–48, header,
+ * app icons, on the dark page, paper and green, plus the header lockup. Ruslan picked the deep
+ * house Star here from six candidates.
+ * Dev only: a 404 in production builds unless HOUSER_DEV_PAGES=1.
+ */
+import { MARK, markShapes, markSvg } from '../../core/brand-mark';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+if (!import.meta.env.DEV && process.env.HOUSER_DEV_PAGES !== '1') {
+  return new Response(null, { status: 404, statusText: 'Not Found' });
+}
+
+const sizes = [16, 24, 32, 48, 96, 180, 320];
+const surfaces = [
+  { id: 'dark', bg: 'var(--color-surface)', body: '#ff6fa8', shadow: '#9be88b' },
+  { id: 'paper', bg: 'var(--color-paper)', body: '#14110f', shadow: '#ff6fa8' },
+  { id: 'green', bg: 'var(--color-green)', body: '#14110f', shadow: '#efe4d2' },
+];
+let n = 0;
+const mark = (px: number, body: string, shadow: string) =>
+  `<svg width="${px}" height="${px}" viewBox="${MARK.viewBox}" aria-hidden="true">${markShapes({ body, shadow, id: `m${n++}` })}</svg>`;
+const icon = (bg: string, body: string, shadow: string, scale = 0.62) =>
+  markSvg({ body, shadow, background: bg, scale, id: `i${n++}` }).replace(
+    '<svg ',
+    '<svg width="112" height="112" aria-hidden="true" style="border-radius:22%" ',
+  );
+---
+
+<BaseLayout title="Brand mark" description="Dev: the brand mark at every size." noindex>
+  <div class="flex flex-col gap-8">
+    <header>
+      <h1 class="text-display-lg">Brand mark</h1>
+      <p class="mt-3 max-w-[60ch] text-lg text-text-muted">
+        The deep house Star. Sizes: 16, 24, 32 (browser tab), 48, 96, 180 (home screen), 320.
+      </p>
+    </header>
+    {surfaces.map((s) => (
+      <div
+        class="flex flex-wrap items-end gap-5 rounded-2xl p-6"
+        style={`background:${s.bg};outline:1px solid rgb(255 255 255 / .08)`}
+        set:html={sizes.map((px) => mark(px, s.body, s.shadow)).join('')}
+      />
+    ))}
+    <div class="flex flex-wrap items-center gap-6">
+      <Fragment set:html={icon('#14110f', '#ff6fa8', '#9be88b')} />
+      <Fragment set:html={icon('#14110f', '#ff6fa8', '#9be88b', 0.5)} />
+      <Fragment set:html={icon('#9be88b', '#14110f', '#efe4d2')} />
+      <span class="site-logo" style="font-size:2.4rem">
+        <Fragment set:html={mark(38, '#ff6fa8', '#9be88b')} />
+        houser
+      </span>
+      <span
+        class="site-logo rounded-2xl px-5 py-3"
+        style="font-size:2.4rem;background:var(--color-green);color:var(--color-ink)"
+      >
+        <Fragment set:html={mark(38, '#14110f', '#efe4d2')} />
+        houser
+      </span>
+    </div>
+  </div>
+</BaseLayout>

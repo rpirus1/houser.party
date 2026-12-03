@@ -513,3 +513,13 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - **Corner prints** (`.corner-host`, `.corner-art`, `.corner-text` in `components.css`). The Star's SVG box is square with about a fifth of empty room on each side, so the box hangs past the panel's top and right edges (about a quarter of its width) for the shape itself to be cut; the panel clips with `overflow: clip`. From 768 px the print is absolutely positioned (width `clamp(26rem, 56vw, 46rem)`) and the panel is at least 0.72 of that tall, so the shape's bottom shows; the text stays in the left column above it (`z-index: 1`). On phones the print stays in the flow above the text, pulled up and right with negative margins, so it never sits under the words; its width is `min(108vw, 30rem, 46svh)`, and the height term keeps both hero buttons on the first screen of a 375×667 phone.
   - **Photo:** a 400×400 WebP in `public/images/` (31 KB), lazy-loaded, `alt=""` because the heading beside it names him. The blob's `border-radius` with `overflow: hidden` is the mask, so the `box-shadow` keeps the blob's outline.
 - **Consequences:** the hero is no longer centred art beside text; any new home panel with a big print can reuse the three corner classes. The hero LCP element is still the h1 (the print is SVG, the photo is below the fold).
+
+## D55 — Brand mark: the deep house Star (3 Dec 2026)
+
+- **Context:** the favicon was still Astro's default and the app icons a purple placeholder from before the flyer palette. Ruslan wanted the logo to be one of the Sound DNA shapes, simplified to work from 16 px up. Six candidates (two real subgenres, an even sticker star, a soft blob, a three-arm spark, the compare overprint) went on `/dev/brand`; he picked the deep house Star.
+- **Decision:**
+  - The mark is `src/core/brand-mark.ts`: the deep house Star (`starPath`, the site's own look) with an offset print shadow, body pink and shadow green on dark, ink with a pink or paper shadow on paper and green. Its DNA values are fixed in that file, not read from content, so a DNA edit never moves the logo.
+  - The shadow is clipped above the valley right of the top arm: unclipped it showed as a thin green sliver along the arm's right edge (Ruslan's correction).
+  - `starPoints` is split out of `starPath` (and both take optional `STAR` overrides) so the mark can find that valley.
+  - `scripts/build-icons.ts` renders everything from the module: `favicon.svg` (transparent), `favicon.ico` (16 and 32 px PNGs packed by hand into an ICO, no new dependency) and the four app icons on the page colour, the maskable one with the mark at 52%. The header draws the mark inline.
+- **Consequences:** the share and OG cards (next) use the same module for their logo lockup.
