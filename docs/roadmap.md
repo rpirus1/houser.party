@@ -1,55 +1,55 @@
 # Roadmap: Phase 1 (v0.1)
 
-**Live:** https://houser.ruslan-pirus.workers.dev (deploys on every push to `main`; PRs get a preview URL comment)
+**Live:** https://houser.party (since 3 Dec, W2-12; the old houser.ruslan-pirus.workers.dev still answers, marked noindex). Deploys on every push to `main`; PRs get a preview URL comment.
 
 **The single overview.** The coordinator updates this file after every merge. Status: `todo` · `ready` (deps merged) · `wip` · `review` (PR open) · `done` · `blocked`.
 Owner: **CC** = Claude Code session, **R** = Ruslan. Model = suggested session model. Task cards are in `docs/tasks/<ID>.md`.
 
 ## Pending instructions from Ruslan (26 Nov)
 
-- ✅ Drafts visible on workers.dev (D23, PR #8). W2-12 must flip `SHOW_DRAFTS` off before the custom domain goes live.
+- ✅ Drafts visible on workers.dev (D23, PR #8). ✅ W2-12 flipped `SHOW_DRAFTS` off with the custom domain (PR #51, D58).
 
 ## Week 1
 
-| ID    | Task                                               | Owner            | Model  | Deps            | Status                                       | Session / PR |
-| ----- | -------------------------------------------------- | ---------------- | ------ | --------------- | -------------------------------------------- | ------------ |
-| W1-01 | Bootstrap repo, tooling, docs, Claude setup        | CC (coordinator) | Opus   | —               | done                                         | PR #1        |
-| W1-02 | Cloudflare deploy + CI                             | CC               | Sonnet | W1-01, R tokens | done                                         | PR #7        |
-| W1-03 | Spike: previews, iOS audio, terms; `/api/previews` | CC + R           | Sonnet | W1-02           | done (iPhone test pending)                   | PR #10       |
-| W1-04 | Design tokens + base layout + HeroUI measure       | CC               | Sonnet | W1-01           | done                                         | PR #2        |
-| W1-05 | Content schemas + `validate-content`               | CC               | Sonnet | W1-01           | done                                         | PR #3        |
-| W1-06 | `src/core` DNA math (test-first)                   | CC               | Opus   | W1-01           | done                                         | PR #4        |
-| W1-07 | DNA visual component                               | CC               | Sonnet | W1-04, W1-06    | done                                         | PR #6        |
-| W1-08 | Draft 17 subgenre files                            | CC → R           | Sonnet | W1-05           | done (drafts; R review pending)              | PR #5        |
-| W1-09 | Subgenre pages + index + /learn                    | CC               | Sonnet | W1-07, W1-08    | done                                         | PR #8        |
-| W1-10 | `find-candidates` script                           | CC               | Sonnet | W1-03, W1-08    | done                                         | PR #12       |
-| W1-11 | Global audio controller                            | CC               | Sonnet | W1-03, W1-04    | done (iPhone test pending)                   | PR #13       |
-| W1-12 | Dev-only curation UI                               | CC               | Sonnet | W1-10, W1-11    | done                                         | PR #14       |
-| W1-13 | Create D1 (EU) + apply migration                   | CC               | Haiku  | W1-02           | done                                         | PR #9        |
-| W1-R  | Curation round 1, DNA seed review, buy domain      | R                | —      | W1-12           | done (curation; DNA review + domain pending) | PR #19       |
+| ID    | Task                                               | Owner            | Model  | Deps            | Status                                      | Session / PR |
+| ----- | -------------------------------------------------- | ---------------- | ------ | --------------- | ------------------------------------------- | ------------ |
+| W1-01 | Bootstrap repo, tooling, docs, Claude setup        | CC (coordinator) | Opus   | —               | done                                        | PR #1        |
+| W1-02 | Cloudflare deploy + CI                             | CC               | Sonnet | W1-01, R tokens | done                                        | PR #7        |
+| W1-03 | Spike: previews, iOS audio, terms; `/api/previews` | CC + R           | Sonnet | W1-02           | done (iPhone test pending)                  | PR #10       |
+| W1-04 | Design tokens + base layout + HeroUI measure       | CC               | Sonnet | W1-01           | done                                        | PR #2        |
+| W1-05 | Content schemas + `validate-content`               | CC               | Sonnet | W1-01           | done                                        | PR #3        |
+| W1-06 | `src/core` DNA math (test-first)                   | CC               | Opus   | W1-01           | done                                        | PR #4        |
+| W1-07 | DNA visual component                               | CC               | Sonnet | W1-04, W1-06    | done                                        | PR #6        |
+| W1-08 | Draft 17 subgenre files                            | CC → R           | Sonnet | W1-05           | done (drafts; R review pending)             | PR #5        |
+| W1-09 | Subgenre pages + index + /learn                    | CC               | Sonnet | W1-07, W1-08    | done                                        | PR #8        |
+| W1-10 | `find-candidates` script                           | CC               | Sonnet | W1-03, W1-08    | done                                        | PR #12       |
+| W1-11 | Global audio controller                            | CC               | Sonnet | W1-03, W1-04    | done (iPhone test pending)                  | PR #13       |
+| W1-12 | Dev-only curation UI                               | CC               | Sonnet | W1-10, W1-11    | done                                        | PR #14       |
+| W1-13 | Create D1 (EU) + apply migration                   | CC               | Haiku  | W1-02           | done                                        | PR #9        |
+| W1-R  | Curation round 1, DNA seed review, buy domain      | R                | —      | W1-12           | done (curation, domain; DNA review pending) | PR #19       |
 
 ## Week 2
 
 Task cards for Week 2 are written by the coordinator just-in-time (end of Week 1), so they reflect what Week 1 actually produced. Scope and AC are in `docs/PLAN.md` §3.
 
-| ID    | Task                                          | Owner        | Model  | Deps                   | Status                                  | Session / PR |
-| ----- | --------------------------------------------- | ------------ | ------ | ---------------------- | --------------------------------------- | ------------ |
-| W2-01 | Content review + curation to 8–10/subgenre    | R (CC fixes) | —      | W1-R                   | todo                                    |              |
-| W2-02 | 10 comparison drafts                          | CC → R       | Sonnet | W1-08                  | done (R pair approval pending)          | PR #16       |
-| W2-03 | Compare page (A/B toggle)                     | CC           | Sonnet | W1-11, W2-02           | done (R: confirm track pairs)           | PR #26       |
-| W2-04 | Game generator + `build-daily-games`          | CC           | Opus   | W1-06, W2-01 (partial) | done                                    | PR #11       |
-| W2-05 | Daily game UI                                 | CC           | Sonnet | W2-04, W1-11, W1-07    | done                                    | PR #17       |
-| W2-06 | Result + share + score OG pages               | CC           | Sonnet | W2-05                  | done (site URL follow-up open)          | PR #25       |
-| W2-07 | Guest progress, /me, practice mode            | CC           | Sonnet | W2-05, W1-06           | done                                    | PR #31       |
-| W2-08 | OG images for subgenre + compare              | CC           | Sonnet | W2-06                  | done (link previews unverified)         | PR #29       |
-| W2-09 | PWA                                           | CC           | Sonnet | W1-04                  | done (device install pending)           | PR #18       |
-| W2-10 | Analytics (Web Analytics + Analytics Engine)  | CC           | Sonnet | W1-02                  | done (live data unverified)             | PR #22       |
-| W2-11 | SEO basics + Lighthouse CI budgets            | CC           | Sonnet | W1-09, W2-03           | done                                    | PR #30       |
-| W2-12 | Custom domain + Search Console                | R + CC       | Haiku  | W2-11                  | todo                                    |              |
-| W2-13 | Launch QA + `v0.1.0`                          | CC (qa) + R  | Sonnet | all                    | todo                                    |              |
-| W2-14 | Park amapiano + italo-balearic (15 subgenres) | CC → R       | Sonnet | W2-02, W1-R            | done (nu-disco ↔ chicago-house, PR #24) | PR #20, #24  |
-| W2-15 | Reference tracks (top 10) on subgenre pages   | CC           | Sonnet | W1-R, W1-09, W1-11     | done                                    | PR #21       |
-| W2-16 | Curation tool v2: ordering, clearer moves     | CC           | Sonnet | W1-12, W1-R            | done                                    | PR #23       |
+| ID    | Task                                          | Owner        | Model  | Deps                   | Status                                                                         | Session / PR |
+| ----- | --------------------------------------------- | ------------ | ------ | ---------------------- | ------------------------------------------------------------------------------ | ------------ |
+| W2-01 | Content review + curation to 8–10/subgenre    | R (CC fixes) | —      | W1-R                   | wip (review done, PR #35; R curating)                                          |              |
+| W2-02 | 10 comparison drafts                          | CC → R       | Sonnet | W1-08                  | done (R pair approval pending)                                                 | PR #16       |
+| W2-03 | Compare page (A/B toggle)                     | CC           | Sonnet | W1-11, W2-02           | done (R: confirm track pairs)                                                  | PR #26       |
+| W2-04 | Game generator + `build-daily-games`          | CC           | Opus   | W1-06, W2-01 (partial) | done                                                                           | PR #11       |
+| W2-05 | Daily game UI                                 | CC           | Sonnet | W2-04, W1-11, W1-07    | done                                                                           | PR #17       |
+| W2-06 | Result + share + score OG pages               | CC           | Sonnet | W2-05                  | done (site URL follow-up open)                                                 | PR #25       |
+| W2-07 | Guest progress, /me, practice mode            | CC           | Sonnet | W2-05, W1-06           | done                                                                           | PR #31       |
+| W2-08 | OG images for subgenre + compare              | CC           | Sonnet | W2-06                  | done (link previews unverified)                                                | PR #29       |
+| W2-09 | PWA                                           | CC           | Sonnet | W1-04                  | done (device install pending)                                                  | PR #18       |
+| W2-10 | Analytics (Web Analytics + Analytics Engine)  | CC           | Sonnet | W1-02                  | done (live data unverified)                                                    | PR #22       |
+| W2-11 | SEO basics + Lighthouse CI budgets            | CC           | Sonnet | W1-09, W2-03           | done                                                                           | PR #30       |
+| W2-12 | Custom domain + Search Console                | R + CC       | Haiku  | W2-11                  | done (R: Email Routing, www redirect, AI Crawl Control, Search Console + Bing) | PR #51       |
+| W2-13 | Launch QA + `v0.1.0`                          | CC (qa) + R  | Sonnet | all                    | todo                                                                           |              |
+| W2-14 | Park amapiano + italo-balearic (15 subgenres) | CC → R       | Sonnet | W2-02, W1-R            | done (nu-disco ↔ chicago-house, PR #24)                                        | PR #20, #24  |
+| W2-15 | Reference tracks (top 10) on subgenre pages   | CC           | Sonnet | W1-R, W1-09, W1-11     | done                                                                           | PR #21       |
+| W2-16 | Curation tool v2: ordering, clearer moves     | CC           | Sonnet | W1-12, W1-R            | done                                                                           | PR #23       |
 
 ## Post-launch
 
@@ -75,8 +75,10 @@ Task cards for Week 2 are written by the coordinator just-in-time (end of Week 1
 - [x] Node 24, pnpm, `gh` logged in
 - [x] `wrangler login`, Cloudflare API token + account ID as GitHub secrets (26 Nov)
 - [x] Curation round 1: 303 approved tracks, 15 subgenres (30 Nov, PR #19)
-- [ ] **Content review** of 15 subgenres + 10 comparisons → `status: reviewed` (launch blocker for W2-12: only reviewed content is published)
+- [x] **Content review** of 15 subgenres + 10 comparisons → `status: reviewed` (PR #35)
 - [ ] Confirm the comparison pairs (PR #16 + W2-14 replacements). ✅ nu-disco ↔ chicago-house chosen (30 Nov)
-- [ ] Buy houser.party, create a Google Search Console account (W2-12)
+- [x] Buy houser.party (3 Dec); domain live (PR #51)
+- [ ] Cloudflare dashboard: Email Routing for feedback@houser.party, www → houser.party Redirect Rule, AI Crawl Control allows crawlers (D58)
+- [ ] Google Search Console (domain property, submit sitemap-index.xml), then import into Bing Webmaster Tools
 - [ ] iPhone audio test (W1-03, W1-11) and PWA install on Android + iPhone (W2-09)
 - [ ] Read the Deezer developer terms (W1-03)
