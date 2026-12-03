@@ -829,17 +829,20 @@
   rotate: 10deg;
 }
 
-/* Organic avatar shape (placeholder until Ruslan's photo). */
+/* Ruslan's photo, cut to the organic blob (the radius is the mask; the pink shadow follows it). */
 .avatar {
-  display: grid;
-  place-items: center;
   width: clamp(8.5rem, 30vw, 13rem);
   aspect-ratio: 1;
+  overflow: hidden;
   border-radius: 46% 54% 60% 40% / 45% 40% 60% 55%;
   background-color: var(--color-paper);
-  color: var(--color-ink);
-  font: 800 4rem / 1 var(--font-display);
   box-shadow: 8px 8px 0 var(--color-pink);
+}
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* A strip that runs to the panel's edges, so the next card disappears under the edge instead of
@@ -861,29 +864,53 @@
   margin-top: 0.35rem;
 }
 
-/* Home hero print: above the headline on phones, small enough that both buttons stay on the
-   first screen; beside the headline from 768 px. */
-.hero-art {
-  width: min(50vw, 18svh);
+/* Home corner prints (hero and compare teaser): a big Star pinned to the panel's top-right
+   corner, cut by its edges, still moving. Phones: in the flow above the text, pulled up and right
+   past the panel's padding, so it never sits under the words and both hero buttons stay on the
+   first screen. From 768 px: out of the flow, beside the text, the panel tall enough to show it. */
+.corner-host {
+  --corner-w: min(108vw, 30rem, 46svh);
+  overflow: clip;
+}
+.corner-text {
+  position: relative;
+  z-index: 1;
+}
+/* The Star's box is square with room round the shape (about a fifth on each side), so the box
+   hangs past the top and right edges by about a quarter of its width for the shape to be cut. */
+.corner-art {
+  position: relative;
+  justify-self: end;
+  width: var(--corner-w);
+  margin-top: calc(-1 * var(--panel-pad) - 0.22 * var(--corner-w));
+  margin-right: calc(-1 * var(--panel-pad) - 0.26 * var(--corner-w));
+  margin-bottom: calc(-0.08 * var(--corner-w));
+  pointer-events: none;
 }
 .hero-art .sticker {
-  width: 3rem;
-  height: 3rem;
-  font-size: 1.4rem;
-  top: 0;
-  right: -0.75rem;
+  top: auto;
+  right: auto;
+  bottom: 14%;
+  left: 24%;
+  width: 3.25rem;
+  height: 3.25rem;
+  font-size: 1.5rem;
 }
 @media (min-width: 768px) {
-  .hero-art {
-    width: 100%;
-    max-width: 28rem;
+  .corner-host {
+    --corner-w: clamp(26rem, 56vw, 46rem);
+    min-height: calc(0.72 * var(--corner-w));
+  }
+  .corner-art {
+    position: absolute;
+    top: calc(-0.2 * var(--corner-w));
+    right: calc(-0.24 * var(--corner-w));
+    margin: 0;
   }
   .hero-art .sticker {
     width: 4.5rem;
     height: 4.5rem;
     font-size: 2rem;
-    top: 6%;
-    right: 4%;
   }
 }
 

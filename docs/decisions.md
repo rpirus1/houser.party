@@ -505,3 +505,11 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - axe flags contrast on the home page's lower sections at 1280 px only while their scroll-reveal fade is mid-way; with reduced motion, or once scrolled into view, they pass.
   - SEO 66 on `/me`, `/404` and `/offline` is their intended `noindex`.
 - **Consequences:** accessibility is 100 on all 15 pages; performance is 96–100; no axe violations in any game state. A panel that may be a page's largest paint should use `PanelGrain`.
+
+## D54 — Home: corner prints and the about photo (3 Dec 2026)
+
+- **Context:** Ruslan's last home page edits before the share card and brand work: his photo in the about blob, and the hero and compare Stars bigger, in the top-right corner, cut by the panel's edges, on every screen size.
+- **Decision:**
+  - **Corner prints** (`.corner-host`, `.corner-art`, `.corner-text` in `components.css`). The Star's SVG box is square with about a fifth of empty room on each side, so the box hangs past the panel's top and right edges (about a quarter of its width) for the shape itself to be cut; the panel clips with `overflow: clip`. From 768 px the print is absolutely positioned (width `clamp(26rem, 56vw, 46rem)`) and the panel is at least 0.72 of that tall, so the shape's bottom shows; the text stays in the left column above it (`z-index: 1`). On phones the print stays in the flow above the text, pulled up and right with negative margins, so it never sits under the words; its width is `min(108vw, 30rem, 46svh)`, and the height term keeps both hero buttons on the first screen of a 375×667 phone.
+  - **Photo:** a 400×400 WebP in `public/images/` (31 KB), lazy-loaded, `alt=""` because the heading beside it names him. The blob's `border-radius` with `overflow: hidden` is the mask, so the `box-shadow` keeps the blob's outline.
+- **Consequences:** the hero is no longer centred art beside text; any new home panel with a big print can reuse the three corner classes. The hero LCP element is still the h1 (the print is SVG, the photo is below the fold).
