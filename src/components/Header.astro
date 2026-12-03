@@ -4,6 +4,8 @@
  * bar; on phones the same list becomes a floating tab bar at the bottom (thumb reach, app
  * feel when installed). Practice is reached from the daily result and from /me.
  */
+import { MARK, markShapes } from '../core/brand-mark';
+
 const nav = [
   { href: '/daily', label: 'Daily', icon: 'disc', also: ['/practice'] },
   { href: '/learn', label: 'Learn', icon: 'grid', also: ['/subgenres'] },
@@ -18,7 +20,15 @@ const current = (href: string, also: readonly string[]) => under(href) || also.s
 <header class="site-header">
   <div class="site-header__inner">
     <a href="/" class="site-logo" aria-label="Houser home">
-      <span class="site-logo__mark" aria-hidden="true"></span>
+      <svg class="site-logo__mark" viewBox={MARK.viewBox} aria-hidden="true" focusable="false">
+        <Fragment
+          set:html={markShapes({
+            body: 'var(--color-pink)',
+            shadow: 'var(--color-green)',
+            id: 'logo',
+          })}
+        />
+      </svg>
       <span aria-hidden="true">houser</span>
     </a>
     <nav aria-label="Main" class="site-nav">

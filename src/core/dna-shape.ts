@@ -86,26 +86,40 @@ function spline(pts: readonly Point[], k: readonly number[]): string {
   return `${d}Z`;
 }
 
+/** The knobs `starPath` reads; a caller can override some. */
+export type StarLook = { readonly [K in keyof typeof STAR]: number };
+
 /**
- * The star outline: six rounded tips with a soft valley between each pair. A valley sits halfway
- * between two axes, cut in from the shorter neighbour by `STAR.pointy`.
+ * The star's spline points: tip of arm 0, the valley after it, tip of arm 1, … (12 points, from
+ * the top, clockwise), with the handle length at each. `look` overrides the `STAR` knobs.
  */
-export function starPath(dna: Dna): string {
+export function starPoints(dna: Dna, look: Partial<StarLook> = {}): { pts: Point[]; k: number[] } {
+  const star = { ...STAR, ...look };
+  const radius = (value: number) => DNA_R * (star.hub + ((star.rim - star.hub) * value) / 10);
   const v = clampDna(dna);
-  const r = DIMENSIONS.map((d) => radiusOf(v[d]));
+  const r = DIMENSIONS.map((d) => radius(v[d]));
   const pts: Point[] = [];
   const k: number[] = [];
   r.forEach((t, i) => {
     const next = r[(i + 1) % r.length] as number;
     pts.push(polar(angleOf(i), t));
-    k.push(STAR.tipRound);
+    k.push(star.tipRound);
     const valley = Math.max(
-      DNA_R * STAR.hub * 1.1,
-      Math.min(t, next) * (0.86 - 0.42 * STAR.pointy),
+      DNA_R * star.hub * 1.1,
+      Math.min(t, next) * (0.86 - 0.42 * star.pointy),
     );
     pts.push(polar(angleOf(i) + Math.PI / DIMENSIONS.length, valley));
-    k.push(STAR.valleyRound);
+    k.push(star.valleyRound);
   });
+  return { pts, k };
+}
+
+/**
+ * The star outline: six rounded tips with a soft valley between each pair. A valley sits halfway
+ * between two axes, cut in from the shorter neighbour by `STAR.pointy`.
+ */
+export function starPath(dna: Dna, look: Partial<StarLook> = {}): string {
+  const { pts, k } = starPoints(dna, look);
   return spline(pts, k);
 }
 
