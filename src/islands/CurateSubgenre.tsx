@@ -18,6 +18,7 @@ import CurateAddTrack from './CurateAddTrack';
 import MoreSheet from './curate/MoreSheet';
 import MoveNotice from './curate/MoveNotice';
 import RankControls from './curate/RankControls';
+import Spinner from './curate/Spinner';
 import TopTenDivider from './curate/TopTenDivider';
 import type { ActResult, ApiError, Snapshot } from './curate/types';
 import PlayButton from './PlayButton';
@@ -35,6 +36,8 @@ const RANK_KEYS: Record<string, ReorderAction> = {
 };
 
 const STEP = 0.05;
+/** How long a finger rests on a ranked row before the row starts to drag. */
+const LONG_PRESS_MS = 250;
 const MIN_CONF = 0.5;
 const MAX_CONF = 1;
 /** How long the Undo toast stays after a reject. */
@@ -141,6 +144,9 @@ function CurateList({
   const [moved, setMoved] = useState<ActResult['moved'] | null>(null);
   const [undo, setUndo] = useState<{ id: string; title: string } | null>(null);
   const [announcement, setAnnouncement] = useState('');
+  /** Saves in flight (the queue sends one at a time), and an add or search in progress. */
+  const [pending, setPending] = useState(0);
+  const [addBusy, setAddBusy] = useState(false);
   const [drag, setDragState] = useState<DragState | null>(null);
   const [switcher, setSwitcher] = useState<{
     open: boolean;
@@ -228,6 +234,7 @@ function CurateList({
     (id: string, action: CurateAction): Promise<ActResult | null> => {
       // One request at a time, in key-press order: the server file is the source of truth. Each
       // answer carries the file's new version, which the next request sends back.
+      setPending((n) => n + 1);
       const run = queue.current.then(async (): Promise<ActResult | null> => {
         try {
           const r = await fetch(`${apiBase}/${slug}`, {
@@ -247,6 +254,8 @@ function CurateList({
         } catch (e) {
           setError(e instanceof Error ? e.message : String(e));
           return null;
+        } finally {
+          setPending((n) => n - 1);
         }
       });
       queue.current = run;
@@ -451,8 +460,71 @@ function CurateList({
     return () => document.removeEventListener('keydown', onKey, true);
   }, [select, playTrack, approve, decide, rank, announce, readOnly, stepConf, undo, undoReject]);
 
-  // ----------------------------------------------------------- touch drag
-  const dragMove = (e: React.PointerEvent<HTMLElement>) => {
+  // ------------------------------------------------------------ row drag
+  // A ranked row is dragged by pressing on it, with pointer events. A mouse starts after a few
+  // pixels of movement; touch (and pen) after a short press, so a swipe still scrolls the page.
+  const press = useRef<{
+    id: string;
+    el: HTMLElement;
+    pointerId: number;
+    x: number;
+    y: number;
+    touch: boolean;
+    started: boolean;
+    timer?: ReturnType<typeof setTimeout>;
+  } | null>(null);
+  /** A drag ended on the title button: the click that follows must not select the row. */
+  const swallowClick = useRef(false);
+  const noScroll = useRef((e: TouchEvent) => e.cancelable && e.preventDefault());
+
+  const startDrag = () => {
+    const p = press.current;
+    if (!p || p.started) return;
+    p.started = true;
+    try {
+      p.el.setPointerCapture(p.pointerId);
+    } catch {
+      // A pointer the browser no longer knows (it ended already): the drag still follows the events.
+    }
+    // Once the drag has started the page must not scroll under the finger.
+    window.addEventListener('touchmove', noScroll.current, { passive: false });
+    navigator.vibrate?.(10);
+    setDrag({ id: p.id });
+  };
+  const endPress = () => {
+    const p = press.current;
+    if (!p) return;
+    clearTimeout(p.timer);
+    window.removeEventListener('touchmove', noScroll.current);
+    if (p.el.hasPointerCapture(p.pointerId)) p.el.releasePointerCapture(p.pointerId);
+    press.current = null;
+  };
+  const pressDown = (e: React.PointerEvent<HTMLElement>, t: Track) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (pending > 0 || (e.target as HTMLElement).closest('[data-no-drag], input, select')) return;
+    endPress();
+    const touch = e.pointerType !== 'mouse';
+    press.current = {
+      id: t.id,
+      el: e.currentTarget,
+      pointerId: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      touch,
+      started: false,
+      timer: touch ? setTimeout(startDrag, LONG_PRESS_MS) : undefined,
+    };
+  };
+  const pressMove = (e: React.PointerEvent<HTMLElement>) => {
+    const p = press.current;
+    if (!p) return;
+    if (!p.started) {
+      const moved = Math.hypot(e.clientX - p.x, e.clientY - p.y);
+      // A touch that moves before the press is long enough is a scroll: let it.
+      if (p.touch && moved > 10) endPress();
+      else if (!p.touch && moved > 6) startDrag();
+      return;
+    }
     const d = dragRef.current;
     if (!d) return;
     // Near the top or bottom edge the page scrolls, so a long list can be dragged through.
@@ -470,12 +542,15 @@ function CurateList({
     const after = e.clientY > box.top + box.height / 2;
     if (d.overId !== overId || d.after !== after) setDrag({ id: d.id, overId, after });
   };
-  const dragEnd = (e: React.PointerEvent<HTMLElement>, commit: boolean) => {
+  const pressEnd = (commit: boolean) => {
+    const p = press.current;
     const d = dragRef.current;
-    if (!d) return;
+    const started = !!p?.started;
+    endPress();
+    if (!started || !d) return;
+    swallowClick.current = true;
+    setTimeout(() => (swallowClick.current = false), 0);
     setDrag(null);
-    if (e.currentTarget.hasPointerCapture(e.pointerId))
-      e.currentTarget.releasePointerCapture(e.pointerId);
     if (!commit || !d.overId || d.after === undefined) return;
     const toRank = dropRank(rankedIds, d.id, d.overId, d.after);
     const dragged = tracks.find((x) => x.id === d.id);
@@ -524,7 +599,8 @@ function CurateList({
   const todoCount = tracks.filter((t) => t.status === 'candidate').length;
   const rejectedCount = tracks.filter((t) => t.status === 'rejected').length;
   const showBar = !readOnly && selected && view !== 'rejected';
-  const hasToast = !readOnly && (error || moved || undo);
+  const saving = pending > 0 || addBusy;
+  const hasToast = !readOnly && (error || moved || undo || saving);
 
   const tabs: { value: Exclude<View, 'rejected'>; label: string }[] = [
     { value: 'todo', label: `To hear (${todoCount})` },
@@ -551,29 +627,26 @@ function CurateList({
         data-status={t.status}
         data-rank={rankNo}
         aria-current={isSel ? 'true' : undefined}
-        className={`scroll-mt-4 scroll-mb-44 rounded-xl border-2 p-3 ${
+        className={`scroll-mt-4 scroll-mb-44 rounded-xl border-2 p-3 ${ranked ? 'curate-draggable' : ''} ${
           isSel ? 'border-accent bg-surface-raised' : 'border-border'
         } ${drag?.id === t.id ? 'opacity-40' : ''}`}
         style={dropShadow ? { boxShadow: dropShadow } : undefined}
+        {...(ranked
+          ? {
+              onPointerDown: (e: React.PointerEvent<HTMLElement>) => pressDown(e, t),
+              onPointerMove: pressMove,
+              onPointerUp: () => pressEnd(true),
+              onPointerCancel: () => pressEnd(false),
+              onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
+              onClickCapture: (e: React.MouseEvent) => {
+                if (!swallowClick.current) return;
+                e.preventDefault();
+                e.stopPropagation();
+              },
+            }
+          : {})}
       >
         <div className="flex items-center gap-2">
-          {ranked ? (
-            <span
-              data-testid="drag-handle"
-              aria-hidden="true"
-              className="curate-handle -ml-2"
-              onPointerDown={(e) => {
-                if (e.pointerType === 'mouse' && e.button !== 0) return;
-                e.currentTarget.setPointerCapture(e.pointerId);
-                setDrag({ id: t.id });
-              }}
-              onPointerMove={dragMove}
-              onPointerUp={(e) => dragEnd(e, true)}
-              onPointerCancel={(e) => dragEnd(e, false)}
-            >
-              ⠿
-            </span>
-          ) : null}
           {rankNo !== undefined ? (
             <span
               data-testid="rank"
@@ -584,12 +657,14 @@ function CurateList({
             </span>
           ) : null}
           {pid ? (
-            <PlayButton
-              trackId={pid}
-              title={t.title}
-              artist={t.artist_display}
-              className={isSel ? 'size-14 min-h-14 min-w-14' : 'size-12 min-h-12 min-w-12'}
-            />
+            <span data-no-drag>
+              <PlayButton
+                trackId={pid}
+                title={t.title}
+                artist={t.artist_display}
+                className={isSel ? 'size-14 min-h-14 min-w-14' : 'size-12 min-h-12 min-w-12'}
+              />
+            </span>
           ) : (
             <span className="text-sm text-text-muted">No preview id</span>
           )}
@@ -602,12 +677,11 @@ function CurateList({
               e.currentTarget.blur();
             }}
           >
-            <span className="block truncate font-semibold">{t.title}</span>
-            <span className="block truncate text-sm text-text-muted">{t.artist_display}</span>
+            <span className="line-clamp-2 break-words font-semibold">{t.title}</span>
+            <span className="line-clamp-2 break-words text-sm text-text-muted">
+              {t.artist_display}
+            </span>
           </button>
-          <span className="shrink-0 text-right text-sm tabular-nums" data-testid="bpm">
-            {t.bpm ? `${t.bpm} BPM` : 'BPM unknown'}
-          </span>
         </div>
 
         {view === 'ranked' && t.status === 'approved' && !eligible ? (
@@ -621,6 +695,7 @@ function CurateList({
             <button
               type="button"
               className={`${bigBtn} w-full border-text-muted hover:bg-surface-raised`}
+              disabled={saving}
               onClick={() => decide(t, { type: 'reset' })}
             >
               Restore to To hear
@@ -628,27 +703,7 @@ function CurateList({
           </div>
         ) : null}
 
-        {isSel ? (
-          <div className="mt-2">
-            <ul className="flex flex-wrap gap-2 text-sm text-text-muted" aria-label="Labels">
-              {t.labels.length === 0 ? <li>No labels yet</li> : null}
-              {t.labels.map((l, i) => (
-                <li key={i} className="rounded border border-border px-2 py-0.5">
-                  {l.source}: {l.subgenre} {l.confidence}
-                </li>
-              ))}
-            </ul>
-            {t.notes ? <p className="mt-2 text-sm text-text-muted">Notes: {t.notes}</p> : null}
-            {!readOnly && t.status === 'candidate' ? (
-              <p className="mt-2 text-sm">
-                Confidence{' '}
-                <span data-testid="conf-chip" className="font-semibold tabular-nums">
-                  {confOf(t).toFixed(2)}
-                </span>
-              </p>
-            ) : null}
-          </div>
-        ) : null}
+        {t.notes ? <p className="mt-2 text-sm text-text-muted">Notes: {t.notes}</p> : null}
       </li>
     );
   };
@@ -661,7 +716,7 @@ function CurateList({
   });
 
   return (
-    <div data-curate-screen className="pb-44">
+    <div data-curate-screen aria-busy={saving} className="pb-44">
       <header>
         <p className="text-sm">
           <a href={pageBase} className="inline-flex min-h-12 items-center">
@@ -759,6 +814,9 @@ function CurateList({
             </p>
           )}
         </details>
+        <p className="sr-only" role="status" aria-live="polite" data-testid="curate-saving-live">
+          {saving ? 'Saving…' : ''}
+        </p>
         <p
           className="sr-only"
           role="status"
@@ -781,6 +839,7 @@ function CurateList({
           slug={slug}
           open={addOpen}
           onOpenChange={setAddOpen}
+          onBusyChange={setAddBusy}
           onAdded={(snapshot, trackId) => {
             version.current = (snapshot as Snapshot).version;
             setSnap(snapshot as Snapshot);
@@ -872,6 +931,11 @@ function CurateList({
 
       {showBar || hasToast ? (
         <div className="curate-bar" data-curate-bar>
+          {saving ? (
+            <p aria-hidden="true" className="px-1">
+              <Spinner label="Saving…" />
+            </p>
+          ) : null}
           {error ? (
             <p role="alert" data-testid="curate-error" className="font-semibold text-danger">
               {error}
@@ -901,7 +965,8 @@ function CurateList({
               <span className="min-w-0 truncate">Rejected: {undo.title}</span>
               <button
                 type="button"
-                className="inline-flex min-h-12 items-center px-3 font-bold underline"
+                className="inline-flex min-h-12 items-center px-3 font-bold underline disabled:opacity-50"
+                disabled={saving}
                 onClick={undoReject}
               >
                 Undo
@@ -914,6 +979,7 @@ function CurateList({
                 <>
                   <button
                     type="button"
+                    disabled={saving}
                     className={`${bigBtn} flex-1 border-text-muted hover:bg-surface-raised`}
                     onClick={(e) => {
                       decide(selected, { type: 'reject' });
@@ -932,6 +998,7 @@ function CurateList({
                   </button>
                   <button
                     type="button"
+                    disabled={saving}
                     className={`${bigBtn} flex-1 border-accent bg-accent text-on-accent hover:bg-accent-hover`}
                     onClick={(e) => {
                       approve(selected);
@@ -948,6 +1015,7 @@ function CurateList({
                       title={selected.title}
                       rank={rankOfId(selected.id) as number}
                       count={rankedIds.length}
+                      busy={saving}
                       onMove={(action) => rank(selected, action)}
                     />
                   ) : null}
@@ -975,6 +1043,7 @@ function CurateList({
           step={STEP}
           others={others}
           onStep={selected.status === 'candidate' ? (d) => stepConf(selected, d) : null}
+          busy={saving}
           onNote={(notes) => void send(selected.id, { type: 'note', notes })}
           onMove={(to) => decide(selected, { type: 'move', to })}
           onReset={

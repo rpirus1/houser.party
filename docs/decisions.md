@@ -587,6 +587,7 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - On the curate screens the site's floating tab bar (phones) and the mini-player are hidden (`src/styles/curate.css`): the bottom edge belongs to the action bar, and the focused card has its own big play button.
   - **Test tooling:** `axe-core` as a **devDependency** (already in the lockfile through eslint-plugin-jsx-a11y), injected into the page by the e2e spec. No runtime dependency.
 - **Consequences:** The e2e specs for the curation UI and the admin shell were rewritten for the new layout. The mount props `apiBase`, `pageBase` and `readOnly` are unchanged; `/admin/<slug>/` (read-only) shows the same tabs without any bar or handle. The astro dev toolbar covers the bottom centre of a phone screen in `astro dev`, so the e2e hides it.
+- **Follow-up (4 Dec, Ruslan's first day on the phone):** BPM and the handle icon are gone from the rows; the row shows rank, play, title (two lines), artist and notes, and the labels list moved into More. Saves show a spinner plus "Saving…" (words stay under `prefers-reduced-motion`) and disable the action buttons until the answer arrives; keys still queue. Ranked rows drag by pressing anywhere on them except the play button: mouse after 6 px, touch after 250 ms at rest (a swipe before that scrolls; once the drag starts, `touchmove` is cancelled). A drag swallows the click that follows it.
 
 ## D60 — Hosted curation: one commit per change on `curation`, Publish merges on green (4 Dec 2026)
 

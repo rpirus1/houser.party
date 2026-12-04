@@ -21,6 +21,7 @@ export default function MoreSheet({
   onNote,
   onMove,
   onReset,
+  busy,
   onClose,
 }: {
   track: Track;
@@ -33,6 +34,8 @@ export default function MoreSheet({
   onNote: (notes: string) => void;
   onMove: (to: string) => void;
   onReset: (() => void) | null;
+  /** A save is in flight: the buttons that would add another wait. */
+  busy: boolean;
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -92,6 +95,15 @@ export default function MoreSheet({
             More: {track.title}
           </h2>
 
+          <ul className="flex flex-wrap gap-2 text-sm text-text-muted" aria-label="Labels">
+            {track.labels.length === 0 ? <li>No labels yet</li> : null}
+            {track.labels.map((l, i) => (
+              <li key={i} className="rounded border border-border px-2 py-0.5">
+                {l.source}: {l.subgenre} {l.confidence}
+              </li>
+            ))}
+          </ul>
+
           {onStep ? (
             <div role="group" aria-label="Confidence" className="flex items-center gap-3">
               <span className="text-sm font-semibold">Confidence</span>
@@ -129,6 +141,7 @@ export default function MoreSheet({
               data-field="belongs"
               className={field}
               value=""
+              disabled={busy}
               onChange={(e) => {
                 const to = e.currentTarget.value;
                 e.currentTarget.blur();
@@ -178,7 +191,8 @@ export default function MoreSheet({
           {onReset ? (
             <button
               type="button"
-              className="min-h-12 rounded-lg border-2 border-text-muted px-4 font-semibold hover:bg-surface-raised"
+              disabled={busy}
+              className="min-h-12 rounded-lg border-2 border-text-muted px-4 font-semibold hover:bg-surface-raised disabled:opacity-50"
               onClick={() => {
                 onReset();
                 onClose();

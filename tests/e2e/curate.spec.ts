@@ -130,8 +130,12 @@ test.describe('curation UI at phone width (astro dev, temp fixtures)', () => {
     const alpha = row(page, 'alpha-one');
     await focused(page, 'alpha-one');
     await expect(alpha.getByRole('button', { name: /Play preview: Alpha One/ })).toBeVisible();
-    await expect(alpha.getByTestId('bpm')).toHaveText('119.5 BPM');
-    await expect(row(page, 'gamma-three').getByTestId('bpm')).toHaveText('BPM unknown');
+    // No BPM on the rows, known or not (the data stays in the YAML).
+    await expect(page.getByTestId('bpm')).toHaveCount(0);
+    await expect(page.getByTestId('track-row').filter({ hasText: /BPM/ })).toHaveCount(0);
+    // No curator chip either: the labels live in the More sheet.
+    await expect(alpha).not.toContainText('curator');
+    await expect(page.locator('[data-testid="drag-handle"]')).toHaveCount(0);
     await expect(page.getByTestId('rejected-link')).toHaveText('Rejected (1)');
     expect(await noSideScroll(page)).toBe(true);
 
@@ -268,7 +272,6 @@ test.describe('curation UI at phone width (astro dev, temp fixtures)', () => {
 
   test('More: the confidence stepper sets the curator label (D17 floor 0.8)', async ({ page }) => {
     await open(page);
-    await expect(page.getByTestId('conf-chip')).toHaveText('0.90');
     await openMore(page);
     const out = page.getByTestId('confidence');
     await expect(out).toHaveText('0.90');
@@ -276,7 +279,6 @@ test.describe('curation UI at phone width (astro dev, temp fixtures)', () => {
     await page.getByRole('button', { name: 'Lower confidence' }).click();
     await expect(out).toHaveText('0.80');
     await page.getByRole('button', { name: 'Done' }).click();
-    await expect(page.getByTestId('conf-chip')).toHaveText('0.80');
     await bar(page).getByRole('button', { name: 'Approve' }).click();
     await expect(page.getByTestId('curate-eligible')).toHaveText('Game-eligible 2');
     expect(file('deep-house')).toMatch(
@@ -286,9 +288,10 @@ test.describe('curation UI at phone width (astro dev, temp fixtures)', () => {
     // Below the floor: approved, but not game-eligible.
     await page.keyboard.press('[');
     await page.keyboard.press('[');
-    await expect(page.getByTestId('conf-chip')).toHaveText('0.80');
     await page.keyboard.press('[');
-    await expect(page.getByTestId('conf-chip')).toHaveText('0.75');
+    await openMore(page);
+    await expect(page.getByTestId('confidence')).toHaveText('0.75');
+    await page.keyboard.press('Escape');
     await page.keyboard.press('a');
     await expect(page.getByTestId('curate-approved')).toHaveText('Approved 3/10');
     await expect(page.getByTestId('curate-eligible')).toHaveText('Game-eligible 2');
@@ -373,7 +376,6 @@ test.describe('curation UI at phone width (astro dev, temp fixtures)', () => {
     const added = row(page, 'artist-h-handpicked-groove');
     await expect(added).toHaveAttribute('data-status', 'candidate');
     await focused(page, 'artist-h-handpicked-groove');
-    await expect(added.getByTestId('bpm')).toHaveText('120.5 BPM');
     await expect(page.getByTestId('track-row')).toHaveCount(4);
     const text = file('deep-house');
     expect(text).toContain('id: artist-h-handpicked-groove');
@@ -509,9 +511,11 @@ test.describe('curation UI at phone width (astro dev, temp fixtures)', () => {
     await expect(row(page, 'tech-12')).toHaveAttribute('data-rank', '12');
   });
 
-  /** Drags one row's handle onto another with real pointer events (mouse here; touch is the same events). */
+  /** Drags one row (pressing on its title) onto another with real pointer events. */
   async function dragRow(page: Page, fromId: string, toId: string, half: 'upper' | 'lower') {
-    const handle = await row(page, fromId).getByTestId('drag-handle').boundingBox();
+    const handle = await row(page, fromId)
+      .getByRole('button', { name: /^Tech / })
+      .boundingBox();
     const target = await row(page, toId).boundingBox();
     if (!handle || !target) throw new Error('row not rendered');
     await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2);
@@ -527,7 +531,7 @@ test.describe('curation UI at phone width (astro dev, temp fixtures)', () => {
     await page.mouse.up();
   }
 
-  test('dragging a row by its handle (pointer events) changes the rank and the YAML', async ({
+  test('dragging a row (pointer events, no handle) changes the rank and the YAML', async ({
     page,
   }) => {
     // Only the top of a 12-row list is above the action bar on a phone: drag among the first rows.
@@ -727,6 +731,125 @@ test.describe('curation UI at phone width (astro dev, temp fixtures)', () => {
     await expect(row(page, 'tech-02')).toHaveAttribute('data-rank', '1');
   });
 
+  // ------------------------------------------------- phone feedback (follow-up)
+
+  /** Pointer events as a finger sends them (Playwright's mouse sends mouse ones). */
+  async function touch(
+    page: Page,
+    id: string,
+    type: 'pointerdown' | 'pointermove' | 'pointerup',
+    at: { x: number; y: number },
+  ) {
+    await row(page, id).dispatchEvent(type, {
+      pointerType: 'touch',
+      pointerId: 7,
+      isPrimary: true,
+      button: 0,
+      bubbles: true,
+      clientX: at.x,
+      clientY: at.y,
+    });
+  }
+  async function centre(page: Page, id: string) {
+    const box = await row(page, id).boundingBox();
+    if (!box) throw new Error('row not rendered');
+    return { x: box.x + 60, y: box.y + box.height / 2, box };
+  }
+
+  test('touch: a short press starts the drag and a swipe before it still scrolls', async ({
+    page,
+  }) => {
+    await openRanked(page, 1);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const from = await centre(page, 'tech-02');
+    const to = await centre(page, 'tech-01');
+
+    // A finger that moves at once is a scroll: no drag, nothing saved.
+    const before = file('tech-house');
+    await touch(page, 'tech-02', 'pointerdown', from);
+    await touch(page, 'tech-02', 'pointermove', { x: from.x, y: from.y - 40 });
+    await page.waitForTimeout(400);
+    await touch(page, 'tech-02', 'pointermove', { x: to.x, y: to.box.y + 4 });
+    await touch(page, 'tech-02', 'pointerup', { x: to.x, y: to.box.y + 4 });
+    await page.waitForTimeout(300);
+    expect(file('tech-house')).toBe(before);
+
+    // Resting ~250 ms first, then moving: the row drags to #1.
+    await touch(page, 'tech-02', 'pointerdown', from);
+    await page.waitForTimeout(400);
+    await touch(page, 'tech-02', 'pointermove', { x: to.x, y: to.box.y + 4 });
+    await touch(page, 'tech-02', 'pointerup', { x: to.x, y: to.box.y + 4 });
+    await expect(row(page, 'tech-02')).toHaveAttribute('data-rank', '1');
+    await expect.poll(() => idsIn(file('tech-house')).slice(0, 4)).toEqual(tech(2, 1, 3, 4));
+  });
+
+  test('a spinner and "Saving…" show while a save is in flight; the buttons wait', async ({
+    page,
+  }) => {
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((r) => (release = r));
+    await page.route('**/api/dev/curate/deep-house', async (route) => {
+      if (route.request().method() !== 'POST') return route.fallback();
+      await gate;
+      return route.fallback();
+    });
+    await open(page);
+    await bar(page).getByRole('button', { name: 'Approve' }).click();
+
+    const saving = bar(page).getByTestId('curate-saving');
+    await expect(saving).toHaveText('Saving…');
+    await expect(page.locator('[data-curate-screen]')).toHaveAttribute('aria-busy', 'true');
+    await expect(page.getByTestId('curate-saving-live')).toHaveText('Saving…');
+    await expect(bar(page).getByRole('button', { name: 'Approve' })).toBeDisabled();
+    await expect(bar(page).getByRole('button', { name: 'Reject' })).toBeDisabled();
+
+    release();
+    await expect(saving).toHaveCount(0);
+    await expect(page.locator('[data-curate-screen]')).toHaveAttribute('aria-busy', 'false');
+    await expect(page.getByTestId('curate-approved')).toHaveText('Approved 2/10');
+    await expect(bar(page).getByRole('button', { name: 'Approve' })).toBeEnabled();
+  });
+
+  test('reduced motion: the spinner animation is gone, the words stay', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((r) => (release = r));
+    await page.route('**/api/dev/curate/deep-house', async (route) => {
+      if (route.request().method() !== 'POST') return route.fallback();
+      await gate;
+      return route.fallback();
+    });
+    await open(page);
+    await bar(page).getByRole('button', { name: 'Reject' }).click();
+    await expect(bar(page).getByTestId('curate-saving')).toHaveText('Saving…');
+    await expect(bar(page).locator('.curate-spinner')).toBeHidden();
+    release();
+    await expect(bar(page).getByTestId('curate-saving')).toHaveCount(0);
+  });
+
+  test('the curator chip is in the More sheet, not on the row', async ({ page }) => {
+    await open(page, 'deep-house');
+    await page.getByRole('tab', { name: /^Ranked/ }).click();
+    await focused(page, 'delta-four');
+    await expect(row(page, 'delta-four')).not.toContainText('curator');
+    await openMore(page);
+    await expect(page.getByTestId('more-sheet')).toContainText('curator: deep-house 0.85');
+    await expect(page.getByTestId('more-sheet')).toContainText('discogs: deep-house 1');
+  });
+
+  test('long titles get two lines, not "The R…"', async ({ page }) => {
+    await open(page);
+    const title = row(page, 'alpha-one').locator('span.line-clamp-2').first();
+    expect(await title.evaluate((el) => getComputedStyle(el).webkitLineClamp)).toBe('2');
+    await page.evaluate(() => {
+      const el = document.querySelector('[data-track-id="alpha-one"] span.line-clamp-2');
+      if (el) el.textContent = 'The Rhythm Of The Night (Extended Club Mix With A Very Long Name)';
+    });
+    const box = await title.boundingBox();
+    expect(box?.height).toBeGreaterThan(30); // wraps onto a second line
+    expect(await noSideScroll(page)).toBe(true);
+  });
+
   test('screenshots for the PR (SHOTS=1)', async ({ page }) => {
     test.skip(!process.env.SHOTS, 'only when asked for');
     const dir = path.resolve('docs/screenshots/p-01c');
@@ -750,7 +873,14 @@ test.describe('curation UI at phone width (astro dev, temp fixtures)', () => {
       await page.waitForTimeout(300);
       await page.screenshot({ path: path.join(dir, `more-${name}.png`) });
       await page.keyboard.press('Escape');
+      await page.route('**/api/dev/curate/tech-house', async (route) => {
+        if (route.request().method() === 'POST') await new Promise((r) => setTimeout(r, 1500));
+        return route.fallback();
+      });
       await bar(page).getByRole('button', { name: 'Reject' }).click();
+      await page.waitForTimeout(300);
+      await page.screenshot({ path: path.join(dir, `saving-${name}.png`) });
+      await expect(bar(page).getByTestId('curate-saving')).toHaveCount(0);
       await page.waitForTimeout(300);
       await page.screenshot({ path: path.join(dir, `undo-${name}.png`) });
     }
