@@ -29,19 +29,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: DJ Seinfeld'
-  - id: dj-seinfeld-peter-xan-modern-dystopia
-    title: Modern Dystopia
-    artist_display: DJ Seinfeld, Peter Xan
-    providers:
-      deezer_id: 4387985131
-      isrc: GBCFB2600815
-    preview_duration: 30
-    labels:
-      - subgenre: lo-fi-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: DJ Seinfeld'
   - id: mall-grab-liverpool-street-in-the-rain
     title: Liverpool Street In The Rain
     artist_display: Mall Grab
@@ -201,6 +188,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: dj-seinfeld-peter-xan-modern-dystopia
+    title: Modern Dystopia
+    artist_display: DJ Seinfeld, Peter Xan
+    providers:
+      deezer_id: 4387985131
+      isrc: GBCFB2600815
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: DJ Seinfeld'
   - id: computer-data-healing
     title: Healing
     artist_display: COMPUTER DATA
