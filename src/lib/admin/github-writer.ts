@@ -1,7 +1,7 @@
 /**
  * Write side of curation on GitHub (P-01b, D60). Every change the panel makes is one commit on the
  * `curation` branch, made through the Git Data API (blobs → tree → commit → ref). The rules are
- * the pure ones in `src/lib/curate/edit.ts`, the same that `/dev/curate` uses, so a track file
+ * the pure ones in `src/lib/curate/edit.ts`, the same the dev-server curation uses, so a track file
  * ends up byte-for-byte the same whichever way it was edited.
  *
  *   - A move is ONE commit that touches both files (D29 wrote two files; D60 replaces that).
