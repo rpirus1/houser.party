@@ -41,6 +41,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Marshall Jefferson'
+  - id: robotman-marshall-jefferson-richie-hawtin-dj-minx-do-da-doo
+    title: Do Da Doo (DJ Minx Remix)
+    artist_display: Robotman, Marshall Jefferson, Richie Hawtin, Dj Minx
+    providers:
+      deezer_id: 4169463212
+      isrc: DEBE72600434
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Marshall Jefferson'
   - id: larry-heard-can-you-feel-it-instrumental
     title: Can You Feel It (Instrumental)
     artist_display: Larry Heard
@@ -120,19 +133,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Steve "Silk" Hurley'
-  - id: robotman-marshall-jefferson-richie-hawtin-dj-minx-do-da-doo
-    title: Do Da Doo (DJ Minx Remix)
-    artist_display: Robotman, Marshall Jefferson, Richie Hawtin, Dj Minx
-    providers:
-      deezer_id: 4169463212
-      isrc: DEBE72600434
-    preview_duration: 30
-    labels:
-      - subgenre: chicago-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Marshall Jefferson'
   - id: chip-e-time-to-jack
     title: Time To Jack
     artist_display: Chip E
