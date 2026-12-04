@@ -16,19 +16,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Ross From Friends'
-  - id: dj-seinfeld-peter-xan-modern-dystopia
-    title: Modern Dystopia
-    artist_display: DJ Seinfeld, Peter Xan
-    providers:
-      deezer_id: 4387985131
-      isrc: GBCFB2600815
-    preview_duration: 30
-    labels:
-      - subgenre: lo-fi-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: DJ Seinfeld'
   - id: milky-mall-grab-just-the-way-you-are
     title: Just The Way You Are
     artist_display: Milky, Mall Grab
@@ -42,6 +29,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mall Grab'
+  - id: dj-seinfeld-peter-xan-modern-dystopia
+    title: Modern Dystopia
+    artist_display: DJ Seinfeld, Peter Xan
+    providers:
+      deezer_id: 4387985131
+      isrc: GBCFB2600815
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: DJ Seinfeld'
   - id: dj-seinfeld-hopecore
     title: Hopecore
     artist_display: DJ Seinfeld
