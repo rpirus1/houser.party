@@ -28,8 +28,8 @@ import {
   type Snapshot,
 } from '../curate/snapshot';
 import { readTracks } from '../curate/yaml-edit';
-import { compare, ensureBranch, readBranch } from './branch';
-import { createGh, ghFailed, type Gh } from './github-api';
+import { compare, ensureBranch, headOf, readBranch } from './branch';
+import { createGh, ghFailed, logRefusal, type Gh } from './github-api';
 import { createGitHubStore, type GitHubStore } from './github-store';
 
 const TRACKS_DIR = 'content/tracks';
@@ -119,8 +119,20 @@ export function createGitHubWriter(opts: GitHubWriterOptions): GitHubWriter {
     const res = await gh.call('PATCH', `/git/refs/heads/${encodeURIComponent(opts.branch)}`, {
       body: { sha: made.sha, force: false },
     });
-    if (res.status === 422 || res.status === 409) throw new RaceError();
-    if (!res.ok) throw ghFailed('saving the change', res);
+    if (res.status === 422 || res.status === 409) {
+      await logRefusal('moving the curation branch', res);
+      // A race only if the branch is still there and moved on since we read it.
+      const now = await headOf(gh, opts.branch);
+      if (now !== null && now !== head) throw new RaceError();
+      throw new CurateError(
+        502,
+        `GitHub refused to move the ${opts.branch} branch (${res.status}) although nothing else changed it. Nothing was saved; check the branch on GitHub.`,
+      );
+    }
+    if (!res.ok) {
+      await logRefusal('moving the curation branch', res);
+      throw ghFailed('saving the change', res);
+    }
     return blobs;
   }
 

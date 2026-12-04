@@ -33,6 +33,21 @@ export function ghFailed(what: string, res: Response): CurateError {
   );
 }
 
+/**
+ * Writes GitHub's refusal to the Worker log (observability): the status and the `message` field
+ * of its JSON answer, nothing else. Never the token, the request or the rest of the body.
+ */
+export async function logRefusal(what: string, res: Response): Promise<void> {
+  let message = '';
+  try {
+    const body = (await res.clone().json()) as { message?: unknown };
+    if (typeof body.message === 'string') message = body.message.slice(0, 300);
+  } catch {
+    // not JSON: the status alone is logged
+  }
+  console.error(`GitHub ${res.status} while ${what}${message ? `: ${message}` : ''}`);
+}
+
 export function createGh(opts: GhOptions): Gh {
   const doFetch = opts.fetch ?? fetch;
   const call: Gh['call'] = (method, path, init = {}) =>
@@ -52,7 +67,10 @@ export function createGh(opts: GhOptions): Gh {
     call,
     async json<T>(method: string, path: string, what: string, body?: unknown): Promise<T> {
       const res = await call(method, path, body === undefined ? {} : { body });
-      if (!res.ok) throw ghFailed(what, res);
+      if (!res.ok) {
+        await logRefusal(what, res);
+        throw ghFailed(what, res);
+      }
       return (await res.json()) as T;
     },
   };
