@@ -82,19 +82,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: DJ Boring'
-  - id: dj-seinfeld-lost-island
-    title: Lost Island
-    artist_display: DJ Seinfeld
-    providers:
-      deezer_id: 1759906707
-      isrc: GBCFB2200335
-    preview_duration: 30
-    labels:
-      - subgenre: lo-fi-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: DJ Seinfeld'
   - id: mall-grab-the-way-i-m-feeling
     title: The Way I'm Feeling
     artist_display: Mall Grab
@@ -240,6 +227,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: dj-seinfeld-lost-island
+    title: Lost Island
+    artist_display: DJ Seinfeld
+    providers:
+      deezer_id: 1759906707
+      isrc: GBCFB2200335
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: DJ Seinfeld'
   - id: loz-goddard-juicy-lucy
     title: Juicy Lucy
     artist_display: Loz Goddard
