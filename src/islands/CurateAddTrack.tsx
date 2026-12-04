@@ -18,7 +18,7 @@ interface Props {
 }
 
 const btn =
-  'inline-flex min-h-11 items-center rounded-md border border-text-muted px-4 py-2 font-semibold hover:bg-surface-raised disabled:opacity-50';
+  'inline-flex min-h-12 items-center rounded-lg border-2 border-text-muted px-4 py-2 font-semibold hover:bg-surface-raised disabled:opacity-50';
 
 const mmss = (s?: number) => (s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '');
 
@@ -84,8 +84,8 @@ export default function CurateAddTrack({ apiBase, slug, open, onOpenChange, onAd
       open={open}
       onToggle={(e) => onOpenChange(e.currentTarget.open)}
     >
-      <summary className="cursor-pointer font-semibold">
-        Add a track yourself <span className="font-normal text-text-muted">(press /)</span>
+      <summary className="flex min-h-12 cursor-pointer items-center font-semibold">
+        Add a track <span className="ml-2 font-normal text-text-muted">(press /)</span>
       </summary>
       <form
         className="mt-3 flex flex-wrap items-end gap-3"
@@ -95,14 +95,14 @@ export default function CurateAddTrack({ apiBase, slug, open, onOpenChange, onAd
         }}
       >
         <label className="flex min-w-64 flex-1 flex-col gap-1 text-sm">
-          Deezer link, ISRC, or artist – title
+          Artist – title, Deezer link or ISRC
           <input
             id="curate-add-input"
             type="text"
             value={q}
             maxLength={200}
-            placeholder="https://www.deezer.com/track/… or Kerri Chandler - Rain"
-            className="min-h-11 rounded-md border border-text-muted bg-surface px-2"
+            placeholder="Artist – title, Deezer link or ISRC"
+            className="min-h-12 rounded-lg border-2 border-text-muted bg-surface px-3 text-base"
             onChange={(e) => setQ(e.currentTarget.value)}
           />
         </label>

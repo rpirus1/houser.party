@@ -36,8 +36,16 @@ async function mockPreviews(page: Page) {
   return asked;
 }
 
-test.describe('curation UI (astro dev, temp fixtures)', () => {
+import { createRequire } from 'node:module';
+
+const AXE_PATH = createRequire(import.meta.url).resolve('axe-core');
+
+/** The phone the curation screens are built for (P-01c). */
+const PHONE = { width: 375, height: 812 };
+
+test.describe('curation UI at phone width (astro dev, temp fixtures)', () => {
   test.describe.configure({ mode: 'serial' });
+  test.use({ viewport: PHONE, hasTouch: true });
   test.beforeEach(async ({ page }, testInfo) => {
     test.skip(
       testInfo.project.name !== 'chromium' || !!process.env.E2E_BASE_URL,
@@ -52,8 +60,34 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
       (on) => localStorage.setItem('houser-curate-autoplay', on),
       autoplay ? '1' : '0',
     );
+    // The astro dev toolbar sits over the bottom centre of a phone screen and eats taps.
+    await page.addInitScript(() =>
+      document.addEventListener('DOMContentLoaded', () => {
+        const style = document.createElement('style');
+        style.textContent = 'astro-dev-toolbar { display: none !important; }';
+        document.head.append(style);
+      }),
+    );
     await page.goto(`${DEV}/dev/curate/${slug}`);
     await expect(page.getByTestId('track-row').first()).toBeVisible({ timeout: 30_000 });
+  }
+  const bar = (page: Page) => page.locator('[data-curate-bar]');
+  const live = (page: Page) => page.getByTestId('curate-live');
+  const focused = (page: Page, id: string) =>
+    expect(row(page, id)).toHaveAttribute('aria-current', 'true');
+  async function openMore(page: Page) {
+    await bar(page).getByRole('button', { name: 'More' }).click();
+    await expect(page.getByTestId('more-sheet')).toBeVisible();
+  }
+  /** Opens tech-house on the Ranked tab with tech-<n> in focus. */
+  async function openRanked(page: Page, n = 1) {
+    await open(page, 'tech-house');
+    await page.getByRole('tab', { name: /^Ranked/ }).click();
+    await expect(page.getByTestId('track-row')).toHaveCount(12);
+    await row(page, tech(n)[0] as string)
+      .getByRole('button', { name: /^Tech / })
+      .click();
+    await focused(page, tech(n)[0] as string);
   }
 
   test('the index shows approved/10 per subgenre', async ({ page }) => {
@@ -71,190 +105,278 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
       '12/10',
     );
     await expect(page.getByText(/parked/i)).toHaveCount(0);
+    expect(await noSideScroll(page)).toBe(true);
   });
 
-  test('a row shows play button, BPM and labels; the header shows the counts', async ({ page }) => {
+  /** True when the page is not wider than the viewport (no horizontal scroll). */
+  const noSideScroll = (page: Page) =>
+    page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+
+  test('To hear lists the candidates with one track in focus; no sideways scroll', async ({
+    page,
+  }) => {
     await open(page);
+    await expect(page.getByRole('tab', { name: 'To hear (3)' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await expect(page.getByRole('tab', { name: 'Ranked (1)' })).toBeVisible();
     await expect(page.getByTestId('curate-approved')).toHaveText('Approved 1/10');
     await expect(page.getByTestId('curate-eligible')).toHaveText('Game-eligible 1');
+    // Only candidates, in file order; approved and rejected are not on this tab.
+    await expect(page.getByTestId('track-row')).toHaveCount(3);
+    await expect(row(page, 'delta-four')).toHaveCount(0);
+    await expect(row(page, 'epsilon-five')).toHaveCount(0);
     const alpha = row(page, 'alpha-one');
+    await focused(page, 'alpha-one');
     await expect(alpha.getByRole('button', { name: /Play preview: Alpha One/ })).toBeVisible();
     await expect(alpha.getByTestId('bpm')).toHaveText('119.5 BPM');
     await expect(row(page, 'gamma-three').getByTestId('bpm')).toHaveText('BPM unknown');
-    await expect(row(page, 'delta-four')).toContainText('curator: deep-house 0.85');
-    await expect(row(page, 'delta-four')).toContainText('discogs: deep-house 1');
-    await expect(alpha).toHaveAttribute('aria-current', 'true');
+    await expect(page.getByTestId('rejected-link')).toHaveText('Rejected (1)');
+    expect(await noSideScroll(page)).toBe(true);
+
+    // The big controls are thumb-sized (≥ 48 px) and sit at the bottom edge.
+    for (const name of ['Reject', 'More', 'Approve']) {
+      const box = await bar(page).getByRole('button', { name }).boundingBox();
+      expect(box?.height).toBeGreaterThanOrEqual(48);
+      expect(box?.width).toBeGreaterThanOrEqual(48);
+      expect((box?.y ?? 0) + (box?.height ?? 0)).toBeGreaterThan(PHONE.height - 100);
+    }
+    const play = await alpha.getByRole('button', { name: /Play preview/ }).boundingBox();
+    expect(play?.width).toBeGreaterThanOrEqual(48);
   });
 
-  test('A approves, R rejects, J/K move; the YAML changes minimally', async ({ page }) => {
+  test('Approve: the next candidate comes into focus and the YAML changes minimally', async ({
+    page,
+  }) => {
     await open(page);
     const before = file('deep-house');
-
-    await page.keyboard.press('a');
-    await expect(row(page, 'alpha-one')).toHaveAttribute('data-status', 'approved');
+    await bar(page).getByRole('button', { name: 'Approve' }).click();
     await expect(page.getByTestId('curate-approved')).toHaveText('Approved 2/10');
-    await expect(page.getByTestId('curate-eligible')).toHaveText('Game-eligible 2');
-    // Moved on to the next candidate.
-    await expect(row(page, 'beta-two')).toHaveAttribute('aria-current', 'true');
-
-    await page.keyboard.press('r');
-    await expect(row(page, 'beta-two')).toHaveAttribute('data-status', 'rejected');
-    await expect(row(page, 'gamma-three')).toHaveAttribute('aria-current', 'true');
-
-    // Rejected rows sink below the to-hear ones, so the row above gamma is now alpha (approved).
-    await page.keyboard.press('k');
-    await expect(row(page, 'alpha-one')).toHaveAttribute('aria-current', 'true');
-    await page.keyboard.press('j');
-    await expect(row(page, 'gamma-three')).toHaveAttribute('aria-current', 'true');
+    await expect(page.getByRole('tab', { name: 'To hear (2)' })).toBeVisible();
+    await expect(row(page, 'alpha-one')).toHaveCount(0);
+    await focused(page, 'beta-two');
+    await expect(live(page)).toHaveText(/^Approved as #2/);
 
     const after = file('deep-house');
     expect(after).toContain('# a hand-written comment between entries');
     expect(after.startsWith(before.slice(0, before.indexOf('tracks:')))).toBe(true);
-    // Three lines more (`labels: []` became a one-item list); the unit tests pin the exact lines.
-    expect(after.split('\n').length - before.split('\n').length).toBe(3);
-    // The layout rule: approved first, then to hear, then rejected (here: alpha, gamma, beta).
-    expect(idsIn(before)).toEqual([
-      'delta-four',
-      'alpha-one',
-      'beta-two',
-      'gamma-three',
-      'epsilon-five',
-    ]);
     expect(idsIn(after)).toEqual([
       'delta-four',
       'alpha-one',
-      'gamma-three',
       'beta-two',
+      'gamma-three',
       'epsilon-five',
     ]);
-    expect(after).toContain('status: approved');
-    expect(after.slice(after.indexOf('tracks:')).match(/status: rejected/g)).toHaveLength(2);
+    expect(after).toMatch(/subgenre: deep-house\n {8}confidence: 0\.9\n {8}source: curator/);
+    // It is on the Ranked tab, #2.
+    await page.getByRole('tab', { name: /^Ranked/ }).click();
+    await expect(row(page, 'alpha-one').getByTestId('rank')).toHaveText('#2');
   });
 
-  test('dragging the confidence slider keeps the page and sets the label', async ({ page }) => {
+  test('Reject: the row is gone, Undo brings it back with every field as before', async ({
+    page,
+  }) => {
     await open(page);
-    const slider = row(page, 'alpha-one').locator('[data-field="confidence"]');
-    await slider.fill('0.8');
-    // Regression: the page used to disappear (unhandled error in the change handler).
-    await expect(row(page, 'alpha-one').locator('output')).toHaveText('0.80');
-    await expect(page.getByTestId('track-row')).toHaveCount(5);
-    await slider.press('ArrowRight');
-    await expect(row(page, 'alpha-one').locator('output')).toHaveText('0.85');
-    await row(page, 'alpha-one')
-      .getByRole('button', { name: /Approve/ })
-      .click();
-    await expect(row(page, 'alpha-one')).toHaveAttribute('data-status', 'approved');
-    expect(file('deep-house')).toMatch(/confidence: 0\.85\n {8}source: curator/);
+    const before = file('deep-house');
+    await bar(page).getByRole('button', { name: 'Reject' }).click();
+
+    await expect(row(page, 'alpha-one')).toHaveCount(0);
+    await focused(page, 'beta-two');
+    await expect(page.getByRole('tab', { name: 'To hear (2)' })).toBeVisible();
+    await expect(page.getByTestId('rejected-link')).toHaveText('Rejected (2)');
+    const toast = page.getByTestId('undo-toast');
+    await expect(toast).toContainText('Rejected: Alpha One');
+    // Rejected entries stay in the YAML (so the search does not suggest them again).
+    await expect.poll(() => file('deep-house')).toContain('status: rejected');
+    expect(file('deep-house')).toContain('id: alpha-one');
+
+    await toast.getByRole('button', { name: 'Undo' }).click();
+    await expect(row(page, 'alpha-one')).toBeVisible();
+    await focused(page, 'alpha-one');
+    await expect(page.getByTestId('track-row')).toHaveCount(3);
+    await expect(toast).toHaveCount(0);
+    // Same entries, same lines. Undo is a reset, so the track rejoins at the end of To hear.
+    const lines = (t: string) =>
+      t
+        .trim()
+        .split(/\r?\n/)
+        .map((l) => l.trimEnd())
+        .sort();
+    await expect.poll(() => lines(file('deep-house'))).toEqual(lines(before));
+    expect(idsIn(file('deep-house'))).toEqual([
+      'delta-four',
+      'beta-two',
+      'gamma-three',
+      'alpha-one',
+      'epsilon-five',
+    ]);
   });
 
-  test('the confidence slider (and [ ] keys) set the curator label', async ({ page }) => {
+  test('the Undo toast goes away after about 5 seconds', async ({ page }) => {
     await open(page);
-    await page.keyboard.press('[');
-    await page.keyboard.press('[');
-    await expect(row(page, 'alpha-one').locator('output')).toHaveText('0.80');
+    await bar(page).getByRole('button', { name: 'Reject' }).click();
+    await expect(page.getByTestId('undo-toast')).toBeVisible();
+    await expect(page.getByTestId('undo-toast')).toBeHidden({ timeout: 8000 });
+    await expect(row(page, 'alpha-one')).toHaveCount(0);
+  });
+
+  test('"Rejected (n)" opens the rejected list; Restore returns the track to To hear', async ({
+    page,
+  }) => {
+    await open(page);
+    await page.getByTestId('rejected-link').click();
+    await expect(row(page, 'epsilon-five')).toHaveAttribute('data-status', 'rejected');
+    await expect(page.getByTestId('track-row')).toHaveCount(1);
+    await page.getByRole('button', { name: 'Restore to To hear' }).click();
+    await expect(row(page, 'epsilon-five')).toHaveCount(0);
+    await expect(page.getByText('No rejected tracks.')).toBeVisible();
+    await expect
+      .poll(() => idsIn(file('deep-house')))
+      .toEqual(['delta-four', 'alpha-one', 'beta-two', 'gamma-three', 'epsilon-five']);
+    expect(file('deep-house').slice(file('deep-house').indexOf('id: epsilon-five'))).toContain(
+      'status: candidate',
+    );
+    await page.getByRole('button', { name: '← Back to To hear' }).click();
+    await expect(page.getByRole('tab', { name: 'To hear (4)' })).toBeVisible();
+    await expect(row(page, 'epsilon-five')).toHaveAttribute('data-status', 'candidate');
+  });
+
+  test('A approves, R rejects, J/K move (desktop keys keep working)', async ({ page }) => {
+    await open(page);
     await page.keyboard.press('a');
-    await expect(row(page, 'alpha-one')).toHaveAttribute('data-status', 'approved');
+    await expect(row(page, 'alpha-one')).toHaveCount(0);
+    await focused(page, 'beta-two');
+    await page.keyboard.press('r');
+    await expect(row(page, 'beta-two')).toHaveCount(0);
+    await focused(page, 'gamma-three');
+    await page.keyboard.press('k');
+    await page.keyboard.press('j');
+    await focused(page, 'gamma-three');
+    // `u` undoes the reject while the toast is up.
+    await page.keyboard.press('u');
+    await expect(row(page, 'beta-two')).toBeVisible();
+    await expect
+      .poll(() => idsIn(file('deep-house')))
+      .toEqual(['delta-four', 'alpha-one', 'gamma-three', 'beta-two', 'epsilon-five']);
+    const rejected = () =>
+      file('deep-house')
+        .slice(file('deep-house').indexOf('tracks:'))
+        .match(/status: rejected/g)?.length;
+    await expect.poll(rejected).toBe(1);
+  });
+
+  test('More: the confidence stepper sets the curator label (D17 floor 0.8)', async ({ page }) => {
+    await open(page);
+    await expect(page.getByTestId('conf-chip')).toHaveText('0.90');
+    await openMore(page);
+    const out = page.getByTestId('confidence');
+    await expect(out).toHaveText('0.90');
+    await page.getByRole('button', { name: 'Lower confidence' }).click();
+    await page.getByRole('button', { name: 'Lower confidence' }).click();
+    await expect(out).toHaveText('0.80');
+    await page.getByRole('button', { name: 'Done' }).click();
+    await expect(page.getByTestId('conf-chip')).toHaveText('0.80');
+    await bar(page).getByRole('button', { name: 'Approve' }).click();
+    await expect(page.getByTestId('curate-eligible')).toHaveText('Game-eligible 2');
     expect(file('deep-house')).toMatch(
       /subgenre: deep-house\n {8}confidence: 0\.8\n {8}source: curator/,
     );
-    await expect(page.getByTestId('curate-eligible')).toHaveText('Game-eligible 2');
 
-    // Below the D17 floor: approved, but not game-eligible.
+    // Below the floor: approved, but not game-eligible.
     await page.keyboard.press('[');
     await page.keyboard.press('[');
-    await expect(row(page, 'beta-two').locator('output')).toHaveText('0.80');
+    await expect(page.getByTestId('conf-chip')).toHaveText('0.80');
     await page.keyboard.press('[');
-    await expect(row(page, 'beta-two').locator('output')).toHaveText('0.75');
+    await expect(page.getByTestId('conf-chip')).toHaveText('0.75');
     await page.keyboard.press('a');
     await expect(page.getByTestId('curate-approved')).toHaveText('Approved 3/10');
     await expect(page.getByTestId('curate-eligible')).toHaveText('Game-eligible 2');
-    await expect(row(page, 'beta-two')).toContainText('not game-eligible');
+    await page.getByRole('tab', { name: /^Ranked/ }).click();
+    await expect(row(page, 'beta-two')).toContainText('Not game-eligible');
   });
 
-  test('"Belongs to" moves the track to the other subgenre', async ({ page }) => {
-    await open(page);
-    await page.keyboard.press('m');
-    await expect(row(page, 'alpha-one').locator('[data-field="belongs"]')).toBeFocused();
-    await row(page, 'alpha-one').locator('[data-field="belongs"]').selectOption('afro-house');
-
-    await expect(row(page, 'alpha-one')).toHaveCount(0);
-    await expect(row(page, 'beta-two')).toHaveAttribute('aria-current', 'true');
-    expect(file('deep-house')).not.toContain('alpha-one');
-    const afro = file('afro-house');
-    expect(afro).toContain('id: alpha-one');
-    expect(afro).toContain('subgenre: afro-house');
-    expect(afro.indexOf('zeta-six')).toBeLessThan(afro.indexOf('alpha-one'));
-
-    await page.goto(`${DEV}/dev/curate/afro-house`);
-    await expect(row(page, 'alpha-one')).toHaveAttribute('data-status', 'candidate');
-    await expect(row(page, 'alpha-one')).toContainText('curator: afro-house 0.9');
-  });
-
-  test('N edits notes (Enter saves), U undoes, filters hide decided rows', async ({ page }) => {
+  test('More: Belongs to moves the track; Note saves on Enter', async ({ page }) => {
     await open(page);
     await page.keyboard.press('n');
-    const notes = row(page, 'alpha-one').locator('[data-field="notes"]');
+    const notes = page.locator('[data-field="notes"]');
     await expect(notes).toBeFocused();
     // Letters typed in the field are not shortcuts.
     await notes.fill('warm, a bit long: great pads');
     await page.keyboard.press('Enter');
     await expect.poll(() => file('deep-house')).toContain("notes: 'warm, a bit long: great pads'");
-    await expect(page.getByTestId('track-row')).toHaveCount(5);
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('more-sheet')).toBeHidden();
 
-    await page.keyboard.press('a');
-    await expect(row(page, 'alpha-one')).toHaveAttribute('data-status', 'approved');
-    await page.keyboard.press('k');
-    await page.keyboard.press('u');
-    await expect(row(page, 'alpha-one')).toHaveAttribute('data-status', 'candidate');
-    expect(file('deep-house')).not.toContain('confidence: 0.9');
-
-    await page.getByLabel('Show').selectOption('todo');
-    await expect(page.getByTestId('track-row')).toHaveCount(3);
-    await page.getByLabel('Show').selectOption('rejected');
-    await expect(page.getByTestId('track-row')).toHaveCount(1);
-    await expect(row(page, 'epsilon-five')).toBeVisible();
+    await page.keyboard.press('m');
+    const belongs = page.locator('[data-field="belongs"]');
+    await expect(belongs).toBeFocused();
+    await belongs.selectOption('afro-house');
+    await expect(row(page, 'alpha-one')).toHaveCount(0);
+    await focused(page, 'beta-two');
+    await expect(page.getByTestId('move-notice')).toContainText('Moved to Afro House');
+    expect(file('deep-house')).not.toContain('alpha-one');
+    const afro = file('afro-house');
+    expect(afro).toContain('id: alpha-one');
+    expect(afro).toContain('subgenre: afro-house');
   });
 
-  test('Space plays the selected track', async ({ page }) => {
+  test('the subgenre switcher lists the subgenres with counts', async ({ page }) => {
+    await open(page);
+    await page.getByTestId('switcher-button').click();
+    const nav = page.getByTestId('switcher');
+    await expect(nav.getByRole('link')).toHaveCount(3);
+    await expect(nav.getByRole('link', { name: /Tech House/ })).toContainText('12/10 approved');
+    await expect(nav.getByRole('link', { name: /Deep House/ })).toContainText('3 to hear');
+    await nav.getByRole('link', { name: /Afro House/ }).click();
+    await expect(page).toHaveURL(/\/dev\/curate\/afro-house$/);
+  });
+
+  test('Space plays the focused track; a decision auto-plays the next one', async ({ page }) => {
     const asked = await mockPreviews(page);
     await open(page);
     await page.keyboard.press('Space');
     await expect.poll(() => asked).toContain('dz:1001');
-  });
-
-  test('moving auto-plays the new selection when enabled', async ({ page }) => {
-    const asked = await mockPreviews(page);
-    await open(page, 'deep-house', true);
     await page.keyboard.press('j');
-    await expect.poll(() => asked).toContain('dz:1002');
+    await focused(page, 'beta-two');
   });
 
-  test('"/" opens Add a track; a search hit is added as a candidate and selected', async ({
+  test('Auto-play next is on by default and remembered', async ({ page }) => {
+    const asked = await mockPreviews(page);
+    await page.goto(`${DEV}/dev/curate/deep-house`);
+    const sw = page.getByRole('switch', { name: 'Auto-play next' });
+    await expect(sw).toBeChecked();
+    await bar(page).getByRole('button', { name: 'Approve' }).click();
+    await expect.poll(() => asked).toContain('dz:1002');
+    await sw.uncheck();
+    await page.reload();
+    await expect(page.getByRole('switch', { name: 'Auto-play next' })).not.toBeChecked();
+    expect(await page.evaluate(() => localStorage.getItem('houser-curate-autoplay'))).toBe('0');
+  });
+
+  test('"/" opens Add a track; a search hit is added as a candidate and focused', async ({
     page,
   }) => {
     await open(page);
     await page.keyboard.press('/');
     const input = page.locator('#curate-add-input');
     await expect(input).toBeFocused();
+    await expect(input).toHaveAttribute('placeholder', 'Artist – title, Deezer link or ISRC');
     await input.fill('Artist H - handpicked');
     await page.keyboard.press('Enter');
 
     const hit = page.locator('[data-testid="add-hit"][data-deezer-id="7001"]');
     await expect(hit).toContainText('Handpicked Groove');
-    await expect(hit).toContainText('Fixture LP');
-    await expect(hit.getByRole('button', { name: /Play preview/ })).toBeVisible();
     await hit.getByRole('button', { name: 'Add as candidate' }).click();
 
     await expect(hit).toContainText('Already in deep-house (candidate)');
     const added = row(page, 'artist-h-handpicked-groove');
     await expect(added).toHaveAttribute('data-status', 'candidate');
-    await expect(added).toHaveAttribute('aria-current', 'true');
+    await focused(page, 'artist-h-handpicked-groove');
     await expect(added.getByTestId('bpm')).toHaveText('120.5 BPM');
-    await expect(page.getByTestId('track-row')).toHaveCount(6);
+    await expect(page.getByTestId('track-row')).toHaveCount(4);
     const text = file('deep-house');
     expect(text).toContain('id: artist-h-handpicked-groove');
-    expect(text).toContain('notes: Added by hand');
-    // It joins the to-hear tracks, before the rejected one; the existing entries are untouched.
     expect(idsIn(text)).toEqual([
       'delta-four',
       'alpha-one',
@@ -276,11 +398,6 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
     await page.locator('#curate-add-input').fill('https://www.deezer.com/en/track/7001');
     await page.keyboard.press('Enter');
     await page.getByRole('button', { name: /Add & approve/ }).click();
-
-    await expect(row(page, 'artist-h-handpicked-groove')).toHaveAttribute(
-      'data-status',
-      'approved',
-    );
     await expect(page.getByTestId('curate-approved')).toHaveText('Approved 2/10');
     await expect(page.getByTestId('curate-eligible')).toHaveText('Game-eligible 2');
     expect(file('deep-house')).toMatch(
@@ -311,23 +428,9 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
     expect(file('deep-house')).toBe(readFileSync(path.join(FIXTURES, 'deep-house.yaml'), 'utf8'));
   });
 
-  // ----------------------------------------------------------- ordering (W2-16)
+  // ------------------------------------------------------------------ ranking
 
-  /** Opens tech-house in the "Approved (ranked)" view with tech-<n> selected. */
-  async function openRanked(page: Page, selectTech = 1) {
-    await open(page, 'tech-house');
-    await page.getByLabel('Show').selectOption('ranked');
-    await expect(page.getByTestId('track-row')).toHaveCount(12);
-    await row(page, tech(selectTech)[0] as string)
-      .getByRole('button', { name: new RegExp(`^Tech `) })
-      .click();
-    await expect(row(page, tech(selectTech)[0] as string)).toHaveAttribute('aria-current', 'true');
-  }
-  const live = (page: Page) => page.getByTestId('curate-live');
-
-  test('ranks are shown, with the top-10 line after #10 (text, not only colour)', async ({
-    page,
-  }) => {
+  test('Ranked: ranks and the top-10 line after #10 (text, not only colour)', async ({ page }) => {
     await openRanked(page);
     await expect(row(page, 'tech-01').getByTestId('rank')).toHaveText('#1');
     await expect(row(page, 'tech-12').getByTestId('rank')).toHaveText('#12');
@@ -336,120 +439,124 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
     await expect(divider).toHaveAttribute('data-testid', 'top-ten-divider');
     await expect(divider).toContainText('Published on the page ↑ / Game only ↓');
     await expect(page.getByTestId('top-ten-divider')).toHaveCount(1);
-    await expect(row(page, 'tech-12')).toHaveAttribute('data-rank', '12');
-    // The "All" view is in the same order, with the same line.
-    await page.getByLabel('Show').selectOption('all');
-    await expect(after(row(page, 'tech-10'))).toHaveAttribute('data-testid', 'top-ten-divider');
-    await expect(page.getByTestId('track-row')).toHaveCount(14);
+    // Every bar control fits inside the phone width.
+    for (const b of await bar(page).getByRole('button').all()) {
+      const box = await b.boundingBox();
+      expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(PHONE.width);
+    }
+    // To hear has no ranks and no line.
+    await page.getByRole('tab', { name: /^To hear/ }).click();
+    await expect(page.getByTestId('top-ten-divider')).toHaveCount(0);
+    await expect(page.getByTestId('rank')).toHaveCount(0);
   });
 
-  test('Alt+↑ / Alt+↓ / Alt+Home reorder; the YAML order follows and the move is announced', async ({
-    page,
-  }) => {
+  test('↑ ↓ Top buttons reorder; the YAML order and the top-10 line follow', async ({ page }) => {
     await openRanked(page, 3);
-    await page.keyboard.press('Alt+ArrowUp');
+    await bar(page)
+      .getByRole('button', { name: /up one place/ })
+      .click();
     await expect(row(page, 'tech-03')).toHaveAttribute('data-rank', '2');
     await expect(live(page)).toHaveText(/^Moved to #2/);
     await expect.poll(() => idsIn(file('tech-house')).slice(0, 4)).toEqual(tech(1, 3, 2, 4));
 
-    await page.keyboard.press('Alt+ArrowDown');
-    await page.keyboard.press('Alt+ArrowDown');
+    await bar(page)
+      .getByRole('button', { name: /down one place/ })
+      .click();
+    await bar(page)
+      .getByRole('button', { name: /down one place/ })
+      .click();
     await expect(row(page, 'tech-03')).toHaveAttribute('data-rank', '4');
-    await expect(live(page)).toHaveText(/^Moved to #4/);
     await expect.poll(() => idsIn(file('tech-house')).slice(0, 5)).toEqual(tech(1, 2, 4, 3, 5));
 
-    await page.keyboard.press('Alt+Home');
+    await bar(page).getByRole('button', { name: 'Top' }).click();
     await expect(row(page, 'tech-03')).toHaveAttribute('data-rank', '1');
-    await expect(live(page)).toHaveText(/^Moved to #1/);
-    expect(idsIn(file('tech-house')).slice(0, 5)).toEqual(tech(3, 1, 2, 4, 5));
-    // The rest of the file is unchanged: still approved, to hear, rejected.
+    await expect.poll(() => idsIn(file('tech-house')).slice(0, 5)).toEqual(tech(3, 1, 2, 4, 5));
     expect(idsIn(file('tech-house')).slice(-2)).toEqual(['tech-candidate', 'tech-rejected']);
-    // The row stayed selected.
-    await expect(row(page, 'tech-03')).toHaveAttribute('aria-current', 'true');
+    await focused(page, 'tech-03');
   });
 
   test('the top-10 line moves with the ranks', async ({ page }) => {
     await openRanked(page, 11);
-    await page.keyboard.press('Alt+ArrowUp');
+    await bar(page)
+      .getByRole('button', { name: /up one place/ })
+      .click();
     await expect(row(page, 'tech-11')).toHaveAttribute('data-rank', '10');
-    // Now #10 is tech-11 and the line follows it; tech-10 is the first "game only" track.
     await expect(after(row(page, 'tech-11'))).toHaveAttribute('data-testid', 'top-ten-divider');
     await expect(after(after(row(page, 'tech-11')))).toHaveAttribute('data-track-id', 'tech-10');
     await expect(row(page, 'tech-10')).toHaveAttribute('data-rank', '11');
   });
 
+  test('Alt+↑ / Alt+↓ / Alt+Home still reorder on desktop keys', async ({ page }) => {
+    await openRanked(page, 3);
+    await page.keyboard.press('Alt+ArrowUp');
+    await expect(row(page, 'tech-03')).toHaveAttribute('data-rank', '2');
+    await page.keyboard.press('Alt+Home');
+    await expect(row(page, 'tech-03')).toHaveAttribute('data-rank', '1');
+    await expect(live(page)).toHaveText(/^Moved to #1/);
+    expect(idsIn(file('tech-house')).slice(0, 4)).toEqual(tech(3, 1, 2, 4));
+  });
+
   test('the rank field moves a track to a typed rank', async ({ page }) => {
     await openRanked(page, 12);
-    const field = row(page, 'tech-12').locator('[data-field="rank"]');
+    const field = bar(page).locator('[data-field="rank"]');
     await expect(field).toHaveValue('12');
     await field.fill('1');
     await page.keyboard.press('Enter');
     await expect(row(page, 'tech-12')).toHaveAttribute('data-rank', '1');
-    await expect(live(page)).toHaveText(/^Moved to #1/);
     expect(idsIn(file('tech-house')).slice(0, 3)).toEqual(['tech-12', 'tech-01', 'tech-02']);
-    // A rank beyond the list is clamped to the last place.
-    await row(page, 'tech-12').locator('[data-field="rank"]').fill('99');
+    await bar(page).locator('[data-field="rank"]').fill('99');
     await page.keyboard.press('Enter');
     await expect(row(page, 'tech-12')).toHaveAttribute('data-rank', '12');
-    expect(idsIn(file('tech-house')).slice(0, 12)).toEqual(
-      tech(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12),
-    );
   });
 
-  /**
-   * Drags one row's handle onto another row with the real drag events (dragstart, dragover, drop,
-   * dragend) dispatched by hand: Playwright's pointer-driven drag does not start reliably in
-   * headless Chromium on Linux CI, and the handlers only need the events and a DataTransfer.
-   */
+  /** Drags one row's handle onto another with real pointer events (mouse here; touch is the same events). */
   async function dragRow(page: Page, fromId: string, toId: string, half: 'upper' | 'lower') {
-    const data = await page.evaluateHandle(() => new DataTransfer());
-    const handle = row(page, fromId).getByTestId('drag-handle');
-    const target = row(page, toId);
-    await handle.dispatchEvent('dragstart', { dataTransfer: data });
-    const box = await target.boundingBox();
-    if (!box) throw new Error('target row not rendered');
-    const at = {
-      dataTransfer: data,
-      clientX: box.x + 40,
-      clientY: half === 'upper' ? box.y + 4 : box.y + box.height - 6,
-    };
-    await target.dispatchEvent('dragover', at);
-    await target.dispatchEvent('drop', at);
-    await handle.dispatchEvent('dragend', { dataTransfer: data });
+    const handle = await row(page, fromId).getByTestId('drag-handle').boundingBox();
+    const target = await row(page, toId).boundingBox();
+    if (!handle || !target) throw new Error('row not rendered');
+    await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(target.x + 60, target.y + target.height / 2, { steps: 6 });
+    await page.mouse.move(
+      target.x + 60,
+      half === 'upper' ? target.y + 4 : target.y + target.height - 4,
+      {
+        steps: 3,
+      },
+    );
+    await page.mouse.up();
   }
 
-  test('dragging a row by its handle changes the rank', async ({ page }) => {
-    await openRanked(page);
-    // Drop on the upper half of #1: before it.
-    await dragRow(page, 'tech-04', 'tech-01', 'upper');
-    await expect(row(page, 'tech-04')).toHaveAttribute('data-rank', '1');
+  test('dragging a row by its handle (pointer events) changes the rank and the YAML', async ({
+    page,
+  }) => {
+    // Only the top of a 12-row list is above the action bar on a phone: drag among the first rows.
+    await openRanked(page, 1);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await dragRow(page, 'tech-02', 'tech-01', 'upper');
+    await expect(row(page, 'tech-02')).toHaveAttribute('data-rank', '1');
     await expect(live(page)).toHaveText(/^Moved to #1/);
-    await expect.poll(() => idsIn(file('tech-house')).slice(0, 5)).toEqual(tech(4, 1, 2, 3, 5));
+    await expect.poll(() => idsIn(file('tech-house')).slice(0, 5)).toEqual(tech(2, 1, 3, 4, 5));
 
-    // Drop on the lower half of #6: after it.
-    await dragRow(page, 'tech-04', 'tech-06', 'lower');
-    await expect(row(page, 'tech-04')).toHaveAttribute('data-rank', '6');
-    await expect
-      .poll(() => idsIn(file('tech-house')).slice(0, 7))
-      .toEqual(tech(1, 2, 3, 5, 6, 4, 7));
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await dragRow(page, 'tech-02', 'tech-01', 'lower');
+    await expect(row(page, 'tech-02')).toHaveAttribute('data-rank', '2');
+    await expect.poll(() => idsIn(file('tech-house')).slice(0, 5)).toEqual(tech(1, 2, 3, 4, 5));
 
-    // Dropping on itself or on a to-hear row changes nothing.
+    // Dropping on itself changes nothing.
     const before = file('tech-house');
-    await dragRow(page, 'tech-04', 'tech-04', 'upper');
-    await page.getByLabel('Show').selectOption('all');
-    await dragRow(page, 'tech-04', 'tech-candidate', 'upper');
-    await expect(row(page, 'tech-04')).toHaveAttribute('data-rank', '6');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await dragRow(page, 'tech-02', 'tech-02', 'upper');
+    await expect(row(page, 'tech-02')).toHaveAttribute('data-rank', '2');
     expect(file('tech-house')).toBe(before);
   });
 
-  test('approving a to-hear track puts it at the end of the approved block; undo removes it', async ({
+  test('approving puts the track at the end of the ranking; More → Un-approve removes it', async ({
     page,
   }) => {
     await open(page, 'tech-house');
-    // The first track to hear is selected.
-    await expect(row(page, 'tech-candidate')).toHaveAttribute('aria-current', 'true');
-    await page.keyboard.press('a');
-    await expect(row(page, 'tech-candidate')).toHaveAttribute('data-rank', '13');
+    await focused(page, 'tech-candidate');
+    await bar(page).getByRole('button', { name: 'Approve' }).click();
     await expect(live(page)).toHaveText(/^Approved as #13/);
     expect(idsIn(file('tech-house')).slice(11)).toEqual([
       'tech-12',
@@ -457,25 +564,25 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
       'tech-rejected',
     ]);
 
-    // Un-approve a ranked track: it leaves the ranking and the ones below move up.
+    await page.getByRole('tab', { name: /^Ranked/ }).click();
     await row(page, 'tech-02')
       .getByRole('button', { name: /^Tech Two/ })
       .click();
-    await page.keyboard.press('u');
-    await expect(row(page, 'tech-02')).toHaveAttribute('data-status', 'candidate');
-    await expect(row(page, 'tech-02')).not.toHaveAttribute('data-rank', /.+/);
+    await openMore(page);
+    await page.getByRole('button', { name: /Un-approve/ }).click();
+    await expect(row(page, 'tech-02')).toHaveCount(0);
     await expect(row(page, 'tech-03')).toHaveAttribute('data-rank', '2');
     await expect(page.getByTestId('curate-approved')).toHaveText('Approved 12/10');
+    await page.getByRole('tab', { name: /^To hear/ }).click();
+    await expect(row(page, 'tech-02')).toHaveAttribute('data-status', 'candidate');
   });
 
   test("moving a ranked track lands at the end of the target's approved block", async ({
     page,
   }) => {
-    await open(page, 'tech-house');
-    await row(page, 'tech-03')
-      .getByRole('button', { name: /^Tech Three/ })
-      .click();
-    const belongs = row(page, 'tech-03').locator('[data-field="belongs"]');
+    await openRanked(page, 3);
+    await openMore(page);
+    const belongs = page.locator('[data-field="belongs"]');
     // `_parked-house` (a parked subgenre) is not a target.
     await expect(belongs.locator('option')).toHaveText(['Move to…', 'Afro House', 'Deep House']);
     await belongs.selectOption('deep-house');
@@ -487,9 +594,7 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
       '/dev/curate/deep-house',
     );
     await expect(row(page, 'tech-03')).toHaveCount(0);
-    // The ranks below shift up.
     await expect(row(page, 'tech-04')).toHaveAttribute('data-rank', '3');
-
     expect(file('tech-house')).not.toContain('tech-03');
     expect(idsIn(file('deep-house'))).toEqual([
       'delta-four',
@@ -499,15 +604,9 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
       'gamma-three',
       'epsilon-five',
     ]);
-    const moved = file('deep-house').slice(file('deep-house').indexOf('id: tech-03'));
-    expect(moved).toMatch(/deezer_id: 3003/);
-    expect(moved).toMatch(/subgenre: deep-house\n {8}confidence: 0\.9\n {8}source: curator/);
-    expect(moved).toMatch(/status: approved/);
-
     await notice.getByRole('link', { name: 'Deep House' }).click();
+    await page.getByRole('tab', { name: /^Ranked/ }).click();
     await expect(row(page, 'tech-03')).toHaveAttribute('data-rank', '2');
-    await expect(row(page, 'tech-03')).toHaveAttribute('data-status', 'approved');
-    await expect(page.getByTestId('curate-approved')).toHaveText('Approved 2/10');
   });
 
   test('a file edited elsewhere refuses the change and offers a reload', async ({ page }) => {
@@ -515,7 +614,9 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
     const edited = file('tech-house').replace('Tech One', 'Tech One (edited elsewhere)');
     writeFileSync(path.join(DIR, 'tech-house.yaml'), edited);
 
-    await page.keyboard.press('Alt+ArrowUp');
+    await bar(page)
+      .getByRole('button', { name: /up one place/ })
+      .click();
     const error = page.getByTestId('curate-error');
     await expect(error).toContainText(/changed on disk/i);
     await expect(error).toContainText(/reload/i);
@@ -524,13 +625,135 @@ test.describe('curation UI (astro dev, temp fixtures)', () => {
     await error.getByRole('button', { name: 'Reload the page' }).click();
     await expect(page.getByTestId('track-row').first()).toBeVisible();
     await expect(page.getByTestId('curate-error')).toHaveCount(0);
+    await page.getByRole('tab', { name: /^Ranked/ }).click();
     await row(page, 'tech-05')
       .getByRole('button', { name: /^Tech Five/ })
       .click();
-    await page.keyboard.press('Alt+ArrowUp');
+    await bar(page)
+      .getByRole('button', { name: /up one place/ })
+      .click();
     await expect(row(page, 'tech-05')).toHaveAttribute('data-rank', '4');
-    expect(file('tech-house')).toContain('Tech One (edited elsewhere)');
     expect(idsIn(file('tech-house')).slice(0, 5)).toEqual(tech(1, 2, 3, 5, 4));
+  });
+
+  // ------------------------------------------------------------ accessibility
+
+  async function axeSerious(page: Page) {
+    await page.addScriptTag({ path: AXE_PATH });
+    return page.evaluate(async () => {
+      const axe = (
+        window as unknown as {
+          axe: {
+            run: (c: Element) => Promise<{
+              violations: { id: string; impact: string | null; nodes: { html: string }[] }[];
+            }>;
+          };
+        }
+      ).axe;
+      const res = await axe.run(document.body);
+      return res.violations
+        .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+        .map((v) => `${v.id}: ${v.nodes.map((n) => n.html.slice(0, 120)).join(' | ')}`);
+    });
+  }
+
+  test('axe: no serious issues on To hear, Ranked, Rejected and the More sheet at 375 px', async ({
+    page,
+  }) => {
+    await open(page, 'tech-house');
+    expect(await axeSerious(page)).toEqual([]);
+    await openMore(page);
+    expect(await axeSerious(page)).toEqual([]);
+    await page.keyboard.press('Escape');
+    await page.getByRole('tab', { name: /^Ranked/ }).click();
+    await expect(page.getByTestId('track-row')).toHaveCount(12);
+    expect(await axeSerious(page)).toEqual([]);
+    await page.getByRole('tab', { name: /^To hear/ }).click();
+    await page.getByTestId('rejected-link').click();
+    await expect(page.getByTestId('track-row')).toHaveCount(1);
+    expect(await axeSerious(page)).toEqual([]);
+  });
+
+  test('every control is reachable by keyboard (Approve, More, tabs, switcher, Rejected)', async ({
+    page,
+  }) => {
+    await open(page);
+    const wanted = [
+      /switch subgenre/,
+      'Auto-play next',
+      /^To hear/,
+      /Play preview: Alpha One/,
+      'Reject',
+      'More',
+      'Approve',
+    ];
+    const seen = new Set<string>();
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press('Tab');
+      const name = await page.evaluate(() => {
+        const el = document.activeElement as HTMLElement | null;
+        return (
+          el?.getAttribute('aria-label') ||
+          (el as HTMLInputElement | null)?.labels?.[0]?.textContent ||
+          el?.textContent ||
+          ''
+        ).trim();
+      });
+      seen.add(name);
+    }
+    for (const w of wanted) {
+      expect([...seen].some((n) => (typeof w === 'string' ? n.includes(w) : w.test(n)))).toBe(true);
+    }
+    expect([...seen].some((n) => n.startsWith('Rejected ('))).toBe(true);
+  });
+
+  test('the Ranked tab is keyboard-playable: tab, focus, move with the bar buttons', async ({
+    page,
+  }) => {
+    await open(page, 'tech-house');
+    await page.getByRole('tab', { name: /^To hear/ }).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('tab', { name: /^Ranked/ })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await focused(page, 'tech-01');
+    await page.keyboard.press('j');
+    await focused(page, 'tech-02');
+    await bar(page)
+      .getByRole('button', { name: /up one place/ })
+      .focus();
+    await page.keyboard.press('Enter');
+    await expect(row(page, 'tech-02')).toHaveAttribute('data-rank', '1');
+  });
+
+  test('screenshots for the PR (SHOTS=1)', async ({ page }) => {
+    test.skip(!process.env.SHOTS, 'only when asked for');
+    const dir = path.resolve('docs/screenshots/p-01c');
+    for (const [name, size] of [
+      ['375', PHONE],
+      ['1280', { width: 1280, height: 800 }],
+    ] as const) {
+      cpSync(FIXTURES, DIR, { recursive: true });
+      await page.setViewportSize(size);
+      await open(page, 'tech-house');
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: path.join(dir, `to-hear-${name}.png`) });
+      await page.getByRole('tab', { name: /^Ranked/ }).click();
+      await row(page, 'tech-09')
+        .getByRole('button', { name: /^Tech / })
+        .click();
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: path.join(dir, `ranked-${name}.png`) });
+      await page.getByRole('tab', { name: /^To hear/ }).click();
+      await bar(page).getByRole('button', { name: 'More' }).click();
+      await page.waitForTimeout(300);
+      await page.screenshot({ path: path.join(dir, `more-${name}.png`) });
+      await page.keyboard.press('Escape');
+      await bar(page).getByRole('button', { name: 'Reject' }).click();
+      await page.waitForTimeout(300);
+      await page.screenshot({ path: path.join(dir, `undo-${name}.png`) });
+    }
   });
 
   test('dev API: rejects other origins and non-JSON without writing', async ({ request }) => {

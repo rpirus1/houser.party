@@ -83,7 +83,10 @@ test.describe('admin shells', () => {
   test('/admin/<slug>/ shows the tracks and no controls that change anything', async ({ page }) => {
     await stubAdminApi(page);
     await page.goto('/admin/deep-house/');
-    await expect(page.getByTestId('track-row')).toHaveCount(3);
+    // To hear has the one candidate; Ranked the two approved tracks.
+    await expect(page.getByTestId('track-row')).toHaveCount(1);
+    await page.getByRole('tab', { name: 'Ranked (2)' }).click();
+    await expect(page.getByTestId('track-row')).toHaveCount(2);
     await expect(page.getByTestId('rank').first()).toHaveText('#1');
     await expect(page.getByText('Notes: Opens the list')).toBeVisible();
     await expect(page.getByRole('link', { name: '← All subgenres' })).toHaveAttribute(
@@ -92,7 +95,17 @@ test.describe('admin shells', () => {
     );
 
     await page.getByRole('button', { name: 'First Track Artist' }).click();
-    for (const name of [/Approve/, /Reject/, /Undo/, /Move to/, /Add a track/i, /^Notes/]) {
+    for (const name of [
+      /Approve/,
+      /Reject/,
+      /Undo/,
+      /Move to/,
+      /Add a track/i,
+      /^Notes/,
+      /^More/,
+      /one place/,
+      /^Top$/,
+    ]) {
       await expect(page.getByRole('button', { name })).toHaveCount(0);
     }
     await expect(page.getByLabel(/Notes/)).toHaveCount(0);
@@ -110,7 +123,8 @@ test.describe('admin shells', () => {
     await page.keyboard.press('Alt+ArrowDown');
     await page.waitForTimeout(300);
     expect(sent).toEqual([]);
-    await expect(page.getByTestId('status').nth(2)).toContainText('To hear');
+    await expect(page.getByTestId('track-row')).toHaveCount(2);
+    await expect(page.getByTestId('rank').first()).toHaveText('#1');
   });
 
   test('the shell is noindex and holds no data', async ({ page, request, baseURL }) => {

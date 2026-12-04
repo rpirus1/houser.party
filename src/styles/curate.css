@@ -1,0 +1,52 @@
+/* Curation screens (P-01c): the phone layout shared by /dev/curate and /admin/. */
+
+/* The screen owns the bottom edge: its action bar sits there, so the site's floating tab bar and
+   the mini-player step aside. The big play button in the focused card does the player's job. */
+@media (max-width: 767px) {
+  body:has([data-curate-screen]) .site-nav {
+    display: none;
+  }
+}
+body:has([data-curate-screen]) [data-testid='mini-player'],
+body:has([data-curate-screen]) [data-testid='mini-scrim'] {
+  display: none;
+}
+
+.curate-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface-overlay);
+}
+.curate-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+}
+
+/* The handle takes pointer events itself: no scrolling or text selection starts on it. */
+.curate-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  min-height: 3rem;
+  flex: none;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  font-size: 1.5rem;
+  color: var(--color-text-muted);
+}
+.curate-handle:active {
+  cursor: grabbing;
+}

@@ -51,6 +51,7 @@
     "@types/node": "^24.19.4",
     "@vite-pwa/astro": "^2.0.4",
     "@vitest/coverage-v8": "^5.1.2",
+    "axe-core": "4.14.1",
     "eslint": "^10.15.0",
     "eslint-plugin-astro": "^3.2.1",
     "eslint-plugin-jsx-a11y": "^6.10.2",

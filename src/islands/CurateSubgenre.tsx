@@ -8,30 +8,24 @@ import {
   dropRank,
   isGameEligible,
   type CurateAction,
+  type CurateSummary,
   type ReorderAction,
 } from '../core/curate';
 import { DEFAULT_API_BASE, DEFAULT_PAGE_BASE } from '../lib/admin/paths';
 import { current as playing, play, toggle } from '../lib/audio';
+import '../styles/curate.css';
 import CurateAddTrack from './CurateAddTrack';
+import MoreSheet from './curate/MoreSheet';
 import MoveNotice from './curate/MoveNotice';
 import RankControls from './curate/RankControls';
 import TopTenDivider from './curate/TopTenDivider';
 import type { ActResult, ApiError, Snapshot } from './curate/types';
 import PlayButton from './PlayButton';
 
-type Filter = 'all' | 'todo' | 'ranked' | 'rejected';
+/** `todo` and `ranked` are the two tabs; `rejected` is the list behind the "Rejected (n)" link. */
+type View = 'todo' | 'ranked' | 'rejected';
 
-const FILTERS: { value: Filter; label: string }[] = [
-  { value: 'all', label: 'All' },
-  { value: 'todo', label: 'To hear' },
-  { value: 'ranked', label: 'Approved (ranked)' },
-  { value: 'rejected', label: 'Rejected' },
-];
-const matches = (t: Track, f: Filter) =>
-  f === 'all' ||
-  (f === 'todo' && t.status === 'candidate') ||
-  (f === 'ranked' && t.status === 'approved') ||
-  (f === 'rejected' && t.status === 'rejected');
+const VIEW_STATUS = { todo: 'candidate', ranked: 'approved', rejected: 'rejected' } as const;
 
 /** Alt+key shortcuts that change the rank of the selected approved track. */
 const RANK_KEYS: Record<string, ReorderAction> = {
@@ -40,8 +34,11 @@ const RANK_KEYS: Record<string, ReorderAction> = {
   Home: { type: 'top' },
 };
 
-const STATUS_LABEL = { candidate: 'To hear', approved: 'Approved', rejected: 'Rejected' } as const;
 const STEP = 0.05;
+const MIN_CONF = 0.5;
+const MAX_CONF = 1;
+/** How long the Undo toast stays after a reject. */
+const UNDO_MS = 5000;
 /** Appended to a repeated announcement so the live region reads it again. */
 const ZWSP = String.fromCharCode(0x200b);
 const AUTOPLAY_KEY = 'houser-curate-autoplay';
@@ -56,14 +53,8 @@ export function previewId(t: Track): string | null {
   return null;
 }
 
-const btn =
-  'inline-flex min-h-11 items-center rounded-md border border-text-muted px-4 py-2 font-semibold hover:bg-surface-raised';
-
-/** Whether a drag event is over the lower half of the row it is on (drop after, not before). */
-function isLowerHalf(e: React.DragEvent<HTMLElement>): boolean {
-  const box = e.currentTarget.getBoundingClientRect();
-  return e.clientY > box.top + box.height / 2;
-}
+const bigBtn =
+  'inline-flex min-h-14 items-center justify-center rounded-lg border-2 px-5 text-lg font-bold disabled:opacity-50';
 
 /** True when a key press belongs to a text field, menu or button that handles it itself. */
 function isTyping(el: EventTarget | null): boolean {
@@ -90,7 +81,7 @@ class CrashGuard extends Component<{ children: ReactNode }, { error: Error | nul
       <div role="alert" className="text-danger">
         <p className="font-semibold">The curation list crashed: {this.state.error.message}</p>
         <p className="mt-2">
-          Your decisions so far are saved in the YAML.{' '}
+          Your decisions so far are saved.{' '}
           <button type="button" className="underline" onClick={() => location.reload()}>
             Reload the page
           </button>
@@ -123,6 +114,12 @@ export default function CurateSubgenre({
   );
 }
 
+interface DragState {
+  id: string;
+  overId?: string;
+  after?: boolean;
+}
+
 function CurateList({
   slug,
   apiBase,
@@ -131,33 +128,45 @@ function CurateList({
 }: Required<Pick<Props, 'slug' | 'apiBase' | 'pageBase' | 'readOnly'>>) {
   const [snap, setSnap] = useState<Snapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [filter, setFilter] = useState<Filter>('all');
+  const [view, setView] = useState<View>('todo');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [autoplay, setAutoplay] = useState(() =>
     typeof localStorage === 'undefined' ? true : localStorage.getItem(AUTOPLAY_KEY) !== '0',
   );
   const [confs, setConfs] = useState<Record<string, number>>({});
   const [addOpen, setAddOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
   /** The file changed on disk since the page loaded: every write is refused until a reload. */
   const [stale, setStale] = useState(false);
   const [moved, setMoved] = useState<ActResult['moved'] | null>(null);
+  const [undo, setUndo] = useState<{ id: string; title: string } | null>(null);
   const [announcement, setAnnouncement] = useState('');
-  const [drag, setDrag] = useState<{ id: string; overId?: string; after?: boolean } | null>(null);
-  /** Id of the row being dragged; a ref so drag events never wait for a re-render. */
-  const dragging = useRef<string | null>(null);
+  const [drag, setDragState] = useState<DragState | null>(null);
+  const [switcher, setSwitcher] = useState<{
+    open: boolean;
+    counts?: Record<string, CurateSummary>;
+  }>({ open: false });
+  /** Mirror of `drag`, so pointer events never wait for a re-render. */
+  const dragRef = useRef<DragState | null>(null);
+  const undoTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const version = useRef('');
+  const initialView = useRef(false);
+
+  const setDrag = (d: DragState | null) => {
+    dragRef.current = d;
+    setDragState(d);
+  };
 
   const tracks = snap?.tracks ?? [];
-  const visible = tracks.filter((t) => matches(t, filter));
-  const selected = visible.find((t) => t.id === selectedId) ?? null;
+  const visible = tracks.filter((t) => t.status === VIEW_STATUS[view]);
+  const selected = view === 'rejected' ? null : (visible.find((t) => t.id === selectedId) ?? null);
   // Rank = position among the approved tracks (the snapshot lists them first, in rank order).
   const rankedIds = tracks.filter((t) => t.status === 'approved').map((t) => t.id);
   const rankOfId = (id: string) => {
     const i = rankedIds.indexOf(id);
     return i < 0 ? undefined : i + 1;
   };
-  const showRanks = filter === 'all' || filter === 'ranked';
 
   /** Live-region text; a repeated message gets an invisible suffix so it is read again. */
   const announce = useCallback((text: string) => {
@@ -168,8 +177,8 @@ function CurateList({
     confs[t.id] ?? curatorLabel(t.labels, slug)?.confidence ?? DEFAULT_CONFIDENCE;
 
   // Latest values for the key handler, which is registered once.
-  const live = useRef({ visible, selected, confOf, autoplay });
-  live.current = { visible, selected, confOf, autoplay };
+  const live = useRef({ visible, selected, confOf, autoplay, view, sheetOpen });
+  live.current = { visible, selected, confOf, autoplay, view, sheetOpen };
 
   // ---------------------------------------------------------------- load
   useEffect(() => {
@@ -181,9 +190,13 @@ function CurateList({
         if (cancelled) return;
         version.current = body.version;
         setSnap(body);
-        setSelectedId(
-          (body.tracks.find((t) => t.status === 'candidate') ?? body.tracks[0])?.id ?? null,
-        );
+        if (!initialView.current) {
+          initialView.current = true;
+          const hasTodo = body.tracks.some((t) => t.status === 'candidate');
+          const first = body.tracks.find((t) => t.status === (hasTodo ? 'candidate' : 'approved'));
+          setView(hasTodo ? 'todo' : 'ranked');
+          setSelectedId(first?.id ?? null);
+        }
       })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
     return () => {
@@ -191,26 +204,24 @@ function CurateList({
     };
   }, [apiBase, slug]);
 
-  // Keep the changed row in view after a reorder (the list re-sorts under the pointer).
-  useEffect(() => {
-    if (!snap || !selectedId) return;
-    document
-      .querySelector(`[data-track-id="${CSS.escape(selectedId)}"]`)
-      ?.scrollIntoView({ block: 'nearest' });
-  }, [snap, selectedId]);
+  useEffect(() => () => clearTimeout(undoTimer.current), []);
 
-  // Keep the selection on a visible row (a filter change or a moved track can hide it).
+  // Keep the selection on a visible row (a tab change or a decided track can hide it).
   useEffect(() => {
-    if (!snap || selected || visible.length === 0) return;
+    if (!snap || view === 'rejected' || selected || visible.length === 0) return;
     setSelectedId(visible[0]?.id ?? null);
-  }, [snap, selected, visible]);
+  }, [snap, view, selected, visible]);
 
+  // Keep the focused row in view (the list re-sorts under the thumb).
   useEffect(() => {
     if (!selectedId) return;
     document
-      .querySelector(`[data-track-id="${CSS.escape(selectedId)}"]`)
+      .querySelector(`[data-testid="track-row"][data-track-id="${CSS.escape(selectedId)}"]`)
       ?.scrollIntoView({ block: 'nearest' });
-  }, [selectedId]);
+  }, [selectedId, snap, view]);
+
+  // The sheet belongs to one track: close it when another gets the focus.
+  useEffect(() => setSheetOpen(false), [selectedId, view]);
 
   // ------------------------------------------------------------- actions
   const send = useCallback(
@@ -274,22 +285,29 @@ function CurateList({
     [playTrack],
   );
 
-  /** Next row after the current one that still needs a decision; the current row if none. */
+  /** The next row after a decided one (the one before it at the end of the list) comes up. */
   const advanceFrom = useCallback(
     (t: Track) => {
-      const rows = live.current.visible;
+      const { visible: rows, view: v } = live.current;
       const i = rows.findIndex((r) => r.id === t.id);
-      const next = rows.slice(i + 1).find((r) => r.status === 'candidate');
-      if (next) select(next, true);
+      const next = rows[i + 1] ?? rows[i - 1];
+      if (next) select(next, v === 'todo');
     },
     [select],
   );
+
+  const showUndo = useCallback((t: Track) => {
+    clearTimeout(undoTimer.current);
+    setUndo({ id: t.id, title: t.title });
+    undoTimer.current = setTimeout(() => setUndo(null), UNDO_MS);
+  }, []);
 
   const decide = useCallback(
     (t: Track, action: CurateAction) => {
       setMoved(null);
       void send(t.id, action).then((res) => {
         if (!res) return;
+        if (action.type === 'reject') showUndo(t);
         if (res.moved) setMoved(res.moved);
         else if (action.type === 'approve' && t.status !== 'approved' && res.rank !== undefined) {
           announce(`Approved as #${res.rank}: ${t.title}`);
@@ -299,7 +317,7 @@ function CurateList({
         advanceFrom(t);
       }
     },
-    [send, advanceFrom, announce],
+    [send, advanceFrom, announce, showUndo],
   );
 
   const approve = useCallback(
@@ -308,11 +326,38 @@ function CurateList({
     [decide],
   );
 
+  /** Undo of the last reject: the track returns to To hear, in its old place in the file. */
+  const undoReject = useCallback(() => {
+    if (!undo) return;
+    const id = undo.id;
+    clearTimeout(undoTimer.current);
+    setUndo(null);
+    void send(id, { type: 'reset' }).then((res) => {
+      if (!res) return;
+      setView('todo');
+      setSelectedId(id);
+      announce('Reject undone');
+    });
+  }, [undo, send, announce]);
+
+  const stepConf = useCallback((t: Track, delta: number) => {
+    const next = clampConfidence(live.current.confOf(t) + delta);
+    setConfs((c) => ({ ...c, [t.id]: next }));
+  }, []);
+
   // ----------------------------------------------------------------- keys
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.defaultPrevented) return;
-      const { visible: rows, selected: sel } = live.current;
+      const { visible: rows, selected: sel, sheetOpen: sheet } = live.current;
+      if (sheet) {
+        // The sheet has its own keys (Escape in a field, Tab); Escape elsewhere closes it.
+        if (e.key === 'Escape' && !isTyping(e.target)) {
+          e.preventDefault();
+          setSheetOpen(false);
+        }
+        return;
+      }
       const el = e.target;
 
       // Alt+↑ / Alt+↓ move the selected approved track one place, Alt+Home to #1.
@@ -339,6 +384,7 @@ function CurateList({
         e.preventDefault();
         e.stopPropagation();
       };
+      const row = () => sel && document.querySelector(`[data-track-id="${CSS.escape(sel.id)}"]`);
 
       switch (key) {
         case 'j': {
@@ -358,32 +404,37 @@ function CurateList({
           return handled();
         case 'a':
           if (readOnly) return;
-          if (sel) approve(sel);
+          if (sel?.status === 'candidate') approve(sel);
           return handled();
         case 'r':
           if (readOnly) return;
-          if (sel) decide(sel, { type: 'reject' });
+          if (sel?.status === 'candidate') decide(sel, { type: 'reject' });
           return handled();
         case 'u':
           if (readOnly) return;
-          if (sel) decide(sel, { type: 'reset' });
+          if (sel?.status === 'approved') decide(sel, { type: 'reset' });
+          else if (undo) undoReject();
           return handled();
         case '[':
         case ']':
           if (readOnly) return;
-          if (sel) {
-            const next = clampConfidence(live.current.confOf(sel) + (key === ']' ? STEP : -STEP));
-            setConfs((c) => ({ ...c, [sel.id]: next }));
-          }
+          if (sel?.status === 'candidate') stepConf(sel, key === ']' ? STEP : -STEP);
           return handled();
         case 'n':
         case 'm': {
           if (readOnly) return;
-          const row = sel && document.querySelector(`[data-track-id="${CSS.escape(sel.id)}"]`);
-          const field = row?.querySelector<HTMLElement>(
-            key === 'n' ? '[data-field="notes"]' : '[data-field="belongs"]',
+          if (!row()) return handled();
+          setSheetOpen(true);
+          // The fields exist once the sheet is open: focus the wanted one on the next tick.
+          setTimeout(
+            () =>
+              document
+                .querySelector<HTMLElement>(
+                  key === 'n' ? '[data-field="notes"]' : '[data-field="belongs"]',
+                )
+                ?.focus(),
+            0,
           );
-          field?.focus();
           return handled();
         }
         case '/':
@@ -398,7 +449,57 @@ function CurateList({
     // that are already handled.
     document.addEventListener('keydown', onKey, true);
     return () => document.removeEventListener('keydown', onKey, true);
-  }, [select, playTrack, approve, decide, rank, announce, readOnly]);
+  }, [select, playTrack, approve, decide, rank, announce, readOnly, stepConf, undo, undoReject]);
+
+  // ----------------------------------------------------------- touch drag
+  const dragMove = (e: React.PointerEvent<HTMLElement>) => {
+    const d = dragRef.current;
+    if (!d) return;
+    // Near the top or bottom edge the page scrolls, so a long list can be dragged through.
+    if (e.clientY < 90) window.scrollBy(0, -14);
+    else if (e.clientY > window.innerHeight - 170) window.scrollBy(0, 14);
+    const over = document
+      .elementFromPoint(e.clientX, e.clientY)
+      ?.closest<HTMLElement>('li[data-testid="track-row"]');
+    const overId = over?.dataset.rank ? over.dataset.trackId : undefined;
+    if (!over || !overId) {
+      if (d.overId) setDrag({ id: d.id });
+      return;
+    }
+    const box = over.getBoundingClientRect();
+    const after = e.clientY > box.top + box.height / 2;
+    if (d.overId !== overId || d.after !== after) setDrag({ id: d.id, overId, after });
+  };
+  const dragEnd = (e: React.PointerEvent<HTMLElement>, commit: boolean) => {
+    const d = dragRef.current;
+    if (!d) return;
+    setDrag(null);
+    if (e.currentTarget.hasPointerCapture(e.pointerId))
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    if (!commit || !d.overId || d.after === undefined) return;
+    const toRank = dropRank(rankedIds, d.id, d.overId, d.after);
+    const dragged = tracks.find((x) => x.id === d.id);
+    if (toRank !== undefined && dragged) {
+      setSelectedId(dragged.id);
+      rank(dragged, { type: 'reorder', toRank });
+    }
+  };
+
+  // ------------------------------------------------- the subgenre switcher
+  const toggleSwitcher = () => {
+    const open = !switcher.open;
+    setSwitcher((s) => ({ ...s, open }));
+    if (open && !switcher.counts) {
+      fetch(apiBase)
+        .then((r) => r.json())
+        .then((body: { subgenres?: { slug: string; summary: CurateSummary }[] }) => {
+          const counts: Record<string, CurateSummary> = {};
+          for (const s of body.subgenres ?? []) counts[s.slug] = s.summary;
+          setSwitcher((s) => ({ ...s, counts }));
+        })
+        .catch(() => undefined);
+    }
+  };
 
   // --------------------------------------------------------------- render
   if (error && !snap) {
@@ -420,22 +521,207 @@ function CurateList({
   const approvedNotEligible = tracks.filter(
     (t) => t.status === 'approved' && !isGameEligible(t, slug),
   ).length;
+  const todoCount = tracks.filter((t) => t.status === 'candidate').length;
+  const rejectedCount = tracks.filter((t) => t.status === 'rejected').length;
+  const showBar = !readOnly && selected && view !== 'rejected';
+  const hasToast = !readOnly && (error || moved || undo);
+
+  const tabs: { value: Exclude<View, 'rejected'>; label: string }[] = [
+    { value: 'todo', label: `To hear (${todoCount})` },
+    { value: 'ranked', label: `Ranked (${rankedIds.length})` },
+  ];
+
+  const renderRow = (t: Track) => {
+    const isSel = t.id === selectedId && view !== 'rejected';
+    const pid = previewId(t);
+    const eligible = isGameEligible(t, slug);
+    const rankNo = rankOfId(t.id);
+    const ranked = !readOnly && view === 'ranked' && rankNo !== undefined;
+    const isOver = drag?.overId === t.id && drag.id !== t.id;
+    const dropShadow = isOver
+      ? drag.after
+        ? '0 4px 0 0 var(--color-accent)'
+        : '0 -4px 0 0 var(--color-accent)'
+      : undefined;
+    return (
+      <li
+        key={t.id}
+        data-testid="track-row"
+        data-track-id={t.id}
+        data-status={t.status}
+        data-rank={rankNo}
+        aria-current={isSel ? 'true' : undefined}
+        className={`scroll-mt-4 scroll-mb-44 rounded-xl border-2 p-3 ${
+          isSel ? 'border-accent bg-surface-raised' : 'border-border'
+        } ${drag?.id === t.id ? 'opacity-40' : ''}`}
+        style={dropShadow ? { boxShadow: dropShadow } : undefined}
+      >
+        <div className="flex items-center gap-2">
+          {ranked ? (
+            <span
+              data-testid="drag-handle"
+              aria-hidden="true"
+              className="curate-handle -ml-2"
+              onPointerDown={(e) => {
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                e.currentTarget.setPointerCapture(e.pointerId);
+                setDrag({ id: t.id });
+              }}
+              onPointerMove={dragMove}
+              onPointerUp={(e) => dragEnd(e, true)}
+              onPointerCancel={(e) => dragEnd(e, false)}
+            >
+              ⠿
+            </span>
+          ) : null}
+          {rankNo !== undefined ? (
+            <span
+              data-testid="rank"
+              className="min-w-11 rounded-md border-2 border-text-muted px-2 py-1 text-center font-bold tabular-nums"
+              aria-label={`Rank ${rankNo}${rankNo <= PUBLISHED_COUNT ? ', published on the page' : ', game only'}`}
+            >
+              #{rankNo}
+            </span>
+          ) : null}
+          {pid ? (
+            <PlayButton
+              trackId={pid}
+              title={t.title}
+              artist={t.artist_display}
+              className={isSel ? 'size-14 min-h-14 min-w-14' : 'size-12 min-h-12 min-w-12'}
+            />
+          ) : (
+            <span className="text-sm text-text-muted">No preview id</span>
+          )}
+          <button
+            type="button"
+            className="min-h-12 min-w-0 flex-1 text-left"
+            onClick={(e) => {
+              if (view === 'rejected') return;
+              select(t, true);
+              e.currentTarget.blur();
+            }}
+          >
+            <span className="block truncate font-semibold">{t.title}</span>
+            <span className="block truncate text-sm text-text-muted">{t.artist_display}</span>
+          </button>
+          <span className="shrink-0 text-right text-sm tabular-nums" data-testid="bpm">
+            {t.bpm ? `${t.bpm} BPM` : 'BPM unknown'}
+          </span>
+        </div>
+
+        {view === 'ranked' && t.status === 'approved' && !eligible ? (
+          <p className="mt-1 text-sm font-semibold" data-testid="status">
+            Not game-eligible
+          </p>
+        ) : null}
+
+        {view === 'rejected' && !readOnly ? (
+          <div className="mt-2">
+            <button
+              type="button"
+              className={`${bigBtn} w-full border-text-muted hover:bg-surface-raised`}
+              onClick={() => decide(t, { type: 'reset' })}
+            >
+              Restore to To hear
+            </button>
+          </div>
+        ) : null}
+
+        {isSel ? (
+          <div className="mt-2">
+            <ul className="flex flex-wrap gap-2 text-sm text-text-muted" aria-label="Labels">
+              {t.labels.length === 0 ? <li>No labels yet</li> : null}
+              {t.labels.map((l, i) => (
+                <li key={i} className="rounded border border-border px-2 py-0.5">
+                  {l.source}: {l.subgenre} {l.confidence}
+                </li>
+              ))}
+            </ul>
+            {t.notes ? <p className="mt-2 text-sm text-text-muted">Notes: {t.notes}</p> : null}
+            {!readOnly && t.status === 'candidate' ? (
+              <p className="mt-2 text-sm">
+                Confidence{' '}
+                <span data-testid="conf-chip" className="font-semibold tabular-nums">
+                  {confOf(t).toFixed(2)}
+                </span>
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+      </li>
+    );
+  };
+
+  const rows = visible.flatMap((t) => {
+    const rankNo = rankOfId(t.id);
+    return view === 'ranked' && rankNo === PUBLISHED_COUNT
+      ? [renderRow(t), <TopTenDivider key="top-ten-divider" />]
+      : [renderRow(t)];
+  });
 
   return (
-    <div>
-      <div className="sticky top-0 z-30 -mx-4 border-b border-border bg-surface px-4 pb-3 pt-2">
+    <div data-curate-screen className="pb-44">
+      <header>
         <p className="text-sm">
-          <a href={pageBase}>← All subgenres</a>
+          <a href={pageBase} className="inline-flex min-h-12 items-center">
+            ← All subgenres
+          </a>
         </p>
-        <h1 className="mt-1 text-2xl font-bold">{snap.name}</h1>
-        <p data-testid="curate-progress" aria-live="polite" className="mt-1 font-semibold">
+        <h1 className="text-2xl font-bold">
+          <button
+            type="button"
+            aria-expanded={switcher.open}
+            aria-controls="curate-switcher"
+            data-testid="switcher-button"
+            className="inline-flex min-h-12 items-center gap-2 text-left"
+            onClick={toggleSwitcher}
+          >
+            {snap.name}
+            <span aria-hidden="true" className="text-lg">
+              {switcher.open ? '▴' : '▾'}
+            </span>
+            <span className="sr-only">: switch subgenre</span>
+          </button>
+        </h1>
+        {switcher.open ? (
+          <nav
+            id="curate-switcher"
+            aria-label="Subgenres"
+            data-testid="switcher"
+            className="mt-1 rounded-xl border-2 border-border bg-surface-raised"
+          >
+            <ul>
+              {snap.subgenres.map((s) => {
+                const c = switcher.counts?.[s.slug];
+                return (
+                  <li key={s.slug} className="border-b border-border last:border-b-0">
+                    <a
+                      href={`${pageBase}/${s.slug}`}
+                      aria-current={s.slug === slug ? 'page' : undefined}
+                      className="flex min-h-12 items-center justify-between gap-3 px-3 py-2 no-underline"
+                    >
+                      <span className={s.slug === slug ? 'font-bold' : 'font-semibold'}>
+                        {s.name}
+                      </span>
+                      {c ? (
+                        <span className="text-sm text-text-muted tabular-nums">
+                          {c.approved}/{c.target} approved · {c.candidate} to hear
+                        </span>
+                      ) : null}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        ) : null}
+        <p data-testid="curate-progress" aria-live="polite" className="font-semibold">
           <span data-testid="curate-approved">
             Approved {summary.approved}/{summary.target}
           </span>
           {' · '}
           <span data-testid="curate-eligible">Game-eligible {summary.eligible}</span>
-          {' · '}
-          {summary.candidate} to hear · {summary.rejected} rejected
         </p>
         {approvedNotEligible > 0 ? (
           <p className="text-sm text-text-muted">
@@ -443,71 +729,36 @@ function CurateList({
             game-eligible (D17: curator confidence ≥ 0.8 and no conflicting curator label).
           </p>
         ) : null}
-        <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <label className="flex items-center gap-2 text-sm">
-            Show
-            <select
-              className="min-h-11 rounded-md border border-text-muted bg-surface px-2"
-              value={filter}
-              onChange={(e) => {
-                setFilter(e.currentTarget.value as Filter);
-                e.currentTarget.blur();
-              }}
-            >
-              {FILTERS.map((f) => (
-                <option key={f.value} value={f.value}>
-                  {f.label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="flex items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={autoplay}
-              onChange={(e) => {
-                setAutoplay(e.currentTarget.checked);
-                localStorage.setItem(AUTOPLAY_KEY, e.currentTarget.checked ? '1' : '0');
-                e.currentTarget.blur();
-              }}
-            />
-            Auto-play on move
-          </label>
+        <label className="mt-1 flex min-h-12 items-center gap-3 text-sm font-semibold">
+          <input
+            type="checkbox"
+            role="switch"
+            className="size-6"
+            checked={autoplay}
+            onChange={(e) => {
+              setAutoplay(e.currentTarget.checked);
+              localStorage.setItem(AUTOPLAY_KEY, e.currentTarget.checked ? '1' : '0');
+              e.currentTarget.blur();
+            }}
+          />
+          Auto-play next
+        </label>
+        <details className="text-sm text-text-muted">
+          <summary className="min-h-12 cursor-pointer py-3">Keyboard shortcuts</summary>
           {readOnly ? (
-            <p className="text-sm text-text-muted">
-              View only: <kbd>J</kbd>/<kbd>K</kbd> move · <kbd>Space</kbd> play. Saving changes
-              comes next.
+            <p>
+              View only: <kbd>J</kbd>/<kbd>K</kbd> move · <kbd>Space</kbd> play.
             </p>
           ) : (
-            <p className="text-sm text-text-muted">
+            <p>
               <kbd>J</kbd>/<kbd>K</kbd> move · <kbd>Space</kbd> play · <kbd>A</kbd> approve ·{' '}
               <kbd>R</kbd> reject · <kbd>U</kbd> undo · <kbd>[</kbd>/<kbd>]</kbd> confidence ·{' '}
               <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> rank up/down · <kbd>Alt</kbd>+<kbd>Home</kbd>{' '}
-              rank #1 · <kbd>N</kbd> notes · <kbd>M</kbd> move to subgenre · <kbd>/</kbd> add a
-              track · <kbd>Esc</kbd> leave field
+              rank #1 · <kbd>N</kbd> note · <kbd>M</kbd> belongs to · <kbd>/</kbd> add a track ·{' '}
+              <kbd>Esc</kbd> leave field
             </p>
           )}
-        </div>
-        {error ? (
-          <p role="alert" data-testid="curate-error" className="mt-2 text-danger">
-            {error}
-            {stale ? (
-              <>
-                {' '}
-                <button
-                  type="button"
-                  className="font-semibold underline"
-                  onClick={() => location.reload()}
-                >
-                  Reload the page
-                </button>
-              </>
-            ) : null}
-          </p>
-        ) : null}
-        {moved ? (
-          <MoveNotice moved={moved} pageBase={pageBase} onDismiss={() => setMoved(null)} />
-        ) : null}
+        </details>
         <p
           className="sr-only"
           role="status"
@@ -517,7 +768,12 @@ function CurateList({
         >
           {announcement}
         </p>
-      </div>
+        {readOnly && error ? (
+          <p role="alert" data-testid="curate-error" className="mt-2 text-danger">
+            {error}
+          </p>
+        ) : null}
+      </header>
 
       {readOnly ? null : (
         <CurateAddTrack
@@ -528,265 +784,208 @@ function CurateList({
           onAdded={(snapshot, trackId) => {
             version.current = (snapshot as Snapshot).version;
             setSnap(snapshot as Snapshot);
-            setFilter('all');
+            setView('todo');
             setSelectedId(trackId);
           }}
         />
       )}
 
-      {visible.length === 0 ? (
-        <p className="mt-6 text-text-muted">Nothing to show for this filter.</p>
+      {view === 'rejected' ? (
+        <section aria-label="Rejected tracks" className="mt-4">
+          <p className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              className="inline-flex min-h-12 items-center font-semibold underline"
+              onClick={() => setView('todo')}
+            >
+              ← Back to To hear
+            </button>
+            <span className="font-semibold" data-testid="rejected-count">
+              Rejected ({rejectedCount})
+            </span>
+          </p>
+          {rows.length === 0 ? (
+            <p className="mt-4 text-text-muted">No rejected tracks.</p>
+          ) : (
+            <ol className="mt-2 space-y-2">{rows}</ol>
+          )}
+        </section>
       ) : (
-        <ol className="mt-4 space-y-2">
-          {visible.flatMap((t) => {
-            const isSel = t.id === selectedId;
-            const pid = previewId(t);
-            const eligible = isGameEligible(t, slug);
-            const conf = confOf(t);
-            const rankNo = rankOfId(t.id);
-            const ranked = !readOnly && showRanks && rankNo !== undefined;
-            const isOver = drag?.overId === t.id && drag.id !== t.id;
-            const dropShadow = isOver
-              ? drag.after
-                ? '0 4px 0 0 var(--color-accent)'
-                : '0 -4px 0 0 var(--color-accent)'
-              : undefined;
-            const row = (
-              <li
-                key={t.id}
-                data-testid="track-row"
-                data-track-id={t.id}
-                data-status={t.status}
-                data-rank={rankNo}
-                aria-current={isSel ? 'true' : undefined}
-                className={`scroll-mt-48 scroll-mb-28 rounded-lg border-2 p-3 ${
-                  isSel ? 'border-accent bg-surface-raised' : 'border-border'
-                } ${t.status === 'candidate' ? '' : 'opacity-80'} ${
-                  drag?.id === t.id ? 'opacity-40' : ''
+        <>
+          <div role="tablist" aria-label="Tracks" className="mt-4 grid grid-cols-2 gap-2">
+            {tabs.map((tab) => (
+              <button
+                key={tab.value}
+                id={`curate-tab-${tab.value}`}
+                type="button"
+                role="tab"
+                aria-selected={view === tab.value}
+                aria-controls="curate-panel"
+                tabIndex={view === tab.value ? 0 : -1}
+                className={`min-h-12 rounded-lg border-2 px-3 font-bold ${
+                  view === tab.value
+                    ? 'border-accent bg-accent text-on-accent'
+                    : 'border-text-muted hover:bg-surface-raised'
                 }`}
-                style={dropShadow ? { boxShadow: dropShadow } : undefined}
-                // Always attached and driven by a ref: the first dragover can arrive before React
-                // has re-rendered after dragstart, and a missed preventDefault cancels the drop.
-                onDragOver={(e) => {
-                  const dragId = dragging.current;
-                  if (!dragId || !ranked) return;
-                  e.preventDefault();
-                  e.dataTransfer.dropEffect = 'move';
-                  const after = isLowerHalf(e);
-                  setDrag((d) =>
-                    d && d.id === dragId && (d.overId !== t.id || d.after !== after)
-                      ? { id: dragId, overId: t.id, after }
-                      : d,
-                  );
-                }}
-                onDrop={(e) => {
-                  const dragId = dragging.current;
-                  if (!dragId || !ranked) return;
-                  e.preventDefault();
-                  dragging.current = null;
-                  setDrag(null);
-                  const toRank = dropRank(rankedIds, dragId, t.id, isLowerHalf(e));
-                  const dragged = tracks.find((x) => x.id === dragId);
-                  if (toRank !== undefined && dragged) {
-                    setSelectedId(dragged.id);
-                    rank(dragged, { type: 'reorder', toRank });
-                  }
+                onClick={() => setView(tab.value)}
+                onKeyDown={(e) => {
+                  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+                  const next = tab.value === 'todo' ? 'ranked' : 'todo';
+                  setView(next);
+                  document.getElementById(`curate-tab-${next}`)?.focus();
                 }}
               >
-                <div className="flex flex-wrap items-center gap-3">
-                  {ranked ? (
-                    <span
-                      draggable
-                      data-testid="drag-handle"
-                      title="Drag to change the rank (or Alt+↑/↓)"
-                      aria-hidden="true"
-                      className="cursor-grab select-none px-1 text-xl text-text-muted"
-                      onDragStart={(e) => {
-                        e.dataTransfer.effectAllowed = 'move';
-                        e.dataTransfer.setData('text/plain', t.id);
-                        const rowEl = e.currentTarget.closest('li');
-                        if (rowEl) e.dataTransfer.setDragImage(rowEl, 16, 16);
-                        dragging.current = t.id;
-                        setDrag({ id: t.id });
-                      }}
-                      onDragEnd={() => {
-                        dragging.current = null;
-                        setDrag(null);
-                      }}
-                    >
-                      ⠿
-                    </span>
-                  ) : null}
-                  {rankNo !== undefined ? (
-                    <span
-                      data-testid="rank"
-                      className="min-w-10 rounded-md border border-text-muted px-2 py-1 text-center font-bold tabular-nums"
-                      aria-label={`Rank ${rankNo}${rankNo <= PUBLISHED_COUNT ? ', published on the page' : ', game only'}`}
-                    >
-                      #{rankNo}
-                    </span>
-                  ) : null}
-                  {pid ? (
-                    <PlayButton trackId={pid} title={t.title} artist={t.artist_display} />
-                  ) : (
-                    <span className="text-sm text-text-muted">No preview id</span>
-                  )}
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          <div
+            id="curate-panel"
+            role="tabpanel"
+            aria-labelledby={`curate-tab-${view}`}
+            className="mt-3"
+          >
+            {rows.length === 0 ? (
+              <p className="text-text-muted">
+                {view === 'todo'
+                  ? 'All heard: nothing left to decide here.'
+                  : 'Nothing approved yet. Approve tracks in To hear and they land here.'}
+              </p>
+            ) : (
+              <ol className="space-y-2">{rows}</ol>
+            )}
+            {view === 'todo' && rejectedCount > 0 ? (
+              <p className="mt-4 text-center">
+                <button
+                  type="button"
+                  data-testid="rejected-link"
+                  className="inline-flex min-h-12 items-center px-3 text-sm underline"
+                  onClick={() => setView('rejected')}
+                >
+                  Rejected ({rejectedCount})
+                </button>
+              </p>
+            ) : null}
+          </div>
+        </>
+      )}
+
+      {showBar || hasToast ? (
+        <div className="curate-bar" data-curate-bar>
+          {error ? (
+            <p role="alert" data-testid="curate-error" className="font-semibold text-danger">
+              {error}
+              {stale ? (
+                <>
+                  {' '}
                   <button
                     type="button"
-                    className="min-w-0 flex-1 basis-48 text-left"
+                    className="font-semibold underline"
+                    onClick={() => location.reload()}
+                  >
+                    Reload the page
+                  </button>
+                </>
+              ) : null}
+            </p>
+          ) : null}
+          {moved ? (
+            <MoveNotice moved={moved} pageBase={pageBase} onDismiss={() => setMoved(null)} />
+          ) : null}
+          {undo ? (
+            <p
+              role="status"
+              data-testid="undo-toast"
+              className="flex items-center justify-between gap-3 rounded-lg border-2 border-border px-3 font-semibold"
+            >
+              <span className="min-w-0 truncate">Rejected: {undo.title}</span>
+              <button
+                type="button"
+                className="inline-flex min-h-12 items-center px-3 font-bold underline"
+                onClick={undoReject}
+              >
+                Undo
+              </button>
+            </p>
+          ) : null}
+          {showBar && selected ? (
+            <div className="curate-bar__inner">
+              {selected.status === 'candidate' ? (
+                <>
+                  <button
+                    type="button"
+                    className={`${bigBtn} flex-1 border-text-muted hover:bg-surface-raised`}
                     onClick={(e) => {
-                      select(t, true);
+                      decide(selected, { type: 'reject' });
                       e.currentTarget.blur();
                     }}
                   >
-                    <span className="block truncate font-semibold">{t.title}</span>
-                    <span className="block truncate text-sm text-text-muted">
-                      {t.artist_display}
-                    </span>
+                    Reject
                   </button>
-                  <span className="tabular-nums text-sm" data-testid="bpm">
-                    {t.bpm ? `${t.bpm} BPM` : 'BPM unknown'}
-                  </span>
-                  <span
-                    data-testid="status"
-                    className="rounded-full border border-text-muted px-3 py-1 text-sm font-semibold"
+                  <button
+                    type="button"
+                    data-more-button
+                    className={`${bigBtn} border-text-muted hover:bg-surface-raised`}
+                    onClick={() => setSheetOpen(true)}
                   >
-                    {t.status === 'approved' ? '✓ ' : t.status === 'rejected' ? '✕ ' : ''}
-                    {STATUS_LABEL[t.status]}
-                    {t.status === 'approved' && !eligible ? ' · not game-eligible' : ''}
-                  </span>
-                </div>
+                    More
+                  </button>
+                  <button
+                    type="button"
+                    className={`${bigBtn} flex-1 border-accent bg-accent text-on-accent hover:bg-accent-hover`}
+                    onClick={(e) => {
+                      approve(selected);
+                      e.currentTarget.blur();
+                    }}
+                  >
+                    Approve
+                  </button>
+                </>
+              ) : (
+                <>
+                  {rankOfId(selected.id) !== undefined ? (
+                    <RankControls
+                      title={selected.title}
+                      rank={rankOfId(selected.id) as number}
+                      count={rankedIds.length}
+                      onMove={(action) => rank(selected, action)}
+                    />
+                  ) : null}
+                  <button
+                    type="button"
+                    data-more-button
+                    className={`${bigBtn} ml-auto !px-3 border-text-muted hover:bg-surface-raised`}
+                    onClick={() => setSheetOpen(true)}
+                  >
+                    More
+                  </button>
+                </>
+              )}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
 
-                <ul
-                  className="mt-2 flex flex-wrap gap-2 text-sm text-text-muted"
-                  aria-label="Labels"
-                >
-                  {t.labels.length === 0 ? <li>No labels yet</li> : null}
-                  {t.labels.map((l, i) => (
-                    <li key={i} className="rounded border border-border px-2 py-0.5">
-                      {l.source}: {l.subgenre} {l.confidence}
-                    </li>
-                  ))}
-                </ul>
-                {(!isSel || readOnly) && t.notes ? (
-                  <p className="mt-2 text-sm text-text-muted">Notes: {t.notes}</p>
-                ) : null}
-
-                {isSel && !readOnly ? (
-                  <div className="mt-3 flex flex-wrap items-end gap-x-5 gap-y-3">
-                    <label className="flex flex-col gap-1 text-sm">
-                      <span>
-                        Confidence{' '}
-                        <output className="font-semibold tabular-nums">{conf.toFixed(2)}</output>
-                      </span>
-                      <input
-                        type="range"
-                        data-field="confidence"
-                        min={0.5}
-                        max={1}
-                        step={STEP}
-                        value={Math.min(1, Math.max(0.5, conf))}
-                        className="min-h-11 w-44 accent-[var(--color-accent)]"
-                        onChange={(e) => {
-                          // Read it now: React clears `currentTarget` before a state updater runs.
-                          const value = Number(e.currentTarget.value);
-                          setConfs((c) => ({ ...c, [t.id]: value }));
-                        }}
-                      />
-                    </label>
-                    <button
-                      type="button"
-                      className={btn}
-                      onClick={(e) => {
-                        approve(t);
-                        e.currentTarget.blur();
-                      }}
-                    >
-                      Approve (A)
-                    </button>
-                    <button
-                      type="button"
-                      className={btn}
-                      onClick={(e) => {
-                        decide(t, { type: 'reject' });
-                        e.currentTarget.blur();
-                      }}
-                    >
-                      Reject (R)
-                    </button>
-                    {t.status !== 'candidate' ? (
-                      <button
-                        type="button"
-                        className={btn}
-                        onClick={(e) => {
-                          decide(t, { type: 'reset' });
-                          e.currentTarget.blur();
-                        }}
-                      >
-                        Undo (U)
-                      </button>
-                    ) : null}
-                    {rankNo !== undefined ? (
-                      <RankControls
-                        title={t.title}
-                        rank={rankNo}
-                        count={rankedIds.length}
-                        onMove={(action) => rank(t, action)}
-                      />
-                    ) : null}
-                    <label className="flex flex-col gap-1 text-sm">
-                      Move to another subgenre (M)
-                      <select
-                        data-field="belongs"
-                        className="min-h-11 rounded-md border border-text-muted bg-surface px-2"
-                        value=""
-                        onChange={(e) => {
-                          const to = e.currentTarget.value;
-                          e.currentTarget.blur();
-                          if (to) decide(t, { type: 'move', to });
-                        }}
-                      >
-                        <option value="">Move to…</option>
-                        {others.map((s) => (
-                          <option key={s.slug} value={s.slug}>
-                            {s.name}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="flex min-w-48 flex-1 flex-col gap-1 text-sm">
-                      Notes (N)
-                      <input
-                        key={`${t.id}:${t.notes ?? ''}`}
-                        type="text"
-                        data-field="notes"
-                        defaultValue={t.notes ?? ''}
-                        maxLength={500}
-                        className="min-h-11 rounded-md border border-text-muted bg-surface px-2"
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') e.currentTarget.blur();
-                          if (e.key === 'Escape') {
-                            e.currentTarget.value = t.notes ?? '';
-                            e.currentTarget.blur();
-                          }
-                        }}
-                        onBlur={(e) => {
-                          if (e.currentTarget.value.trim() !== (t.notes ?? '')) {
-                            send(t.id, { type: 'note', notes: e.currentTarget.value });
-                          }
-                        }}
-                      />
-                    </label>
-                  </div>
-                ) : null}
-              </li>
-            );
-            return showRanks && rankNo === PUBLISHED_COUNT
-              ? [row, <TopTenDivider key="top-ten-divider" />]
-              : [row];
-          })}
-        </ol>
-      )}
+      {sheetOpen && selected && !readOnly ? (
+        <MoreSheet
+          track={selected}
+          confidence={confOf(selected)}
+          min={MIN_CONF}
+          max={MAX_CONF}
+          step={STEP}
+          others={others}
+          onStep={selected.status === 'candidate' ? (d) => stepConf(selected, d) : null}
+          onNote={(notes) => void send(selected.id, { type: 'note', notes })}
+          onMove={(to) => decide(selected, { type: 'move', to })}
+          onReset={
+            selected.status === 'approved' ? () => decide(selected, { type: 'reset' }) : null
+          }
+          onClose={() => {
+            setSheetOpen(false);
+            setTimeout(() => document.querySelector<HTMLElement>('[data-more-button]')?.focus(), 0);
+          }}
+        />
+      ) : null}
     </div>
   );
 }

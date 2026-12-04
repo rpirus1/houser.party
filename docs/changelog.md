@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ### Added
 
+- P-01c: curation UI v3, built for the phone (D60). Two tabs (To hear, Ranked), one track in focus with a big play button, Approve / Reject / More in a thumb-reach bar, the next track plays by itself (switch, remembered). Rejected tracks leave the list with a 5 s Undo and a "Rejected (n)" list; ranking by touch drag handle, ↑ ↓ Top buttons and the rank field; subgenre switcher with counts. Shared by `/dev/curate` and `/admin/`.
 - P-01a: admin panel, read side (D59). `houser.party/admin/` lists every subgenre's tracks (overview, then one subgenre, previews playable) from the `curation` branch on GitHub, falling back to `main`. Sign-in is Cloudflare Access with an email code; the Worker also checks the Access token itself, so the workers.dev and preview addresses answer a bare 401. View only for now (saving is P-01b). The pages are `noindex`, left out of the sitemap and disallowed in `robots.txt`; a banner warns when the GitHub token has fewer than 14 days left. Setup still to do by Ruslan: Zero Trust application, `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `ADMIN_EMAILS`, and the `GITHUB_TOKEN` secret.
 
 ### Changed
