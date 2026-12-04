@@ -108,6 +108,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Steve "Silk" Hurley'
+  - id: chip-e-time-to-jack
+    title: Time To Jack
+    artist_display: Chip E
+    providers:
+      deezer_id: 4289749082
+      isrc: USBDP2601189
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: michel-de-hey-steve-silk-hurley-kym-sims-a-little-bit-more-m
     title: A Little Bit More (Michel de Hey Version)
     artist_display: Michel De Hey, Steve Silk Hurley, Kym Sims
@@ -160,19 +173,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Marshall Jefferson'
-  - id: chip-e-time-to-jack
-    title: Time To Jack
-    artist_display: Chip E
-    providers:
-      deezer_id: 4289749082
-      isrc: USBDP2601189
-    preview_duration: 30
-    labels:
-      - subgenre: chicago-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: joe-smooth-promised-land
     title: Promised Land
     artist_display: Joe Smooth
