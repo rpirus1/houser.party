@@ -2,19 +2,59 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
-  - id: frankie-knuckles-your-love
-    title: Your Love
-    artist_display: Frankie Knuckles
+  - id: robin-s-show-me-love
+    title: Show Me Love
+    artist_display: Robin S
     providers:
-      deezer_id: 1600906202
-      isrc: GBBLG1300318
+      deezer_id: 6628158
+      isrc: USAT29300075
+    bpm: 120.2
     preview_duration: 30
     labels:
       - subgenre: chicago-house
         confidence: 0.9
         source: curator
     status: approved
-    notes: 'Anchor artist: Frankie Knuckles'
+    notes: Added by hand
+  - id: marshall-jefferson-tobehonest-tristan-henry-rock-your-body
+    title: Rock Your Body
+    artist_display: Marshall Jefferson, Tobehonest, Tristan Henry
+    providers:
+      deezer_id: 4380873881
+      isrc: QZUCN2202933
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Marshall Jefferson'
+  - id: tim-sanders-marshall-jefferson-watch-out-now
+    title: Watch Out Now
+    artist_display: Tim Sanders, Marshall Jefferson
+    providers:
+      deezer_id: 3954071171
+      isrc: QZUCN2202645
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Marshall Jefferson'
+  - id: robotman-marshall-jefferson-richie-hawtin-dj-minx-do-da-doo
+    title: Do Da Doo (DJ Minx Remix)
+    artist_display: Robotman, Marshall Jefferson, Richie Hawtin, Dj Minx
+    providers:
+      deezer_id: 4169463212
+      isrc: DEBE72600434
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Marshall Jefferson'
   - id: larry-heard-can-you-feel-it-instrumental
     title: Can You Feel It (Instrumental)
     artist_display: Larry Heard
@@ -28,6 +68,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Larry Heard'
+  - id: armando-151-original-mix
+    title: 151 (Original Mix)
+    artist_display: Armando
+    providers:
+      deezer_id: 2326243905
+      isrc: NLP430910359
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: dj-pierre-phuture-beyun-acid-track-beyun-remix
     title: Acid Track (Beyun Remix)
     artist_display: DJ Pierre, Phuture, Beyun
@@ -41,19 +94,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Phuture'
-  - id: marshall-jefferson-solardo-move-your-body
-    title: Move Your Body
-    artist_display: Marshall Jefferson, Solardo
-    providers:
-      deezer_id: 771050902
-      isrc: USUS11900546
-    preview_duration: 30
-    labels:
-      - subgenre: chicago-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Marshall Jefferson'
   - id: cece-peniston-steve-silk-hurley-he-loves-me-2-steve-silk-hur
     title: He Loves Me 2 (Steve Silk Hurley Original 12 Inch)
     artist_display: Cece Peniston, Steve Silk Hurley
@@ -68,19 +108,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Steve "Silk" Hurley'
-  - id: marshall-jefferson-tobehonest-tristan-henry-rock-your-body
-    title: Rock Your Body
-    artist_display: Marshall Jefferson, Tobehonest, Tristan Henry
+  - id: chip-e-time-to-jack
+    title: Time To Jack
+    artist_display: Chip E
     providers:
-      deezer_id: 4380873881
-      isrc: QZUCN2202933
+      deezer_id: 4289749082
+      isrc: USBDP2601189
     preview_duration: 30
     labels:
       - subgenre: chicago-house
         confidence: 0.9
         source: curator
     status: approved
-    notes: 'Anchor artist: Marshall Jefferson'
+    notes: Added by hand
   - id: michel-de-hey-steve-silk-hurley-kym-sims-a-little-bit-more-m
     title: A Little Bit More (Michel de Hey Version)
     artist_display: Michel De Hey, Steve Silk Hurley, Kym Sims
@@ -94,19 +134,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Steve "Silk" Hurley'
-  - id: tim-sanders-marshall-jefferson-watch-out-now
-    title: Watch Out Now
-    artist_display: Tim Sanders, Marshall Jefferson
-    providers:
-      deezer_id: 3954071171
-      isrc: QZUCN2202645
-    preview_duration: 30
-    labels:
-      - subgenre: chicago-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Marshall Jefferson'
   - id: honeyluv-marshall-jefferson-rhys-from-the-sticks-high-in-ibi
     title: High In Ibiza
     artist_display: HoneyLuv, Marshall Jefferson, Rhys from the Sticks
@@ -133,12 +160,12 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Steve "Silk" Hurley'
-  - id: robotman-marshall-jefferson-richie-hawtin-dj-minx-do-da-doo
-    title: Do Da Doo (DJ Minx Remix)
-    artist_display: Robotman, Marshall Jefferson, Richie Hawtin, Dj Minx
+  - id: marshall-jefferson-solardo-move-your-body
+    title: Move Your Body
+    artist_display: Marshall Jefferson, Solardo
     providers:
-      deezer_id: 4169463212
-      isrc: DEBE72600434
+      deezer_id: 771050902
+      isrc: USUS11900546
     preview_duration: 30
     labels:
       - subgenre: chicago-house
@@ -146,19 +173,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Marshall Jefferson'
-  - id: chip-e-time-to-jack
-    title: Time To Jack
-    artist_display: Chip E
-    providers:
-      deezer_id: 4289749082
-      isrc: USBDP2601189
-    preview_duration: 30
-    labels:
-      - subgenre: chicago-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: joe-smooth-promised-land
     title: Promised Land
     artist_display: Joe Smooth
@@ -172,6 +186,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: frankie-knuckles-your-love
+    title: Your Love
+    artist_display: Frankie Knuckles
+    providers:
+      deezer_id: 1600906202
+      isrc: GBBLG1300318
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Frankie Knuckles'
   - id: maesic-marshall-jefferson-salome-das-life-is-simple-move-you
     title: Life Is Simple (Move Your Body)
     artist_display: Maesic, Marshall Jefferson, Salomé Das
