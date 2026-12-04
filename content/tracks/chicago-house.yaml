@@ -2,6 +2,20 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: robin-s-show-me-love
+    title: Show Me Love
+    artist_display: Robin S
+    providers:
+      deezer_id: 6628158
+      isrc: USAT29300075
+    bpm: 120.2
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: marshall-jefferson-tobehonest-tristan-henry-rock-your-body
     title: Rock Your Body
     artist_display: Marshall Jefferson, Tobehonest, Tristan Henry
@@ -28,20 +42,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Marshall Jefferson'
-  - id: robin-s-show-me-love
-    title: Show Me Love
-    artist_display: Robin S
-    providers:
-      deezer_id: 6628158
-      isrc: USAT29300075
-    bpm: 120.2
-    preview_duration: 30
-    labels:
-      - subgenre: chicago-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: tim-sanders-marshall-jefferson-watch-out-now
     title: Watch Out Now
     artist_display: Tim Sanders, Marshall Jefferson
