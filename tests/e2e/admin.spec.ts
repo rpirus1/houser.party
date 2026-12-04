@@ -275,6 +275,23 @@ test.describe('admin shells', () => {
     await expect(page.locator('#admin-token-banner')).toBeHidden();
   });
 
+  test('an HTML error page from the server reads as a sentence, not a parse error', async ({
+    page,
+  }) => {
+    await page.route('**/api/admin/curate', (route) =>
+      route.fulfill({
+        status: 503,
+        contentType: 'text/html',
+        body: '<!DOCTYPE html><html></html>',
+      }),
+    );
+    await page.goto('/admin/');
+    await expect(page.getByRole('alert')).toContainText(
+      'The server could not finish (HTTP 503). Try again.',
+    );
+    await expect(page.getByRole('alert')).not.toContainText('Unexpected token');
+  });
+
   test('a failed API call is shown, not a blank page', async ({ page }) => {
     await page.route('**/api/admin/**', (route) => route.fulfill({ status: 401, body: '' }));
     await page.goto('/admin/');

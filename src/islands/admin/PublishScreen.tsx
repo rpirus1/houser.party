@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { SubgenreChange } from '../../lib/admin/change-summary';
+import { readJson } from '../../lib/admin/http';
 import { ADMIN_CHANGED_EVENT } from './UnpublishedBar';
 
 const API = '/api/admin/publish';
@@ -53,7 +54,7 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
           body: JSON.stringify(body),
         }),
   });
-  const data = (await res.json().catch(() => ({}))) as { error?: string } & T;
+  const data = await readJson<{ error?: string } & T>(res);
   if (!res.ok) throw new Error(data.error ?? `HTTP ${res.status}`);
   return data;
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { SearchHit, SearchResponse } from '../lib/curate/add-track';
+import { readJson } from '../lib/admin/http';
 import Spinner from './curate/Spinner';
 import PlayButton from './PlayButton';
 
@@ -49,7 +50,7 @@ export default function CurateAddTrack({
     setError(null);
     try {
       const r = await fetch(`${apiBase}/_search?q=${encodeURIComponent(q)}`);
-      const body = (await r.json()) as SearchResponse & { error?: string };
+      const body = await readJson<SearchResponse & { error?: string }>(r);
       if (!r.ok) throw new Error(body.error ?? `HTTP ${r.status}`);
       setRes(body);
     } catch (e) {
@@ -68,7 +69,7 @@ export default function CurateAddTrack({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ deezer_id: hit.id, approve }),
       });
-      const body = (await r.json()) as Added & { error?: string };
+      const body = await readJson<Added & { error?: string }>(r);
       if (!r.ok) throw new Error(body.error ?? `HTTP ${r.status}`);
       setRes((cur) =>
         cur

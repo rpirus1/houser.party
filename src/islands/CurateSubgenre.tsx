@@ -11,6 +11,7 @@ import {
   type CurateSummary,
   type ReorderAction,
 } from '../core/curate';
+import { readJson } from '../lib/admin/http';
 import { DEFAULT_API_BASE, DEFAULT_PAGE_BASE } from '../lib/admin/paths';
 import { current as playing, play, toggle } from '../lib/audio';
 import '../styles/curate.css';
@@ -191,7 +192,7 @@ function CurateList({
     let cancelled = false;
     fetch(`${apiBase}/${slug}`)
       .then(async (r) => {
-        const body = (await r.json()) as Snapshot & { error?: string };
+        const body = await readJson<Snapshot & { error?: string }>(r);
         if (!r.ok) throw new Error(body.error ?? `HTTP ${r.status}`);
         if (cancelled) return;
         version.current = body.version;
@@ -242,7 +243,7 @@ function CurateList({
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ id, action, version: version.current || undefined }),
           });
-          const body = (await r.json()) as ActResult & ApiError;
+          const body = await readJson<ActResult & ApiError>(r);
           if (!r.ok) {
             if (body.code === 'stale') setStale(true);
             throw new Error(body.error ?? `HTTP ${r.status}`);
@@ -566,8 +567,8 @@ function CurateList({
     setSwitcher((s) => ({ ...s, open }));
     if (open && !switcher.counts) {
       fetch(apiBase)
-        .then((r) => r.json())
-        .then((body: { subgenres?: { slug: string; summary: CurateSummary }[] }) => {
+        .then((r) => readJson<{ subgenres?: { slug: string; summary: CurateSummary }[] }>(r))
+        .then((body) => {
           const counts: Record<string, CurateSummary> = {};
           for (const s of body.subgenres ?? []) counts[s.slug] = s.summary;
           setSwitcher((s) => ({ ...s, counts }));
