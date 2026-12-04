@@ -15,19 +15,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Marshall Jefferson'
-  - id: frankie-knuckles-your-love
-    title: Your Love
-    artist_display: Frankie Knuckles
-    providers:
-      deezer_id: 1600906202
-      isrc: GBBLG1300318
-    preview_duration: 30
-    labels:
-      - subgenre: chicago-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Frankie Knuckles'
   - id: marshall-jefferson-solardo-move-your-body
     title: Move Your Body
     artist_display: Marshall Jefferson, Solardo
@@ -41,6 +28,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Marshall Jefferson'
+  - id: frankie-knuckles-your-love
+    title: Your Love
+    artist_display: Frankie Knuckles
+    providers:
+      deezer_id: 1600906202
+      isrc: GBBLG1300318
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Frankie Knuckles'
   - id: larry-heard-can-you-feel-it-instrumental
     title: Can You Feel It (Instrumental)
     artist_display: Larry Heard
