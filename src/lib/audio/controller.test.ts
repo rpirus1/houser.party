@@ -316,14 +316,14 @@ describe('failure handling', () => {
   it('reports a track with no preview', async () => {
     const resolverFetch = vi.fn(async () => new Response(JSON.stringify({ previews: {} })));
     const c2 = createController({
-      resolver: createResolver({ fetch: resolverFetch }),
+      resolver: createResolver({ fetch: resolverFetch, retryDelayMs: 0 }),
       newAudio: () => new FakeAudio() as unknown as HTMLAudioElement,
       newContext: () => null,
       fade: 'cut',
     });
     await c2.play('dz:404');
     expect(store.state.get()).toBe('error');
-    expect(store.error.get()).toMatch(/No preview/);
+    expect(store.error.get()).toMatch(/Try again/);
   });
 
   it('a blocked autoplay leaves the track paused so the next tap can start it', async () => {

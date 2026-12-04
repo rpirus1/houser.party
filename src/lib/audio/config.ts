@@ -27,6 +27,8 @@ export const FRESH_MARGIN_MS = 20_000;
 export const MAX_CHANNELS = 3;
 /** Wait this long to batch several `prefetch()` calls (islands mounting together) into one request. */
 export const PREFETCH_DELAY_MS = 50;
+/** Wait before the one retry when a preview lookup fails or comes back empty. */
+export const RETRY_DELAY_MS = 600;
 /** Max ids per `/api/previews` call (mirrors `MAX_IDS` in `preview-provider.ts`). */
 export const MAX_BATCH = 10;
 

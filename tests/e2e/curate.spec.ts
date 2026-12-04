@@ -850,6 +850,41 @@ test.describe('curation UI at phone width (astro dev, temp fixtures)', () => {
     expect(await noSideScroll(page)).toBe(true);
   });
 
+  for (const width of [375, 525]) {
+    test(`a failed preview stays on its own line: no sideways scroll at ${width} px`, async ({
+      page,
+    }) => {
+      // mockPreviews answers "missing" for every id: the player asks twice, then fails.
+      const asked = await mockPreviews(page);
+      await page.setViewportSize({ width, height: 812 });
+      await open(page);
+      await row(page, 'alpha-one')
+        .getByRole('button', { name: /Play preview/ })
+        .click();
+      const failure = row(page, 'alpha-one').getByTestId('preview-failure');
+      await expect(failure).toContainText(/Try again/, { timeout: 10_000 });
+      await expect(failure).not.toContainText(/No preview/);
+      expect(asked.filter((id) => id === 'dz:1001').length).toBeGreaterThanOrEqual(2);
+
+      // The message sits under the title line, not between the button and the title.
+      const play = await row(page, 'alpha-one')
+        .getByRole('button', { name: /Play preview/ })
+        .boundingBox();
+      const note = await failure.boundingBox();
+      expect((note?.y ?? 0) >= (play?.y ?? 0) + (play?.height ?? 0) - 1).toBe(true);
+
+      expect(await noSideScroll(page)).toBe(true);
+      for (const name of [/^To hear/, /^Ranked/]) {
+        const box = await page.getByRole('tab', { name }).boundingBox();
+        expect(box).not.toBeNull();
+        expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(width);
+        expect(box?.x ?? -1).toBeGreaterThanOrEqual(0);
+      }
+      const rowBox = await row(page, 'alpha-one').boundingBox();
+      expect((rowBox?.x ?? 0) + (rowBox?.width ?? 0)).toBeLessThanOrEqual(width);
+    });
+  }
+
   test('screenshots for the PR (SHOTS=1)', async ({ page }) => {
     test.skip(!process.env.SHOTS, 'only when asked for');
     const dir = path.resolve('docs/screenshots/p-01c');
