@@ -94,6 +94,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Phuture'
+  - id: armando-151-original-mix
+    title: 151 (Original Mix)
+    artist_display: Armando
+    providers:
+      deezer_id: 2326243905
+      isrc: NLP430910359
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: cece-peniston-steve-silk-hurley-he-loves-me-2-steve-silk-hur
     title: He Loves Me 2 (Steve Silk Hurley Original 12 Inch)
     artist_display: Cece Peniston, Steve Silk Hurley
@@ -186,19 +199,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Frankie Knuckles'
-  - id: armando-151-original-mix
-    title: 151 (Original Mix)
-    artist_display: Armando
-    providers:
-      deezer_id: 2326243905
-      isrc: NLP430910359
-    preview_duration: 30
-    labels:
-      - subgenre: chicago-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: maesic-marshall-jefferson-salome-das-life-is-simple-move-you
     title: Life Is Simple (Move Your Body)
     artist_display: Maesic, Marshall Jefferson, Salomé Das
