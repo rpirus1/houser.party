@@ -12,11 +12,14 @@ export default function RankControls({
   title,
   rank,
   count,
+  busy = false,
   onMove,
 }: {
   title: string;
   rank: number;
   count: number;
+  /** A save is in flight: the buttons wait so taps do not pile up. */
+  busy?: boolean;
   onMove: (action: ReorderAction) => void;
 }) {
   return (
@@ -53,7 +56,7 @@ export default function RankControls({
       <button
         type="button"
         className={small}
-        disabled={rank >= count}
+        disabled={busy || rank >= count}
         aria-label={`Move ${title} down one place`}
         onClick={(e) => {
           onMove({ type: 'down' });
@@ -65,7 +68,7 @@ export default function RankControls({
       <button
         type="button"
         className={small}
-        disabled={rank <= 1}
+        disabled={busy || rank <= 1}
         aria-label={`Move ${title} up one place`}
         onClick={(e) => {
           onMove({ type: 'up' });
@@ -77,7 +80,7 @@ export default function RankControls({
       <button
         type="button"
         className={small}
-        disabled={rank <= 1}
+        disabled={busy || rank <= 1}
         onClick={(e) => {
           onMove({ type: 'top' });
           e.currentTarget.blur();

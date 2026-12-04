@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { SearchHit, SearchResponse } from '../lib/curate/add-track';
+import Spinner from './curate/Spinner';
 import PlayButton from './PlayButton';
 
 /** The part of a snapshot the parent needs back after an add. */
@@ -15,6 +16,8 @@ interface Props {
   onOpenChange: (open: boolean) => void;
   /** Called with the server's new snapshot and the id of the track just added. */
   onAdded: (snapshot: unknown, trackId: string) => void;
+  /** Told when a search or an add starts and ends, so the screen can show it and wait. */
+  onBusyChange?: (busy: boolean) => void;
 }
 
 const btn =
@@ -26,11 +29,20 @@ const mmss = (s?: number) => (s ? `${Math.floor(s / 60)}:${String(s % 60).padSta
  * "Add a track": paste a Deezer link, an ISRC or a Deezer id, or type "artist - title". Each hit
  * has its own play button, so you can listen before adding it as a candidate or as approved.
  */
-export default function CurateAddTrack({ apiBase, slug, open, onOpenChange, onAdded }: Props) {
+export default function CurateAddTrack({
+  apiBase,
+  slug,
+  open,
+  onOpenChange,
+  onAdded,
+  onBusyChange,
+}: Props) {
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState<SearchResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => onBusyChange?.(busy), [busy, onBusyChange]);
 
   async function search() {
     setBusy(true);
@@ -107,8 +119,9 @@ export default function CurateAddTrack({ apiBase, slug, open, onOpenChange, onAd
           />
         </label>
         <button type="submit" className={btn} disabled={busy || q.trim() === ''}>
-          {busy ? 'Working…' : 'Search'}
+          Search
         </button>
+        {busy ? <Spinner label="Working…" /> : null}
       </form>
       <p className="mt-2 text-sm text-text-muted">
         Spotify links cannot be read: type the artist and title (or paste the ISRC). Only tracks
