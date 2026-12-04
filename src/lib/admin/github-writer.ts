@@ -18,7 +18,8 @@
 import { normalizeOrder, rankOf, TARGET_APPROVED, type CurateAction } from '../../core/curate';
 import type { SearchHit, SearchResponse } from '../curate/add-track';
 import type { DeezerLookup } from '../curate/deezer-lookup';
-import { editAct, editAdd, findExisting, type ActEdit, type FileChange } from '../curate/edit';
+import { editAct, editAdd, type ActEdit, type FileChange } from '../curate/edit';
+import { buildExistingIndex } from '../curate/known-index';
 import {
   CurateError,
   buildSnapshot,
@@ -209,9 +210,10 @@ export function createGitHubWriter(opts: GitHubWriterOptions): GitHubWriter {
         throw deezerError(e);
       }
       if (res.hits.length === 0) return res;
-      const files = await (await this.reader()).allFiles();
+      // One index for all hits: scanning the files per hit was over the Workers CPU limit.
+      const index = buildExistingIndex(await (await this.reader()).allFiles());
       const hits: SearchHit[] = res.hits.map((h) => {
-        const already = findExisting(files, { deezerId: h.id, artist: h.artist, title: h.title });
+        const already = index.find({ deezerId: h.id, artist: h.artist, title: h.title });
         return already ? { ...h, already } : h;
       });
       return { ...res, hits };

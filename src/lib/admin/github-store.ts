@@ -16,7 +16,6 @@
 import {
   CurateError,
   SLUG_RE,
-  buildOverviewRow,
   buildSnapshot,
   subgenreName,
   trackSlugs,
@@ -24,6 +23,7 @@ import {
   type Snapshot,
   type SubgenreOverview,
 } from '../curate/snapshot';
+import { lightOverviewRow } from '../curate/known-index';
 
 export interface GitHubStoreOptions {
   /** `owner/name` */
@@ -164,7 +164,7 @@ export function createGitHubStore(opts: GitHubStoreOptions): GitHubStore {
       const { files } = await resolve();
       const all = await names();
       return Promise.all(
-        [...files].map(async ([slug, sha]) => buildOverviewRow(slug, await text(sha), all)),
+        [...files].map(async ([slug, sha]) => lightOverviewRow(slug, await text(sha), all)),
       );
     },
 

@@ -14,8 +14,9 @@ import {
   type CurateStatus,
 } from '../../core/curate';
 import type { Track } from '../../core/content-schema';
-import { KnownTracks, type DeezerTrackDetail } from '../../../scripts/lib/candidates';
+import type { DeezerTrackDetail } from '../../../scripts/lib/candidates';
 import { AddTrackError, buildAddedTrack } from './add-track';
+import { buildExistingIndex, type Existing, type Probe } from './known-index';
 import { CurateError, SLUG_RE, parseFile } from './snapshot';
 import {
   appendTrack,
@@ -110,41 +111,15 @@ export async function editAct(
   };
 }
 
-/** Where a song already is (by Deezer id, ISRC or artist + title, in any file), if anywhere. */
+/**
+ * Where a song already is (by Deezer id, ISRC or artist + title, in any file), if anywhere. Builds
+ * the index each call; a caller with many probes builds one (`buildExistingIndex`) and reuses it.
+ */
 export function findExisting(
   files: ReadonlyMap<string, string>,
-  probe: {
-    deezerId?: number | undefined;
-    isrc?: string | undefined;
-    artist: string;
-    title: string;
-  },
-): { slug: string; status: string } | undefined {
-  const asTrack = {
-    id: '',
-    title: probe.title,
-    artist_display: probe.artist,
-    providers: {
-      ...(probe.deezerId !== undefined ? { deezer_id: probe.deezerId } : {}),
-      ...(probe.isrc ? { isrc: probe.isrc } : {}),
-    },
-    labels: [],
-    status: 'candidate',
-  } as Track;
-  for (const [slug, text] of files) {
-    const known = new KnownTracks();
-    const tracks = readTracks(parseFile(slug, text));
-    for (const t of tracks) known.add(t);
-    if (!known.has(asTrack)) continue;
-    const hit = tracks.find(
-      (t) =>
-        (probe.deezerId !== undefined && t.providers.deezer_id === probe.deezerId) ||
-        (probe.isrc && t.providers.isrc === probe.isrc) ||
-        (t.title === probe.title && t.artist_display === probe.artist),
-    );
-    return { slug, status: hit?.status ?? 'candidate' };
-  }
-  return undefined;
+  probe: Probe,
+): Existing | undefined {
+  return buildExistingIndex(files).find(probe);
 }
 
 /**
@@ -159,18 +134,16 @@ export function editAdd(
 ): { change: FileChange; added: string } {
   const original = files.get(slug);
   if (original === undefined) throw new CurateError(404, `no track file for "${slug}"`);
-  const taken = new Set<string>();
-  for (const [s, text] of files) {
-    for (const t of readTracks(parseFile(s, text))) taken.add(t.id);
-  }
+  // One cheap scan of every file for ids and duplicates; only the target is parsed as YAML.
+  const index = buildExistingIndex(files);
   let track: Track;
   try {
-    track = buildAddedTrack(detail, { slug, taken, ...opts });
+    track = buildAddedTrack(detail, { slug, taken: index.ids, ...opts });
   } catch (e) {
     if (e instanceof AddTrackError) throw new CurateError(e.status, e.message);
     throw e;
   }
-  const dup = findExisting(files, {
+  const dup = index.find({
     deezerId: track.providers.deezer_id,
     isrc: track.providers.isrc,
     artist: track.artist_display,

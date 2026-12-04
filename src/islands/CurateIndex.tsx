@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { CurateSummary } from '../core/curate';
+import { readJson } from '../lib/admin/http';
 import { DEFAULT_API_BASE, DEFAULT_PAGE_BASE } from '../lib/admin/paths';
 
 interface Row {
@@ -29,7 +30,7 @@ export default function CurateIndex({
   useEffect(() => {
     fetch(apiBase)
       .then(async (r) => {
-        const body = (await r.json()) as { subgenres?: Row[]; error?: string };
+        const body = await readJson<{ subgenres?: Row[]; error?: string }>(r);
         if (!r.ok || !body.subgenres) throw new Error(body.error ?? `HTTP ${r.status}`);
         setRows(body.subgenres);
       })
