@@ -60,6 +60,8 @@ export class FakeGitHub {
   merges: Record<string, unknown>[] = [];
   /** Called right before a ref update; a test can commit concurrently here to lose the race. */
   beforeRefUpdate: (() => void) | undefined;
+  /** Refuse every ref update with 422 while the branch does not move (a non-race failure). */
+  refuseRefUpdates = false;
   /** The head sha of PRs is the head of `curation` at the time they are read. */
 
   constructor(readonly repo = 'o/r') {}
@@ -149,6 +151,10 @@ export class FakeGitHub {
     if (method === 'POST' && path === '/git/refs') {
       const name = String(body.ref).replace('refs/heads/', '');
       if (this.refs.has(name)) return json({ message: 'exists' }, 422);
+      // git cannot hold `a` and `a/b` at once.
+      if ([...this.refs.keys()].some((r) => r.startsWith(`${name}/`))) {
+        return json({ message: 'Reference update failed' }, 422);
+      }
       this.refs.set(name, body.sha);
       return json({}, 201);
     }
@@ -157,6 +163,7 @@ export class FakeGitHub {
       this.beforeRefUpdate?.();
       const cur = this.refs.get(name);
       if (!cur) return notFound();
+      if (this.refuseRefUpdates) return json({ message: 'Reference update failed' }, 422);
       if (!body.force && !this.reach(body.sha).has(cur)) {
         return json({ message: 'Update is not a fast forward' }, 422);
       }

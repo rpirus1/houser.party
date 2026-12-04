@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createFixtureLookup } from '../curate/deezer-lookup';
 import { CurateError } from '../curate/snapshot';
 import { createFetchDeezerClient, createDeezerLookup } from '../curate/deezer-lookup';
@@ -211,6 +211,39 @@ describe('branch lifecycle', () => {
     const before = gh.refs.get('curation');
     await writer.act('deep-house', 'beta-two', { type: 'approve' });
     expect(gh.commits.get(gh.refs.get('curation') as string)?.parents).toEqual([before]);
+  });
+});
+
+describe('refusals that are not races', () => {
+  it('a blocking curation/… branch gives a clear 502 and no phantom race', async () => {
+    gh.refs.set('curation/deep-house-3dec', gh.refs.get('main') as string);
+    const err = await writer.act('deep-house', 'alpha-one', { type: 'approve' }).catch((e) => e);
+    expect(err).toBeInstanceOf(CurateError);
+    expect(err).toMatchObject({ status: 502 });
+    expect(err.message).toMatch(/refused to create the curation branch.*curation\/…/);
+    // It stopped at the branch: no blobs, no commits, no ref update.
+    expect(gh.count('POST /git/blobs')).toBe(0);
+    expect(gh.count('PATCH /git/refs')).toBe(0);
+  });
+
+  it('a ref update refused while the head did not move is a 502, not "saved at the same moment"', async () => {
+    await writer.act('deep-house', 'alpha-one', { type: 'approve' });
+    gh.refuseRefUpdates = true;
+    const err = await writer.act('deep-house', 'beta-two', { type: 'approve' }).catch((e) => e);
+    expect(err).toMatchObject({ status: 502 });
+    expect(err.message).not.toMatch(/same moment/);
+    expect(err.code).toBeUndefined();
+  });
+
+  it("logs GitHub's status and message, never the token", async () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    gh.refs.set('curation/x', gh.refs.get('main') as string);
+    await writer.act('deep-house', 'alpha-one', { type: 'approve' }).catch(() => {});
+    const logged = spy.mock.calls.flat().join(' ');
+    spy.mockRestore();
+    expect(logged).toContain('422');
+    expect(logged).toContain('Reference update failed');
+    expect(logged).not.toContain('tok');
   });
 });
 

@@ -12,7 +12,7 @@
  * commit leaves `curation` one commit behind `main`).
  */
 import { CurateError } from '../curate/snapshot';
-import { ghFailed, type Gh } from './github-api';
+import { ghFailed, logRefusal, type Gh } from './github-api';
 
 export const MAIN = 'main';
 
@@ -41,7 +41,7 @@ export async function readBranch(gh: Gh, branch: string): Promise<string> {
   return (await unpublished(gh, branch)) > 0 ? branch : MAIN;
 }
 
-async function headOf(gh: Gh, name: string): Promise<string | null> {
+export async function headOf(gh: Gh, name: string): Promise<string | null> {
   const res = await gh.call('GET', `/git/ref/heads/${encodeURIComponent(name)}`);
   if (res.status === 404) return null;
   if (!res.ok) throw ghFailed(`reading the ${name} branch`, res);
@@ -60,9 +60,22 @@ export async function ensureBranch(gh: Gh, branch: string): Promise<string> {
     const res = await gh.call('POST', '/git/refs', {
       body: { ref: `refs/heads/${branch}`, sha: main },
     });
-    // 422: someone created it in the meantime; use theirs.
-    if (res.status === 422) return (await headOf(gh, branch)) ?? main;
-    if (!res.ok) throw ghFailed('creating the curation branch', res);
+    if (res.status === 422) {
+      await logRefusal('creating the curation branch', res);
+      // Someone created it in the meantime: use theirs. If it still does not exist, GitHub
+      // refused for another reason; the usual one is a branch named `${branch}/…`, since git
+      // cannot hold both `curation` and `curation/x`.
+      const theirs = await headOf(gh, branch);
+      if (theirs) return theirs;
+      throw new CurateError(
+        502,
+        `GitHub refused to create the ${branch} branch (422). A branch named ${branch}/… may block it: delete it on GitHub.`,
+      );
+    }
+    if (!res.ok) {
+      await logRefusal('creating the curation branch', res);
+      throw ghFailed('creating the curation branch', res);
+    }
     return main;
   }
   if (head === main) return head;

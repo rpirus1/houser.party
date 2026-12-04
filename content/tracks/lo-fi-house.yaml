@@ -16,32 +16,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Ross From Friends'
-  - id: dj-seinfeld-peter-xan-modern-dystopia
-    title: Modern Dystopia
-    artist_display: DJ Seinfeld, Peter Xan
-    providers:
-      deezer_id: 4387985131
-      isrc: GBCFB2600815
-    preview_duration: 30
-    labels:
-      - subgenre: lo-fi-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: DJ Seinfeld'
-  - id: milky-mall-grab-just-the-way-you-are
-    title: Just The Way You Are
-    artist_display: Milky, Mall Grab
-    providers:
-      deezer_id: 3810497712
-      isrc: ITC332600002
-    preview_duration: 30
-    labels:
-      - subgenre: lo-fi-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Mall Grab'
   - id: dj-seinfeld-hopecore
     title: Hopecore
     artist_display: DJ Seinfeld
@@ -108,19 +82,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: DJ Boring'
-  - id: dj-seinfeld-lost-island
-    title: Lost Island
-    artist_display: DJ Seinfeld
-    providers:
-      deezer_id: 1759906707
-      isrc: GBCFB2200335
-    preview_duration: 30
-    labels:
-      - subgenre: lo-fi-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: DJ Seinfeld'
   - id: mall-grab-the-way-i-m-feeling
     title: The Way I'm Feeling
     artist_display: Mall Grab
@@ -214,6 +175,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: dj-seinfeld-peter-xan-modern-dystopia
+    title: Modern Dystopia
+    artist_display: DJ Seinfeld, Peter Xan
+    providers:
+      deezer_id: 4387985131
+      isrc: GBCFB2600815
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: DJ Seinfeld'
   - id: computer-data-healing
     title: Healing
     artist_display: COMPUTER DATA
@@ -227,6 +201,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: milky-mall-grab-just-the-way-you-are
+    title: Just The Way You Are
+    artist_display: Milky, Mall Grab
+    providers:
+      deezer_id: 3810497712
+      isrc: ITC332600002
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Mall Grab'
   - id: baltra-fade-away-vocal
     title: Fade Away (Vocal)
     artist_display: Baltra
@@ -240,6 +227,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: dj-seinfeld-lost-island
+    title: Lost Island
+    artist_display: DJ Seinfeld
+    providers:
+      deezer_id: 1759906707
+      isrc: GBCFB2200335
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: DJ Seinfeld'
   - id: loz-goddard-juicy-lucy
     title: Juicy Lucy
     artist_display: Loz Goddard
