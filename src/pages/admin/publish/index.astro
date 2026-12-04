@@ -1,0 +1,17 @@
+---
+/**
+ * /admin/publish/: what changed since the last publish, and Publish (P-01b, D60). Prerendered:
+ * the HTML holds no data; the island reads `/api/admin/publish`. See `_AdminShell.astro`.
+ */
+import PublishScreen from '../../../islands/admin/PublishScreen';
+import AdminShell from '../_AdminShell.astro';
+---
+
+<AdminShell title="Publish curation">
+  <h1 class="text-3xl font-bold">Publish</h1>
+  <p class="mt-2 text-text-muted">
+    Changes you make are saved on a separate branch. Publish puts them on the site once the checks
+    pass.
+  </p>
+  <PublishScreen client:only="react" />
+</AdminShell>

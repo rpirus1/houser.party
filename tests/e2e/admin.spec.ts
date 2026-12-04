@@ -3,9 +3,9 @@ import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Admin panel, read side (P-01a). The Worker's `/api/admin/*` needs a Cloudflare Access token and
+ * Admin panel (P-01a read side, P-01b writes and Publish). The Worker's `/api/admin/*` needs a Cloudflare Access token and
  * GitHub, so these tests stub it with `page.route`: no Access, no GitHub. What they check is the
- * static shell, the read-only islands, the token banner and (against the built Worker) that the
+ * static shell, the islands, the unpublished-changes bar, the Publish screen, the token banner and (against the built Worker) that the
  * API answers 401 without a token.
  */
 
@@ -38,9 +38,22 @@ const SNAPSHOT = {
 
 async function stubAdminApi(page: Page, status: object = { email: 'x@example.com' }) {
   const seen: string[] = [];
+  let unpublished = 0;
   await page.route('**/api/admin/**', async (route) => {
     const p = new URL(route.request().url()).pathname;
     seen.push(`${route.request().method()} ${p}`);
+    if (p === '/api/admin/publish/count') return route.fulfill({ json: { unpublished } });
+    if (route.request().method() === 'POST' && p === '/api/admin/curate/deep-house') {
+      unpublished += 1;
+      return route.fulfill({
+        json: {
+          ...SNAPSHOT,
+          version: 'b'.repeat(40),
+          rank: 3,
+          tracks: SNAPSHOT.tracks.map((t) => (t.id === 'three' ? { ...t, status: 'approved' } : t)),
+        },
+      });
+    }
     if (p === '/api/admin/curate') {
       return route.fulfill({
         json: {
@@ -80,7 +93,7 @@ test.describe('admin shells', () => {
     expect(seen).not.toContain('GET /api/dev/curate');
   });
 
-  test('/admin/<slug>/ shows the tracks and no controls that change anything', async ({ page }) => {
+  test('/admin/<slug>/ shows the tracks with the curation controls', async ({ page }) => {
     await stubAdminApi(page);
     await page.goto('/admin/deep-house/');
     // To hear has the one candidate; Ranked the two approved tracks.
@@ -93,43 +106,151 @@ test.describe('admin shells', () => {
       'href',
       '/admin',
     );
-
-    await page.getByRole('button', { name: 'First Track Artist' }).click();
-    for (const name of [
-      /Approve/,
-      /Reject/,
-      /Undo/,
-      /Move to/,
-      /Add a track/i,
-      /^Notes/,
-      /^More/,
-      /one place/,
-      /^Top$/,
-    ]) {
-      await expect(page.getByRole('button', { name })).toHaveCount(0);
-    }
-    await expect(page.getByLabel(/Notes/)).toHaveCount(0);
-    await expect(page.getByTestId('drag-handle')).toHaveCount(0);
-    // Preview play buttons stay.
+    await page.getByRole('tab', { name: /^To hear/ }).click();
+    await expect(page.getByRole('button', { name: /Approve/ })).toBeVisible();
     await expect(page.getByRole('button', { name: /play/i }).first()).toBeVisible();
+  });
 
-    // The write keys do nothing, and nothing is sent.
-    const sent: string[] = [];
-    page.on('request', (r) => {
-      if (r.method() !== 'GET') sent.push(r.url());
+  test('approve saves through the API and the bar then counts one unpublished change', async ({
+    page,
+  }) => {
+    const seen = await stubAdminApi(page);
+    await page.goto('/admin/deep-house/');
+    await expect(page.getByTestId('unpublished-count')).toHaveText('No unpublished changes');
+
+    await page.getByRole('button', { name: 'Third Track Artist' }).click();
+    const sent = page.waitForRequest(
+      (r) => r.method() === 'POST' && r.url().endsWith('/api/admin/curate/deep-house'),
+    );
+    await page.getByRole('button', { name: /Approve/ }).click();
+    const body = (await sent).postDataJSON() as {
+      id: string;
+      action: { type: string };
+      version: string;
+    };
+    expect(body).toMatchObject({
+      id: 'three',
+      action: { type: 'approve' },
+      version: 'a'.repeat(40),
     });
-    await page.keyboard.press('a');
-    await page.keyboard.press('r');
-    await page.keyboard.press('Alt+ArrowDown');
-    await page.waitForTimeout(300);
-    expect(sent).toEqual([]);
-    await expect(page.getByTestId('track-row')).toHaveCount(2);
-    await expect(page.getByTestId('rank').first()).toHaveText('#1');
+
+    await expect(page.getByTestId('unpublished-count')).toHaveText('1 unpublished change');
+    await expect(page.getByRole('link', { name: 'Publish', exact: true })).toHaveAttribute(
+      'href',
+      '/admin/publish/',
+    );
+    expect(seen).not.toContain('POST /api/dev/curate/deep-house');
+  });
+
+  test('the Publish screen shows the summary, then waits for checks', async ({ page }) => {
+    const pr = { number: 7, url: 'https://github.com/o/r/pull/7', headSha: 'c'.repeat(40) };
+    const base = {
+      unpublished: 2,
+      diffUrl: 'https://github.com/o/r/compare/main...curation',
+      truncated: false,
+      changes: [
+        {
+          slug: 'deep-house',
+          name: 'Deep House',
+          approved: [{ id: 'three', title: 'Third Track', artist: 'Artist' }],
+          removed: [],
+          rankChanges: [{ id: 'one', title: 'First Track', artist: 'Artist', from: 1, to: 2 }],
+          movedIn: [],
+          movedOut: [{ id: 'x', title: 'Gone Track', artist: 'A', to: 'tech-house' }],
+          rejects: 1,
+          added: 0,
+        },
+      ],
+    };
+    let published = false;
+    await page.route('**/api/admin/**', async (route) => {
+      const req = route.request();
+      const p = new URL(req.url()).pathname;
+      if (p === '/api/admin/publish/count') {
+        return route.fulfill({ json: { unpublished: published ? 2 : 2 } });
+      }
+      if (p === '/api/admin/publish' && req.method() === 'POST') {
+        published = true;
+        return route.fulfill({ json: { ...base, pr } });
+      }
+      if (p === '/api/admin/publish')
+        return route.fulfill({ json: published ? { ...base, pr } : base });
+      if (p === '/api/admin/publish/checks') {
+        return route.fulfill({
+          json: {
+            checks: {
+              state: 'waiting',
+              pr,
+              checks: [
+                { name: 'ci', state: 'success' },
+                { name: 'lighthouse', state: 'pending' },
+              ],
+            },
+          },
+        });
+      }
+      if (p === '/api/admin/publish/merge') {
+        throw new Error('merge must not be called while a check is pending');
+      }
+      return route.fulfill({ status: 404, json: { error: 'Not found' } });
+    });
+
+    await page.goto('/admin/publish/');
+    await expect(page.getByTestId('publish-count')).toHaveText('2 unpublished changes');
+    const summary = page.getByTestId('publish-summary');
+    await expect(summary).toContainText('Deep House');
+    await expect(summary).toContainText('Approved: Third Track');
+    await expect(summary).toContainText('Rank: First Track 1 → 2');
+    await expect(summary).toContainText('Moved out to tech-house: Gone Track');
+    await expect(summary).toContainText('New rejects: 1');
+    await expect(page.getByRole('link', { name: /full diff/ })).toHaveAttribute(
+      'href',
+      'https://github.com/o/r/compare/main...curation',
+    );
+
+    await page.getByRole('button', { name: 'Publish', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Waiting for checks' })).toBeVisible();
+    await expect(page.getByTestId('check-ci')).toContainText('passed');
+    await expect(page.getByTestId('check-lighthouse')).toContainText('running');
+    await expect(page.getByRole('link', { name: 'pull request #7' })).toBeVisible();
+  });
+
+  test('Discard names how many changes will be lost and asks first', async ({ page }) => {
+    let discarded: unknown;
+    await page.route('**/api/admin/**', async (route) => {
+      const req = route.request();
+      const p = new URL(req.url()).pathname;
+      if (p === '/api/admin/publish/count') return route.fulfill({ json: { unpublished: 3 } });
+      if (p === '/api/admin/publish/discard') {
+        discarded = req.postDataJSON();
+        return route.fulfill({ json: { discarded: 3 } });
+      }
+      if (p === '/api/admin/publish') {
+        return route.fulfill({
+          json: {
+            unpublished: discarded ? 0 : 3,
+            diffUrl: 'https://x',
+            changes: [],
+            truncated: false,
+          },
+        });
+      }
+      return route.fulfill({ status: 404, json: {} });
+    });
+    await page.goto('/admin/publish/');
+    await page.getByRole('button', { name: 'Discard unpublished changes' }).click();
+    await expect(
+      page.getByText('Discard 3 unpublished changes? This cannot be undone.'),
+    ).toBeVisible();
+    expect(discarded).toBeUndefined();
+    await page.getByRole('button', { name: 'Yes, discard 3' }).click();
+    await expect(page.getByTestId('publish-empty')).toBeVisible();
+    expect(discarded).toEqual({ expected: 3 });
   });
 
   test('the shell is noindex and holds no data', async ({ page, request, baseURL }) => {
     await stubAdminApi(page);
-    for (const p of ['/admin/', '/admin/deep-house/']) {
+    for (const p of ['/admin/', '/admin/deep-house/', '/admin/publish/']) {
       const html = await (await request.get(`${baseURL}${p}`)).text();
       expect(html).toMatch(/<meta[^>]+name="robots"[^>]+noindex/i);
       expect(html).not.toContain('First Track');
@@ -175,6 +296,8 @@ test.describe('the built Worker', () => {
       '/api/admin/curate/deep-house',
       '/api/admin/overview',
       '/api/admin/status',
+      '/api/admin/publish',
+      '/api/admin/publish/count',
     ]) {
       const res = await request.get(`${baseURL}${p}`);
       expect(res.status(), p).toBe(401);
@@ -184,6 +307,8 @@ test.describe('the built Worker', () => {
       data: { id: 'x', action: { type: 'reject' } },
     });
     expect(post.status()).toBe(401);
+    const merge = await request.post(`${baseURL}/api/admin/publish/merge`, { data: {} });
+    expect(merge.status()).toBe(401);
     const forged = await request.get(`${baseURL}/api/admin/curate`, {
       headers: { 'Cf-Access-Jwt-Assertion': 'aaa.bbb.ccc' },
     });
@@ -203,7 +328,7 @@ test.describe('production build', () => {
 
   test('admin pages are noindex and missing from the sitemap', () => {
     expect(existsSync(dist), 'run `pnpm build` first').toBe(true);
-    const pages = ['admin/index.html', 'admin/deep-house/index.html'];
+    const pages = ['admin/index.html', 'admin/deep-house/index.html', 'admin/publish/index.html'];
     for (const p of pages) {
       expect(readFileSync(path.join(dist, p), 'utf8'), p).toMatch(
         /<meta[^>]+name="robots"[^>]+noindex/i,
@@ -217,13 +342,17 @@ test.describe('production build', () => {
   test('public pages ship no admin code', () => {
     const home = readFileSync(path.join(dist, 'index.html'), 'utf8');
     expect(home).not.toContain('/admin');
-    const adminChunks = walk(dist).filter((f) => /Admin(Index|Subgenre)\./.test(f));
+    const adminChunks = walk(dist).filter((f) =>
+      /(Admin(Index|Subgenre)|PublishScreen|UnpublishedBar)\./.test(f),
+    );
     expect(adminChunks.length).toBeGreaterThan(0);
     const publicHtml = walk(dist).filter(
       (f) => f.endsWith('.html') && !path.relative(dist, f).startsWith('admin'),
     );
     for (const f of publicHtml) {
-      expect(readFileSync(f, 'utf8'), f).not.toMatch(/Admin(Index|Subgenre)\./);
+      expect(readFileSync(f, 'utf8'), f).not.toMatch(
+        /(Admin(Index|Subgenre)|PublishScreen|UnpublishedBar)\./,
+      );
     }
   });
 

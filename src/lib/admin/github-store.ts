@@ -2,7 +2,8 @@
  * Read side of curation on GitHub (P-01a). `GitHubStore` answers `overview()` and `snapshot()` like
  * `FileStore` does, from the repository's `content/tracks/*.yaml` through the REST API; the
  * snapshot logic is shared (`src/lib/curate/snapshot.ts`), so the same files give the same
- * answers. Saving comes in P-01b.
+ * answers. Saving is `github-writer.ts` (P-01b), which reads through this store pinned to a
+ * commit sha (`branch` may be any ref, including a sha).
  *
  * Branch: `CURATION_BRANCH`, or `main` when that branch does not exist yet (P-01b creates it).
  * `version` is the file's git blob sha, so no hashing is needed here.
@@ -39,6 +40,12 @@ export interface GitHubStore extends ReadStore {
   ref(): Promise<{ name: string; fallback: boolean }>;
   /** When the token expires (ISO 8601), from the last GitHub answer; `undefined` if none yet. */
   tokenExpires(): string | undefined;
+  /** The text and blob sha (the `version` of a snapshot) of one track file; 404 if there is none. */
+  file(slug: string): Promise<{ sha: string; text: string }>;
+  /** Every track file's text, by slug. */
+  allFiles(): Promise<Map<string, string>>;
+  /** slug → display name of every track file. */
+  names(): Promise<Map<string, string>>;
   /** One cheap authenticated call: proves the token works and learns its expiry. */
   ping(): Promise<void>;
 }
@@ -173,6 +180,22 @@ export function createGitHubStore(opts: GitHubStoreOptions): GitHubStore {
       const { ref, fallback } = await resolve();
       return { name: ref, fallback };
     },
+
+    async file(slug) {
+      const { files } = await resolve();
+      const sha = SLUG_RE.test(slug) ? files.get(slug) : undefined;
+      if (!sha) throw new CurateError(404, `no track file for "${slug}"`);
+      return { sha, text: await text(sha) };
+    },
+
+    async allFiles() {
+      const { files } = await resolve();
+      return new Map(
+        await Promise.all([...files].map(async ([slug, sha]) => [slug, await text(sha)] as const)),
+      );
+    },
+
+    names,
 
     tokenExpires: () => expires,
 

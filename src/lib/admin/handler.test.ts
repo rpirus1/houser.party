@@ -3,6 +3,7 @@ import path from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetAccessKeyCache } from './access';
 import { handleAdminRequest, type AdminEnv } from './handler';
+import { FakeGitHub } from './github-fake';
 import { certsResponse, makeKey, sign, type TestKey } from './test-support';
 
 const TEAM = 'houser.cloudflareaccess.com';
@@ -10,6 +11,7 @@ const AUD = 'aud-1';
 const NOW = 1_800_000_000;
 const FIXTURES = path.resolve(__dirname, '../../../tests/fixtures/curate');
 const YAML = readFileSync(path.join(FIXTURES, 'deep-house.yaml'), 'utf8');
+const P = 'content/tracks/deep-house.yaml';
 
 const ENV: AdminEnv = {
   ACCESS_TEAM_DOMAIN: TEAM,
@@ -22,6 +24,7 @@ const ENV: AdminEnv = {
 
 let key: TestKey;
 let fetchMock: ReturnType<typeof vi.fn>;
+let gh: FakeGitHub;
 const claims = (over: Record<string, unknown> = {}) => ({
   iss: `https://${TEAM}`,
   aud: [AUD],
@@ -33,23 +36,12 @@ const claims = (over: Record<string, unknown> = {}) => ({
 beforeEach(async () => {
   resetAccessKeyCache();
   key = await makeKey('k1');
-  // Access keys + a tiny GitHub with one track file.
-  fetchMock = vi.fn(async (input: RequestInfo | URL) => {
-    const url = String(input);
-    if (url.endsWith('/cdn-cgi/access/certs')) return certsResponse(key);
-    const headers = { 'github-authentication-token-expiration': '2027-12-03 10:00:00 UTC' };
-    if (/\/git\/trees\/curation:content\/tracks$/.test(url)) {
-      return new Response(
-        JSON.stringify({ tree: [{ path: 'deep-house.yaml', type: 'blob', sha: 'a'.repeat(40) }] }),
-        { headers },
-      );
-    }
-    if (/\/git\/trees\/curation:content\/subgenres$/.test(url)) {
-      return new Response('{}', { status: 404, headers });
-    }
-    if (url.endsWith(`/git/blobs/${'a'.repeat(40)}`)) return new Response(YAML, { headers });
-    if (url.endsWith('/repos/o/r')) return new Response('{}', { headers });
-    return new Response('?', { status: 404 });
+  // Access keys + an in-memory GitHub with one track file on main.
+  gh = new FakeGitHub('o/r');
+  gh.seedMain({ [P]: YAML });
+  fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (String(input).endsWith('/cdn-cgi/access/certs')) return certsResponse(key);
+    return gh.fetch(input, init);
   });
 });
 
@@ -126,28 +118,138 @@ describe('the admin API with a valid token', () => {
   it('returns a snapshot with the blob sha as version, and 404 for an unknown slug', async () => {
     const token = await sign(key, claims());
     const ok = await call(`${HOST}/api/admin/curate/deep-house/`, {}, token);
-    expect(((await ok.json()) as { version: string }).version).toBe('a'.repeat(40));
+    expect(((await ok.json()) as { version: string }).version).toBe(gh.blob(YAML));
     expect((await call(`${HOST}/api/admin/curate/nope`, {}, token)).status).toBe(404);
     expect((await call(`${HOST}/api/admin/elsewhere`, {}, token)).status).toBe(404);
   });
 
   it('reports who is signed in, the branch and the token expiry', async () => {
     const res = await call(`${HOST}/api/admin/status`, {}, await sign(key, claims()));
+    // Nothing unpublished yet: reads come from main.
     expect(await res.json()).toEqual({
       email: 'ruslan@example.com',
-      branch: 'curation',
-      fallback: false,
-      tokenExpires: '2027-12-03T10:00:00.000Z',
+      branch: 'main',
+      fallback: true,
     });
   });
 
-  it('refuses to write for now (P-01b)', async () => {
-    const res = await call(
-      `${HOST}/api/admin/curate/deep-house`,
-      { method: 'POST', body: '{}' },
+  const post = async (p: string, body: unknown, headers: Record<string, string> = {}) =>
+    call(
+      `${HOST}/api/admin/${p}`,
+      {
+        method: 'POST',
+        body: typeof body === 'string' ? body : JSON.stringify(body),
+        headers: { 'Content-Type': 'application/json', ...headers },
+      },
       await sign(key, claims()),
     );
-    expect(res.status).toBe(405);
+
+  it('saves an approve as a commit on curation and returns the new snapshot', async () => {
+    const snap = (await (
+      await call(`${HOST}/api/admin/curate/deep-house`, {}, await sign(key, claims()))
+    ).json()) as { version: string };
+    const res = await post('curate/deep-house', {
+      id: 'alpha-one',
+      action: { type: 'approve' },
+      version: snap.version,
+    });
+    expect(res.status).toBe(200);
+    const out = (await res.json()) as { rank: number; version: string };
+    expect(out.rank).toBe(2);
+    expect(out.version).not.toBe(snap.version);
+    expect(gh.commits.get(gh.refs.get('curation') as string)?.message).toBe(
+      'curate(deep-house): approve alpha-one',
+    );
+  });
+
+  it('answers a stale version with 409 and code "stale"', async () => {
+    const res = await post('curate/deep-house', {
+      id: 'alpha-one',
+      action: { type: 'approve' },
+      version: 'b'.repeat(40),
+    });
+    expect(res.status).toBe(409);
+    expect(await res.json()).toMatchObject({ code: 'stale' });
+    expect(gh.refs.get('curation') ?? gh.refs.get('main')).toBe(gh.refs.get('main'));
+  });
+
+  it('refuses a cross-origin write, a non-JSON write, bad JSON and bad actions', async () => {
+    expect((await post('curate/deep-house', {}, { Origin: 'https://evil.example' })).status).toBe(
+      403,
+    );
+    const form = await call(
+      `${HOST}/api/admin/curate/deep-house`,
+      { method: 'POST', body: 'id=x', headers: { 'Content-Type': 'text/plain' } },
+      await sign(key, claims()),
+    );
+    expect(form.status).toBe(415);
+    expect((await post('curate/deep-house', 'nope')).status).toBe(400);
+    expect(
+      (await post('curate/deep-house', { id: 'alpha-one', action: { type: 'x' } })).status,
+    ).toBe(400);
+    expect((await post('curate/Bad Slug', { id: 'a', action: { type: 'reject' } })).status).toBe(
+      404,
+    );
+    expect((await post('elsewhere', {})).status).toBe(404);
+    // Same-origin Origin is fine.
+    expect(
+      (
+        await post(
+          'curate/deep-house',
+          { id: 'alpha-one', action: { type: 'reject' } },
+          { Origin: HOST },
+        )
+      ).status,
+    ).toBe(200);
+    expect(gh.count('PATCH /git/refs')).toBe(1);
+  });
+
+  it('refuses a Spotify link in the search with the existing message, and PUT/DELETE with 405', async () => {
+    const token = await sign(key, claims());
+    const res = await call(
+      `${HOST}/api/admin/curate/_search?q=${encodeURIComponent('https://open.spotify.com/track/x')}`,
+      {},
+      token,
+    );
+    expect(((await res.json()) as { message: string }).message).toMatch(
+      /Spotify links cannot be read/,
+    );
+    expect((await call(`${HOST}/api/admin/curate`, { method: 'DELETE' }, token)).status).toBe(405);
+  });
+
+  it('counts unpublished changes for the bar and shows the publish state', async () => {
+    const token = await sign(key, claims());
+    const count = async () =>
+      (
+        (await (await call(`${HOST}/api/admin/publish/count`, {}, token)).json()) as {
+          unpublished: number;
+        }
+      ).unpublished;
+    expect(await count()).toBe(0);
+    await post('curate/deep-house', { id: 'alpha-one', action: { type: 'approve' } });
+    expect(await count()).toBe(1);
+    const state = (await (await call(`${HOST}/api/admin/publish`, {}, token)).json()) as {
+      unpublished: number;
+      changes: { slug: string }[];
+    };
+    expect(state.unpublished).toBe(1);
+    expect(state.changes.map((c) => c.slug)).toEqual(['deep-house']);
+    // Publish opens the PR; with no checks reported yet the screen waits and nothing merges.
+    expect((await post('publish', {})).status).toBe(200);
+    const checks = (await (await call(`${HOST}/api/admin/publish/checks`, {}, token)).json()) as {
+      checks: { state: string };
+    };
+    expect(checks.checks.state).toBe('waiting');
+    expect((await post('publish/merge', {})).status).toBe(409);
+    expect(gh.merges).toEqual([]);
+  });
+
+  it('discards only when the count matches', async () => {
+    await post('curate/deep-house', { id: 'alpha-one', action: { type: 'approve' } });
+    expect((await post('publish/discard', { expected: 7 })).status).toBe(409);
+    expect((await post('publish/discard', {})).status).toBe(400);
+    expect((await post('publish/discard', { expected: 1 })).status).toBe(200);
+    expect(gh.refs.get('curation')).toBe(gh.refs.get('main'));
   });
 
   it('says so when GitHub is not configured, instead of failing obscurely', async () => {
