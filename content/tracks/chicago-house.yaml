@@ -68,19 +68,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Larry Heard'
-  - id: dj-pierre-phuture-beyun-acid-track-beyun-remix
-    title: Acid Track (Beyun Remix)
-    artist_display: DJ Pierre, Phuture, Beyun
-    providers:
-      deezer_id: 1923914867
-      isrc: DEBE71900561
-    preview_duration: 30
-    labels:
-      - subgenre: chicago-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Phuture'
   - id: armando-151-original-mix
     title: 151 (Original Mix)
     artist_display: Armando
@@ -94,6 +81,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: dj-pierre-phuture-beyun-acid-track-beyun-remix
+    title: Acid Track (Beyun Remix)
+    artist_display: DJ Pierre, Phuture, Beyun
+    providers:
+      deezer_id: 1923914867
+      isrc: DEBE71900561
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Phuture'
   - id: cece-peniston-steve-silk-hurley-he-loves-me-2-steve-silk-hur
     title: He Loves Me 2 (Steve Silk Hurley Original 12 Inch)
     artist_display: Cece Peniston, Steve Silk Hurley
