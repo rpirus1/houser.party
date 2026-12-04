@@ -9,7 +9,9 @@ import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { CURATE_API, createCurateHandler } from './handler';
 import { readFileSync } from 'node:fs';
-import { createFixtureLookup, createLiveDeezerLookup } from './deezer-lookup';
+import { createDeezerClient } from '../../../scripts/lib/http';
+import { DEFAULT_USER_AGENT } from '../preview-provider';
+import { createDeezerLookup, createFixtureLookup } from './deezer-lookup';
 import { createCurateStore } from './store';
 
 /** The slice of Vite's dev server this plugin uses (the vite package is not a direct dependency). */
@@ -42,7 +44,11 @@ export function curateDevPlugin() {
           ? createFixtureLookup(
               JSON.parse(readFileSync(process.env['HOUSER_CURATE_DEEZER_FIXTURE'], 'utf8')),
             )
-          : createLiveDeezerLookup(process.env['HOUSER_USER_AGENT'] || undefined),
+          : createDeezerLookup(
+              createDeezerClient({
+                userAgent: process.env['HOUSER_USER_AGENT'] || DEFAULT_USER_AGENT,
+              }),
+            ),
       });
       const handle = createCurateHandler(store, { prod: process.env['NODE_ENV'] === 'production' });
 

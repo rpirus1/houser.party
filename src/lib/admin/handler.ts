@@ -5,16 +5,30 @@
  *   GET /api/admin/curate          → { subgenres: [{ slug, name, summary }], target }
  *   GET /api/admin/curate/<slug>   → snapshot (tracks, summary, subgenre list)
  *   GET /api/admin/status          → { email, branch, fallback, tokenExpires? }
+ *   GET /api/admin/curate/_search?q=…         → Deezer hits for "Add a track"
+ *   POST /api/admin/curate/<slug>             → { id, action, version? } → snapshot (+ rank / moved)
+ *   POST /api/admin/curate/<slug>/tracks      → { deezer_id, approve?, confidence?, version? }
+ *   GET  /api/admin/publish         → what changed, the diff link, the open PR
+ *   GET  /api/admin/publish/count   → { unpublished }                       (the bar)
+ *   GET  /api/admin/publish/checks  → { checks } of the open PR's head      (polled by the screen)
+ *   POST /api/admin/publish         → opens the PR, or reuses the open one
+ *   POST /api/admin/publish/merge   → merges it, only if `ci` and `lighthouse` are green
+ *   POST /api/admin/publish/discard → { expected } resets `curation` to `main`
  *
  * Same shapes as the dev-only curation API (`src/lib/curate/handler.ts`), so the curation islands
  * read both. The Access check comes first and covers every path and method: a request that fails
  * it gets a bare 401, whatever it asked for (so an unknown URL does not reveal what exists).
- * Saving is P-01b.
+ * Writes (P-01b, D60) go to the `curation` branch as commits; Publish merges it. Like the dev API,
+ * a write needs `Content-Type: application/json` and a same-origin `Origin`, so a page the curator
+ * happens to have open cannot edit their files.
  */
 import { TARGET_APPROVED } from '../../core/curate';
-import { CurateError } from '../curate/snapshot';
+import { createFetchDeezerClient, createDeezerLookup } from '../curate/deezer-lookup';
+import { parseAction } from '../curate/action';
+import { CurateError, SLUG_RE } from '../curate/snapshot';
 import { verifyAccessJwt, type AccessDeps } from './access';
-import { createGitHubStore } from './github-store';
+import { createGitHubWriter } from './github-writer';
+import { createPublisher } from './publish';
 
 export const ADMIN_API = '/api/admin';
 
@@ -28,6 +42,8 @@ export interface AdminEnv {
   CURATION_BRANCH?: string;
   /** A Worker secret, set in the dashboard. */
   GITHUB_TOKEN?: string;
+  /** Optional: the User-Agent for Deezer calls (D12). */
+  HOUSER_USER_AGENT?: string;
 }
 
 const JSON_HEADERS = {
@@ -59,45 +75,121 @@ export async function handleAdminRequest(
   );
   if (!user) return unauthorized();
 
-  const path = new URL(request.url).pathname;
-  const rest = path.slice(ADMIN_API.length).replace(/^\/+|\/+$/g, '');
-  if (request.method !== 'GET') {
+  const url = new URL(request.url);
+  const rest = url.pathname.slice(ADMIN_API.length).replace(/^\/+|\/+$/g, '');
+  const method = request.method;
+  if (method !== 'GET' && method !== 'POST') {
     return new Response(JSON.stringify({ error: 'method not allowed' }), {
       status: 405,
-      headers: { ...JSON_HEADERS, Allow: 'GET' },
+      headers: { ...JSON_HEADERS, Allow: 'GET, POST' },
     });
   }
 
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) {
     return json(503, { error: 'GitHub access is not configured (GITHUB_REPO, GITHUB_TOKEN).' });
   }
-  const store = createGitHubStore({
+  const common = {
     repo: env.GITHUB_REPO,
     token: env.GITHUB_TOKEN,
     branch: env.CURATION_BRANCH || 'curation',
     ...(deps.fetch ? { fetch: deps.fetch } : {}),
+  };
+  const writer = createGitHubWriter({
+    ...common,
+    lookup: createDeezerLookup(
+      createFetchDeezerClient(deps.fetch ?? fetch, env.HOUSER_USER_AGENT || undefined),
+    ),
   });
+  const publisher = createPublisher(common);
 
   try {
+    if (method === 'POST') {
+      const origin = request.headers.get('origin');
+      if (origin !== null && new URL(origin).host !== url.host) {
+        return json(403, { error: 'cross-origin request refused' });
+      }
+      if (
+        !(request.headers.get('content-type') ?? '').toLowerCase().startsWith('application/json')
+      ) {
+        return json(415, { error: 'send application/json' });
+      }
+      let sent: Record<string, unknown>;
+      try {
+        sent = ((await request.json()) ?? {}) as Record<string, unknown>;
+      } catch {
+        return json(400, { error: 'invalid JSON' });
+      }
+
+      if (rest === 'publish') return json(200, await publisher.open());
+      if (rest === 'publish/merge') return json(200, await publisher.merge());
+      if (rest === 'publish/discard') {
+        const n = sent['expected'];
+        if (typeof n !== 'number' || !Number.isInteger(n) || n < 0) {
+          return json(400, { error: 'expected must be the number of unpublished changes' });
+        }
+        await publisher.discard(n);
+        return json(200, { discarded: n });
+      }
+
+      const version = sent['version'];
+      if (version !== undefined && (typeof version !== 'string' || version.length > 100)) {
+        return json(400, { error: 'version must be the text token from the last snapshot' });
+      }
+      const m = /^curate\/([^/]+)(?:\/(tracks))?$/.exec(rest);
+      if (!m?.[1] || !SLUG_RE.test(m[1])) return json(404, { error: 'Not found' });
+      const slug = m[1];
+      if (m[2] === 'tracks') {
+        const id = sent['deezer_id'];
+        if (typeof id !== 'number' || !Number.isInteger(id) || id <= 0) {
+          return json(400, { error: 'deezer_id must be a positive integer' });
+        }
+        const c = sent['confidence'];
+        if (c !== undefined && (typeof c !== 'number' || !(c >= 0 && c <= 1))) {
+          return json(400, { error: 'confidence must be a number from 0 to 1' });
+        }
+        return json(
+          200,
+          await writer.addTrack(slug, id, {
+            approve: sent['approve'] === true,
+            version,
+            ...(c === undefined ? {} : { confidence: c }),
+          }),
+        );
+      }
+      const trackId = sent['id'];
+      if (typeof trackId !== 'string' || trackId === '')
+        return json(400, { error: 'id is required' });
+      return json(200, await writer.act(slug, trackId, parseAction(sent['action']), { version }));
+    }
+
     if (rest === 'status') {
+      const store = await writer.reader();
       await store.ping();
-      const { name, fallback } = await store.ref();
+      const { name } = await store.ref();
       const tokenExpires = store.tokenExpires();
       return json(200, {
         email: user.email,
         branch: name,
-        fallback,
+        fallback: name === 'main',
         ...(tokenExpires ? { tokenExpires } : {}),
       });
     }
     if (rest === 'curate') {
-      return json(200, { subgenres: await store.overview(), target: TARGET_APPROVED });
+      return json(200, { subgenres: await writer.overview(), target: TARGET_APPROVED });
+    }
+    if (rest === 'curate/_search') {
+      return json(200, await writer.search(url.searchParams.get('q') ?? ''));
     }
     const m = /^curate\/([^/]+)$/.exec(rest);
-    if (m?.[1]) return json(200, await store.snapshot(m[1]));
+    if (m?.[1]) return json(200, await writer.snapshot(m[1]));
+    if (rest === 'publish') return json(200, await publisher.state());
+    if (rest === 'publish/count') return json(200, { unpublished: await publisher.unpublished() });
+    if (rest === 'publish/checks') return json(200, { checks: await publisher.checks() });
     return json(404, { error: 'Not found' });
   } catch (e) {
-    if (e instanceof CurateError) return json(e.status, { error: e.message });
+    if (e instanceof CurateError) {
+      return json(e.status, e.code ? { error: e.message, code: e.code } : { error: e.message });
+    }
     return json(500, { error: 'unexpected error' });
   }
 }

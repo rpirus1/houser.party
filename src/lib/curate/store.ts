@@ -6,41 +6,23 @@
 import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
-import {
-  isReorder,
-  normalizeOrder,
-  planAction,
-  rankOf,
-  reorderTracks,
-  type CurateStatus,
-} from '../../core/curate';
-import type { Track } from '../../core/content-schema';
-import { KnownTracks } from '../../../scripts/lib/candidates';
-import { AddTrackError, buildAddedTrack, type SearchHit, type SearchResponse } from './add-track';
+import { normalizeOrder, rankOf } from '../../core/curate';
+import type { SearchHit, SearchResponse } from './add-track';
+import { editAct, editAdd, findExisting as findIn, type FileChange } from './edit';
 import type { DeezerLookup } from './deezer-lookup';
 import {
   CurateError,
   SLUG_RE,
   buildOverviewRow,
   buildSnapshot,
+  parseFile,
   subgenreName,
   trackSlugs,
   type ActResult,
   type CurateStore,
   type Snapshot,
 } from './snapshot';
-import {
-  YamlEditError,
-  appendTrack,
-  applyPlan,
-  normalizeDoc,
-  openTrackDoc,
-  rawTrack,
-  readTracks,
-  removeTrack,
-  renderDoc,
-  setTrackOrder,
-} from './yaml-edit';
+import { readTracks } from './yaml-edit';
 
 // The contract and the snapshot logic live in `snapshot.ts` (Node-free, shared with the Worker's
 // GitHubStore); re-exported so existing imports keep working.
@@ -95,14 +77,9 @@ export function createCurateStore({ tracksDir, contentDir, lookup }: StoreOption
     }
   }
 
-  async function load(slug: string) {
-    const text = await fs.readFile(fileOf(slug), 'utf8');
-    try {
-      return { text, doc: openTrackDoc(text) };
-    } catch (e) {
-      if (e instanceof YamlEditError) throw new CurateError(500, `${slug}.yaml: ${e.message}`);
-      throw e;
-    }
+  async function text(slug: string): Promise<string> {
+    await requireSlug(slug);
+    return fs.readFile(fileOf(slug), 'utf8');
   }
 
   /** Opaque token for "has this file changed since I read it". */
@@ -119,66 +96,38 @@ export function createCurateStore({ tracksDir, contentDir, lookup }: StoreOption
   }
 
   /**
-   * Saves a document that was read as `original`. Every write applies the file layout rule
-   * (approved in rank order, then candidates, then rejected) through the Document, so comments
-   * and quoting survive. The file is re-read right before the rename: an edit made by another
-   * program since our read is refused, not overwritten.
+   * Saves the files an edit changed (layout rule already applied by `edit.ts`). Each file is
+   * re-read right before the rename: an edit made by another program since our read is refused,
+   * not overwritten.
    */
-  async function write(slug: string, original: string, doc: ReturnType<typeof openTrackDoc>) {
-    normalizeDoc(doc);
-    const next = renderDoc(doc, original);
-    if (next === original) return;
-    if ((await fs.readFile(fileOf(slug), 'utf8')) !== original) {
-      throw new CurateError(
-        409,
-        `${slug}.yaml changed on disk while saving. Nothing was saved: reload the page, then repeat the change.`,
-        'stale',
-      );
+  async function write(changes: readonly FileChange[]) {
+    for (const c of changes) {
+      if ((await fs.readFile(fileOf(c.slug), 'utf8')) !== c.original) {
+        throw new CurateError(
+          409,
+          `${c.slug}.yaml changed on disk while saving. Nothing was saved: reload the page, then repeat the change.`,
+          'stale',
+        );
+      }
     }
-    // Write to a temp file and rename, so a crash never leaves half a file in git's working tree.
-    const tmp = `${fileOf(slug)}.${process.pid}.tmp`;
-    await fs.writeFile(tmp, next, 'utf8');
-    await fs.rename(tmp, fileOf(slug));
+    for (const c of changes) {
+      // Write to a temp file and rename, so a crash never leaves half a file in git's working tree.
+      const tmp = `${fileOf(c.slug)}.${process.pid}.tmp`;
+      await fs.writeFile(tmp, c.next, 'utf8');
+      await fs.rename(tmp, fileOf(c.slug));
+    }
+  }
+
+  async function allFiles(): Promise<Map<string, string>> {
+    return new Map(
+      await Promise.all((await slugs()).map(async (s) => [s, await text(s)] as const)),
+    );
   }
 
   async function snapshot(slug: string): Promise<Snapshot> {
     await requireSlug(slug);
-    const { text } = await load(slug);
-    return buildSnapshot(slug, text, versionOf(text), await names());
-  }
-
-  /** Where a song already is (by Deezer id, ISRC or artist + title, in any file), if anywhere. */
-  async function findExisting(probe: {
-    deezerId?: number | undefined;
-    isrc?: string | undefined;
-    artist: string;
-    title: string;
-  }): Promise<{ slug: string; status: string } | undefined> {
-    const asTrack = {
-      id: '',
-      title: probe.title,
-      artist_display: probe.artist,
-      providers: {
-        ...(probe.deezerId !== undefined ? { deezer_id: probe.deezerId } : {}),
-        ...(probe.isrc ? { isrc: probe.isrc } : {}),
-      },
-      labels: [],
-      status: 'candidate',
-    } as Track;
-    for (const slug of await slugs()) {
-      const known = new KnownTracks();
-      const tracks = readTracks((await load(slug)).doc);
-      for (const t of tracks) known.add(t);
-      if (!known.has(asTrack)) continue;
-      const hit = tracks.find(
-        (t) =>
-          (probe.deezerId !== undefined && t.providers.deezer_id === probe.deezerId) ||
-          (probe.isrc && t.providers.isrc === probe.isrc) ||
-          (t.title === probe.title && t.artist_display === probe.artist),
-      );
-      return { slug, status: hit?.status ?? 'candidate' };
-    }
-    return undefined;
+    const body = await text(slug);
+    return buildSnapshot(slug, body, versionOf(body), await names());
   }
 
   const needLookup = (): DeezerLookup => {
@@ -202,7 +151,7 @@ export function createCurateStore({ tracksDir, contentDir, lookup }: StoreOption
     async overview() {
       const all = await names();
       return Promise.all(
-        [...all.keys()].map(async (slug) => buildOverviewRow(slug, (await load(slug)).text, all)),
+        [...all.keys()].map(async (slug) => buildOverviewRow(slug, await text(slug), all)),
       );
     },
 
@@ -216,8 +165,9 @@ export function createCurateStore({ tracksDir, contentDir, lookup }: StoreOption
         throw deezerError(e);
       }
       const hits: SearchHit[] = [];
+      const files = await allFiles();
       for (const h of res.hits) {
-        const already = await findExisting({ deezerId: h.id, artist: h.artist, title: h.title });
+        const already = findIn(files, { deezerId: h.id, artist: h.artist, title: h.title });
         hits.push(already ? { ...h, already } : h);
       }
       return { ...res, hits };
@@ -234,94 +184,33 @@ export function createCurateStore({ tracksDir, contentDir, lookup }: StoreOption
         }
         if (!detail) throw new CurateError(404, `No Deezer track ${deezerId}`);
 
-        const taken = new Set<string>();
-        for (const s of await slugs()) {
-          for (const t of readTracks((await load(s)).doc)) taken.add(t.id);
-        }
-        let track;
-        try {
-          track = buildAddedTrack(detail, { slug, taken, ...opts });
-        } catch (e) {
-          if (e instanceof AddTrackError) throw new CurateError(e.status, e.message);
-          throw e;
-        }
-        const dup = await findExisting({
-          deezerId: track.providers.deezer_id,
-          isrc: track.providers.isrc,
-          artist: track.artist_display,
-          title: track.title,
-        });
-        if (dup) throw new CurateError(409, `Already in ${dup.slug}.yaml (${dup.status})`);
-
-        const target = await load(slug);
-        checkVersion(slug, target.text, opts.version);
-        appendTrack(target.doc, track as unknown as Record<string, unknown>);
-        await write(slug, target.text, target.doc);
-        return { ...(await snapshot(slug)), added: track.id };
+        const files = await allFiles();
+        checkVersion(slug, files.get(slug) ?? '', opts.version);
+        const { change, added } = editAdd(files, slug, detail, opts);
+        await write([change]);
+        return { ...(await snapshot(slug)), added };
       }),
 
     act: (slug, id, action, opts = {}) =>
       serial(async () => {
         await requireSlug(slug);
-        const source = await load(slug);
-        checkVersion(slug, source.text, opts.version);
-        const tracks = readTracks(source.doc);
-        const track = tracks.find((t) => t.id === id);
-        const raw = rawTrack(source.doc, id);
-        if (!track || !raw) throw new CurateError(404, `no track "${id}" in ${slug}.yaml`);
-
-        let fromRank: number | undefined;
-        let moved: { to: string; status: CurateStatus } | undefined;
-
-        if (isReorder(action)) {
-          const res = reorderTracks(tracks, id, action);
-          if (!res) throw new CurateError(409, 'only approved tracks have a rank');
-          fromRank = res.from;
-          setTrackOrder(
-            source.doc,
-            res.tracks.map((t) => t.id),
-          );
-        } else {
-          const plan = planAction(track, slug, action);
-          if (plan.moveTo !== undefined) {
-            const to = plan.moveTo;
-            if (to === slug) throw new CurateError(400, 'the track is already in this subgenre');
-            await requireSlug(to);
-            const target = await load(to);
-            if (readTracks(target.doc).some((t) => t.id === id)) {
-              throw new CurateError(409, `"${id}" is already in ${to}.yaml`);
-            }
-            // Same data, status and notes; only the curator label points at the target now.
-            const copy: Record<string, unknown> = {
-              ...raw,
-              status: plan.status,
-              labels: plan.labels,
-            };
-            if (plan.notes === undefined) delete copy['notes'];
-            else copy['notes'] = plan.notes;
-            // Target first: if the second write fails the track is duplicated (validate-content
-            // flags that) rather than lost. The write puts it at the end of the target's group.
-            appendTrack(target.doc, copy);
-            await write(to, target.text, target.doc);
-            removeTrack(source.doc, id);
-            moved = { to, status: plan.status };
-          } else {
-            applyPlan(source.doc, id, plan);
-          }
-        }
-        await write(slug, source.text, source.doc);
+        checkVersion(slug, await text(slug), opts.version);
+        const edit = await editAct(text, slug, id, action);
+        await write(edit.changes);
 
         const result: ActResult = await snapshot(slug);
         const rank = rankOf(result.tracks, id);
-        if (rank !== undefined && moved === undefined) result.rank = rank;
-        if (fromRank !== undefined) result.fromRank = fromRank;
-        if (moved) {
-          const landed = normalizeOrder(readTracks((await load(moved.to)).doc));
+        if (rank !== undefined && edit.moved === undefined) result.rank = rank;
+        if (edit.fromRank !== undefined) result.fromRank = edit.fromRank;
+        if (edit.moved) {
+          const landed = normalizeOrder(
+            readTracks(parseFile(edit.moved.to, await text(edit.moved.to))),
+          );
           const at = rankOf(landed, id);
           result.moved = {
-            slug: moved.to,
-            name: await nameOf(moved.to),
-            status: moved.status,
+            slug: edit.moved.to,
+            name: await nameOf(edit.moved.to),
+            status: edit.moved.status,
             ...(at === undefined ? {} : { rank: at }),
           };
         }
