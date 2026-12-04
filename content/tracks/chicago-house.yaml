@@ -29,19 +29,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Marshall Jefferson'
-  - id: marshall-jefferson-solardo-move-your-body
-    title: Move Your Body
-    artist_display: Marshall Jefferson, Solardo
-    providers:
-      deezer_id: 771050902
-      isrc: USUS11900546
-    preview_duration: 30
-    labels:
-      - subgenre: chicago-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Marshall Jefferson'
   - id: tim-sanders-marshall-jefferson-watch-out-now
     title: Watch Out Now
     artist_display: Tim Sanders, Marshall Jefferson
@@ -160,6 +147,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Steve "Silk" Hurley'
+  - id: marshall-jefferson-solardo-move-your-body
+    title: Move Your Body
+    artist_display: Marshall Jefferson, Solardo
+    providers:
+      deezer_id: 771050902
+      isrc: USUS11900546
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Marshall Jefferson'
   - id: chip-e-time-to-jack
     title: Time To Jack
     artist_display: Chip E
