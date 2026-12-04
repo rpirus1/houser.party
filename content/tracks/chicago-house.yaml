@@ -179,8 +179,11 @@ tracks:
       deezer_id: 2326243905
       isrc: NLP430910359
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: Added by hand
   - id: maesic-marshall-jefferson-salome-das-life-is-simple-move-you
     title: Life Is Simple (Move Your Body)
