@@ -2,6 +2,19 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: marshall-jefferson-tobehonest-tristan-henry-rock-your-body
+    title: Rock Your Body
+    artist_display: Marshall Jefferson, Tobehonest, Tristan Henry
+    providers:
+      deezer_id: 4380873881
+      isrc: QZUCN2202933
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Marshall Jefferson'
   - id: frankie-knuckles-your-love
     title: Your Love
     artist_display: Frankie Knuckles
@@ -68,19 +81,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Steve "Silk" Hurley'
-  - id: marshall-jefferson-tobehonest-tristan-henry-rock-your-body
-    title: Rock Your Body
-    artist_display: Marshall Jefferson, Tobehonest, Tristan Henry
-    providers:
-      deezer_id: 4380873881
-      isrc: QZUCN2202933
-    preview_duration: 30
-    labels:
-      - subgenre: chicago-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Marshall Jefferson'
   - id: michel-de-hey-steve-silk-hurley-kym-sims-a-little-bit-more-m
     title: A Little Bit More (Michel de Hey Version)
     artist_display: Michel De Hey, Steve Silk Hurley, Kym Sims
