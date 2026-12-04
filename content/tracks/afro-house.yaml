@@ -15,19 +15,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Black Coffee'
-  - id: moojo-da-capo-secret-id
-    title: Secret ID
-    artist_display: Moojo, Da Capo
-    providers:
-      deezer_id: 2343066935
-      isrc: GBKQU2361275
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Da Capo'
   - id: culoe-de-song-ternielle-nelson-he-s-not-ready
     title: He's Not Ready
     artist_display: Culoe De Song, Ternielle Nelson
@@ -41,6 +28,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Culoe De Song'
+  - id: moojo-da-capo-secret-id
+    title: Secret ID
+    artist_display: Moojo, Da Capo
+    providers:
+      deezer_id: 2343066935
+      isrc: GBKQU2361275
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Da Capo'
   - id: shimza-ar-co-kasango-fire-fire
     title: Fire Fire
     artist_display: Shimza, AR/CO, Kasango
