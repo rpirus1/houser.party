@@ -1,9 +1,9 @@
 /**
  * Deezer lookups for "Add a track" (W1-12). Public API, no account or key: the same endpoints the
- * candidate script uses (D12, D26). Runs in the dev server only. Goes through the script's
- * throttled client, so it stays inside the rate limit.
+ * candidate script uses (D12, D26). This file has no `node:*` import, so the Worker can use it:
+ * the dev server feeds it the script's throttled, disk-cached client (`vite-plugin.ts`), the
+ * Worker a plain-fetch one (`createFetchDeezerClient`, P-01b).
  */
-import { createDeezerClient, type DeezerClient } from '../../../scripts/lib/http';
 import { artistDisplay, hasPreview, type DeezerTrackDetail } from '../../../scripts/lib/candidates';
 import { DEFAULT_USER_AGENT } from '../preview-provider';
 import { parseQuery, type SearchHit, type SearchResponse } from './add-track';
@@ -32,7 +32,12 @@ function toHit(r: Row): SearchHit {
   };
 }
 
-export function createDeezerLookup(client: Pick<DeezerClient, 'get'>): DeezerLookup {
+/** What the lookup needs from a Deezer client: GET a path, `null` when Deezer has no such thing. */
+export interface DeezerGet {
+  get(pathAndQuery: string): Promise<unknown>;
+}
+
+export function createDeezerLookup(client: DeezerGet): DeezerLookup {
   const detail = async (id: number) => (await client.get(`/track/${id}`)) as Row | null;
 
   return {
@@ -99,7 +104,28 @@ export function createFixtureLookup(tracks: readonly Row[]): DeezerLookup {
   };
 }
 
-/** The real thing: Deezer's public API with the project's User-Agent. */
-export function createLiveDeezerLookup(userAgent = DEFAULT_USER_AGENT): DeezerLookup {
-  return createDeezerLookup(createDeezerClient({ userAgent }));
+/**
+ * A Deezer client over plain `fetch`, for the Worker: no disk cache, no throttle. One admin
+ * request makes at most a handful of calls, far inside Deezer's 50 per 5 s. Errors name the
+ * status only.
+ */
+export function createFetchDeezerClient(
+  doFetch: typeof fetch = fetch,
+  userAgent: string = DEFAULT_USER_AGENT,
+): DeezerGet {
+  return {
+    async get(pathAndQuery) {
+      const res = await doFetch('https://api.deezer.com' + pathAndQuery, {
+        headers: { 'User-Agent': userAgent, Accept: 'application/json' },
+      });
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error(`Deezer answered ${res.status}`);
+      const body = (await res.json()) as { error?: { code?: number; message?: string } } | null;
+      if (body?.error) {
+        if (body.error.code === 800) return null; // Deezer's "no data"
+        throw new Error(body.error.message ?? 'Deezer returned an error');
+      }
+      return body;
+    },
+  };
 }

@@ -123,7 +123,7 @@ export function subgenreName(slug: string, markdown?: string): string {
 }
 
 /** Parses a track file; a broken file is a 500 that names it. */
-function parseFile(slug: string, text: string) {
+export function parseFile(slug: string, text: string) {
   try {
     return openTrackDoc(text);
   } catch (e) {

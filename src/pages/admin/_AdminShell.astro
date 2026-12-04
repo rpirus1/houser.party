@@ -9,6 +9,7 @@
  * the date from GitHub's answers; see `/api/admin/status`.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import UnpublishedBar from '../../islands/admin/UnpublishedBar';
 
 interface Props {
   title: string;
@@ -18,7 +19,7 @@ const { title } = Astro.props;
 
 <BaseLayout
   title={title}
-  description="Private curation panel for Houser: review the reference tracks of every subgenre as they are on GitHub and play their previews. Needs a Cloudflare sign-in."
+  description="Private curation panel for Houser: review the reference tracks of every subgenre, save changes to GitHub and publish them. Needs a Cloudflare sign-in."
   noindex
 >
   <p
@@ -27,6 +28,7 @@ const { title } = Astro.props;
     hidden
     class="mb-4 rounded-md border-2 border-accent px-3 py-2 font-semibold"
   ></p>
+  <UnpublishedBar client:only="react" />
   <slot />
 </BaseLayout>
 
