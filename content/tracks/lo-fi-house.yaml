@@ -29,12 +29,12 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mall Grab'
-  - id: dj-seinfeld-peter-xan-modern-dystopia
-    title: Modern Dystopia
-    artist_display: DJ Seinfeld, Peter Xan
+  - id: dj-seinfeld-hopecore
+    title: Hopecore
+    artist_display: DJ Seinfeld
     providers:
-      deezer_id: 4387985131
-      isrc: GBCFB2600815
+      deezer_id: 3041744371
+      isrc: GBCFB2401258
     preview_duration: 30
     labels:
       - subgenre: lo-fi-house
@@ -42,12 +42,12 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: DJ Seinfeld'
-  - id: dj-seinfeld-hopecore
-    title: Hopecore
-    artist_display: DJ Seinfeld
+  - id: dj-seinfeld-peter-xan-modern-dystopia
+    title: Modern Dystopia
+    artist_display: DJ Seinfeld, Peter Xan
     providers:
-      deezer_id: 3041744371
-      isrc: GBCFB2401258
+      deezer_id: 4387985131
+      isrc: GBCFB2600815
     preview_duration: 30
     labels:
       - subgenre: lo-fi-house
