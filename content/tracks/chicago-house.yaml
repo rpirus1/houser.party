@@ -185,6 +185,20 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: robin-s-show-me-love
+    title: Show Me Love
+    artist_display: Robin S
+    providers:
+      deezer_id: 6628158
+      isrc: USAT29300075
+    bpm: 120.2
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: maesic-marshall-jefferson-salome-das-life-is-simple-move-you
     title: Life Is Simple (Move Your Body)
     artist_display: Maesic, Marshall Jefferson, Salomé Das
