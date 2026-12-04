@@ -1,4 +1,4 @@
-import { FRESH_MARGIN_MS, MAX_BATCH, PREFETCH_DELAY_MS } from './config';
+import { FRESH_MARGIN_MS, MAX_BATCH, PREFETCH_DELAY_MS, RETRY_DELAY_MS } from './config';
 import type { FetchLike, Preview } from '../preview-provider';
 
 export type { Preview };
@@ -13,12 +13,17 @@ export class PreviewError extends Error {
   }
 }
 
+/** Shown when a preview could not be fetched (twice): the track may well have one. */
+const RETRY_MESSAGE = 'Could not load this preview. Try again.';
+
 export interface ResolverOptions {
   fetch?: FetchLike;
   now?: () => number;
   endpoint?: string;
   prefetchDelayMs?: number;
   freshMarginMs?: number;
+  /** Wait before the one retry of a failed lookup in `get` (default 600 ms; 0 = at once). */
+  retryDelayMs?: number;
 }
 
 interface Waiter {
@@ -40,6 +45,7 @@ export function createResolver(opts: ResolverOptions = {}) {
   const endpoint = opts.endpoint ?? '/api/previews';
   const delay = opts.prefetchDelayMs ?? PREFETCH_DELAY_MS;
   const margin = opts.freshMarginMs ?? FRESH_MARGIN_MS;
+  const retryDelay = opts.retryDelayMs ?? RETRY_DELAY_MS;
 
   const cache = new Map<string, Preview>();
   const inflight = new Map<string, Promise<Preview | null>>();
@@ -114,10 +120,22 @@ export function createResolver(opts: ResolverOptions = {}) {
     async get(id: string, o: { force?: boolean } = {}): Promise<Preview> {
       const hit = cache.get(id);
       if (!o.force && fresh(hit)) return hit;
-      if (o.force) cache.delete(id);
-      const p = await enqueue(id, 0);
-      if (!p) throw new PreviewError('No preview available for this track', 'missing');
-      return p;
+      cache.delete(id);
+      // The API reports a provider hiccup (Deezer rate limit, a 5xx, a timeout) as "no preview",
+      // and a flaky connection as a failed lookup. Neither says the track has none, so ask once
+      // more after a short wait before giving up.
+      let failure: PreviewError | undefined;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        if (attempt > 0 && retryDelay > 0) await new Promise((r) => setTimeout(r, retryDelay));
+        try {
+          const p = await enqueue(id, 0);
+          if (p) return p;
+          failure = new PreviewError(RETRY_MESSAGE, 'missing');
+        } catch (e) {
+          failure = e instanceof PreviewError ? e : new PreviewError(RETRY_MESSAGE, 'network');
+        }
+      }
+      throw failure;
     },
     /** Warm the cache for tracks that are about to be playable. Never throws. */
     prefetch(ids: string[]): void {

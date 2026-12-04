@@ -119,16 +119,38 @@ describe('createResolver', () => {
   });
 
   it('throws PreviewError(missing) for ids the API has no preview for', async () => {
-    const r = createResolver({ fetch: fakeFetch({ missing: ['dz:9'] }).fn, now: () => NOW });
-    await expect(r.get('dz:9')).rejects.toMatchObject({ kind: 'missing' });
+    const f = fakeFetch({ missing: ['dz:9'] });
+    const r = createResolver({ fetch: f.fn, now: () => NOW, retryDelayMs: 0 });
+    await expect(r.get('dz:9')).rejects.toMatchObject({
+      kind: 'missing',
+      message: expect.stringMatching(/Try again/),
+    });
+    expect(f.fn).toHaveBeenCalledTimes(2); // asked once more before giving up
+  });
+
+  it('retries once after a pause when the first answer has no preview (a provider hiccup)', async () => {
+    let calls = 0;
+    const fn = vi.fn(async (input: string) => {
+      calls += 1;
+      const id = decodeURIComponent(input.split('ids=')[1] ?? '');
+      const previews = calls === 1 ? {} : { [id]: preview(id) };
+      return new Response(JSON.stringify({ previews, missing: [], cached: [] }));
+    });
+    const r = createResolver({ fetch: fn, now: () => NOW, retryDelayMs: 600 });
+    const got = r.get('dz:7');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(fn).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(700);
+    await expect(got).resolves.toMatchObject({ source: 'deezer' });
+    expect(fn).toHaveBeenCalledTimes(2);
   });
 
   it('throws PreviewError(network) on HTTP errors and keeps the failure out of the cache', async () => {
     const bad = fakeFetch({ status: 500 });
-    const r = createResolver({ fetch: bad.fn, now: () => NOW });
+    const r = createResolver({ fetch: bad.fn, now: () => NOW, retryDelayMs: 0 });
     await expect(r.get('dz:1')).rejects.toBeInstanceOf(PreviewError);
     await expect(r.get('dz:1')).rejects.toMatchObject({ kind: 'network' });
-    expect(bad.fn).toHaveBeenCalledTimes(2);
+    expect(bad.fn).toHaveBeenCalledTimes(4); // two lookups per get
   });
 
   it('prefetch never throws', async () => {

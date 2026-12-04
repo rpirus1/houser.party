@@ -21,7 +21,7 @@ import RankControls from './curate/RankControls';
 import Spinner from './curate/Spinner';
 import TopTenDivider from './curate/TopTenDivider';
 import type { ActResult, ApiError, Snapshot } from './curate/types';
-import PlayButton from './PlayButton';
+import PlayButton, { PreviewFailure } from './PlayButton';
 
 /** `todo` and `ranked` are the two tabs; `rejected` is the list behind the "Rejected (n)" link. */
 type View = 'todo' | 'ranked' | 'rejected';
@@ -627,7 +627,7 @@ function CurateList({
         data-status={t.status}
         data-rank={rankNo}
         aria-current={isSel ? 'true' : undefined}
-        className={`scroll-mt-4 scroll-mb-44 rounded-xl border-2 p-3 ${ranked ? 'curate-draggable' : ''} ${
+        className={`scroll-mt-4 scroll-mb-44 min-w-0 max-w-full rounded-xl border-2 p-3 [overflow-wrap:anywhere] ${ranked ? 'curate-draggable' : ''} ${
           isSel ? 'border-accent bg-surface-raised' : 'border-border'
         } ${drag?.id === t.id ? 'opacity-40' : ''}`}
         style={dropShadow ? { boxShadow: dropShadow } : undefined}
@@ -662,6 +662,7 @@ function CurateList({
                 trackId={pid}
                 title={t.title}
                 artist={t.artist_display}
+                inlineError={false}
                 className={isSel ? 'size-14 min-h-14 min-w-14' : 'size-12 min-h-12 min-w-12'}
               />
             </span>
@@ -677,12 +678,14 @@ function CurateList({
               e.currentTarget.blur();
             }}
           >
-            <span className="line-clamp-2 break-words font-semibold">{t.title}</span>
-            <span className="line-clamp-2 break-words text-sm text-text-muted">
+            <span className="line-clamp-2 [overflow-wrap:anywhere] font-semibold">{t.title}</span>
+            <span className="line-clamp-2 [overflow-wrap:anywhere] text-sm text-text-muted">
               {t.artist_display}
             </span>
           </button>
         </div>
+
+        {pid ? <PreviewFailure trackId={pid} className="mt-1" /> : null}
 
         {view === 'ranked' && t.status === 'approved' && !eligible ? (
           <p className="mt-1 text-sm font-semibold" data-testid="status">
@@ -716,7 +719,7 @@ function CurateList({
   });
 
   return (
-    <div data-curate-screen aria-busy={saving} className="pb-44">
+    <div data-curate-screen aria-busy={saving} className="min-w-0 max-w-full pb-44">
       <header>
         <p className="text-sm">
           <a href={pageBase} className="inline-flex min-h-12 items-center">

@@ -15,6 +15,11 @@ interface Props {
   /** Drop the default pill styles, so `className` alone styles it (e.g. `btn btn-primary`). */
   bare?: boolean;
   className?: string;
+  /**
+   * Show a failure next to the button (default). A list that wants it on its own line passes
+   * `false` and renders `PreviewFailure` where it fits.
+   */
+  inlineError?: boolean;
 }
 
 const base =
@@ -34,6 +39,7 @@ export default function PlayButton({
   prefetchWhenVisible = true,
   bare = false,
   className,
+  inlineError = true,
 }: Props) {
   const cur = useAtom(current);
   const st = useAtom(state);
@@ -88,13 +94,37 @@ export default function PlayButton({
         </svg>
         {label ? <span>{label}</span> : null}
       </button>
-      <span
-        role="status"
-        id={`${trackId}-err`}
-        className={failed || (mine && err) ? 'text-sm text-danger' : 'sr-only'}
-      >
-        {mine && err ? err : ''}
-      </span>
+      {inlineError ? (
+        <span
+          role="status"
+          id={`${trackId}-err`}
+          className={failed || (mine && err) ? 'text-sm text-danger' : 'sr-only'}
+        >
+          {mine && err ? err : ''}
+        </span>
+      ) : null}
     </span>
+  );
+}
+
+/**
+ * The failure text of one track's play button, as a block of its own (it wraps and never widens
+ * its parent). Pair it with `<PlayButton inlineError={false} />`.
+ */
+export function PreviewFailure({ trackId, className }: { trackId: string; className?: string }) {
+  const cur = useAtom(current);
+  const err = useAtom(error);
+  const shown = cur?.id === trackId && err;
+  return (
+    <p
+      role="status"
+      id={`${trackId}-err`}
+      data-testid="preview-failure"
+      className={
+        shown ? `text-sm text-danger [overflow-wrap:anywhere] ${className ?? ''}` : 'sr-only'
+      }
+    >
+      {shown ? err : ''}
+    </p>
   );
 }
