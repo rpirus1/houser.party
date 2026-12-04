@@ -2,19 +2,6 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
-  - id: marshall-jefferson-solardo-move-your-body
-    title: Move Your Body
-    artist_display: Marshall Jefferson, Solardo
-    providers:
-      deezer_id: 771050902
-      isrc: USUS11900546
-    preview_duration: 30
-    labels:
-      - subgenre: chicago-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Marshall Jefferson'
   - id: frankie-knuckles-your-love
     title: Your Love
     artist_display: Frankie Knuckles
@@ -28,6 +15,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Frankie Knuckles'
+  - id: marshall-jefferson-solardo-move-your-body
+    title: Move Your Body
+    artist_display: Marshall Jefferson, Solardo
+    providers:
+      deezer_id: 771050902
+      isrc: USUS11900546
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Marshall Jefferson'
   - id: larry-heard-can-you-feel-it-instrumental
     title: Can You Feel It (Instrumental)
     artist_display: Larry Heard
