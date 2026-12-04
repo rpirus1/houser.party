@@ -28,6 +28,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Marshall Jefferson'
+  - id: tim-sanders-marshall-jefferson-watch-out-now
+    title: Watch Out Now
+    artist_display: Tim Sanders, Marshall Jefferson
+    providers:
+      deezer_id: 3954071171
+      isrc: QZUCN2202645
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Marshall Jefferson'
   - id: frankie-knuckles-your-love
     title: Your Love
     artist_display: Frankie Knuckles
@@ -94,19 +107,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Steve "Silk" Hurley'
-  - id: tim-sanders-marshall-jefferson-watch-out-now
-    title: Watch Out Now
-    artist_display: Tim Sanders, Marshall Jefferson
-    providers:
-      deezer_id: 3954071171
-      isrc: QZUCN2202645
-    preview_duration: 30
-    labels:
-      - subgenre: chicago-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Marshall Jefferson'
   - id: honeyluv-marshall-jefferson-rhys-from-the-sticks-high-in-ibi
     title: High In Ibiza
     artist_display: HoneyLuv, Marshall Jefferson, Rhys from the Sticks
