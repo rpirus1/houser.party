@@ -50,58 +50,41 @@ export default function CurateIndex({
   const target = rows.reduce((n, r) => n + r.summary.target, 0);
 
   return (
-    <div className="mt-6">
+    <div className="mt-4">
       <p data-testid="curate-total" className="font-semibold">
         {approved} approved of {target} · {eligible} game-eligible · {rows.length} subgenres
       </p>
-      <table className="mt-4 w-full border-collapse text-left">
-        <thead>
-          <tr className="border-b border-border text-sm text-text-muted">
-            <th scope="col" className="py-2 pr-4 font-semibold">
-              Subgenre
-            </th>
-            <th scope="col" className="py-2 pr-4 font-semibold">
-              Approved
-            </th>
-            <th scope="col" className="py-2 pr-4 font-semibold">
-              Game-eligible
-            </th>
-            <th scope="col" className="py-2 pr-4 font-semibold">
-              To hear
-            </th>
-            <th scope="col" className="py-2 font-semibold">
-              Rejected
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => {
-            const done = r.summary.approved >= r.summary.target;
-            return (
-              <tr key={r.slug} className="border-b border-border" data-testid="curate-row">
-                <th scope="row" className="py-3 pr-4 font-semibold">
-                  <a href={`${pageBase}/${r.slug}`}>{r.name}</a>
-                </th>
-                <td className="py-3 pr-4 tabular-nums">
-                  <span className="mr-2">
+      <ul className="mt-4 space-y-3">
+        {rows.map((r) => {
+          const done = r.summary.approved >= r.summary.target;
+          return (
+            <li key={r.slug} data-testid="curate-row" className="rounded-xl border-2 border-border">
+              <a
+                href={`${pageBase}/${r.slug}`}
+                className="flex min-h-14 flex-col justify-center gap-1 px-4 py-3 no-underline"
+              >
+                <span className="flex items-center justify-between gap-3">
+                  <span className="text-lg font-bold">{r.name}</span>
+                  <span className="tabular-nums font-semibold">
                     {r.summary.approved}/{r.summary.target}
+                    {done ? <span className="ml-2 text-sm font-normal">done</span> : null}
                   </span>
-                  <progress
-                    className="align-middle"
-                    max={r.summary.target}
-                    value={Math.min(r.summary.approved, r.summary.target)}
-                    aria-label={`${r.name}: ${r.summary.approved} of ${r.summary.target} approved`}
-                  />
-                  {done ? <span className="ml-2 text-sm text-text-muted">done</span> : null}
-                </td>
-                <td className="py-3 pr-4 tabular-nums">{r.summary.eligible}</td>
-                <td className="py-3 pr-4 tabular-nums">{r.summary.candidate}</td>
-                <td className="py-3 tabular-nums">{r.summary.rejected}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+                </span>
+                <progress
+                  className="w-full"
+                  max={r.summary.target}
+                  value={Math.min(r.summary.approved, r.summary.target)}
+                  aria-label={`${r.name}: ${r.summary.approved} of ${r.summary.target} approved`}
+                />
+                <span className="text-sm text-text-muted tabular-nums">
+                  {r.summary.candidate} to hear · {r.summary.eligible} game-eligible ·{' '}
+                  {r.summary.rejected} rejected
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

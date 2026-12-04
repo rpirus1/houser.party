@@ -96,14 +96,17 @@ test.describe('admin shells', () => {
   test('/admin/<slug>/ shows the tracks with the curation controls', async ({ page }) => {
     await stubAdminApi(page);
     await page.goto('/admin/deep-house/');
-    await expect(page.getByTestId('track-row')).toHaveCount(3);
+    // To hear has the one candidate; Ranked the two approved tracks.
+    await expect(page.getByTestId('track-row')).toHaveCount(1);
+    await page.getByRole('tab', { name: 'Ranked (2)' }).click();
+    await expect(page.getByTestId('track-row')).toHaveCount(2);
     await expect(page.getByTestId('rank').first()).toHaveText('#1');
     await expect(page.getByText('Notes: Opens the list')).toBeVisible();
     await expect(page.getByRole('link', { name: '← All subgenres' })).toHaveAttribute(
       'href',
       '/admin',
     );
-    await page.getByRole('button', { name: 'Third Track Artist' }).click();
+    await page.getByRole('tab', { name: /^To hear/ }).click();
     await expect(page.getByRole('button', { name: /Approve/ })).toBeVisible();
     await expect(page.getByRole('button', { name: /play/i }).first()).toBeVisible();
   });
