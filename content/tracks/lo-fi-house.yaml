@@ -16,19 +16,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Ross From Friends'
-  - id: milky-mall-grab-just-the-way-you-are
-    title: Just The Way You Are
-    artist_display: Milky, Mall Grab
-    providers:
-      deezer_id: 3810497712
-      isrc: ITC332600002
-    preview_duration: 30
-    labels:
-      - subgenre: lo-fi-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Mall Grab'
   - id: dj-seinfeld-hopecore
     title: Hopecore
     artist_display: DJ Seinfeld
@@ -227,6 +214,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: milky-mall-grab-just-the-way-you-are
+    title: Just The Way You Are
+    artist_display: Milky, Mall Grab
+    providers:
+      deezer_id: 3810497712
+      isrc: ITC332600002
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Mall Grab'
   - id: baltra-fade-away-vocal
     title: Fade Away (Vocal)
     artist_display: Baltra
