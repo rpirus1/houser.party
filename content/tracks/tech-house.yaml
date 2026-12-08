@@ -330,6 +330,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: ruze-mister-dj
+    title: Mister DJ
+    artist_display: Ruze
+    providers:
+      deezer_id: 2666609222
+      isrc: GBKQU2416848
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: jark-prongo-chocolate-puma-hernan-cattaneo-brigado-crew-movi
     title: Movin' Thru Your System (Extended Mix)
     artist_display: Jark Prongo, Chocolate Puma, Hernan Cattaneo, Brigado Crew
@@ -369,16 +382,6 @@ tracks:
         source: curator
     status: candidate
     notes: 'Anchor artist: Mall Grab'
-  - id: ruze-mister-dj
-    title: Mister DJ
-    artist_display: Ruze
-    providers:
-      deezer_id: 2666609222
-      isrc: GBKQU2416848
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: Added by hand
   - id: green-velvet-meduza-genesi-essentia-la-la-land
     title: La La Land
     artist_display: Green Velvet, Meduza, Genesi, ESSENTIA
