@@ -275,7 +275,7 @@ tracks:
       isrc: DEG932604538
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Anthony Naples'
   - id: anthony-naples-bbt
     title: BBT
