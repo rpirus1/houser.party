@@ -158,19 +158,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Fisher'
-  - id: gotye-fisher-chris-lake-sante-sansone-kimbra-somebody-2024
-    title: Somebody (2024)
-    artist_display: Gotye, Fisher, Chris Lake, Sante Sansone, Kimbra
-    providers:
-      deezer_id: 2647302162
-      isrc: GBUM72311281
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Chris Lake'
   - id: patrick-topping-mi-casa
     title: Mi Casa
     artist_display: Patrick Topping
@@ -356,6 +343,16 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mall Grab'
+  - id: gotye-fisher-chris-lake-sante-sansone-kimbra-somebody-2024
+    title: Somebody (2024)
+    artist_display: Gotye, Fisher, Chris Lake, Sante Sansone, Kimbra
+    providers:
+      deezer_id: 2647302162
+      isrc: GBUM72311281
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Chris Lake'
   - id: john-digweed-nick-muir-christian-smith-wehbba-mantis-john-di
     title: Mantis (John Digweed & Nick Muir vs Christian Smith & Wehbba)
     artist_display: John Digweed, Nick Muir, Christian Smith, Wehbba
