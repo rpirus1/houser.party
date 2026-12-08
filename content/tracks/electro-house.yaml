@@ -151,19 +151,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Fedde Le Grand'
-  - id: afrojack-never-forget-you
-    title: Never Forget You
-    artist_display: Afrojack
-    providers:
-      deezer_id: 3606665582
-      isrc: QZTGW2403799
-    preview_duration: 30
-    labels:
-      - subgenre: electro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Afrojack'
   - id: benny-benassi-matt-sassari-dhany-every-single-day-feat-dhany
     title: Every Single Day (feat. Dhany)
     artist_display: Benny Benassi, Matt Sassari, Dhany
@@ -258,6 +245,16 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: afrojack-never-forget-you
+    title: Never Forget You
+    artist_display: Afrojack
+    providers:
+      deezer_id: 3606665582
+      isrc: QZTGW2403799
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Afrojack'
   - id: wolfgang-gartner-illmerica-album-version
     title: illmerica (Album Version)
     artist_display: Wolfgang Gartner
