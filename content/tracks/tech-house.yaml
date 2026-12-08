@@ -133,6 +133,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Fisher'
+  - id: eats-everything-torren-foot-honey-torren-foot-remix
+    title: Honey (Torren Foot Remix)
+    artist_display: Eats Everything, Torren Foot
+    providers:
+      deezer_id: 1042103432
+      isrc: GBAYE2000719
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Eats Everything'
   - id: chris-lake-aluna-beggin
     title: Beggin'
     artist_display: Chris Lake, Aluna
@@ -221,19 +234,6 @@ tracks:
     labels:
       - subgenre: tech-house
         confidence: 0.8
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Eats Everything'
-  - id: eats-everything-torren-foot-honey-torren-foot-remix
-    title: Honey (Torren Foot Remix)
-    artist_display: Eats Everything, Torren Foot
-    providers:
-      deezer_id: 1042103432
-      isrc: GBAYE2000719
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.9
         source: curator
     status: approved
     notes: 'Anchor artist: Eats Everything'
