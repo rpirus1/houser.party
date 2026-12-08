@@ -124,6 +124,20 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Afrojack'
+  - id: deadmau5-wolfgang-gartner-channel-42
+    title: Channel 42
+    artist_display: Deadmau5, Wolfgang Gartner
+    providers:
+      deezer_id: 64386326
+      isrc: GBTDG1200491
+    bpm: 128
+    preview_duration: 30
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Wolfgang Gartner'
   - id: benny-benassi-gary-go-cinema-feat-gary-go-radio-edit
     title: Cinema (feat. Gary Go) (Radio Edit)
     artist_display: Benny Benassi, Gary Go
@@ -191,20 +205,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Benny Benassi'
-  - id: deadmau5-wolfgang-gartner-channel-42
-    title: Channel 42
-    artist_display: Deadmau5, Wolfgang Gartner
-    providers:
-      deezer_id: 64386326
-      isrc: GBTDG1200491
-    bpm: 128
-    preview_duration: 30
-    labels:
-      - subgenre: electro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Wolfgang Gartner'
   - id: fedde-le-grand-1-2-step
     title: 1, 2 Step
     artist_display: Fedde Le Grand
