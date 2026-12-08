@@ -343,19 +343,6 @@ tracks:
         source: curator
     status: candidate
     notes: 'Anchor artist: John Digweed'
-  - id: green-velvet-meduza-genesi-essentia-la-la-land
-    title: La La Land
-    artist_display: Green Velvet, Meduza, Genesi, ESSENTIA
-    providers:
-      deezer_id: 3978073801
-      isrc: CA5KR2649017
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.9
-        source: curator
-    status: candidate
-    notes: 'Anchor artist: Green Velvet'
   - id: effy-mall-grab-iluv
     title: iluv
     artist_display: Effy, Mall Grab
@@ -389,6 +376,19 @@ tracks:
     labels: []
     status: candidate
     notes: Added by hand
+  - id: green-velvet-meduza-genesi-essentia-la-la-land
+    title: La La Land
+    artist_display: Green Velvet, Meduza, Genesi, ESSENTIA
+    providers:
+      deezer_id: 3978073801
+      isrc: CA5KR2649017
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: rejected
+    notes: 'Anchor artist: Green Velvet'
   - id: eats-everything-upside-down
     title: Upside Down
     artist_display: Eats Everything
