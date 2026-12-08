@@ -160,19 +160,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Solardo'
-  - id: solardo-maur-free
-    title: Free
-    artist_display: Solardo, Maur
-    providers:
-      deezer_id: 4307366682
-      isrc: QZA742634397
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Solardo'
   - id: eats-everything-love-revolution-history-of-rave-give-it-to-m
     title: Give It To Me Baby
     artist_display: Eats Everything, Love Revolution, History Of Rave
@@ -265,6 +252,16 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mall Grab'
+  - id: solardo-maur-free
+    title: Free
+    artist_display: Solardo, Maur
+    providers:
+      deezer_id: 4307366682
+      isrc: QZA742634397
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Solardo'
   - id: chris-lake-abel-balder-ease-my-mind
     title: Ease My Mind
     artist_display: Chris Lake, Abel Balder
