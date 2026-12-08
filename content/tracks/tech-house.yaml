@@ -15,6 +15,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Patrick Topping'
+  - id: sebastian-konrad-the-music
+    title: The Music
+    artist_display: Sebastian Konrad
+    providers:
+      deezer_id: 4345640922
+      isrc: GBAHS2600537
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: ruze-mister-dj
     title: Mister DJ
     artist_display: Ruze
@@ -41,19 +54,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Fisher'
-  - id: sebastian-konrad-the-music
-    title: The Music
-    artist_display: Sebastian Konrad
-    providers:
-      deezer_id: 4345640922
-      isrc: GBAHS2600537
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: patrick-topping-love-me
     title: Love Me
     artist_display: Patrick Topping
