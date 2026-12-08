@@ -2,6 +2,20 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: benny-benassi-the-biz-no-matter-what-you-do
+    title: No Matter What You Do
+    artist_display: Benny Benassi, The Biz
+    providers:
+      deezer_id: 13839057
+      isrc: IT00D0301501
+    bpm: 130
+    preview_duration: 30
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Benny Benassi'
   - id: benny-benassi-the-biz-satisfaction-isak-original-extended
     title: Satisfaction (Isak Original Extended)
     artist_display: Benny Benassi, The Biz
@@ -206,20 +220,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Wolfgang Gartner'
-  - id: benny-benassi-the-biz-no-matter-what-you-do
-    title: No Matter What You Do
-    artist_display: Benny Benassi, The Biz
-    providers:
-      deezer_id: 13839057
-      isrc: IT00D0301501
-    bpm: 130
-    preview_duration: 30
-    labels:
-      - subgenre: electro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Benny Benassi'
   - id: afrojack-martin-garrix-julian-jordan-turn-up-the-speakers-ju
     title: Turn Up The Speakers (Julian Jordan Remix)
     artist_display: Afrojack, Martin Garrix, Julian Jordan
