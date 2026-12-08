@@ -233,6 +233,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Afrojack'
+  - id: chrystal-notion-the-days-notion-remix
+    title: The Days (NOTION Remix)
+    artist_display: Chrystal, Notion
+    providers:
+      deezer_id: 3069116671
+      isrc: GBUM72406694
+    preview_duration: 30
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: pitbull-afrojack-ne-yo-nayer-give-me-everything-feat-nayer
     title: Give Me Everything (feat. Nayer)
     artist_display: Pitbull, Afrojack, Ne-Yo, Nayer
