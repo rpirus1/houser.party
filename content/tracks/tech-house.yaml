@@ -356,19 +356,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mall Grab'
-  - id: jark-prongo-chocolate-puma-hernan-cattaneo-brigado-crew-movi
-    title: Movin' Thru Your System (Extended Mix)
-    artist_display: Jark Prongo, Chocolate Puma, Hernan Cattaneo, Brigado Crew
-    providers:
-      deezer_id: 4184965772
-      isrc: NL8FJ2600397
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.9
-        source: curator
-    status: candidate
-    notes: 'Anchor artist: Hernan Cattaneo'
   - id: john-digweed-nick-muir-christian-smith-wehbba-mantis-john-di
     title: Mantis (John Digweed & Nick Muir vs Christian Smith & Wehbba)
     artist_display: John Digweed, Nick Muir, Christian Smith, Wehbba
@@ -382,6 +369,19 @@ tracks:
         source: curator
     status: candidate
     notes: 'Anchor artist: John Digweed'
+  - id: jark-prongo-chocolate-puma-hernan-cattaneo-brigado-crew-movi
+    title: Movin' Thru Your System (Extended Mix)
+    artist_display: Jark Prongo, Chocolate Puma, Hernan Cattaneo, Brigado Crew
+    providers:
+      deezer_id: 4184965772
+      isrc: NL8FJ2600397
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: rejected
+    notes: 'Anchor artist: Hernan Cattaneo'
   - id: green-velvet-meduza-genesi-essentia-la-la-land
     title: La La Land
     artist_display: Green Velvet, Meduza, Genesi, ESSENTIA
