@@ -67,19 +67,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Patrick Topping'
-  - id: marlon-hoffstadt-fisher-it-s-that-time-fisher-remix
-    title: It's That Time (FISHER Remix)
-    artist_display: Marlon Hoffstadt, Fisher
-    providers:
-      deezer_id: 2843812632
-      isrc: QZQAY2417164
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Fisher'
   - id: fisher-losing-it-radio-edit
     title: Losing It (Radio Edit)
     artist_display: Fisher
@@ -317,6 +304,16 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mall Grab'
+  - id: marlon-hoffstadt-fisher-it-s-that-time-fisher-remix
+    title: It's That Time (FISHER Remix)
+    artist_display: Marlon Hoffstadt, Fisher
+    providers:
+      deezer_id: 2843812632
+      isrc: QZQAY2417164
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Fisher'
   - id: cloonee-chris-lake-aliyah-s-interlude-paradise
     title: Paradise
     artist_display: Cloonee, Chris Lake, Aliyah's Interlude
