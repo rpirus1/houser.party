@@ -28,6 +28,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Fisher'
+  - id: sebastian-konrad-the-music
+    title: The Music
+    artist_display: Sebastian Konrad
+    providers:
+      deezer_id: 4345640922
+      isrc: GBAHS2600537
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: eats-everything-love-revolution-history-of-rave-give-it-to-m
     title: Give It To Me Baby
     artist_display: Eats Everything, Love Revolution, History Of Rave
@@ -310,19 +323,6 @@ tracks:
       deezer_id: 457348062
       isrc: GB9UU1800011
     bpm: 124.2
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: sebastian-konrad-the-music
-    title: The Music
-    artist_display: Sebastian Konrad
-    providers:
-      deezer_id: 4345640922
-      isrc: GBAHS2600537
     preview_duration: 30
     labels:
       - subgenre: tech-house
