@@ -146,6 +146,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Eats Everything'
+  - id: fisher-rain
+    title: Rain
+    artist_display: Fisher
+    providers:
+      deezer_id: 3761388842
+      isrc: QT47L2600005
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Fisher'
   - id: chris-lake-aluna-beggin
     title: Beggin'
     artist_display: Chris Lake, Aluna
@@ -250,19 +263,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Patrick Topping'
-  - id: fisher-rain
-    title: Rain
-    artist_display: Fisher
-    providers:
-      deezer_id: 3761388842
-      isrc: QT47L2600005
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Fisher'
   - id: solardo-mandalo-lemon-and-lime
     title: Lemon & Lime
     artist_display: Solardo, Màndalo
