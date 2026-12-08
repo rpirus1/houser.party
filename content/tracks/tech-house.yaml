@@ -317,6 +317,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: sebastian-konrad-the-music
+    title: The Music
+    artist_display: Sebastian Konrad
+    providers:
+      deezer_id: 4345640922
+      isrc: GBAHS2600537
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: jark-prongo-chocolate-puma-hernan-cattaneo-brigado-crew-movi
     title: Movin' Thru Your System (Extended Mix)
     artist_display: Jark Prongo, Chocolate Puma, Hernan Cattaneo, Brigado Crew
@@ -356,16 +369,6 @@ tracks:
         source: curator
     status: candidate
     notes: 'Anchor artist: Mall Grab'
-  - id: sebastian-konrad-the-music
-    title: The Music
-    artist_display: Sebastian Konrad
-    providers:
-      deezer_id: 4345640922
-      isrc: GBAHS2600537
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: Added by hand
   - id: ruze-mister-dj
     title: Mister DJ
     artist_display: Ruze
