@@ -2,6 +2,32 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: mall-grab-love-reigns
+    title: Love Reigns
+    artist_display: Mall Grab
+    providers:
+      deezer_id: 4047622271
+      isrc: GB2DY2100481
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Mall Grab'
+  - id: dj-seinfeld-u
+    title: U
+    artist_display: DJ Seinfeld
+    providers:
+      deezer_id: 420021742
+      isrc: UKA2G1616018
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: ross-from-friends-gettin-it-done
     title: Gettin' It Done
     artist_display: Ross from Friends
@@ -16,6 +42,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Ross From Friends'
+  - id: milky-mall-grab-just-the-way-you-are
+    title: Just The Way You Are
+    artist_display: Milky, Mall Grab
+    providers:
+      deezer_id: 3810497712
+      isrc: ITC332600002
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Mall Grab'
   - id: dj-seinfeld-hopecore
     title: Hopecore
     artist_display: DJ Seinfeld
@@ -29,6 +68,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: DJ Seinfeld'
+  - id: harrison-bdp-decompression
+    title: Decompression
+    artist_display: Harrison BDP
+    providers:
+      deezer_id: 3758677432
+      isrc: FR10S1954597
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: mall-grab-liverpool-street-in-the-rain
     title: Liverpool Street In The Rain
     artist_display: Mall Grab
@@ -42,19 +94,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mall Grab'
-  - id: anthony-naples-seven
-    title: Seven
-    artist_display: Anthony Naples
-    providers:
-      deezer_id: 4258683441
-      isrc: DEG932604538
-    preview_duration: 30
-    labels:
-      - subgenre: lo-fi-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Anthony Naples'
   - id: ross-from-friends-high-energy
     title: High Energy
     artist_display: Ross from Friends
@@ -69,6 +108,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Ross From Friends'
+  - id: loz-goddard-juicy-lucy
+    title: Juicy Lucy
+    artist_display: Loz Goddard
+    providers:
+      deezer_id: 3042179171
+      isrc: QMXZD1100170
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: dj-boring-winona
     title: Winona
     artist_display: DJ Boring
@@ -122,19 +174,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: DJ Seinfeld'
-  - id: mall-grab-love-reigns
-    title: Love Reigns
-    artist_display: Mall Grab
-    providers:
-      deezer_id: 4047622271
-      isrc: GB2DY2100481
-    preview_duration: 30
-    labels:
-      - subgenre: lo-fi-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Mall Grab'
   - id: ross-from-friends-talk-to-me-you-ll-understand
     title: Talk To Me You'll Understand
     artist_display: Ross from Friends
@@ -155,19 +194,6 @@ tracks:
     providers:
       deezer_id: 4049960811
       isrc: USCGH2230193
-    preview_duration: 30
-    labels:
-      - subgenre: lo-fi-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: dj-seinfeld-u
-    title: U
-    artist_display: DJ Seinfeld
-    providers:
-      deezer_id: 420021742
-      isrc: UKA2G1616018
     preview_duration: 30
     labels:
       - subgenre: lo-fi-house
@@ -201,19 +227,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: milky-mall-grab-just-the-way-you-are
-    title: Just The Way You Are
-    artist_display: Milky, Mall Grab
-    providers:
-      deezer_id: 3810497712
-      isrc: ITC332600002
-    preview_duration: 30
-    labels:
-      - subgenre: lo-fi-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Mall Grab'
   - id: baltra-fade-away-vocal
     title: Fade Away (Vocal)
     artist_display: Baltra
@@ -240,32 +253,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: DJ Seinfeld'
-  - id: loz-goddard-juicy-lucy
-    title: Juicy Lucy
-    artist_display: Loz Goddard
-    providers:
-      deezer_id: 3042179171
-      isrc: QMXZD1100170
-    preview_duration: 30
-    labels:
-      - subgenre: lo-fi-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: harrison-bdp-decompression
-    title: Decompression
-    artist_display: Harrison BDP
-    providers:
-      deezer_id: 3758677432
-      isrc: FR10S1954597
-    preview_duration: 30
-    labels:
-      - subgenre: lo-fi-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: chaos-in-the-cbd-isaac-aesili-midnight-in-peckham
     title: Midnight in Peckham
     artist_display: Chaos In the CBD, Isaac Aesili
@@ -280,6 +267,16 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: anthony-naples-seven
+    title: Seven
+    artist_display: Anthony Naples
+    providers:
+      deezer_id: 4258683441
+      isrc: DEG932604538
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Anthony Naples'
   - id: anthony-naples-bbt
     title: BBT
     artist_display: Anthony Naples
