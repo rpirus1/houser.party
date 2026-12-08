@@ -147,19 +147,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Solardo'
-  - id: chris-lake-abel-balder-ease-my-mind
-    title: Ease My Mind
-    artist_display: Chris Lake, Abel Balder
-    providers:
-      deezer_id: 3205584961
-      isrc: GXFCP2500020
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.7
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Chris Lake'
   - id: tiesto-solardo-poppy-baskcomb-i-can-t-wait-feat-poppy-baskco
     title: I Can’t Wait (feat. Poppy Baskcomb)
     artist_display: Tiësto, Solardo, Poppy Baskcomb
@@ -278,6 +265,16 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mall Grab'
+  - id: chris-lake-abel-balder-ease-my-mind
+    title: Ease My Mind
+    artist_display: Chris Lake, Abel Balder
+    providers:
+      deezer_id: 3205584961
+      isrc: GXFCP2500020
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Chris Lake'
   - id: chris-lake-aluna-beggin
     title: Beggin'
     artist_display: Chris Lake, Aluna
