@@ -70,6 +70,20 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Wolfgang Gartner'
+  - id: deadmau5-wolfgang-gartner-animal-rights
+    title: Animal Rights
+    artist_display: Deadmau5, Wolfgang Gartner
+    providers:
+      deezer_id: 7703893
+      isrc: GBTDG1000189
+    bpm: 128
+    preview_duration: 30
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Wolfgang Gartner'
   - id: benny-benassi-the-biz-love-is-gonna-save-us
     title: Love is Gonna Save Us
     artist_display: Benny Benassi, The Biz
@@ -98,20 +112,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Fedde Le Grand'
-  - id: deadmau5-wolfgang-gartner-animal-rights
-    title: Animal Rights
-    artist_display: Deadmau5, Wolfgang Gartner
-    providers:
-      deezer_id: 7703893
-      isrc: GBTDG1000189
-    bpm: 128
-    preview_duration: 30
-    labels:
-      - subgenre: electro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Wolfgang Gartner'
   - id: fedde-le-grand-ida-corr-let-me-think-about-it
     title: Let Me Think About It
     artist_display: Fedde Le Grand, Ida Corr
