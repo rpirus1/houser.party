@@ -70,20 +70,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Wolfgang Gartner'
-  - id: fedde-le-grand-di-rect-where-we-belong
-    title: Where We Belong
-    artist_display: Fedde Le Grand, Di-rect
-    providers:
-      deezer_id: 76019703
-      isrc: NLUM71300318
-    bpm: 128
-    preview_duration: 30
-    labels:
-      - subgenre: electro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Fedde Le Grand'
   - id: benny-benassi-the-biz-love-is-gonna-save-us
     title: Love is Gonna Save Us
     artist_display: Benny Benassi, The Biz
@@ -98,6 +84,20 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Benny Benassi'
+  - id: fedde-le-grand-di-rect-where-we-belong
+    title: Where We Belong
+    artist_display: Fedde Le Grand, Di-rect
+    providers:
+      deezer_id: 76019703
+      isrc: NLUM71300318
+    bpm: 128
+    preview_duration: 30
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Fedde Le Grand'
   - id: deadmau5-wolfgang-gartner-animal-rights
     title: Animal Rights
     artist_display: Deadmau5, Wolfgang Gartner
