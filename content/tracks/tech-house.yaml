@@ -80,19 +80,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Fisher'
-  - id: cloonee-chris-lake-aliyah-s-interlude-paradise
-    title: Paradise
-    artist_display: Cloonee, Chris Lake, Aliyah's Interlude
-    providers:
-      deezer_id: 4185175942
-      isrc: CBEFB2605180
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Chris Lake'
   - id: fisher-losing-it-radio-edit
     title: Losing It (Radio Edit)
     artist_display: Fisher
@@ -330,6 +317,16 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mall Grab'
+  - id: cloonee-chris-lake-aliyah-s-interlude-paradise
+    title: Paradise
+    artist_display: Cloonee, Chris Lake, Aliyah's Interlude
+    providers:
+      deezer_id: 4185175942
+      isrc: CBEFB2605180
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Chris Lake'
   - id: bob-sinclar-fisher-world-hold-on-fisher-rework
     title: World Hold On (FISHER Rework)
     artist_display: Bob Sinclar, Fisher
