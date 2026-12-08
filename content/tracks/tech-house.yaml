@@ -108,19 +108,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Solardo'
-  - id: chris-lake-aluna-beggin
-    title: Beggin'
-    artist_display: Chris Lake, Aluna
-    providers:
-      deezer_id: 2238000797
-      isrc: USUG12301938
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.7
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Chris Lake'
   - id: fisher-laurel-staring-at-the-sun
     title: Staring At The Sun
     artist_display: Fisher, LAUREL
@@ -291,6 +278,16 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mall Grab'
+  - id: chris-lake-aluna-beggin
+    title: Beggin'
+    artist_display: Chris Lake, Aluna
+    providers:
+      deezer_id: 2238000797
+      isrc: USUG12301938
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Chris Lake'
   - id: patrick-topping-love-me
     title: Love Me
     artist_display: Patrick Topping
