@@ -41,19 +41,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: fisher-laurel-staring-at-the-sun
-    title: Staring At The Sun
-    artist_display: Fisher, LAUREL
-    providers:
-      deezer_id: 4324299592
-      isrc: QT47L2600228
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Fisher'
   - id: fisher-losing-it-radio-edit
     title: Losing It (Radio Edit)
     artist_display: Fisher
@@ -61,6 +48,19 @@ tracks:
       deezer_id: 574823082
       isrc: CA5KR1837041
     bpm: 124.9
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Fisher'
+  - id: fisher-laurel-staring-at-the-sun
+    title: Staring At The Sun
+    artist_display: Fisher, LAUREL
+    providers:
+      deezer_id: 4324299592
+      isrc: QT47L2600228
     preview_duration: 30
     labels:
       - subgenre: tech-house
