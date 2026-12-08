@@ -138,20 +138,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Benny Benassi'
-  - id: wolfgang-gartner-illmerica-album-version
-    title: illmerica (Album Version)
-    artist_display: Wolfgang Gartner
-    providers:
-      deezer_id: 14649437
-      isrc: USUS11000954
-    bpm: 128.8
-    preview_duration: 30
-    labels:
-      - subgenre: electro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Wolfgang Gartner'
   - id: fedde-le-grand-put-your-hands-up-for-detroit-radio-edit
     title: Put Your Hands Up For Detroit (Radio Edit)
     artist_display: Fedde Le Grand
@@ -272,6 +258,17 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: wolfgang-gartner-illmerica-album-version
+    title: illmerica (Album Version)
+    artist_display: Wolfgang Gartner
+    providers:
+      deezer_id: 14649437
+      isrc: USUS11000954
+    bpm: 128.8
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Wolfgang Gartner'
   - id: pitbull-afrojack-ne-yo-nayer-give-me-everything-feat-nayer
     title: Give Me Everything (feat. Nayer)
     artist_display: Pitbull, Afrojack, Ne-Yo, Nayer
