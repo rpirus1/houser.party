@@ -55,19 +55,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Fisher'
-  - id: fisher-laurel-staring-at-the-sun
-    title: Staring At The Sun
-    artist_display: Fisher, LAUREL
-    providers:
-      deezer_id: 4324299592
-      isrc: QT47L2600228
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Fisher'
   - id: eats-everything-torren-foot-honey-torren-foot-remix
     title: Honey (Torren Foot Remix)
     artist_display: Eats Everything, Torren Foot
@@ -134,6 +121,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Chris Lake'
+  - id: fisher-laurel-staring-at-the-sun
+    title: Staring At The Sun
+    artist_display: Fisher, LAUREL
+    providers:
+      deezer_id: 4324299592
+      isrc: QT47L2600228
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Fisher'
   - id: fisher-florence-arman-what-a-life-feat-florence-arman
     title: What A Life (feat. Florence Arman)
     artist_display: Fisher, Florence Arman
