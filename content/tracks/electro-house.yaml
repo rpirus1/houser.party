@@ -259,6 +259,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: dimitri-vegas-bountyhunter-brandon-woops
+    title: Woops
+    artist_display: Dimitri Vegas, Bountyhunter, Brandon
+    providers:
+      deezer_id: 4273227412
+      isrc: BEIW12600499
+    preview_duration: 30
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: pitbull-afrojack-ne-yo-nayer-give-me-everything-feat-nayer
     title: Give Me Everything (feat. Nayer)
     artist_display: Pitbull, Afrojack, Ne-Yo, Nayer
