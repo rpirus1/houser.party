@@ -42,19 +42,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mall Grab'
-  - id: anthony-naples-seven
-    title: Seven
-    artist_display: Anthony Naples
-    providers:
-      deezer_id: 4258683441
-      isrc: DEG932604538
-    preview_duration: 30
-    labels:
-      - subgenre: lo-fi-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Anthony Naples'
   - id: ross-from-friends-high-energy
     title: High Energy
     artist_display: Ross from Friends
@@ -280,6 +267,16 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: anthony-naples-seven
+    title: Seven
+    artist_display: Anthony Naples
+    providers:
+      deezer_id: 4258683441
+      isrc: DEG932604538
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Anthony Naples'
   - id: anthony-naples-bbt
     title: BBT
     artist_display: Anthony Naples
