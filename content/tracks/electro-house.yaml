@@ -111,6 +111,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Fedde Le Grand'
+  - id: afrojack-martin-garrix-julian-jordan-turn-up-the-speakers-ju
+    title: Turn Up The Speakers (Julian Jordan Remix)
+    artist_display: Afrojack, Martin Garrix, Julian Jordan
+    providers:
+      deezer_id: 4278737402
+      isrc: NLM5S2602865
+    preview_duration: 30
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Afrojack'
   - id: benny-benassi-gary-go-cinema-feat-gary-go-radio-edit
     title: Cinema (feat. Gary Go) (Radio Edit)
     artist_display: Benny Benassi, Gary Go
@@ -219,19 +232,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Wolfgang Gartner'
-  - id: afrojack-martin-garrix-julian-jordan-turn-up-the-speakers-ju
-    title: Turn Up The Speakers (Julian Jordan Remix)
-    artist_display: Afrojack, Martin Garrix, Julian Jordan
-    providers:
-      deezer_id: 4278737402
-      isrc: NLM5S2602865
-    preview_duration: 30
-    labels:
-      - subgenre: electro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Afrojack'
   - id: disco-lines-tinashe-no-broke-boys
     title: No Broke Boys
     artist_display: Disco Lines, Tinashe
