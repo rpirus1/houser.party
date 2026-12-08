@@ -343,6 +343,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: effy-mall-grab-iluv
+    title: iluv
+    artist_display: Effy, Mall Grab
+    providers:
+      deezer_id: 4047622181
+      isrc: USZXT2453475
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Mall Grab'
   - id: jark-prongo-chocolate-puma-hernan-cattaneo-brigado-crew-movi
     title: Movin' Thru Your System (Extended Mix)
     artist_display: Jark Prongo, Chocolate Puma, Hernan Cattaneo, Brigado Crew
@@ -369,19 +382,6 @@ tracks:
         source: curator
     status: candidate
     notes: 'Anchor artist: John Digweed'
-  - id: effy-mall-grab-iluv
-    title: iluv
-    artist_display: Effy, Mall Grab
-    providers:
-      deezer_id: 4047622181
-      isrc: USZXT2453475
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.9
-        source: curator
-    status: candidate
-    notes: 'Anchor artist: Mall Grab'
   - id: green-velvet-meduza-genesi-essentia-la-la-land
     title: La La Land
     artist_display: Green Velvet, Meduza, Genesi, ESSENTIA
