@@ -120,19 +120,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Solardo'
-  - id: bob-sinclar-fisher-world-hold-on-fisher-rework
-    title: World Hold On (FISHER Rework)
-    artist_display: Bob Sinclar, Fisher
-    providers:
-      deezer_id: 1844389407
-      isrc: FR4E42227000
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.7
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Fisher'
   - id: eats-everything-torren-foot-honey-torren-foot-remix
     title: Honey (Torren Foot Remix)
     artist_display: Eats Everything, Torren Foot
@@ -343,6 +330,16 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mall Grab'
+  - id: bob-sinclar-fisher-world-hold-on-fisher-rework
+    title: World Hold On (FISHER Rework)
+    artist_display: Bob Sinclar, Fisher
+    providers:
+      deezer_id: 1844389407
+      isrc: FR4E42227000
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Fisher'
   - id: gotye-fisher-chris-lake-sante-sansone-kimbra-somebody-2024
     title: Somebody (2024)
     artist_display: Gotye, Fisher, Chris Lake, Sante Sansone, Kimbra
