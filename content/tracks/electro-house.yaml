@@ -111,6 +111,20 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Fedde Le Grand'
+  - id: benny-benassi-gary-go-cinema-feat-gary-go-radio-edit
+    title: Cinema (feat. Gary Go) (Radio Edit)
+    artist_display: Benny Benassi, Gary Go
+    providers:
+      deezer_id: 69295405
+      isrc: USUS11000974
+    bpm: 130
+    preview_duration: 30
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Benny Benassi'
   - id: fedde-le-grand-di-rect-where-we-belong
     title: Where We Belong
     artist_display: Fedde Le Grand, Di-rect
@@ -191,20 +205,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Fedde Le Grand'
-  - id: benny-benassi-gary-go-cinema-feat-gary-go-radio-edit
-    title: Cinema (feat. Gary Go) (Radio Edit)
-    artist_display: Benny Benassi, Gary Go
-    providers:
-      deezer_id: 69295405
-      isrc: USUS11000974
-    bpm: 130
-    preview_duration: 30
-    labels:
-      - subgenre: electro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Benny Benassi'
   - id: wolfgang-gartner-undertaker
     title: Undertaker
     artist_display: Wolfgang Gartner
