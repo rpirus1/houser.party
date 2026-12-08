@@ -68,6 +68,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: DJ Seinfeld'
+  - id: harrison-bdp-decompression
+    title: Decompression
+    artist_display: Harrison BDP
+    providers:
+      deezer_id: 3758677432
+      isrc: FR10S1954597
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: mall-grab-liverpool-street-in-the-rain
     title: Liverpool Street In The Rain
     artist_display: Mall Grab
@@ -240,19 +253,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: DJ Seinfeld'
-  - id: harrison-bdp-decompression
-    title: Decompression
-    artist_display: Harrison BDP
-    providers:
-      deezer_id: 3758677432
-      isrc: FR10S1954597
-    preview_duration: 30
-    labels:
-      - subgenre: lo-fi-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: chaos-in-the-cbd-isaac-aesili-midnight-in-peckham
     title: Midnight in Peckham
     artist_display: Chaos In the CBD, Isaac Aesili
