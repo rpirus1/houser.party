@@ -121,19 +121,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: chris-lake-aluna-beggin
-    title: Beggin'
-    artist_display: Chris Lake, Aluna
-    providers:
-      deezer_id: 2238000797
-      isrc: USUG12301938
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.7
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Chris Lake'
   - id: solardo-house-music-freak
     title: House Music Freak
     artist_display: Solardo
@@ -147,6 +134,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Solardo'
+  - id: chris-lake-aluna-beggin
+    title: Beggin'
+    artist_display: Chris Lake, Aluna
+    providers:
+      deezer_id: 2238000797
+      isrc: USUG12301938
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.7
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Chris Lake'
   - id: fisher-florence-arman-what-a-life-feat-florence-arman
     title: What A Life (feat. Florence Arman)
     artist_display: Fisher, Florence Arman
