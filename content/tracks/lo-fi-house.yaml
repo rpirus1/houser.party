@@ -95,6 +95,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Ross From Friends'
+  - id: loz-goddard-juicy-lucy
+    title: Juicy Lucy
+    artist_display: Loz Goddard
+    providers:
+      deezer_id: 3042179171
+      isrc: QMXZD1100170
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: dj-boring-winona
     title: Winona
     artist_display: DJ Boring
@@ -227,19 +240,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: DJ Seinfeld'
-  - id: loz-goddard-juicy-lucy
-    title: Juicy Lucy
-    artist_display: Loz Goddard
-    providers:
-      deezer_id: 3042179171
-      isrc: QMXZD1100170
-    preview_duration: 30
-    labels:
-      - subgenre: lo-fi-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: harrison-bdp-decompression
     title: Decompression
     artist_display: Harrison BDP
