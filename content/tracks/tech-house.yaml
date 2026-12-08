@@ -15,6 +15,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Patrick Topping'
+  - id: ruze-mister-dj
+    title: Mister DJ
+    artist_display: Ruze
+    providers:
+      deezer_id: 2666609222
+      isrc: GBKQU2416848
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: fisher-laurel-staring-at-the-sun
     title: Staring At The Sun
     artist_display: Fisher, LAUREL
@@ -323,19 +336,6 @@ tracks:
       deezer_id: 457348062
       isrc: GB9UU1800011
     bpm: 124.2
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: ruze-mister-dj
-    title: Mister DJ
-    artist_display: Ruze
-    providers:
-      deezer_id: 2666609222
-      isrc: GBKQU2416848
     preview_duration: 30
     labels:
       - subgenre: tech-house
