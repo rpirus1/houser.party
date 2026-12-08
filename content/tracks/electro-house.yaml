@@ -43,6 +43,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Benny Benassi'
+  - id: dimitri-vegas-bountyhunter-brandon-woops
+    title: Woops
+    artist_display: Dimitri Vegas, Bountyhunter, Brandon
+    providers:
+      deezer_id: 4273227412
+      isrc: BEIW12600499
+    preview_duration: 30
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: wolfgang-gartner-ching-ching
     title: Ching Ching
     artist_display: Wolfgang Gartner
@@ -252,19 +265,6 @@ tracks:
     providers:
       deezer_id: 3410229851
       isrc: USAT22504362
-    preview_duration: 30
-    labels:
-      - subgenre: electro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: dimitri-vegas-bountyhunter-brandon-woops
-    title: Woops
-    artist_display: Dimitri Vegas, Bountyhunter, Brandon
-    providers:
-      deezer_id: 4273227412
-      isrc: BEIW12600499
     preview_duration: 30
     labels:
       - subgenre: electro-house
