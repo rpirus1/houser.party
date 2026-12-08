@@ -98,13 +98,12 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Benny Benassi'
-  - id: fedde-le-grand-di-rect-where-we-belong
-    title: Where We Belong
-    artist_display: Fedde Le Grand, Di-rect
+  - id: fedde-le-grand-ida-corr-let-me-think-about-it
+    title: Let Me Think About It
+    artist_display: Fedde Le Grand, Ida Corr
     providers:
-      deezer_id: 76019703
-      isrc: NLUM71300318
-    bpm: 128
+      deezer_id: 4389978101
+      isrc: DKUCA0700015
     preview_duration: 30
     labels:
       - subgenre: electro-house
@@ -112,12 +111,13 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Fedde Le Grand'
-  - id: fedde-le-grand-ida-corr-let-me-think-about-it
-    title: Let Me Think About It
-    artist_display: Fedde Le Grand, Ida Corr
+  - id: fedde-le-grand-di-rect-where-we-belong
+    title: Where We Belong
+    artist_display: Fedde Le Grand, Di-rect
     providers:
-      deezer_id: 4389978101
-      isrc: DKUCA0700015
+      deezer_id: 76019703
+      isrc: NLUM71300318
+    bpm: 128
     preview_duration: 30
     labels:
       - subgenre: electro-house
