@@ -2,6 +2,19 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: mall-grab-love-reigns
+    title: Love Reigns
+    artist_display: Mall Grab
+    providers:
+      deezer_id: 4047622271
+      isrc: GB2DY2100481
+    preview_duration: 30
+    labels:
+      - subgenre: lo-fi-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Mall Grab'
   - id: ross-from-friends-gettin-it-done
     title: Gettin' It Done
     artist_display: Ross from Friends
@@ -109,19 +122,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: DJ Seinfeld'
-  - id: mall-grab-love-reigns
-    title: Love Reigns
-    artist_display: Mall Grab
-    providers:
-      deezer_id: 4047622271
-      isrc: GB2DY2100481
-    preview_duration: 30
-    labels:
-      - subgenre: lo-fi-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Mall Grab'
   - id: ross-from-friends-talk-to-me-you-ll-understand
     title: Talk To Me You'll Understand
     artist_display: Ross from Friends
