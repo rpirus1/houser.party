@@ -95,19 +95,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: tiesto-solardo-poppy-baskcomb-i-can-t-wait-feat-poppy-baskco
-    title: I Can’t Wait (feat. Poppy Baskcomb)
-    artist_display: Tiësto, Solardo, Poppy Baskcomb
-    providers:
-      deezer_id: 2021510747
-      isrc: NLZ542202281
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Solardo'
   - id: fisher-laurel-staring-at-the-sun
     title: Staring At The Sun
     artist_display: Fisher, LAUREL
@@ -173,6 +160,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Chris Lake'
+  - id: tiesto-solardo-poppy-baskcomb-i-can-t-wait-feat-poppy-baskco
+    title: I Can’t Wait (feat. Poppy Baskcomb)
+    artist_display: Tiësto, Solardo, Poppy Baskcomb
+    providers:
+      deezer_id: 2021510747
+      isrc: NLZ542202281
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Solardo'
   - id: solardo-maur-free
     title: Free
     artist_display: Solardo, Maur
