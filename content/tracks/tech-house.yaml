@@ -95,19 +95,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: solardo-house-music-freak
-    title: House Music Freak
-    artist_display: Solardo
-    providers:
-      deezer_id: 4348466402
-      isrc: GB3CE2600027
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.85
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Solardo'
   - id: fisher-laurel-staring-at-the-sun
     title: Staring At The Sun
     artist_display: Fisher, LAUREL
@@ -160,6 +147,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Patrick Topping'
+  - id: solardo-house-music-freak
+    title: House Music Freak
+    artist_display: Solardo
+    providers:
+      deezer_id: 4348466402
+      isrc: GB3CE2600027
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.85
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Solardo'
   - id: chris-lake-abel-balder-ease-my-mind
     title: Ease My Mind
     artist_display: Chris Lake, Abel Balder
