@@ -369,6 +369,16 @@ tracks:
         source: curator
     status: candidate
     notes: 'Anchor artist: Mall Grab'
+  - id: sebastian-konrad-the-music
+    title: The Music
+    artist_display: Sebastian Konrad
+    providers:
+      deezer_id: 4345640922
+      isrc: GBAHS2600537
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: Added by hand
   - id: eats-everything-upside-down
     title: Upside Down
     artist_display: Eats Everything
