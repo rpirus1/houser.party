@@ -93,6 +93,20 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Chris Lake'
+  - id: fisher-losing-it-radio-edit
+    title: Losing It (Radio Edit)
+    artist_display: Fisher
+    providers:
+      deezer_id: 574823082
+      isrc: CA5KR1837041
+    bpm: 124.9
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Fisher'
   - id: tiesto-solardo-poppy-baskcomb-i-can-t-wait-feat-poppy-baskco
     title: I Can’t Wait (feat. Poppy Baskcomb)
     artist_display: Tiësto, Solardo, Poppy Baskcomb
@@ -171,20 +185,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Patrick Topping'
-  - id: fisher-losing-it-radio-edit
-    title: Losing It (Radio Edit)
-    artist_display: Fisher
-    providers:
-      deezer_id: 574823082
-      isrc: CA5KR1837041
-    bpm: 124.9
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Fisher'
   - id: chris-lake-abel-balder-ease-my-mind
     title: Ease My Mind
     artist_display: Chris Lake, Abel Balder
