@@ -159,6 +159,20 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Fisher'
+  - id: guy-gerber-timing
+    title: Timing
+    artist_display: Guy Gerber
+    providers:
+      deezer_id: 69569321
+      isrc: DEQ200800204
+    bpm: 126
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: chris-lake-aluna-beggin
     title: Beggin'
     artist_display: Chris Lake, Aluna
@@ -286,20 +300,6 @@ tracks:
     labels:
       - subgenre: tech-house
         confidence: 0.85
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: guy-gerber-timing
-    title: Timing
-    artist_display: Guy Gerber
-    providers:
-      deezer_id: 69569321
-      isrc: DEQ200800204
-    bpm: 126
-    preview_duration: 30
-    labels:
-      - subgenre: tech-house
-        confidence: 0.9
         source: curator
     status: approved
     notes: Added by hand
