@@ -246,6 +246,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Afrojack'
+  - id: disco-lines-tinashe-no-broke-boys
+    title: No Broke Boys
+    artist_display: Disco Lines, Tinashe
+    providers:
+      deezer_id: 3410229851
+      isrc: USAT22504362
+    preview_duration: 30
+    labels:
+      - subgenre: electro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: pitbull-afrojack-ne-yo-nayer-give-me-everything-feat-nayer
     title: Give Me Everything (feat. Nayer)
     artist_display: Pitbull, Afrojack, Ne-Yo, Nayer
