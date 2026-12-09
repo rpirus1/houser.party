@@ -147,6 +147,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
+  - id: elderbrook-shimza-places
+    title: Places
+    artist_display: Elderbrook, Shimza
+    providers:
+      deezer_id: 2886812232
+      isrc: US38Y2411971
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Shimza'
   - id: francis-mercier-magic-system-premier-gaou
     title: Premier Gaou
     artist_display: Francis Mercier, MAGIC SYSTEM
@@ -225,19 +238,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Da Capo'
-  - id: elderbrook-shimza-places
-    title: Places
-    artist_display: Elderbrook, Shimza
-    providers:
-      deezer_id: 2886812232
-      isrc: US38Y2411971
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Shimza'
   - id: da-capo-umbovukazi
     title: Umbovukazi
     artist_display: Da Capo
