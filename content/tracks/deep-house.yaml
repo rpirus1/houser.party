@@ -399,7 +399,7 @@ tracks:
       - subgenre: deep-house
         confidence: 0.9
         source: curator
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: DJ Boring'
   - id: ron-trent-khruangbin-flos-potentia-sugar-cotton-tabacco-feat
     title: Flos Potentia (Sugar, Cotton, Tabacco) (feat. Khruangbin)
