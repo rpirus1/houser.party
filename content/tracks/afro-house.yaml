@@ -67,19 +67,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Da Capo'
-  - id: busi-mhlongo-culoe-de-song-webaba-culoe-da-song-remix
-    title: Webaba (Culoe Da Song Remix)
-    artist_display: Busi Mhlongo, Culoe De Song
-    providers:
-      deezer_id: 2226825007
-      isrc: ZAA992300704
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Culoe De Song'
   - id: shimza-ayra-starr-alok-something-else-all-the-people
     title: All The People
     artist_display: Shimza, Ayra Starr, Alok, SOMETHING ELSE
@@ -199,6 +186,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Da Capo'
+  - id: busi-mhlongo-culoe-de-song-webaba-culoe-da-song-remix
+    title: Webaba (Culoe Da Song Remix)
+    artist_display: Busi Mhlongo, Culoe De Song
+    providers:
+      deezer_id: 2226825007
+      isrc: ZAA992300704
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Culoe De Song'
   - id: culoe-de-song-340ml-let-the-sunshine
     title: Let The Sunshine
     artist_display: Culoe De Song, 340ml
