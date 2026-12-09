@@ -81,6 +81,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
+  - id: francis-mercier-magic-system-premier-gaou
+    title: Premier Gaou
+    artist_display: Francis Mercier, MAGIC SYSTEM
+    providers:
+      deezer_id: 1233908382
+      isrc: NLZ542100198
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: and-me-black-coffee-the-rapture-pt-iii
     title: The Rapture Pt.III
     artist_display: '&ME, Black Coffee'
@@ -133,19 +146,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
-  - id: francis-mercier-magic-system-premier-gaou
-    title: Premier Gaou
-    artist_display: Francis Mercier, MAGIC SYSTEM
-    providers:
-      deezer_id: 1233908382
-      isrc: NLZ542100198
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: black-motion-msaki-marry-me-edit
     title: Marry Me (Edit)
     artist_display: Black Motion, Msaki
