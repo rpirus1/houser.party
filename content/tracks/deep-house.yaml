@@ -81,6 +81,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Kerri Chandler'
+  - id: saison-senor-blues
+    title: Señor Blues
+    artist_display: Saison
+    providers:
+      deezer_id: 3153061331
+      isrc: UKM6J1800005
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: moodymann-wednesday-night-people
     title: Wednesday Night People
     artist_display: Moodymann
@@ -354,19 +367,6 @@ tracks:
     providers:
       deezer_id: 3171826311
       isrc: UKM6J1800020
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: saison-senor-blues
-    title: Señor Blues
-    artist_display: Saison
-    providers:
-      deezer_id: 3153061331
-      isrc: UKM6J1800005
     preview_duration: 30
     labels:
       - subgenre: deep-house
