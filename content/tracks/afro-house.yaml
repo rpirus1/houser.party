@@ -147,6 +147,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: black-motion-msaki-marry-me-edit
+    title: Marry Me (Edit)
+    artist_display: Black Motion, Msaki
+    providers:
+      deezer_id: 1515877212
+      isrc: ZA10C2000049
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Black Motion'
   - id: monique-bingham-black-coffee-deep-in-the-bottom-of-africa
     title: Deep In The Bottom (of Africa)
     artist_display: Monique Bingham, Black Coffee
@@ -291,19 +304,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
-  - id: black-motion-msaki-marry-me-edit
-    title: Marry Me (Edit)
-    artist_display: Black Motion, Msaki
-    providers:
-      deezer_id: 1515877212
-      isrc: ZA10C2000049
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Black Motion'
   - id: manoo-kodjo
     title: Kodjo
     artist_display: Manoo
