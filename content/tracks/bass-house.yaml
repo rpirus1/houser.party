@@ -256,6 +256,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: sean-paul-odd-mob-get-busy-odd-mob-club-mix
+    title: Get Busy (Odd Mob Club Mix)
+    artist_display: Sean Paul, Odd Mob
+    providers:
+      deezer_id: 2680387442
+      isrc: USAT22400662
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: ac-slater-swingin
     title: Swingin'
     artist_display: AC Slater
