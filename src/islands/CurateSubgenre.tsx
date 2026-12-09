@@ -104,6 +104,8 @@ interface Props {
   pageBase?: string;
   /** Hides every control that changes something: browse and play only (P-01a). */
   readOnly?: boolean;
+  /** Reload the track list when this number changes (the admin's Find candidates, P-01d). */
+  refreshKey?: number;
 }
 
 export default function CurateSubgenre({
@@ -111,10 +113,17 @@ export default function CurateSubgenre({
   apiBase = DEFAULT_API_BASE,
   pageBase = DEFAULT_PAGE_BASE,
   readOnly = false,
+  refreshKey = 0,
 }: Props) {
   return (
     <CrashGuard>
-      <CurateList slug={slug} apiBase={apiBase} pageBase={pageBase} readOnly={readOnly} />
+      <CurateList
+        slug={slug}
+        apiBase={apiBase}
+        pageBase={pageBase}
+        readOnly={readOnly}
+        refreshKey={refreshKey}
+      />
     </CrashGuard>
   );
 }
@@ -130,7 +139,8 @@ function CurateList({
   apiBase,
   pageBase,
   readOnly,
-}: Required<Pick<Props, 'slug' | 'apiBase' | 'pageBase' | 'readOnly'>>) {
+  refreshKey,
+}: Required<Pick<Props, 'slug' | 'apiBase' | 'pageBase' | 'readOnly' | 'refreshKey'>>) {
   const [snap, setSnap] = useState<Snapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<View>('todo');
@@ -212,7 +222,7 @@ function CurateList({
     return () => {
       cancelled = true;
     };
-  }, [apiBase, slug]);
+  }, [apiBase, slug, refreshKey]);
 
   useEffect(() => () => clearTimeout(undoTimer.current), []);
 

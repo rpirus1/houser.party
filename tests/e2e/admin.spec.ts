@@ -366,6 +366,214 @@ test.describe('admin shells', () => {
   });
 });
 
+/** What the Find-candidates endpoints answer in the tests below (P-01d). */
+interface FindStub {
+  started: { slug: string; mode: string; text?: string }[];
+  /** Answers of GET candidates, one per poll; the last one repeats. */
+  states: object[];
+  playlists: { id: number; title: string }[];
+  sourcePosts: object[];
+  addError?: string;
+  snapshots: number;
+}
+
+async function stubFind(page: Page, states: object[]): Promise<FindStub> {
+  const stub: FindStub = { started: [], states, playlists: [], sourcePosts: [], snapshots: 0 };
+  let polls = 0;
+  await page.route('**/api/admin/candidates**', async (route) => {
+    const req = route.request();
+    if (req.method() === 'POST') {
+      stub.started.push(req.postDataJSON() as FindStub['started'][number]);
+      return route.fulfill({ status: 202, json: { requestId: 'abcd1234ef' } });
+    }
+    const state = stub.states[Math.min(polls++, stub.states.length - 1)];
+    return route.fulfill({ json: state });
+  });
+  await page.route('**/api/admin/sources/deep-house', async (route) => {
+    const req = route.request();
+    if (req.method() === 'POST') {
+      const body = req.postDataJSON() as { add?: string; remove?: number };
+      stub.sourcePosts.push(body);
+      if (body.add !== undefined) {
+        if (stub.addError) return route.fulfill({ status: 404, json: { error: stub.addError } });
+        stub.playlists = [...stub.playlists, { id: 1234567, title: 'Deep Cuts' }];
+      } else {
+        stub.playlists = stub.playlists.filter((p) => p.id !== body.remove);
+      }
+    }
+    return route.fulfill({ json: { playlists: stub.playlists } });
+  });
+  return stub;
+}
+
+const RESULT = {
+  slug: 'deep-house',
+  mode: 'artists',
+  added: 2,
+  addedTitles: ['Artist – New One', 'Artist – New Two'],
+  unmatched: [],
+  duplicates: [],
+  malformed: [],
+  ignored: 0,
+  unresolvedArtists: [],
+  playlists: [],
+  missingPlaylists: [],
+};
+
+test.describe('Find candidates panel', () => {
+  test.beforeEach(({ browserName: _b }, testInfo) => {
+    test.skip(testInfo.project.name !== 'chromium', 'chromium only');
+  });
+
+  /** One 15 s poll: advances the page clock, waits for the answer and for the next timer. */
+  const tick = async (page: Page) => {
+    await expect(page.getByTestId('find-status')).toContainText('Searching');
+    await page.waitForTimeout(150);
+    const answered = page.waitForResponse((r) => r.url().includes('/api/admin/candidates?'));
+    await page.clock.runFor(15_000);
+    await answered;
+    await page.waitForTimeout(150);
+  };
+
+  const open = async (page: Page) => {
+    await page.clock.install();
+    await page.goto('/admin/deep-house/');
+    await page.getByTestId('find-candidates').locator('summary').click();
+  };
+
+  test('anchor artists: starts, shows the searching state, polls every 15 s, then refreshes the list', async ({
+    page,
+  }) => {
+    await stubAdminApi(page);
+    const stub = await stubFind(page, [
+      { state: 'waiting' },
+      { state: 'running', runUrl: 'https://github.com/o/r/actions/runs/7' },
+      { state: 'running', runUrl: 'https://github.com/o/r/actions/runs/7' },
+      { state: 'done', runUrl: 'https://github.com/o/r/actions/runs/7', result: RESULT },
+    ]);
+    let snapshotReads = 0;
+    await page.route('**/api/admin/curate/deep-house', async (route) => {
+      if (route.request().method() === 'GET') snapshotReads++;
+      return route.fallback();
+    });
+    await open(page);
+    await expect(page.getByTestId('track-row')).toHaveCount(1);
+    const reads = snapshotReads;
+
+    await page.getByRole('button', { name: 'Find candidates', exact: true }).click();
+    await expect(page.getByTestId('find-status')).toContainText('Searching… usually 2–3 minutes');
+    expect(stub.started).toEqual([{ slug: 'deep-house', mode: 'artists' }]);
+    // Nothing can be started twice while it runs.
+    await expect(page.getByRole('button', { name: 'Find candidates', exact: true })).toBeDisabled();
+
+    await tick(page);
+    await tick(page);
+    await expect(page.getByRole('link', { name: 'Watch the run' })).toBeVisible();
+    await tick(page);
+    await tick(page);
+    await expect(page.getByTestId('find-result')).toHaveText('2 new candidates');
+    await expect(page.getByTestId('find-status')).toContainText('Artist – New One');
+    await expect.poll(() => snapshotReads).toBeGreaterThan(reads);
+  });
+
+  test('playlists: validates and saves a link, lists it, removes it; the search needs one', async ({
+    page,
+  }) => {
+    await stubAdminApi(page);
+    const stub = await stubFind(page, [
+      {
+        state: 'done',
+        runUrl: 'u',
+        result: { ...RESULT, mode: 'playlists', added: 0, addedTitles: [] },
+      },
+    ]);
+    await open(page);
+    await page.getByRole('radio', { name: 'Deezer playlists' }).click();
+    await expect(page.getByText('No playlists saved for this subgenre yet.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Find candidates', exact: true })).toBeDisabled();
+
+    stub.addError = 'Deezer has no playlist 1234567. Check the link.';
+    await page
+      .getByLabel('Deezer playlist link or id')
+      .fill('https://www.deezer.com/en/playlist/1234567');
+    await page.getByRole('button', { name: 'Add playlist' }).click();
+    await expect(page.getByRole('alert')).toContainText('Deezer has no playlist');
+
+    stub.addError = undefined;
+    await page.getByRole('button', { name: 'Add playlist' }).click();
+    await expect(page.getByRole('link', { name: 'Deep Cuts' })).toBeVisible();
+    expect(stub.sourcePosts[1]).toEqual({ add: 'https://www.deezer.com/en/playlist/1234567' });
+
+    await page.getByRole('button', { name: 'Find candidates', exact: true }).click();
+    expect(stub.started).toEqual([{ slug: 'deep-house', mode: 'playlists' }]);
+    await tick(page);
+    await expect(page.getByTestId('find-result')).toHaveText('No new tracks found');
+
+    await page.getByRole('button', { name: 'Remove Deep Cuts' }).click();
+    await expect(page.getByText('No playlists saved for this subgenre yet.')).toBeVisible();
+  });
+
+  test('paste a list: sends the text, reports the lines Deezer did not match', async ({ page }) => {
+    await stubAdminApi(page);
+    const stub = await stubFind(page, [
+      {
+        state: 'done',
+        runUrl: 'u',
+        result: {
+          ...RESULT,
+          mode: 'list',
+          added: 1,
+          addedTitles: ['Black Coffee – Superman'],
+          unmatched: ['Nobody – Nothing Here'],
+          malformed: ['just words'],
+          duplicates: ['Dup – Song'],
+        },
+      },
+    ]);
+    await open(page);
+    await page.getByRole('radio', { name: 'Paste a list' }).click();
+    const start = page.getByRole('button', { name: 'Find candidates', exact: true });
+    await expect(start).toBeDisabled();
+    const text = '1. Black Coffee – Superman\nNobody – Nothing Here';
+    await page.getByLabel('Tracks, one Artist – Title per line').fill(text);
+    await start.click();
+    expect(stub.started).toEqual([{ slug: 'deep-house', mode: 'list', text }]);
+    await tick(page);
+    await expect(page.getByTestId('find-result')).toHaveText('1 new candidate');
+    await expect(page.getByTestId('find-lines').getByText('Nobody – Nothing Here')).toBeVisible();
+    await expect(page.getByTestId('find-status')).toContainText('1 already in the list');
+    await expect(page.getByTestId('find-status')).toContainText('1 not understood');
+  });
+
+  test('a failed run says so and links to it; a refused start shows the reason', async ({
+    page,
+  }) => {
+    await stubAdminApi(page);
+    await stubFind(page, [
+      { state: 'failed', runUrl: 'https://github.com/o/r/actions/runs/9', conclusion: 'failure' },
+    ]);
+    await open(page);
+    await page.getByRole('button', { name: 'Find candidates', exact: true }).click();
+    await tick(page);
+    await expect(page.getByRole('alert')).toContainText('The search did not finish.');
+    await expect(page.getByRole('link', { name: 'Open the run on GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/o/r/actions/runs/9',
+    );
+
+    await page.route('**/api/admin/candidates', (route) =>
+      route.request().method() === 'POST'
+        ? route.fulfill({
+            status: 502,
+            json: { error: 'GitHub could not start the workflow (404).' },
+          })
+        : route.fallback(),
+    );
+    await page.getByRole('button', { name: 'Find candidates', exact: true }).click();
+    await expect(page.getByRole('alert')).toContainText('GitHub could not start the workflow');
+  });
+});
+
 test.describe('the built Worker', () => {
   test.beforeEach(({ browserName: _b }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium', 'chromium only');

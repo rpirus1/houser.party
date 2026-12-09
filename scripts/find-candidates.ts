@@ -7,6 +7,17 @@
  *   pnpm find-candidates --limit 40               # target size per file (default 30)
  *   pnpm find-candidates --dry-run                # print what would change, write nothing
  *
+ * Admin panel modes (P-01d; one subgenre, run by .github/workflows/find-candidates.yml):
+ *   --mode artists     the anchor artists (the default, as above)
+ *   --mode playlists   the anchor artists AND the Deezer playlists saved in tracks/_sources.yaml,
+ *                      taken round-robin so neither crowds out the other
+ *   --mode list --list-file <file>   lines of "Artist – Title" matched one by one on Deezer
+ *   --add <n>          target = the file's current count + n (instead of --limit)
+ *   --content-dir <d>  another content directory (the workflow keeps `curation` in its own checkout)
+ *   --result <file>    write a JSON report (src/lib/curate/find-result.ts)
+ * Existing entries must stay byte-identical (scripts/lib/entries.ts); the run refuses to write
+ * a file where one would change.
+ *
  * Input: `anchors.artists` from each `content/subgenres/<slug>.md`. Each artist is resolved to an
  * exact-name Deezer artist and their top tracks are taken (see scripts/lib/candidates.ts for why
  * labels are not searched). Tracks without a 30 s preview are skipped. Only Deezer ids and metadata
@@ -24,6 +35,13 @@ import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml, stringify as stringifyYaml } from 'yaml';
 import {
+  FIND_MODES,
+  emptyResult,
+  type FindMode,
+  type FindResult,
+} from '../src/lib/curate/find-result.ts';
+import { SOURCES_FILE, readPlaylists } from '../src/lib/curate/sources.ts';
+import {
   subgenreSchema,
   trackFileSchema,
   type Subgenre,
@@ -32,11 +50,17 @@ import {
 import { DEFAULT_USER_AGENT } from '../src/lib/preview-provider.ts';
 import { parseFrontMatter } from './validate-content.ts';
 import {
+  buildTrack,
   collectSubgenre,
   KnownTracks,
+  liveCount,
+  mergeTracks,
   type CollectResult,
   type DeezerApi,
+  type DeezerPlaylist,
 } from './lib/candidates.ts';
+import { assertEntriesIntact } from './lib/entries.ts';
+import { matchLine, parseList } from './lib/pasted-list.ts';
 import { createDeezerClient, createDiskCache, type DeezerClient } from './lib/http.ts';
 
 export const DEFAULT_LIMIT = 30;
@@ -59,6 +83,16 @@ export function createApi(client: DeezerClient): DeezerApi {
       const body = await client.get(`/track/${id}`);
       return body ? (body as never) : null;
     },
+    async playlist(id): Promise<DeezerPlaylist | null> {
+      const meta = (await client.get(`/playlist/${id}`)) as { title?: string } | null;
+      if (!meta) return null;
+      return {
+        id,
+        title: meta.title ?? `Playlist ${id}`,
+        tracks: await rows(`/playlist/${id}/tracks?limit=100`),
+      };
+    },
+    searchTracks: (q) => rows(`/search/track?q=${encodeURIComponent(q)}&limit=10`),
   };
 }
 
@@ -106,15 +140,41 @@ export interface RunOptions {
   dryRun: boolean;
   api: DeezerApi;
   log?: (line: string) => void;
+  /** Default `artists`. `playlists` and `list` need exactly one subgenre. */
+  mode?: FindMode;
+  /** Target = the file's current non-rejected count + `add`, instead of `limit`. */
+  add?: number;
+  /** The pasted text, for `list`. */
+  listText?: string;
 }
 
 export interface RunSummary {
   results: { slug: string; result: CollectResult; total: number }[];
   written: string[];
+  /** One report per run of the admin modes (and for `artists` with one subgenre). */
+  report?: FindResult;
 }
+
+const fileOf = (contentDir: string, slug: string) =>
+  path.join(contentDir, 'tracks', `${slug}.yaml`);
+
+/** Writes a track file, after checking that no existing entry changed. */
+function writeTracks(contentDir: string, slug: string, tracks: readonly Track[]): void {
+  const file = fileOf(contentDir, slug);
+  const next = renderTrackFile(tracks);
+  if (existsSync(file)) assertEntriesIntact(slug, readFileSync(file, 'utf8'), next);
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(file, next);
+}
+
+const titleOf = (t: Track) => `${t.artist_display} – ${t.title}`;
 
 export async function run(opts: RunOptions): Promise<RunSummary> {
   const log = opts.log ?? (() => undefined);
+  const mode = opts.mode ?? 'artists';
+  if (mode !== 'artists' && opts.slugs?.length !== 1) {
+    throw new Error(`--mode ${mode} needs exactly one --subgenre`);
+  }
   const subgenres = loadSubgenres(opts.contentDir);
   const slugs = opts.slugs?.length ? opts.slugs : [...subgenres.keys()];
   for (const s of slugs) {
@@ -136,23 +196,108 @@ export async function run(opts: RunOptions): Promise<RunSummary> {
     const sg = subgenres.get(slug) as Subgenre;
     const before = existing.get(slug) ?? [];
     log(`${slug}: ${sg.anchors.artists.length} anchor artists, ${before.length} existing`);
-    const result = await collectSubgenre(sg, before, known, opts.api, {
-      limit: opts.limit,
-      min: MIN_CANDIDATES,
-      overrides,
-    });
+    const report = emptyResult(slug, mode);
+    let result: CollectResult;
+    if (mode === 'list') {
+      result = await collectFromList(sg, before, known, opts, report);
+    } else {
+      const playlists: DeezerPlaylist[] = [];
+      if (mode === 'playlists') {
+        const sources = path.join(opts.contentDir, 'tracks', SOURCES_FILE);
+        const saved = readPlaylists(
+          existsSync(sources) ? readFileSync(sources, 'utf8') : undefined,
+          slug,
+        );
+        if (saved.length === 0)
+          throw new Error(`${slug}: no Deezer playlists saved in ${SOURCES_FILE}`);
+        if (!opts.api.playlist) throw new Error('this Deezer client cannot read playlists');
+        for (const p of saved) {
+          const pl = await opts.api.playlist(p.id);
+          if (pl) playlists.push(pl);
+          else report.missingPlaylists.push(p.id);
+        }
+      }
+      const limit = opts.add !== undefined ? liveCount(before) + opts.add : opts.limit;
+      result = await collectSubgenre(sg, before, known, opts.api, {
+        limit,
+        min: MIN_CANDIDATES,
+        overrides,
+        ...(playlists.length > 0 ? { playlists } : {}),
+      });
+      report.unresolvedArtists = result.unresolved;
+      report.playlists = result.playlists;
+    }
     // Validate what we are about to write against the track schema.
     trackFileSchema.parse({ tracks: result.tracks });
     summary.results.push({ slug, result, total: result.tracks.length });
+    report.added = result.added.length;
+    report.addedTitles = result.added.slice(0, 5).map(titleOf);
+    summary.report = report;
 
     if (result.added.length > 0 && !opts.dryRun) {
-      const dir = path.join(opts.contentDir, 'tracks');
-      mkdirSync(dir, { recursive: true });
-      writeFileSync(path.join(dir, `${slug}.yaml`), renderTrackFile(result.tracks));
+      writeTracks(opts.contentDir, slug, result.tracks);
       summary.written.push(slug);
     }
   }
   return summary;
+}
+
+/**
+ * Source C: each pasted line is matched on Deezer; confident matches become candidates. The
+ * report lists the lines that found nothing, and those whose song is already in a track file.
+ */
+async function collectFromList(
+  sg: Subgenre,
+  existing: readonly Track[],
+  known: KnownTracks,
+  opts: RunOptions,
+  report: FindResult,
+): Promise<CollectResult> {
+  if (!opts.api.searchTracks) throw new Error('this Deezer client cannot search tracks');
+  const parsed = parseList(opts.listText ?? '');
+  report.malformed = parsed.malformed;
+  report.ignored = parsed.ignored;
+  const taken = new Set(known.ids);
+  for (const t of existing) taken.add(t.id);
+  const index = new KnownTracks();
+  for (const t of existing) index.add(t);
+  const built: Track[] = [];
+  const seen = new Set<number>();
+  for (const line of parsed.lines) {
+    const m = await matchLine({ searchTracks: opts.api.searchTracks.bind(opts.api) }, line);
+    if (m.kind === 'unmatched') {
+      report.unmatched.push(line.raw);
+      continue;
+    }
+    if (seen.has(m.row.id) || known.hasDeezerId(m.row.id) || index.hasDeezerId(m.row.id)) {
+      report.duplicates.push(line.raw);
+      continue;
+    }
+    const detail = await opts.api.track(m.row.id);
+    const track = detail
+      ? buildTrack(detail, {
+          anchorArtist: line.artist,
+          bpmMin: sg.bpm_min,
+          bpmMax: sg.bpm_max,
+          taken,
+          source: 'From a pasted list',
+        })
+      : undefined;
+    if (!track) {
+      report.unmatched.push(line.raw);
+      continue;
+    }
+    if (known.has(track) || index.has(track)) {
+      report.duplicates.push(line.raw);
+      continue;
+    }
+    taken.add(track.id);
+    seen.add(m.row.id);
+    index.add(track);
+    built.push(track);
+  }
+  const merged = mergeTracks(existing, built, Infinity, known);
+  return { ...merged, artists: [], playlists: [], unresolved: [], shortfall: 0 };
 }
 
 export function formatSummary(summary: RunSummary, dryRun: boolean): string {
@@ -188,8 +333,27 @@ if (isMain) {
       subgenre: { type: 'string', multiple: true },
       limit: { type: 'string' },
       'dry-run': { type: 'boolean', default: false },
+      mode: { type: 'string', default: 'artists' },
+      add: { type: 'string' },
+      'list-file': { type: 'string' },
+      'content-dir': { type: 'string' },
+      result: { type: 'string' },
     },
   });
+  const mode = values.mode as string;
+  if (!(FIND_MODES as readonly string[]).includes(mode)) {
+    console.error(`--mode must be one of ${FIND_MODES.join(', ')}`);
+    process.exit(2);
+  }
+  const add = values.add === undefined ? undefined : Number(values.add);
+  if (add !== undefined && (!Number.isInteger(add) || add < 1)) {
+    console.error('--add must be a positive integer');
+    process.exit(2);
+  }
+  if (mode === 'list' && !values['list-file']) {
+    console.error('--mode list needs --list-file');
+    process.exit(2);
+  }
   const limit = values.limit === undefined ? DEFAULT_LIMIT : Number(values.limit);
   if (!Number.isInteger(limit) || limit < 1) {
     console.error('--limit must be a positive integer');
@@ -204,7 +368,10 @@ if (isMain) {
   });
   try {
     const summary = await run({
-      contentDir: path.resolve('content'),
+      contentDir: path.resolve(values['content-dir'] ?? 'content'),
+      mode: mode as FindMode,
+      ...(add !== undefined ? { add } : {}),
+      ...(values['list-file'] ? { listText: readFileSync(values['list-file'], 'utf8') } : {}),
       ...(values.subgenre ? { slugs: values.subgenre } : {}),
       limit,
       dryRun: values['dry-run'],
@@ -212,6 +379,9 @@ if (isMain) {
       log: (l) => console.error(l),
     });
     console.log(formatSummary(summary, values['dry-run']));
+    if (values.result && summary.report) {
+      writeFileSync(values.result, JSON.stringify(summary.report, null, 2) + '\n');
+    }
     console.error(`${requests} network request(s) (cached responses are free)`);
   } catch (e) {
     console.error(e instanceof Error ? e.message : e);

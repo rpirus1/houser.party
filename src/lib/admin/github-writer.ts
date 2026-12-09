@@ -30,6 +30,13 @@ import {
 } from '../curate/snapshot';
 import { readTracks } from '../curate/yaml-edit';
 import { parsePairSlug } from '../../core/compare';
+import {
+  SOURCES_FILE,
+  addPlaylist,
+  readPlaylists,
+  removePlaylist,
+  type PlaylistRef,
+} from '../curate/sources';
 import { setCompareTrack, type Side } from './compare-edit';
 import { buildCompareRow, scanner, topPlayable, type CompareRow } from './compare-rows';
 import { scanTracks } from '../curate/known-index';
@@ -55,6 +62,13 @@ export interface GitHubWriter extends CurateStore {
   reader(): Promise<GitHubStore>;
   /** Every published comparison with the track each side plays and the choices. */
   compareRows(): Promise<CompareRow[]>;
+  /** The Deezer playlists saved for a subgenre (content/tracks/_sources.yaml). */
+  sources(slug: string): Promise<PlaylistRef[]>;
+  /** Adds or removes one saved playlist: one commit, or none when nothing changes. */
+  editSources(
+    slug: string,
+    change: { add: PlaylistRef } | { remove: number },
+  ): Promise<PlaylistRef[]>;
   /** Sets (`track` = an id) or clears (`null`: follow #1) one side of a comparison: one commit. */
   setCompareTrack(
     pair: string,
@@ -221,6 +235,43 @@ export function createGitHubWriter(opts: GitHubWriterOptions): GitHubWriter {
         if (row) rows.push(row);
       }
       return rows.sort((x, y) => x.slug.localeCompare(y.slug));
+    },
+
+    async sources(slug) {
+      const store = await this.reader();
+      return readPlaylists(await store.rawFile(`${TRACKS_DIR}/${SOURCES_FILE}`), slug);
+    },
+
+    async editSources(slug, change) {
+      const path = `${TRACKS_DIR}/${SOURCES_FILE}`;
+      const { result } = await write(
+        () =>
+          commitMessage(
+            slug,
+            'add' in change ? 'add playlist' : 'remove playlist',
+            String('add' in change ? change.add.id : change.remove),
+          ),
+        async (store) => {
+          const original = await store.rawFile(path);
+          let next: string;
+          try {
+            next =
+              'add' in change
+                ? addPlaylist(original, slug, change.add)
+                : removePlaylist(original, slug, change.remove);
+          } catch (e) {
+            throw new CurateError(422, e instanceof Error ? e.message : 'cannot save the playlist');
+          }
+          return {
+            changes:
+              next === (original ?? '')
+                ? []
+                : [{ slug: '_sources', path, original: original ?? '', next }],
+            list: readPlaylists(next, slug),
+          };
+        },
+      );
+      return result.list;
     },
 
     async setCompareTrack(pair, side, track, o = {}) {
