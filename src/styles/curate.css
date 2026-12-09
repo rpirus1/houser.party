@@ -60,3 +60,71 @@ body:has([data-curate-screen]) [data-testid='mini-scrim'] {
     display: none;
   }
 }
+
+/* Playback progress on the top edge of the bar. The slot always has its height (no layout shift
+   when a track starts); with nothing loaded it is just invisible. */
+.curate-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  min-height: 1.75rem;
+}
+.curate-progress--idle {
+  visibility: hidden;
+}
+.curate-progress__time {
+  flex: none;
+  min-width: 5.5ch;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* A 28 px tall touch target around a thin line. */
+.curate-progress__hit {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 1.75rem;
+  touch-action: none;
+  cursor: pointer;
+}
+.curate-progress__line {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 0.3rem;
+  border-radius: 999px;
+  background-color: var(--color-border);
+}
+.curate-progress__fill {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  transition: width 0.25s linear;
+}
+.curate-progress__thumb {
+  position: absolute;
+  top: 50%;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-left: -0.45rem;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background-color: var(--color-text);
+}
+.curate-progress__hit:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .curate-progress__fill {
+    transition: none;
+  }
+}

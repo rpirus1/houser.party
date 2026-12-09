@@ -5,7 +5,6 @@
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CurateSubgenre from '../../../islands/CurateSubgenre';
-import MiniPlayer from '../../../islands/MiniPlayer';
 
 export const prerender = false;
 
@@ -21,5 +20,4 @@ Astro.response.headers.set('Cache-Control', 'no-store');
 <BaseLayout title={`Curate ${slug}`} description="Dev only: approve reference tracks." noindex>
   <CurateSubgenre client:only="react" slug={slug} />
   <div class="h-32" aria-hidden="true"></div>
-  <MiniPlayer client:only="react" />
 </BaseLayout>
