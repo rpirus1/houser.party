@@ -28,6 +28,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Da Capo'
+  - id: elderbrook-shimza-places
+    title: Places
+    artist_display: Elderbrook, Shimza
+    providers:
+      deezer_id: 2886812232
+      isrc: US38Y2411971
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Shimza'
   - id: and-me-black-coffee-the-rapture-pt-iii
     title: The Rapture Pt.III
     artist_display: '&ME, Black Coffee'
@@ -113,19 +126,6 @@ tracks:
     providers:
       deezer_id: 3720618802
       isrc: QZUCN2202501
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Shimza'
-  - id: elderbrook-shimza-places
-    title: Places
-    artist_display: Elderbrook, Shimza
-    providers:
-      deezer_id: 2886812232
-      isrc: US38Y2411971
     preview_duration: 30
     labels:
       - subgenre: afro-house
