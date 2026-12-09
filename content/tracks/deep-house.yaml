@@ -120,19 +120,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Kerri Chandler'
-  - id: ron-trent-magic-is
-    title: Magic Is
-    artist_display: Ron Trent
-    providers:
-      deezer_id: 4264170352
-      isrc: GXBNP2631106
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Ron Trent'
   - id: kerri-chandler-track-1-remaster
     title: Track 1 (Remaster)
     artist_display: Kerri Chandler
@@ -346,6 +333,16 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: ron-trent-magic-is
+    title: Magic Is
+    artist_display: Ron Trent
+    providers:
+      deezer_id: 4264170352
+      isrc: GXBNP2631106
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Ron Trent'
   - id: moodymann-mahogany-brown
     title: Mahogany Brown
     artist_display: Moodymann
