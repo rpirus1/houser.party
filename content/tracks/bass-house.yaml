@@ -230,6 +230,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: ownboss-pat-no-signal
+    title: No Signal
+    artist_display: Öwnboss, Pat
+    providers:
+      deezer_id: 4389173451
+      isrc: QZNJZ2619226
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: ac-slater-swingin
     title: Swingin'
     artist_display: AC Slater
