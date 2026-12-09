@@ -41,19 +41,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: AC Slater'
-  - id: stray-kids-habstrakt-ceremony-karma-version
-    title: CEREMONY (KARMA Version)
-    artist_display: Stray Kids, Habstrakt
-    providers:
-      deezer_id: 3518069501
-      isrc: US5TA2500236
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Habstrakt'
   - id: ac-slater-chris-lorenzo-fly-with-us-seismic
     title: Seismic
     artist_display: AC Slater, Chris Lorenzo, Fly With Us
@@ -67,6 +54,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: AC Slater'
+  - id: stray-kids-habstrakt-ceremony-karma-version
+    title: CEREMONY (KARMA Version)
+    artist_display: Stray Kids, Habstrakt
+    providers:
+      deezer_id: 3518069501
+      isrc: US5TA2500236
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Habstrakt'
   - id: joyryde-the-box
     title: THE BOX
     artist_display: Joyryde
