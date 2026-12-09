@@ -55,6 +55,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: dennis-cruz-poke-bowl
+    title: Poke Bowl
+    artist_display: Dennis Cruz
+    providers:
+      deezer_id: 1763903347
+      isrc: GBKQU2252052
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: kerri-chandler-dennis-quin-troy-denari-you-are-in-my-system
     title: You Are In My System (Club Mix)
     artist_display: Kerri Chandler, Dennis Quin, Troy Denari
@@ -315,19 +328,6 @@ tracks:
     providers:
       deezer_id: 3935261321
       isrc: DEW872602228
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: dennis-cruz-poke-bowl
-    title: Poke Bowl
-    artist_display: Dennis Cruz
-    providers:
-      deezer_id: 1763903347
-      isrc: GBKQU2252052
     preview_duration: 30
     labels:
       - subgenre: deep-house
