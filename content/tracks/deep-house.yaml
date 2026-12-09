@@ -107,20 +107,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Kerri Chandler'
-  - id: moodymann-mahogany-brown
-    title: Mahogany Brown
-    artist_display: Moodymann
-    providers:
-      deezer_id: 447562752
-      isrc: GBEWK9800022
-    bpm: 119.8
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Moodymann'
   - id: kerri-chandler-lady-linn-you-get-lost-in-it-the-warehouse-pr
     title: You Get Lost In It [The Warehouse Project] (Full Vocal Main Mix)
     artist_display: Kerri Chandler, Lady Linn
@@ -360,6 +346,17 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: moodymann-mahogany-brown
+    title: Mahogany Brown
+    artist_display: Moodymann
+    providers:
+      deezer_id: 447562752
+      isrc: GBEWK9800022
+    bpm: 119.8
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Moodymann'
   - id: moodymann-wednesday-night-people
     title: Wednesday Night People
     artist_display: Moodymann
