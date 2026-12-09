@@ -19,7 +19,7 @@ cues:
   - text: Loud, hard-hitting drums in both at about 126-130 BPM, so volume won't decide.
     side: both
 track_a: ac-slater-beat-control
-track_b: benny-benassi-the-biz-satisfaction-isak-original-extended
+track_b: fedde-le-grand-ida-corr-let-me-think-about-it
 status: reviewed
 ---
 
