@@ -133,6 +133,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: kolter-trapped-radio-edit
+    title: Trapped (Radio-Edit)
+    artist_display: Kolter
+    providers:
+      deezer_id: 4058063061
+      isrc: DEH742609062
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: kerri-chandler-track-1-remaster
     title: Track 1 (Remaster)
     artist_display: Kerri Chandler
@@ -234,19 +247,6 @@ tracks:
     providers:
       deezer_id: 1921380777
       isrc: DEBE71600123
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: kolter-trapped-radio-edit
-    title: Trapped (Radio-Edit)
-    artist_display: Kolter
-    providers:
-      deezer_id: 4058063061
-      isrc: DEH742609062
     preview_duration: 30
     labels:
       - subgenre: deep-house
