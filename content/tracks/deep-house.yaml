@@ -29,6 +29,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: nick-curly-joella-jackson-attention
+    title: Attention
+    artist_display: Nick Curly, Joëlla Jackson
+    providers:
+      deezer_id: 3652290182
+      isrc: GBLV62516843
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: kerri-chandler-dennis-quin-troy-denari-you-are-in-my-system
     title: You Are In My System (Club Mix)
     artist_display: Kerri Chandler, Dennis Quin, Troy Denari
@@ -236,19 +249,6 @@ tracks:
     providers:
       deezer_id: 1921380777
       isrc: DEBE71600123
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: nick-curly-joella-jackson-attention
-    title: Attention
-    artist_display: Nick Curly, Joëlla Jackson
-    providers:
-      deezer_id: 3652290182
-      isrc: GBLV62516843
     preview_duration: 30
     labels:
       - subgenre: deep-house
