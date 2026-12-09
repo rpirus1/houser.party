@@ -120,6 +120,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Kerri Chandler'
+  - id: deep-dish-flashdance
+    title: Flashdance
+    artist_display: Deep Dish
+    providers:
+      deezer_id: 2866955062
+      isrc: US37T0400113
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: kerri-chandler-track-1-remaster
     title: Track 1 (Remaster)
     artist_display: Kerri Chandler
@@ -188,19 +201,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Ron Trent'
-  - id: deep-dish-flashdance
-    title: Flashdance
-    artist_display: Deep Dish
-    providers:
-      deezer_id: 2866955062
-      isrc: US37T0400113
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: maya-jane-coles-what-they-say
     title: What They Say
     artist_display: Maya Jane Coles
