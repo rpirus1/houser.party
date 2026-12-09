@@ -15,6 +15,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
+  - id: emmanuel-jal-check-b-da-capo-hey-mama-da-capo-s-touch
+    title: Hey Mama (Da Capo's Touch)
+    artist_display: Emmanuel Jal, Check B, Da Capo
+    providers:
+      deezer_id: 1664148652
+      isrc: GBLV62137754
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Da Capo'
   - id: and-me-black-coffee-the-rapture-pt-iii
     title: The Rapture Pt.III
     artist_display: '&ME, Black Coffee'
@@ -67,19 +80,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
-  - id: emmanuel-jal-check-b-da-capo-hey-mama-da-capo-s-touch
-    title: Hey Mama (Da Capo's Touch)
-    artist_display: Emmanuel Jal, Check B, Da Capo
-    providers:
-      deezer_id: 1664148652
-      isrc: GBLV62137754
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Da Capo'
   - id: shimza-ayra-starr-alok-something-else-all-the-people
     title: All The People
     artist_display: Shimza, Ayra Starr, Alok, SOMETHING ELSE
