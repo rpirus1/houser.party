@@ -160,6 +160,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Black Motion'
+  - id: topic-shimza-a7s-missing-you
+    title: Missing You
+    artist_display: Topic, Shimza, A7S
+    providers:
+      deezer_id: 3884587191
+      isrc: QZUCN2202551
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Shimza'
   - id: monique-bingham-black-coffee-deep-in-the-bottom-of-africa
     title: Deep In The Bottom (of Africa)
     artist_display: Monique Bingham, Black Coffee
@@ -291,19 +304,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Culoe De Song'
-  - id: topic-shimza-a7s-missing-you
-    title: Missing You
-    artist_display: Topic, Shimza, A7S
-    providers:
-      deezer_id: 3884587191
-      isrc: QZUCN2202551
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Shimza'
   - id: manoo-kodjo
     title: Kodjo
     artist_display: Manoo
