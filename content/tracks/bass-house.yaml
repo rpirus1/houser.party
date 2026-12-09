@@ -67,19 +67,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: ac-slater-chris-lorenzo-fly-with-us-seismic
-    title: Seismic
-    artist_display: AC Slater, Chris Lorenzo, Fly With Us
-    providers:
-      deezer_id: 2449195025
-      isrc: CA5KR2382831
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: AC Slater'
   - id: sean-paul-odd-mob-get-busy-odd-mob-club-mix
     title: Get Busy (Odd Mob Club Mix)
     artist_display: Sean Paul, Odd Mob
@@ -93,6 +80,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: ac-slater-chris-lorenzo-fly-with-us-seismic
+    title: Seismic
+    artist_display: AC Slater, Chris Lorenzo, Fly With Us
+    providers:
+      deezer_id: 2449195025
+      isrc: CA5KR2382831
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: AC Slater'
   - id: chris-lake-skrillex-anita-b-queen-la-noche
     title: LA NOCHE
     artist_display: Chris Lake, Skrillex, Anita B Queen
