@@ -212,19 +212,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Black Motion'
-  - id: monique-bingham-black-coffee-deep-in-the-bottom-of-africa
-    title: Deep In The Bottom (of Africa)
-    artist_display: Monique Bingham, Black Coffee
-    providers:
-      deezer_id: 3661277082
-      isrc: US25T1500014
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Black Coffee'
   - id: da-capo-ujir
     title: Ujir
     artist_display: Da Capo
@@ -292,6 +279,16 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: monique-bingham-black-coffee-deep-in-the-bottom-of-africa
+    title: Deep In The Bottom (of Africa)
+    artist_display: Monique Bingham, Black Coffee
+    providers:
+      deezer_id: 3661277082
+      isrc: US25T1500014
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Black Coffee'
   - id: busi-mhlongo-culoe-de-song-webaba-culoe-da-song-remix
     title: Webaba (Culoe Da Song Remix)
     artist_display: Busi Mhlongo, Culoe De Song
