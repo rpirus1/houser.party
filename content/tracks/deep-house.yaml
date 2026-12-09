@@ -296,6 +296,20 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: ninetoes-carl-cox-finder-carl-cox-remix-edit
+    title: Finder (Carl Cox Remix Edit)
+    artist_display: Ninetoes, Carl Cox
+    providers:
+      deezer_id: 1715713267
+      isrc: DENC31800057
+    bpm: 126.1
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: dj-boring-luuk-van-dijk-precious-diamond
     title: Precious Diamond
     artist_display: DJ Boring, Luuk Van Dijk
