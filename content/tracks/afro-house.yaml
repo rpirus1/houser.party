@@ -54,6 +54,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
+  - id: shimza-demaya-sunset-in-pretoria
+    title: Sunset In Pretoria
+    artist_display: Shimza, DeMaya
+    providers:
+      deezer_id: 4038638951
+      isrc: US23A8812725
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Shimza'
   - id: emmanuel-jal-check-b-da-capo-hey-mama-da-capo-s-touch
     title: Hey Mama (Da Capo's Touch)
     artist_display: Emmanuel Jal, Check B, Da Capo
@@ -264,19 +277,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Culoe De Song'
-  - id: shimza-demaya-sunset-in-pretoria
-    title: Sunset In Pretoria
-    artist_display: Shimza, DeMaya
-    providers:
-      deezer_id: 4038638951
-      isrc: US23A8812725
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Shimza'
   - id: culoe-de-song-the-fallen-siren
     title: The Fallen Siren
     artist_display: Culoe De Song
