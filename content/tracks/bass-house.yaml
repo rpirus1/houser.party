@@ -15,20 +15,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: AC Slater'
-  - id: joyryde-flo
-    title: FLO
-    artist_display: Joyryde
-    providers:
-      deezer_id: 134986600
-      isrc: CA5KR1532951
-    bpm: 124.9
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Joyryde'
   - id: stray-kids-habstrakt-ceremony-karma-version
     title: CEREMONY (KARMA Version)
     artist_display: Stray Kids, Habstrakt
@@ -243,6 +229,20 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: joyryde-flo
+    title: FLO
+    artist_display: Joyryde
+    providers:
+      deezer_id: 134986600
+      isrc: CA5KR1532951
+    bpm: 124.9
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Joyryde'
   - id: jauz-teardrops
     title: Teardrops
     artist_display: Jauz
