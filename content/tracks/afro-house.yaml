@@ -2,6 +2,19 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: shimza-demaya-sunset-in-pretoria
+    title: Sunset In Pretoria
+    artist_display: Shimza, DeMaya
+    providers:
+      deezer_id: 4038638951
+      isrc: US23A8812725
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Shimza'
   - id: and-me-black-coffee-the-rapture-pt-iii
     title: The Rapture Pt.III
     artist_display: '&ME, Black Coffee'
@@ -47,19 +60,6 @@ tracks:
     providers:
       deezer_id: 3387508571
       isrc: QZUCN2202289
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Shimza'
-  - id: shimza-demaya-sunset-in-pretoria
-    title: Sunset In Pretoria
-    artist_display: Shimza, DeMaya
-    providers:
-      deezer_id: 4038638951
-      isrc: US23A8812725
     preview_duration: 30
     labels:
       - subgenre: afro-house
