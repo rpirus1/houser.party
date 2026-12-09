@@ -340,7 +340,7 @@ tracks:
     bpm: 126.8
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: Added by hand
   - id: david-guetta-black-coffee-delilah-montagu-drive-feat-delilah
     title: Drive (feat. Delilah Montagu) (Edit)
