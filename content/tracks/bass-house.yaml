@@ -41,6 +41,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: AC Slater'
+  - id: jauz-feel-the-volume
+    title: Feel The Volume
+    artist_display: Jauz
+    providers:
+      deezer_id: 90262929
+      isrc: USZ4V1400159
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Jauz'
   - id: ac-slater-chris-lorenzo-fly-with-us-seismic
     title: Seismic
     artist_display: AC Slater, Chris Lorenzo, Fly With Us
@@ -81,19 +94,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Joyryde'
-  - id: jauz-feel-the-volume
-    title: Feel The Volume
-    artist_display: Jauz
-    providers:
-      deezer_id: 90262929
-      isrc: USZ4V1400159
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Jauz'
   - id: joyryde-i-ware-house
     title: I WARE HOUSE
     artist_display: Joyryde
