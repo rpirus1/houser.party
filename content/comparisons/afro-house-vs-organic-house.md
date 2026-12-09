@@ -18,8 +18,8 @@ cues:
     side: b
   - text: Hand percussion up front in both, so one drum won't settle it.
     side: both
-track_a: and-me-black-coffee-the-rapture-pt-iii
-track_b: moblack-bedouin-feki-station-salif-keita-mandjou
+track_a: emmanuel-jal-check-b-da-capo-hey-mama-da-capo-s-touch
+track_b: lee-burridge-lost-desert-ash-and-ember-extended-mix
 status: reviewed
 ---
 

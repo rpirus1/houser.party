@@ -15,60 +15,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: AC Slater'
-  - id: joyryde-flo
-    title: FLO
-    artist_display: Joyryde
-    providers:
-      deezer_id: 134986600
-      isrc: CA5KR1532951
-    bpm: 124.9
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Joyryde'
-  - id: stray-kids-habstrakt-ceremony-karma-version
-    title: CEREMONY (KARMA Version)
-    artist_display: Stray Kids, Habstrakt
-    providers:
-      deezer_id: 3518069501
-      isrc: US5TA2500236
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Habstrakt'
-  - id: ac-slater-chris-lorenzo-fly-with-us-seismic
-    title: Seismic
-    artist_display: AC Slater, Chris Lorenzo, Fly With Us
-    providers:
-      deezer_id: 2449195025
-      isrc: CA5KR2382831
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: AC Slater'
-  - id: joyryde-the-box
-    title: THE BOX
-    artist_display: Joyryde
-    providers:
-      deezer_id: 134990392
-      isrc: CA5KR1532968
-    bpm: 126.1
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Joyryde'
   - id: mph-habstrakt-untouchable
     title: Untouchable
     artist_display: MPH, Habstrakt
@@ -95,46 +41,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: AC Slater'
-  - id: partiboi69-habstrakt-losing-control
-    title: Losing Control
-    artist_display: Partiboi69, Habstrakt
-    providers:
-      deezer_id: 4215109152
-      isrc: CBEFB2605483
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Habstrakt'
-  - id: ac-slater-swingin
-    title: Swingin'
-    artist_display: AC Slater
-    providers:
-      deezer_id: 4021508221
-      isrc: QT8JC2627422
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: AC Slater'
-  - id: skrillex-habstrakt-chicken-soup
-    title: Chicken Soup
-    artist_display: Skrillex, Habstrakt
-    providers:
-      deezer_id: 356138291
-      isrc: USAT21701093
-    bpm: 126.1
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Habstrakt'
   - id: jauz-feel-the-volume
     title: Feel The Volume
     artist_display: Jauz
@@ -148,6 +54,98 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Jauz'
+  - id: longstoryshort-work-wit-it
+    title: WORK WIT IT
+    artist_display: longstoryshort
+    providers:
+      deezer_id: 4373070921
+      isrc: CA5KR2680182
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: sean-paul-odd-mob-get-busy-odd-mob-club-mix
+    title: Get Busy (Odd Mob Club Mix)
+    artist_display: Sean Paul, Odd Mob
+    providers:
+      deezer_id: 2680387442
+      isrc: USAT22400662
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: ac-slater-lemtom-about-to-go-down
+    title: About To Go Down
+    artist_display: AC Slater, Lemtom
+    providers:
+      deezer_id: 4403824031
+      isrc: ZZA0Z2699832
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: AC Slater'
+  - id: ac-slater-chris-lorenzo-fly-with-us-seismic
+    title: Seismic
+    artist_display: AC Slater, Chris Lorenzo, Fly With Us
+    providers:
+      deezer_id: 2449195025
+      isrc: CA5KR2382831
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: AC Slater'
+  - id: chris-lake-skrillex-anita-b-queen-la-noche
+    title: LA NOCHE
+    artist_display: Chris Lake, Skrillex, Anita B Queen
+    providers:
+      deezer_id: 3572157951
+      isrc: GXFCP2500283
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: stray-kids-habstrakt-ceremony-karma-version
+    title: CEREMONY (KARMA Version)
+    artist_display: Stray Kids, Habstrakt
+    providers:
+      deezer_id: 3518069501
+      isrc: US5TA2500236
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Habstrakt'
+  - id: joyryde-the-box
+    title: THE BOX
+    artist_display: Joyryde
+    providers:
+      deezer_id: 134990392
+      isrc: CA5KR1532968
+    bpm: 126.1
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Joyryde'
   - id: joyryde-i-ware-house
     title: I WARE HOUSE
     artist_display: Joyryde
@@ -162,33 +160,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Joyryde'
-  - id: ac-slater-lemtom-about-to-go-down
-    title: About To Go Down
-    artist_display: AC Slater, Lemtom
-    providers:
-      deezer_id: 4403824031
-      isrc: ZZA0Z2699832
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: AC Slater'
-  - id: ac-slater-roll-up
-    title: Roll Up
-    artist_display: AC Slater
-    providers:
-      deezer_id: 98571756
-      isrc: USQY51466855
-    bpm: 126.8
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: tchami-kaleem-taylor-promesses-feat-kaleem-taylor
     title: Promesses (feat. Kaleem Taylor)
     artist_display: Tchami, Kaleem Taylor
@@ -243,6 +214,110 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: joyryde-flo
+    title: FLO
+    artist_display: Joyryde
+    providers:
+      deezer_id: 134986600
+      isrc: CA5KR1532951
+    bpm: 124.9
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Joyryde'
+  - id: partiboi69-habstrakt-losing-control
+    title: Losing Control
+    artist_display: Partiboi69, Habstrakt
+    providers:
+      deezer_id: 4215109152
+      isrc: CBEFB2605483
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Habstrakt'
+  - id: skrillex-habstrakt-chicken-soup
+    title: Chicken Soup
+    artist_display: Skrillex, Habstrakt
+    providers:
+      deezer_id: 356138291
+      isrc: USAT21701093
+    bpm: 126.1
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Habstrakt'
+  - id: ac-slater-roll-up
+    title: Roll Up
+    artist_display: AC Slater
+    providers:
+      deezer_id: 98571756
+      isrc: USQY51466855
+    bpm: 126.8
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: ownboss-pat-no-signal
+    title: No Signal
+    artist_display: Öwnboss, Pat
+    providers:
+      deezer_id: 4389173451
+      isrc: QZNJZ2619226
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: niiko-x-swae-upside-down
+    title: Upside Down
+    artist_display: NIIKO X SWAE
+    providers:
+      deezer_id: 3828954661
+      isrc: CA5KR2635522
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: juos-techno-tupac-side-man
+    title: Side Man
+    artist_display: Juos, Techno Tupac
+    providers:
+      deezer_id: 3485107351
+      isrc: QZFPL2500086
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: ac-slater-swingin
+    title: Swingin'
+    artist_display: AC Slater
+    providers:
+      deezer_id: 4021508221
+      isrc: QT8JC2627422
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: AC Slater'
   - id: jauz-teardrops
     title: Teardrops
     artist_display: Jauz
