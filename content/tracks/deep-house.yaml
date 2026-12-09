@@ -150,20 +150,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Theo Parrish'
-  - id: moodymann-don-t-you-want-my-love
-    title: Don't You Want My Love
-    artist_display: Moodymann
-    providers:
-      deezer_id: 12756238
-      isrc: GBEWK0000005
-    bpm: 113.3
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Moodymann'
   - id: ron-trent-i-feel-the-rhythm-inner-experience-revision
     title: I Feel the Rhythm (Inner Experience Revision)
     artist_display: Ron Trent
@@ -388,6 +374,17 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: moodymann-don-t-you-want-my-love
+    title: Don't You Want My Love
+    artist_display: Moodymann
+    providers:
+      deezer_id: 12756238
+      isrc: GBEWK0000005
+    bpm: 113.3
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Moodymann'
   - id: dj-boring-luuk-van-dijk-precious-diamond
     title: Precious Diamond
     artist_display: DJ Boring, Luuk Van Dijk
