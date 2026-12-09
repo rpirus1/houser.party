@@ -2,6 +2,19 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: vhyce-just-to-make-me
+    title: Just to Make Me
+    artist_display: Vhyce
+    providers:
+      deezer_id: 372787741
+      isrc: BEK451577775
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: nora-en-pure-come-with-me-original-mix
     title: Come with Me (Original Mix)
     artist_display: Nora En Pure
@@ -223,19 +236,6 @@ tracks:
     providers:
       deezer_id: 1921380777
       isrc: DEBE71600123
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: vhyce-just-to-make-me
-    title: Just to Make Me
-    artist_display: Vhyce
-    providers:
-      deezer_id: 372787741
-      isrc: BEK451577775
     preview_duration: 30
     labels:
       - subgenre: deep-house
