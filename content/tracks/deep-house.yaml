@@ -323,6 +323,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: malikk-so-smooth
+    title: So Smooth
+    artist_display: Malikk
+    providers:
+      deezer_id: 3935261321
+      isrc: DEW872602228
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: dj-boring-luuk-van-dijk-precious-diamond
     title: Precious Diamond
     artist_display: DJ Boring, Luuk Van Dijk
