@@ -257,6 +257,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: nick-curly-joella-jackson-attention
+    title: Attention
+    artist_display: Nick Curly, Joëlla Jackson
+    providers:
+      deezer_id: 3652290182
+      isrc: GBLV62516843
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: dj-boring-luuk-van-dijk-precious-diamond
     title: Precious Diamond
     artist_display: DJ Boring, Luuk Van Dijk
