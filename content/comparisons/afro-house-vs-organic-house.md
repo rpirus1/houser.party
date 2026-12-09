@@ -19,7 +19,7 @@ cues:
   - text: Hand percussion up front in both, so one drum won't settle it.
     side: both
 track_a: and-me-black-coffee-the-rapture-pt-iii
-track_b: moblack-bedouin-feki-station-salif-keita-mandjou
+track_b: lee-burridge-lost-desert-ash-and-ember-extended-mix
 status: reviewed
 ---
 
