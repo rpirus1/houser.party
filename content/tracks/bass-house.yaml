@@ -28,6 +28,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Habstrakt'
+  - id: ac-slater-jay-robinson-gabi-el-the-don-feat-gabi-el
+    title: The Don (feat. Gabi'el)
+    artist_display: AC Slater, Jay Robinson, Gabi'el
+    providers:
+      deezer_id: 2742466191
+      isrc: CA5KR2447207
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: AC Slater'
   - id: stray-kids-habstrakt-ceremony-karma-version
     title: CEREMONY (KARMA Version)
     artist_display: Stray Kids, Habstrakt
@@ -68,19 +81,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Joyryde'
-  - id: ac-slater-jay-robinson-gabi-el-the-don-feat-gabi-el
-    title: The Don (feat. Gabi'el)
-    artist_display: AC Slater, Jay Robinson, Gabi'el
-    providers:
-      deezer_id: 2742466191
-      isrc: CA5KR2447207
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: AC Slater'
   - id: partiboi69-habstrakt-losing-control
     title: Losing Control
     artist_display: Partiboi69, Habstrakt
