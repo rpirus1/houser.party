@@ -107,20 +107,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Black Coffee'
-  - id: da-capo-kaline-ki-lo-fe
-    title: Ki Lo Fe?
-    artist_display: Da Capo, Kaliné
-    providers:
-      deezer_id: 138740451
-      isrc: ZAI911600138
-    bpm: 119.8
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Da Capo'
   - id: shimza-elderbrook-falling
     title: Falling
     artist_display: Shimza, Elderbrook
@@ -279,6 +265,20 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: da-capo-kaline-ki-lo-fe
+    title: Ki Lo Fe?
+    artist_display: Da Capo, Kaliné
+    providers:
+      deezer_id: 138740451
+      isrc: ZAI911600138
+    bpm: 119.8
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Da Capo'
   - id: monique-bingham-black-coffee-deep-in-the-bottom-of-africa
     title: Deep In The Bottom (of Africa)
     artist_display: Monique Bingham, Black Coffee
