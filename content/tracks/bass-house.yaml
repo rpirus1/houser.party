@@ -81,19 +81,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Joyryde'
-  - id: ac-slater-swingin
-    title: Swingin'
-    artist_display: AC Slater
-    providers:
-      deezer_id: 4021508221
-      isrc: QT8JC2627422
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: AC Slater'
   - id: skrillex-habstrakt-chicken-soup
     title: Chicken Soup
     artist_display: Skrillex, Habstrakt
@@ -243,6 +230,16 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Habstrakt'
+  - id: ac-slater-swingin
+    title: Swingin'
+    artist_display: AC Slater
+    providers:
+      deezer_id: 4021508221
+      isrc: QT8JC2627422
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: AC Slater'
   - id: jauz-teardrops
     title: Teardrops
     artist_display: Jauz
