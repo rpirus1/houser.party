@@ -67,6 +67,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: AC Slater'
+  - id: ac-slater-lemtom-about-to-go-down
+    title: About To Go Down
+    artist_display: AC Slater, Lemtom
+    providers:
+      deezer_id: 4403824031
+      isrc: ZZA0Z2699832
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: AC Slater'
   - id: stray-kids-habstrakt-ceremony-karma-version
     title: CEREMONY (KARMA Version)
     artist_display: Stray Kids, Habstrakt
@@ -108,19 +121,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Joyryde'
-  - id: ac-slater-lemtom-about-to-go-down
-    title: About To Go Down
-    artist_display: AC Slater, Lemtom
-    providers:
-      deezer_id: 4403824031
-      isrc: ZZA0Z2699832
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: AC Slater'
   - id: tchami-kaleem-taylor-promesses-feat-kaleem-taylor
     title: Promesses (feat. Kaleem Taylor)
     artist_display: Tchami, Kaleem Taylor
