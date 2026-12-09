@@ -2,6 +2,20 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: nora-en-pure-come-with-me-original-mix
+    title: Come with Me (Original Mix)
+    artist_display: Nora En Pure
+    providers:
+      deezer_id: 64627713
+      isrc: CH3131311284
+    bpm: 119.8
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: kerri-chandler-dennis-quin-troy-denari-you-are-in-my-system
     title: You Are In My System (Club Mix)
     artist_display: Kerri Chandler, Dennis Quin, Troy Denari
@@ -196,20 +210,6 @@ tracks:
       deezer_id: 38839981
       isrc: GB9TP1200069
     bpm: 124.2
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: nora-en-pure-come-with-me-original-mix
-    title: Come with Me (Original Mix)
-    artist_display: Nora En Pure
-    providers:
-      deezer_id: 64627713
-      isrc: CH3131311284
-    bpm: 119.8
     preview_duration: 30
     labels:
       - subgenre: deep-house
