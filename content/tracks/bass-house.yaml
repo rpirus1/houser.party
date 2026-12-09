@@ -81,19 +81,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Joyryde'
-  - id: partiboi69-habstrakt-losing-control
-    title: Losing Control
-    artist_display: Partiboi69, Habstrakt
-    providers:
-      deezer_id: 4215109152
-      isrc: CBEFB2605483
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Habstrakt'
   - id: ac-slater-swingin
     title: Swingin'
     artist_display: AC Slater
@@ -243,6 +230,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Joyryde'
+  - id: partiboi69-habstrakt-losing-control
+    title: Losing Control
+    artist_display: Partiboi69, Habstrakt
+    providers:
+      deezer_id: 4215109152
+      isrc: CBEFB2605483
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Habstrakt'
   - id: jauz-teardrops
     title: Teardrops
     artist_display: Jauz
