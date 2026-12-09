@@ -93,6 +93,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: chris-lake-skrillex-anita-b-queen-la-noche
+    title: LA NOCHE
+    artist_display: Chris Lake, Skrillex, Anita B Queen
+    providers:
+      deezer_id: 3572157951
+      isrc: GXFCP2500283
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: ac-slater-lemtom-about-to-go-down
     title: About To Go Down
     artist_display: AC Slater, Lemtom
@@ -262,19 +275,6 @@ tracks:
     providers:
       deezer_id: 4389173451
       isrc: QZNJZ2619226
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: chris-lake-skrillex-anita-b-queen-la-noche
-    title: LA NOCHE
-    artist_display: Chris Lake, Skrillex, Anita B Queen
-    providers:
-      deezer_id: 3572157951
-      isrc: GXFCP2500283
     preview_duration: 30
     labels:
       - subgenre: bass-house
