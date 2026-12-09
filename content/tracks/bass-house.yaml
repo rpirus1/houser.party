@@ -15,6 +15,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: AC Slater'
+  - id: mph-habstrakt-untouchable
+    title: Untouchable
+    artist_display: MPH, Habstrakt
+    providers:
+      deezer_id: 3514003171
+      isrc: GB2LD2510446
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Habstrakt'
   - id: stray-kids-habstrakt-ceremony-karma-version
     title: CEREMONY (KARMA Version)
     artist_display: Stray Kids, Habstrakt
@@ -55,19 +68,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Joyryde'
-  - id: mph-habstrakt-untouchable
-    title: Untouchable
-    artist_display: MPH, Habstrakt
-    providers:
-      deezer_id: 3514003171
-      isrc: GB2LD2510446
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Habstrakt'
   - id: ac-slater-jay-robinson-gabi-el-the-don-feat-gabi-el
     title: The Don (feat. Gabi'el)
     artist_display: AC Slater, Jay Robinson, Gabi'el
