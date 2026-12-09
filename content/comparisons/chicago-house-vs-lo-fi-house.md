@@ -17,7 +17,7 @@ cues:
   - text: Short looped samples or simple chords, often slightly out of tune.
     side: b
 track_a: robin-s-show-me-love
-track_b: mall-grab-love-reigns
+track_b: ross-from-friends-gettin-it-done
 status: reviewed
 ---
 
