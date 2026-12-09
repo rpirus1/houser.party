@@ -264,7 +264,7 @@ tracks:
       isrc: QT8JC2627422
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: AC Slater'
   - id: jauz-teardrops
     title: Teardrops
