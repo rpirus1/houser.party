@@ -16,7 +16,7 @@ cues:
     side: a
   - text: Short looped samples or simple chords, often slightly out of tune.
     side: b
-track_a: frankie-knuckles-your-love
+track_a: robin-s-show-me-love
 track_b: ross-from-friends-gettin-it-done
 status: reviewed
 ---
