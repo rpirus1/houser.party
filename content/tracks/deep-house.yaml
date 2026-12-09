@@ -375,6 +375,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: saison-senor-blues
+    title: Señor Blues
+    artist_display: Saison
+    providers:
+      deezer_id: 3153061331
+      isrc: UKM6J1800005
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: dj-boring-luuk-van-dijk-precious-diamond
     title: Precious Diamond
     artist_display: DJ Boring, Luuk Van Dijk
