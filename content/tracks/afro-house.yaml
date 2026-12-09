@@ -54,19 +54,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
-  - id: black-motion-homeboyz-ven-pa-ka-black-motion-rework
-    title: Ven Pa Ka (Black Motion Rework)
-    artist_display: Black Motion, Homeboyz
-    providers:
-      deezer_id: 1515876982
-      isrc: ZA10C2000045
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Black Motion'
   - id: emmanuel-jal-check-b-da-capo-hey-mama-da-capo-s-touch
     title: Hey Mama (Da Capo's Touch)
     artist_display: Emmanuel Jal, Check B, Da Capo
@@ -331,6 +318,16 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: black-motion-homeboyz-ven-pa-ka-black-motion-rework
+    title: Ven Pa Ka (Black Motion Rework)
+    artist_display: Black Motion, Homeboyz
+    providers:
+      deezer_id: 1515876982
+      isrc: ZA10C2000045
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Black Motion'
   - id: afro-medusa-pasilda
     title: Pasilda
     artist_display: Afro Medusa
