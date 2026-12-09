@@ -120,6 +120,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Da Capo'
+  - id: da-capo-ujir
+    title: Ujir
+    artist_display: Da Capo
+    providers:
+      deezer_id: 1482235782
+      isrc: ZAKJL2000002
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Da Capo'
   - id: culoe-de-song-ternielle-nelson-he-s-not-ready
     title: He's Not Ready
     artist_display: Culoe De Song, Ternielle Nelson
@@ -185,19 +198,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Black Motion'
-  - id: da-capo-ujir
-    title: Ujir
-    artist_display: Da Capo
-    providers:
-      deezer_id: 1482235782
-      isrc: ZAKJL2000002
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Da Capo'
   - id: da-capo-umbovukazi
     title: Umbovukazi
     artist_display: Da Capo
