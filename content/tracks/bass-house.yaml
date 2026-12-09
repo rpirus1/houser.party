@@ -282,6 +282,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: niiko-x-swae-upside-down
+    title: Upside Down
+    artist_display: NIIKO X SWAE
+    providers:
+      deezer_id: 3828954661
+      isrc: CA5KR2635522
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: ac-slater-swingin
     title: Swingin'
     artist_display: AC Slater
