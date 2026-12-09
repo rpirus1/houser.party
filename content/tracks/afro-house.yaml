@@ -277,19 +277,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Black Motion'
-  - id: da-capo-tshepo-king-louie-vega-afrika-ritual-dub
-    title: Afrika (Ritual Dub)
-    artist_display: Da Capo, Tshepo King, Louie Vega
-    providers:
-      deezer_id: 567249522
-      isrc: GBKQU1895006
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Da Capo'
   - id: culoe-de-song-the-fallen-siren
     title: The Fallen Siren
     artist_display: Culoe De Song
@@ -318,6 +305,16 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: da-capo-tshepo-king-louie-vega-afrika-ritual-dub
+    title: Afrika (Ritual Dub)
+    artist_display: Da Capo, Tshepo King, Louie Vega
+    providers:
+      deezer_id: 567249522
+      isrc: GBKQU1895006
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Da Capo'
   - id: black-motion-homeboyz-ven-pa-ka-black-motion-rework
     title: Ven Pa Ka (Black Motion Rework)
     artist_display: Black Motion, Homeboyz
