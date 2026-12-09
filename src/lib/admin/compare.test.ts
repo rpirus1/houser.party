@@ -11,18 +11,20 @@ import { createPublisher, renderBody } from './publish';
 import { scanTracks } from '../curate/known-index';
 
 const ROOT = path.resolve(__dirname, '../../..');
-const COMP_DIR = path.join(ROOT, 'content/comparisons');
-const TRACK_DIR = path.join(ROOT, 'content/tracks');
-const comps = new Map(
-  readdirSync(COMP_DIR)
-    .filter((f) => f.endsWith('.md') && !f.startsWith('_'))
-    .map((f) => [f.slice(0, -3), readFileSync(path.join(COMP_DIR, f), 'utf8')]),
-);
-const tracks = new Map(
-  readdirSync(TRACK_DIR)
-    .filter((f) => f.endsWith('.yaml') && !f.startsWith('_'))
-    .map((f) => [f.slice(0, -5), readFileSync(path.join(TRACK_DIR, f), 'utf8')]),
-);
+// Frozen copies of real files: ranks, picks and ids asserted below never change with curation.
+const FIXTURES = path.join(ROOT, 'tests/fixtures/compare');
+// The live files: only used for properties that must hold for whatever is curated today.
+const LIVE = path.join(ROOT, 'content');
+
+const load = (dir: string, ext: string) =>
+  new Map(
+    readdirSync(dir)
+      .filter((f) => f.endsWith(ext) && !f.startsWith('_'))
+      .map((f) => [f.slice(0, -ext.length), readFileSync(path.join(dir, f), 'utf8')]),
+  );
+const comps = load(path.join(FIXTURES, 'comparisons'), '.md');
+const tracks = load(path.join(FIXTURES, 'tracks'), '.yaml');
+const liveComps = load(path.join(LIVE, 'comparisons'), '.md');
 const PAIR = 'afro-house-vs-organic-house';
 const lineDiff = (a: string, b: string) => {
   const x = a.split('\n');
@@ -36,10 +38,11 @@ const lineDiff = (a: string, b: string) => {
 describe('setCompareTrack (the front-matter edit)', () => {
   it('there are real comparison files to test on', () => {
     expect(comps.size).toBeGreaterThanOrEqual(10);
+    expect(liveComps.size).toBeGreaterThan(0);
   });
 
   it('setting the existing pick changes nothing, on every real file', () => {
-    for (const [slug, text] of comps) {
+    for (const [slug, text] of liveComps) {
       const m = readCompareMeta(text);
       expect(m, slug).not.toBeNull();
       if (m?.trackA) expect(setCompareTrack(text, 'a', m.trackA), slug).toBe(text);
@@ -48,7 +51,7 @@ describe('setCompareTrack (the front-matter edit)', () => {
   });
 
   it('removing a pick deletes exactly that line; setting it back restores the file, on every real file', () => {
-    for (const [slug, text] of comps) {
+    for (const [slug, text] of liveComps) {
       const m = readCompareMeta(text);
       for (const side of ['a', 'b'] as const) {
         const id = side === 'a' ? m?.trackA : m?.trackB;
