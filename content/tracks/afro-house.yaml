@@ -173,6 +173,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
+  - id: black-motion-spice-drums-imacsoul-tshwane-gospel-choir-mr-me
+    title: Ngonyama
+    artist_display: Black Motion, Spice Drums, Imacsoul, Tshwane Gospel Choir, Mr. Mercedes
+    providers:
+      deezer_id: 4322278132
+      isrc: ZAC582600691
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Black Motion'
   - id: monique-bingham-black-coffee-deep-in-the-bottom-of-africa
     title: Deep In The Bottom (of Africa)
     artist_display: Monique Bingham, Black Coffee
@@ -264,19 +277,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
-  - id: black-motion-spice-drums-imacsoul-tshwane-gospel-choir-mr-me
-    title: Ngonyama
-    artist_display: Black Motion, Spice Drums, Imacsoul, Tshwane Gospel Choir, Mr. Mercedes
-    providers:
-      deezer_id: 4322278132
-      isrc: ZAC582600691
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Black Motion'
   - id: culoe-de-song-the-fallen-siren
     title: The Fallen Siren
     artist_display: Culoe De Song
