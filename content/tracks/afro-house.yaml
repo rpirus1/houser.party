@@ -55,6 +55,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Black Coffee'
+  - id: shimza-ar-co-kasango-fire-fire
+    title: Fire Fire
+    artist_display: Shimza, AR/CO, Kasango
+    providers:
+      deezer_id: 3387508571
+      isrc: QZUCN2202289
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Shimza'
   - id: and-me-black-coffee-the-rapture-pt-iii
     title: The Rapture Pt.III
     artist_display: '&ME, Black Coffee'
@@ -94,19 +107,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Culoe De Song'
-  - id: shimza-ar-co-kasango-fire-fire
-    title: Fire Fire
-    artist_display: Shimza, AR/CO, Kasango
-    providers:
-      deezer_id: 3387508571
-      isrc: QZUCN2202289
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Shimza'
   - id: shimza-ayra-starr-alok-something-else-all-the-people
     title: All The People
     artist_display: Shimza, Ayra Starr, Alok, SOMETHING ELSE
