@@ -283,6 +283,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: kolter-trapped-radio-edit
+    title: Trapped (Radio-Edit)
+    artist_display: Kolter
+    providers:
+      deezer_id: 4058063061
+      isrc: DEH742609062
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: dj-boring-luuk-van-dijk-precious-diamond
     title: Precious Diamond
     artist_display: DJ Boring, Luuk Van Dijk
