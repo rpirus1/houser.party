@@ -41,6 +41,20 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
+  - id: black-coffee-bucie-superman
+    title: Superman
+    artist_display: Black Coffee, Bucie
+    providers:
+      deezer_id: 126419475
+      isrc: ZAI911600050
+    bpm: 123.8
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Black Coffee'
   - id: and-me-black-coffee-the-rapture-pt-iii
     title: The Rapture Pt.III
     artist_display: '&ME, Black Coffee'
@@ -106,20 +120,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
-  - id: black-coffee-bucie-superman
-    title: Superman
-    artist_display: Black Coffee, Bucie
-    providers:
-      deezer_id: 126419475
-      isrc: ZAI911600050
-    bpm: 123.8
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Black Coffee'
   - id: shimza-elderbrook-falling
     title: Falling
     artist_display: Shimza, Elderbrook
