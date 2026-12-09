@@ -2,6 +2,98 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: shimza-demaya-sunset-in-pretoria
+    title: Sunset In Pretoria
+    artist_display: Shimza, DeMaya
+    providers:
+      deezer_id: 4038638951
+      isrc: US23A8812725
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Shimza'
+  - id: emmanuel-jal-check-b-da-capo-hey-mama-da-capo-s-touch
+    title: Hey Mama (Da Capo's Touch)
+    artist_display: Emmanuel Jal, Check B, Da Capo
+    providers:
+      deezer_id: 1664148652
+      isrc: GBLV62137754
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Da Capo'
+  - id: elderbrook-shimza-places
+    title: Places
+    artist_display: Elderbrook, Shimza
+    providers:
+      deezer_id: 2886812232
+      isrc: US38Y2411971
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Shimza'
+  - id: black-coffee-bucie-superman
+    title: Superman
+    artist_display: Black Coffee, Bucie
+    providers:
+      deezer_id: 126419475
+      isrc: ZAI911600050
+    bpm: 123.8
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Black Coffee'
+  - id: shimza-ar-co-kasango-fire-fire
+    title: Fire Fire
+    artist_display: Shimza, AR/CO, Kasango
+    providers:
+      deezer_id: 3387508571
+      isrc: QZUCN2202289
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Shimza'
+  - id: shimza-elderbrook-falling
+    title: Falling
+    artist_display: Shimza, Elderbrook
+    providers:
+      deezer_id: 3720618802
+      isrc: QZUCN2202501
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Shimza'
+  - id: francis-mercier-magic-system-premier-gaou
+    title: Premier Gaou
+    artist_display: Francis Mercier, MAGIC SYSTEM
+    providers:
+      deezer_id: 1233908382
+      isrc: NLZ542100198
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: and-me-black-coffee-the-rapture-pt-iii
     title: The Rapture Pt.III
     artist_display: '&ME, Black Coffee'
@@ -28,51 +120,12 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Da Capo'
-  - id: culoe-de-song-ternielle-nelson-he-s-not-ready
-    title: He's Not Ready
-    artist_display: Culoe De Song, Ternielle Nelson
+  - id: da-capo-ujir
+    title: Ujir
+    artist_display: Da Capo
     providers:
-      deezer_id: 1588545012
-      isrc: ZA61A1303940
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Culoe De Song'
-  - id: shimza-ar-co-kasango-fire-fire
-    title: Fire Fire
-    artist_display: Shimza, AR/CO, Kasango
-    providers:
-      deezer_id: 3387508571
-      isrc: QZUCN2202289
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Shimza'
-  - id: black-motion-homeboyz-ven-pa-ka-black-motion-rework
-    title: Ven Pa Ka (Black Motion Rework)
-    artist_display: Black Motion, Homeboyz
-    providers:
-      deezer_id: 1515876982
-      isrc: ZA10C2000045
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Black Motion'
-  - id: emmanuel-jal-check-b-da-capo-hey-mama-da-capo-s-touch
-    title: Hey Mama (Da Capo's Touch)
-    artist_display: Emmanuel Jal, Check B, Da Capo
-    providers:
-      deezer_id: 1664148652
-      isrc: GBLV62137754
+      deezer_id: 1482235782
+      isrc: ZAKJL2000002
     preview_duration: 30
     labels:
       - subgenre: afro-house
@@ -80,12 +133,12 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Da Capo'
-  - id: busi-mhlongo-culoe-de-song-webaba-culoe-da-song-remix
-    title: Webaba (Culoe Da Song Remix)
-    artist_display: Busi Mhlongo, Culoe De Song
+  - id: culoe-de-song-ternielle-nelson-he-s-not-ready
+    title: He's Not Ready
+    artist_display: Culoe De Song, Ternielle Nelson
     providers:
-      deezer_id: 2226825007
-      isrc: ZAA992300704
+      deezer_id: 1588545012
+      isrc: ZA61A1303940
     preview_duration: 30
     labels:
       - subgenre: afro-house
@@ -106,53 +159,25 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
-  - id: black-coffee-bucie-superman
-    title: Superman
-    artist_display: Black Coffee, Bucie
+  - id: black-motion-msaki-marry-me-edit
+    title: Marry Me (Edit)
+    artist_display: Black Motion, Msaki
     providers:
-      deezer_id: 126419475
-      isrc: ZAI911600050
-    bpm: 123.8
+      deezer_id: 1515877212
+      isrc: ZA10C2000049
     preview_duration: 30
     labels:
       - subgenre: afro-house
         confidence: 0.9
         source: curator
     status: approved
-    notes: 'Anchor artist: Black Coffee'
-  - id: da-capo-kaline-ki-lo-fe
-    title: Ki Lo Fe?
-    artist_display: Da Capo, Kaliné
+    notes: 'Anchor artist: Black Motion'
+  - id: topic-shimza-a7s-missing-you
+    title: Missing You
+    artist_display: Topic, Shimza, A7S
     providers:
-      deezer_id: 138740451
-      isrc: ZAI911600138
-    bpm: 119.8
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Da Capo'
-  - id: culoe-de-song-judgement-dance
-    title: Judgement Dance
-    artist_display: Culoe De Song
-    providers:
-      deezer_id: 3838093061
-      isrc: GBKQU2615944
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Culoe De Song'
-  - id: shimza-elderbrook-falling
-    title: Falling
-    artist_display: Shimza, Elderbrook
-    providers:
-      deezer_id: 3720618802
-      isrc: QZUCN2202501
+      deezer_id: 3884587191
+      isrc: QZUCN2202551
     preview_duration: 30
     labels:
       - subgenre: afro-house
@@ -160,45 +185,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
-  - id: monique-bingham-black-coffee-deep-in-the-bottom-of-africa
-    title: Deep In The Bottom (of Africa)
-    artist_display: Monique Bingham, Black Coffee
+  - id: black-motion-spice-drums-imacsoul-tshwane-gospel-choir-mr-me
+    title: Ngonyama
+    artist_display: Black Motion, Spice Drums, Imacsoul, Tshwane Gospel Choir, Mr. Mercedes
     providers:
-      deezer_id: 3661277082
-      isrc: US25T1500014
+      deezer_id: 4322278132
+      isrc: ZAC582600691
     preview_duration: 30
     labels:
       - subgenre: afro-house
         confidence: 0.9
         source: curator
     status: approved
-    notes: 'Anchor artist: Black Coffee'
-  - id: da-capo-ujir
-    title: Ujir
-    artist_display: Da Capo
-    providers:
-      deezer_id: 1482235782
-      isrc: ZAKJL2000002
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Da Capo'
-  - id: elderbrook-shimza-places
-    title: Places
-    artist_display: Elderbrook, Shimza
-    providers:
-      deezer_id: 2886812232
-      isrc: US38Y2411971
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Shimza'
+    notes: 'Anchor artist: Black Motion'
   - id: da-capo-umbovukazi
     title: Umbovukazi
     artist_display: Da Capo
@@ -225,45 +224,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Culoe De Song'
-  - id: shimza-demaya-sunset-in-pretoria
-    title: Sunset In Pretoria
-    artist_display: Shimza, DeMaya
-    providers:
-      deezer_id: 4038638951
-      isrc: US23A8812725
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Shimza'
-  - id: black-motion-spice-drums-imacsoul-tshwane-gospel-choir-mr-me
-    title: Ngonyama
-    artist_display: Black Motion, Spice Drums, Imacsoul, Tshwane Gospel Choir, Mr. Mercedes
-    providers:
-      deezer_id: 4322278132
-      isrc: ZAC582600691
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Black Motion'
-  - id: da-capo-tshepo-king-louie-vega-afrika-ritual-dub
-    title: Afrika (Ritual Dub)
-    artist_display: Da Capo, Tshepo King, Louie Vega
-    providers:
-      deezer_id: 567249522
-      isrc: GBKQU1895006
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Da Capo'
   - id: culoe-de-song-the-fallen-siren
     title: The Fallen Siren
     artist_display: Culoe De Song
@@ -278,32 +238,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Culoe De Song'
-  - id: topic-shimza-a7s-missing-you
-    title: Missing You
-    artist_display: Topic, Shimza, A7S
+  - id: culoe-de-song-judgement-dance
+    title: Judgement Dance
+    artist_display: Culoe De Song
     providers:
-      deezer_id: 3884587191
-      isrc: QZUCN2202551
+      deezer_id: 3838093061
+      isrc: GBKQU2615944
     preview_duration: 30
     labels:
       - subgenre: afro-house
         confidence: 0.9
         source: curator
     status: approved
-    notes: 'Anchor artist: Shimza'
-  - id: black-motion-msaki-marry-me-edit
-    title: Marry Me (Edit)
-    artist_display: Black Motion, Msaki
-    providers:
-      deezer_id: 1515877212
-      isrc: ZA10C2000049
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Black Motion'
+    notes: 'Anchor artist: Culoe De Song'
   - id: manoo-kodjo
     title: Kodjo
     artist_display: Manoo
@@ -318,19 +265,60 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: francis-mercier-magic-system-premier-gaou
-    title: Premier Gaou
-    artist_display: Francis Mercier, MAGIC SYSTEM
+  - id: da-capo-kaline-ki-lo-fe
+    title: Ki Lo Fe?
+    artist_display: Da Capo, Kaliné
     providers:
-      deezer_id: 1233908382
-      isrc: NLZ542100198
+      deezer_id: 138740451
+      isrc: ZAI911600138
+    bpm: 119.8
     preview_duration: 30
     labels:
       - subgenre: afro-house
         confidence: 0.9
         source: curator
     status: approved
-    notes: Added by hand
+    notes: 'Anchor artist: Da Capo'
+  - id: monique-bingham-black-coffee-deep-in-the-bottom-of-africa
+    title: Deep In The Bottom (of Africa)
+    artist_display: Monique Bingham, Black Coffee
+    providers:
+      deezer_id: 3661277082
+      isrc: US25T1500014
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Black Coffee'
+  - id: busi-mhlongo-culoe-de-song-webaba-culoe-da-song-remix
+    title: Webaba (Culoe Da Song Remix)
+    artist_display: Busi Mhlongo, Culoe De Song
+    providers:
+      deezer_id: 2226825007
+      isrc: ZAA992300704
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Culoe De Song'
+  - id: da-capo-tshepo-king-louie-vega-afrika-ritual-dub
+    title: Afrika (Ritual Dub)
+    artist_display: Da Capo, Tshepo King, Louie Vega
+    providers:
+      deezer_id: 567249522
+      isrc: GBKQU1895006
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Da Capo'
+  - id: black-motion-homeboyz-ven-pa-ka-black-motion-rework
+    title: Ven Pa Ka (Black Motion Rework)
+    artist_display: Black Motion, Homeboyz
+    providers:
+      deezer_id: 1515876982
+      isrc: ZA10C2000045
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Black Motion'
   - id: afro-medusa-pasilda
     title: Pasilda
     artist_display: Afro Medusa
@@ -340,7 +328,7 @@ tracks:
     bpm: 126.8
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: Added by hand
   - id: david-guetta-black-coffee-delilah-montagu-drive-feat-delilah
     title: Drive (feat. Delilah Montagu) (Edit)

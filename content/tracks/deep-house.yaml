@@ -2,6 +2,72 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: vhyce-just-to-make-me
+    title: Just to Make Me
+    artist_display: Vhyce
+    providers:
+      deezer_id: 372787741
+      isrc: BEK451577775
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: nick-curly-joella-jackson-attention
+    title: Attention
+    artist_display: Nick Curly, Joëlla Jackson
+    providers:
+      deezer_id: 3652290182
+      isrc: GBLV62516843
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: nora-en-pure-come-with-me-original-mix
+    title: Come with Me (Original Mix)
+    artist_display: Nora En Pure
+    providers:
+      deezer_id: 64627713
+      isrc: CH3131311284
+    bpm: 119.8
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: fred-again-the-blessed-madonna-marea-we-ve-lost-dancing
+    title: Marea (we’ve lost dancing)
+    artist_display: Fred again.., The Blessed Madonna
+    providers:
+      deezer_id: 1239694902
+      isrc: GBAHS2100041
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: dennis-cruz-poke-bowl
+    title: Poke Bowl
+    artist_display: Dennis Cruz
+    providers:
+      deezer_id: 1763903347
+      isrc: GBKQU2252052
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: kerri-chandler-dennis-quin-troy-denari-you-are-in-my-system
     title: You Are In My System (Club Mix)
     artist_display: Kerri Chandler, Dennis Quin, Troy Denari
@@ -15,20 +81,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Kerri Chandler'
-  - id: moodymann-wednesday-night-people
-    title: Wednesday Night People
-    artist_display: Moodymann
+  - id: saison-senor-blues
+    title: Señor Blues
+    artist_display: Saison
     providers:
-      deezer_id: 12756235
-      isrc: GBEWK0000002
-    bpm: 119.5
+      deezer_id: 3153061331
+      isrc: UKM6J1800005
     preview_duration: 30
     labels:
       - subgenre: deep-house
         confidence: 0.9
         source: curator
     status: approved
-    notes: 'Anchor artist: Moodymann'
+    notes: Added by hand
   - id: kerri-chandler-on-my-way
     title: On My Way
     artist_display: Kerri Chandler
@@ -42,20 +107,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Kerri Chandler'
-  - id: moodymann-mahogany-brown
-    title: Mahogany Brown
-    artist_display: Moodymann
-    providers:
-      deezer_id: 447562752
-      isrc: GBEWK9800022
-    bpm: 119.8
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Moodymann'
   - id: kerri-chandler-lady-linn-you-get-lost-in-it-the-warehouse-pr
     title: You Get Lost In It [The Warehouse Project] (Full Vocal Main Mix)
     artist_display: Kerri Chandler, Lady Linn
@@ -69,19 +120,85 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Kerri Chandler'
-  - id: ron-trent-magic-is
-    title: Magic Is
-    artist_display: Ron Trent
+  - id: deep-dish-flashdance
+    title: Flashdance
+    artist_display: Deep Dish
     providers:
-      deezer_id: 4264170352
-      isrc: GXBNP2631106
+      deezer_id: 2866955062
+      isrc: US37T0400113
     preview_duration: 30
     labels:
       - subgenre: deep-house
         confidence: 0.9
         source: curator
     status: approved
-    notes: 'Anchor artist: Ron Trent'
+    notes: Added by hand
+  - id: kolter-trapped-radio-edit
+    title: Trapped (Radio-Edit)
+    artist_display: Kolter
+    providers:
+      deezer_id: 4058063061
+      isrc: DEH742609062
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: ninetoes-carl-cox-finder-carl-cox-remix-edit
+    title: Finder (Carl Cox Remix Edit)
+    artist_display: Ninetoes, Carl Cox
+    providers:
+      deezer_id: 1715713267
+      isrc: DENC31800057
+    bpm: 126.1
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: malikk-so-smooth
+    title: So Smooth
+    artist_display: Malikk
+    providers:
+      deezer_id: 3935261321
+      isrc: DEW872602228
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: josh-butler-rabbit-hole
+    title: Rabbit Hole
+    artist_display: Josh Butler
+    providers:
+      deezer_id: 1613716472
+      isrc: DEW871808619
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: saison-i-need-ya
+    title: I Need Ya
+    artist_display: Saison
+    providers:
+      deezer_id: 3171826311
+      isrc: UKM6J1800020
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: kerri-chandler-track-1-remaster
     title: Track 1 (Remaster)
     artist_display: Kerri Chandler
@@ -137,33 +254,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Kerri Chandler'
-  - id: theo-parrish-maurissa-rose-it-s-out-of-your-control
-    title: It's Out of Your Control
-    artist_display: Theo Parrish, Maurissa Rose
-    providers:
-      deezer_id: 2817165272
-      isrc: QM4TX2227558
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Theo Parrish'
-  - id: moodymann-don-t-you-want-my-love
-    title: Don't You Want My Love
-    artist_display: Moodymann
-    providers:
-      deezer_id: 12756238
-      isrc: GBEWK0000005
-    bpm: 113.3
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Moodymann'
   - id: ron-trent-i-feel-the-rhythm-inner-experience-revision
     title: I Feel the Rhythm (Inner Experience Revision)
     artist_display: Ron Trent
@@ -177,19 +267,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Ron Trent'
-  - id: deep-dish-flashdance
-    title: Flashdance
-    artist_display: Deep Dish
-    providers:
-      deezer_id: 2866955062
-      isrc: US37T0400113
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: maya-jane-coles-what-they-say
     title: What They Say
     artist_display: Maya Jane Coles
@@ -217,20 +294,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: nora-en-pure-come-with-me-original-mix
-    title: Come with Me (Original Mix)
-    artist_display: Nora En Pure
-    providers:
-      deezer_id: 64627713
-      isrc: CH3131311284
-    bpm: 119.8
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: adriatique-soul-valley
     title: Soul Valley
     artist_display: Adriatique
@@ -244,12 +307,12 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: vhyce-just-to-make-me
-    title: Just to Make Me
-    artist_display: Vhyce
+  - id: rufus-du-sol-adam-ten-mita-gami-lately-adam-ten-and-mita-gam
+    title: Lately (Adam Ten & Mita Gami Remix)
+    artist_display: RÜFÜS DU SOL, Adam Ten, Mita Gami
     providers:
-      deezer_id: 372787741
-      isrc: BEK451577775
+      deezer_id: 2951338681
+      isrc: USRE12400439
     preview_duration: 30
     labels:
       - subgenre: deep-house
@@ -257,6 +320,59 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: theo-parrish-maurissa-rose-it-s-out-of-your-control
+    title: It's Out of Your Control
+    artist_display: Theo Parrish, Maurissa Rose
+    providers:
+      deezer_id: 2817165272
+      isrc: QM4TX2227558
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Theo Parrish'
+  - id: ron-trent-magic-is
+    title: Magic Is
+    artist_display: Ron Trent
+    providers:
+      deezer_id: 4264170352
+      isrc: GXBNP2631106
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Ron Trent'
+  - id: moodymann-mahogany-brown
+    title: Mahogany Brown
+    artist_display: Moodymann
+    providers:
+      deezer_id: 447562752
+      isrc: GBEWK9800022
+    bpm: 119.8
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Moodymann'
+  - id: moodymann-wednesday-night-people
+    title: Wednesday Night People
+    artist_display: Moodymann
+    providers:
+      deezer_id: 12756235
+      isrc: GBEWK0000002
+    bpm: 119.5
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Moodymann'
+  - id: moodymann-don-t-you-want-my-love
+    title: Don't You Want My Love
+    artist_display: Moodymann
+    providers:
+      deezer_id: 12756238
+      isrc: GBEWK0000005
+    bpm: 113.3
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Moodymann'
   - id: dj-boring-luuk-van-dijk-precious-diamond
     title: Precious Diamond
     artist_display: DJ Boring, Luuk Van Dijk
@@ -268,7 +384,7 @@ tracks:
       - subgenre: deep-house
         confidence: 0.9
         source: curator
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: DJ Boring'
   - id: ron-trent-khruangbin-flos-potentia-sugar-cotton-tabacco-feat
     title: Flos Potentia (Sugar, Cotton, Tabacco) (feat. Khruangbin)
