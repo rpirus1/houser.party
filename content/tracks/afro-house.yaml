@@ -134,6 +134,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
+  - id: francis-mercier-magic-system-premier-gaou
+    title: Premier Gaou
+    artist_display: Francis Mercier, MAGIC SYSTEM
+    providers:
+      deezer_id: 1233908382
+      isrc: NLZ542100198
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: monique-bingham-black-coffee-deep-in-the-bottom-of-africa
     title: Deep In The Bottom (of Africa)
     artist_display: Monique Bingham, Black Coffee
@@ -298,19 +311,6 @@ tracks:
       deezer_id: 4648502
       isrc: DEBL60943727
     bpm: 124.2
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: francis-mercier-magic-system-premier-gaou
-    title: Premier Gaou
-    artist_display: Francis Mercier, MAGIC SYSTEM
-    providers:
-      deezer_id: 1233908382
-      isrc: NLZ542100198
     preview_duration: 30
     labels:
       - subgenre: afro-house
