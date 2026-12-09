@@ -885,6 +885,109 @@ test.describe('curation UI at phone width (astro dev, temp fixtures)', () => {
     });
   }
 
+  // ------------------------------------------------------------ progress bar
+
+  /** Previews that point at a local 30 s WAV, so the real controller and element play. */
+  async function mockPlayablePreviews(page: Page) {
+    const rate = 8000;
+    const n = rate * 30;
+    const body = Buffer.alloc(44 + n);
+    body.write('RIFF', 0);
+    body.writeUInt32LE(36 + n, 4);
+    body.write('WAVEfmt ', 8);
+    body.writeUInt32LE(16, 16);
+    body.writeUInt16LE(1, 20);
+    body.writeUInt16LE(1, 22);
+    body.writeUInt32LE(rate, 24);
+    body.writeUInt32LE(rate, 28);
+    body.writeUInt16LE(1, 32);
+    body.writeUInt16LE(8, 34);
+    body.write('data', 36);
+    body.writeUInt32LE(n, 40);
+    for (let i = 0; i < n; i++)
+      body[44 + i] = 128 + Math.round(40 * Math.sin((i * 2 * Math.PI * 220) / rate));
+    await page.route('**/__audio/*.wav', async (route) => {
+      const headers = {
+        'content-type': 'audio/wav',
+        'accept-ranges': 'bytes',
+        'access-control-allow-origin': '*',
+      };
+      const m = /bytes=(\d*)-(\d*)/.exec(route.request().headers()['range'] ?? '');
+      if (!m) return route.fulfill({ status: 200, headers, body });
+      const start = m[1] ? Number(m[1]) : 0;
+      const end = m[2] ? Math.min(Number(m[2]), body.length - 1) : body.length - 1;
+      return route.fulfill({
+        status: 206,
+        headers: { ...headers, 'content-range': `bytes ${start}-${end}/${body.length}` },
+        body: body.subarray(start, end + 1),
+      });
+    });
+    await page.route('**/api/previews*', async (route) => {
+      const ids = (new URL(route.request().url()).searchParams.get('ids') ?? '').split(',');
+      const previews = Object.fromEntries(
+        ids.map((id) => [
+          id,
+          {
+            url: `/__audio/${id.replace(/\D/g, '')}.wav`,
+            expiresAt: Date.now() + 15 * 60_000,
+            duration: 30,
+            source: 'deezer',
+          },
+        ]),
+      );
+      await route.fulfill({ json: { previews, missing: [], cached: [] } });
+    });
+  }
+
+  test('progress bar: shows while a track plays, time moves, tap at 50% seeks to ~15 s', async ({
+    page,
+  }) => {
+    await mockPlayablePreviews(page);
+    await open(page);
+    const progress = page.getByTestId('play-progress');
+    const seekBar = page.getByTestId('play-seek');
+    // Nothing loaded: the slot is there (the bar keeps its size) but invisible.
+    await expect(progress).toBeHidden();
+    const idle = await bar(page).boundingBox();
+
+    await row(page, 'alpha-one')
+      .getByRole('button', { name: /Play preview/ })
+      .click();
+    await expect(progress).toBeVisible();
+    await expect(page.getByTestId('play-time')).toHaveText(/0:\d\d \/ 0:30/);
+    await expect(page.getByTestId('play-time')).toHaveText(/^0:0[1-9] \/ 0:30$/, {
+      timeout: 8000,
+    });
+    const playing = await bar(page).boundingBox();
+    expect(playing?.height).toBe(idle?.height); // no layout shift
+    expect(await noSideScroll(page)).toBe(true);
+
+    // The site's mini-player is not on this page: one bar only.
+    await expect(page.getByTestId('mini-player')).toHaveCount(0);
+    await expect(page.locator('audio')).toHaveCount(0);
+
+    // Pause (a second tap on the play button), then tap the middle of the bar.
+    await row(page, 'alpha-one')
+      .getByRole('button', { name: /Play preview/ })
+      .click();
+    const box = await seekBar.boundingBox();
+    expect(box?.height).toBeGreaterThanOrEqual(24);
+    await page.mouse.click((box?.x ?? 0) + (box?.width ?? 0) / 2, (box?.y ?? 0) + 14);
+    await expect(page.getByTestId('play-time')).toHaveText(/^0:1[45] \/ 0:30$/);
+    const now = Number(await seekBar.getAttribute('aria-valuenow'));
+    expect(now).toBeGreaterThanOrEqual(14);
+    expect(now).toBeLessThanOrEqual(16);
+    await expect(seekBar).toHaveAttribute('aria-valuetext', /^1[456] of 30 seconds$/);
+
+    // Keyboard: the slider takes ArrowRight (+5 s).
+    await seekBar.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(seekBar).toHaveAttribute('aria-valuetext', /^(19|20|21) of 30 seconds$/);
+    if (process.env.SHOTS) {
+      await page.screenshot({ path: path.resolve('docs/screenshots/p-01c/progress-375.png') });
+    }
+  });
+
   test('screenshots for the PR (SHOTS=1)', async ({ page }) => {
     test.skip(!process.env.SHOTS, 'only when asked for');
     const dir = path.resolve('docs/screenshots/p-01c');

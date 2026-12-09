@@ -1,0 +1,20 @@
+---
+/**
+ * /admin/compare/: the track each side of every compare page plays, and the choice (P-01e).
+ * Prerendered: the HTML holds no data; the island reads `/api/admin/compare`.
+ */
+import CompareList from '../../../islands/admin/CompareList';
+import MiniPlayer from '../../../islands/MiniPlayer';
+import AdminShell from '../_AdminShell.astro';
+---
+
+<AdminShell title="Compare pages">
+  <h1 class="text-3xl font-bold">Compare pages</h1>
+  <p class="mt-2 text-text-muted">
+    Each compare page plays one track per side. By default it follows the top track of the subgenre;
+    pick another to fix it. Every change is saved at once; Publish puts it on the site.
+  </p>
+  <CompareList client:only="react" />
+  <div class="h-32" aria-hidden="true"></div>
+  <MiniPlayer client:only="react" />
+</AdminShell>

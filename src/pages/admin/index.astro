@@ -13,5 +13,15 @@ import AdminShell from './_AdminShell.astro';
     The list comes from GitHub. Every change is saved at once on a separate branch; Publish puts the
     changes on the site.
   </p>
+  <a
+    href="/admin/compare/"
+    data-testid="compare-card"
+    class="mt-4 block rounded-md border-2 border-accent px-4 py-3 font-semibold no-underline"
+  >
+    Compare pages
+    <span class="block font-normal text-text-muted">
+      Choose which track each side of a compare page plays.
+    </span>
+  </a>
   <AdminIndex client:only="react" />
 </AdminShell>

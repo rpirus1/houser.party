@@ -6,7 +6,6 @@
 import { readdirSync } from 'node:fs';
 import AdminSubgenre from '../../lib/admin/islands/AdminSubgenre';
 import { trackSlugs } from '../../lib/curate/snapshot';
-import MiniPlayer from '../../islands/MiniPlayer';
 import AdminShell from './_AdminShell.astro';
 
 export function getStaticPaths() {
@@ -19,5 +18,4 @@ const { slug } = Astro.params;
 <AdminShell title={`Curate ${slug}`}>
   <AdminSubgenre client:only="react" slug={slug} />
   <div class="h-32" aria-hidden="true"></div>
-  <MiniPlayer client:only="react" />
 </AdminShell>

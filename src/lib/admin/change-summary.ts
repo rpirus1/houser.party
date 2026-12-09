@@ -14,7 +14,12 @@
  *   - added:         tracks that were not in any changed file before
  */
 import { PUBLISHED_COUNT, normalizeOrder } from '../../core/curate';
+import { scanTracks } from '../curate/known-index';
 import { parseFile, titleize } from '../curate/snapshot';
+import { readCompareMeta } from './compare-edit';
+import type { CompareChange } from './compare-line';
+
+export type { CompareChange };
 import { readTracks } from '../curate/yaml-edit';
 
 export interface TrackRef {
@@ -147,4 +152,39 @@ export function summarizeChanges(
         0,
     )
     .sort((x, y) => x.slug.localeCompare(y.slug));
+}
+
+// ---------------------------------------------------------------- compare pages (P-01e)
+
+/**
+ * Compare pages whose chosen tracks differ between `before` and `after` (slug → file text).
+ * `tracks` is slug → track file text of the subgenres involved, to name the chosen tracks.
+ */
+export function summarizeCompareChanges(
+  before: ReadonlyMap<string, string | undefined>,
+  after: ReadonlyMap<string, string | undefined>,
+  tracks: ReadonlyMap<string, string>,
+): CompareChange[] {
+  const out: CompareChange[] = [];
+  for (const slug of [...after.keys()].sort()) {
+    const now = after.get(slug);
+    const was = before.get(slug);
+    const b = now === undefined ? null : readCompareMeta(now);
+    if (!b) continue;
+    const a = was === undefined ? null : readCompareMeta(was);
+    for (const side of ['a', 'b'] as const) {
+      const pick = side === 'a' ? b.trackA : b.trackB;
+      const prev = side === 'a' ? a?.trackA : a?.trackB;
+      if (pick === prev) continue;
+      const sub = side === 'a' ? b.subgenreA : b.subgenreB;
+      const found = pick ? scanTracks(tracks.get(sub) ?? '').find((t) => t.id === pick) : undefined;
+      out.push({
+        slug,
+        title: b.title || slug,
+        side,
+        to: pick ? { id: pick, title: found?.title ?? pick, artist: found?.artist ?? '' } : null,
+      });
+    }
+  }
+  return out;
 }

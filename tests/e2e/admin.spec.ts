@@ -215,6 +215,73 @@ test.describe('admin shells', () => {
     await expect(page.getByRole('link', { name: 'pull request #7' })).toBeVisible();
   });
 
+  test('the admin index links to the compare pages, and picking a track counts as a change', async ({
+    page,
+  }) => {
+    const opt = (id: string, rank: number, title: string) => ({
+      id,
+      rank,
+      title,
+      artist: 'Artist',
+      previewKey: `dz:${rank}`,
+    });
+    const side = (name: string, chosen?: string) => ({
+      subgenre: name.toLowerCase().replace(' ', '-'),
+      name,
+      options: [opt('s1', 1, 'First'), opt('s2', 2, 'Second')],
+      current: {
+        ...opt(chosen ?? 's1', chosen ? 2 : 1, chosen ? 'Second' : 'First'),
+        followed: !chosen,
+      },
+      ...(chosen ? { chosen } : {}),
+    });
+    let row = {
+      slug: 'afro-house-vs-organic-house',
+      title: 'Afro house vs organic house',
+      version: 'v1',
+      a: side('Afro house'),
+      b: side('Organic house'),
+    };
+    let unpublished = 0;
+    let posted: unknown;
+    await page.route('**/api/previews*', (r) =>
+      r.fulfill({ json: { previews: {}, missing: [], cached: [] } }),
+    );
+    await page.route('**/api/admin/**', async (route) => {
+      const req = route.request();
+      const p = new URL(req.url()).pathname;
+      if (p === '/api/admin/publish/count') return route.fulfill({ json: { unpublished } });
+      if (p === '/api/admin/curate') return route.fulfill({ json: { target: 10, subgenres: [] } });
+      if (p === '/api/admin/compare' && req.method() === 'GET')
+        return route.fulfill({ json: { rows: [row] } });
+      if (p === '/api/admin/compare/afro-house-vs-organic-house') {
+        posted = req.postDataJSON();
+        unpublished = 1;
+        row = { ...row, version: 'v2', a: side('Afro house', 's2') };
+        return route.fulfill({ json: row });
+      }
+      return route.fulfill({ status: 404, json: {} });
+    });
+
+    await page.goto('/admin/');
+    await page.getByTestId('compare-card').click();
+    await expect(page).toHaveURL(/\/admin\/compare\/$/);
+    await expect(page.getByTestId('compare-row')).toHaveCount(1);
+    await expect(page.getByTestId('compare-current-a')).toHaveText('First');
+    await expect(page.getByTestId('compare-side-a')).toContainText('follows #1');
+
+    await page.getByTestId('compare-side-a').getByRole('button', { name: 'Change track' }).click();
+    await expect(page.getByTestId('compare-side-a').getByTestId('compare-option')).toHaveCount(2);
+    await page
+      .getByTestId('compare-side-a')
+      .getByRole('radio', { name: /Second/ })
+      .click();
+    await expect(page.getByTestId('compare-current-a')).toHaveText('Second');
+    expect(posted).toEqual({ side: 'a', track: 's2', version: 'v1' });
+    await expect(page.getByTestId('unpublished-count')).toHaveText('1 unpublished change');
+    await expect(page.getByRole('link', { name: 'Compare pages' }).first()).toBeVisible();
+  });
+
   test('Discard names how many changes will be lost and asks first', async ({ page }) => {
     let discarded: unknown;
     await page.route('**/api/admin/**', async (route) => {

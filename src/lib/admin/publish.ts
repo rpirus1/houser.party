@@ -12,7 +12,14 @@
  */
 import { CurateError, trackSlugs } from '../curate/snapshot';
 import { MAIN, compare, resetBranch } from './branch';
-import { summarizeChanges, type SubgenreChange } from './change-summary';
+import {
+  summarizeChanges,
+  summarizeCompareChanges,
+  type CompareChange,
+  type SubgenreChange,
+} from './change-summary';
+import { compareLine } from './compare-line';
+import { readCompareMeta } from './compare-edit';
 import { createGh, ghFailed, type Gh, type GhOptions } from './github-api';
 
 /** The two jobs of `.github/workflows/ci.yml` that must pass. Job names are the keys there. */
@@ -20,6 +27,9 @@ export const REQUIRED_JOBS = ['ci', 'lighthouse'] as const;
 const CI_WORKFLOW_PATH = '.github/workflows/ci.yml';
 const DEPLOY_WORKFLOW_PATH = '.github/workflows/deploy.yml';
 const TRACKS_DIR = 'content/tracks/';
+const COMPARE_DIR = 'content/comparisons/';
+/** Comparison files read for the summary (2 calls each, plus one per subgenre involved). */
+const MAX_COMPARE_FILES = 6;
 /** Files whose before/after texts are read for the summary (2 calls each). */
 const MAX_SUMMARY_FILES = 15;
 
@@ -46,6 +56,8 @@ export interface PublishState {
   unpublished: number;
   diffUrl: string;
   changes: SubgenreChange[];
+  /** Compare pages whose chosen tracks changed (P-01e). */
+  compareChanges: CompareChange[];
   /** Files changed, when there were more than the summary reads. */
   truncated: boolean;
   /** Track files changed on the branch (for a conflict message). */
@@ -162,7 +174,14 @@ export function createPublisher(opts: PublisherOptions) {
     const cmp = await compare(gh, branch);
     const diffUrl = `https://github.com/${opts.repo}/compare/${MAIN}...${branch}`;
     if (!cmp || cmp.ahead_by === 0) {
-      return { unpublished: 0, diffUrl, changes: [], truncated: false, files: [] };
+      return {
+        unpublished: 0,
+        diffUrl,
+        changes: [],
+        compareChanges: [],
+        truncated: false,
+        files: [],
+      };
     }
     const changed = (cmp.files ?? [])
       .map((f) => f.filename)
@@ -179,15 +198,53 @@ export function createPublisher(opts: PublisherOptions) {
         after.set(slug, a);
       }),
     );
+    const compareChanges = await compareChangesOf((cmp.files ?? []).map((f) => f.filename));
     const pr = await openPr();
     return {
       unpublished: cmp.ahead_by,
+      compareChanges,
       diffUrl,
       changes: summarizeChanges(before, after),
       truncated: slugs.length > read.length,
       files: changed,
       ...(pr ? { pr: toPr(pr) } : {}),
     };
+  }
+
+  /** Chosen-track changes of the compare pages among the changed files. */
+  async function compareChangesOf(changed: readonly string[]): Promise<CompareChange[]> {
+    const slugs = changed
+      .filter((f) => f.startsWith(COMPARE_DIR) && f.endsWith('.md'))
+      .map((f) => f.slice(COMPARE_DIR.length, -'.md'.length))
+      .filter((s) => !s.startsWith('_'))
+      .slice(0, MAX_COMPARE_FILES);
+    if (slugs.length === 0) return [];
+    const before = new Map<string, string | undefined>();
+    const after = new Map<string, string | undefined>();
+    await Promise.all(
+      slugs.map(async (slug) => {
+        const path = `${COMPARE_DIR}${slug}.md`;
+        const [b, a] = await Promise.all([fileText(path, MAIN), fileText(path, branch)]);
+        before.set(slug, b);
+        after.set(slug, a);
+      }),
+    );
+    const subs = new Set<string>();
+    for (const text of after.values()) {
+      const meta = text === undefined ? null : readCompareMeta(text);
+      if (meta) {
+        subs.add(meta.subgenreA);
+        subs.add(meta.subgenreB);
+      }
+    }
+    const tracks = new Map<string, string>();
+    await Promise.all(
+      [...subs].map(async (s) => {
+        const t = await fileText(`${TRACKS_DIR}${s}.yaml`, branch);
+        if (t !== undefined) tracks.set(s, t);
+      }),
+    );
+    return summarizeCompareChanges(before, after, tracks);
   }
 
   /** Required jobs of the newest CI run for `sha`. */
@@ -339,7 +396,9 @@ export function createPublisher(opts: PublisherOptions) {
 export type Publisher = ReturnType<typeof createPublisher>;
 
 /** The PR body: the summary in words, one block per subgenre. */
-export function renderBody(s: Pick<PublishState, 'changes' | 'unpublished' | 'diffUrl'>): string {
+export function renderBody(
+  s: Pick<PublishState, 'changes' | 'compareChanges' | 'unpublished' | 'diffUrl'>,
+): string {
   const lines = [
     `Curation from the admin panel: ${s.unpublished} change${s.unpublished === 1 ? '' : 's'}.`,
     '',
@@ -354,6 +413,11 @@ export function renderBody(s: Pick<PublishState, 'changes' | 'unpublished' | 'di
     for (const m of c.movedOut) lines.push(`- Moved out to ${m.to}: ${m.title}`);
     if (c.rejects) lines.push(`- New rejects: ${c.rejects}`);
     if (c.added) lines.push(`- Added by hand: ${c.added}`);
+    lines.push('');
+  }
+  if (s.compareChanges.length > 0) {
+    lines.push('### Compare pages');
+    for (const c of s.compareChanges) lines.push(`- ${compareLine(c)}`);
     lines.push('');
   }
   lines.push(`Diff: ${s.diffUrl}`);
