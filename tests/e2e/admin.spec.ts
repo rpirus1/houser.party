@@ -375,18 +375,26 @@ interface FindStub {
   sourcePosts: object[];
   addError?: string;
   snapshots: number;
+  /** GET candidates answered so far: one per poll. */
+  polls: number;
 }
 
 async function stubFind(page: Page, states: object[]): Promise<FindStub> {
-  const stub: FindStub = { started: [], states, playlists: [], sourcePosts: [], snapshots: 0 };
-  let polls = 0;
+  const stub: FindStub = {
+    started: [],
+    states,
+    playlists: [],
+    sourcePosts: [],
+    snapshots: 0,
+    polls: 0,
+  };
   await page.route('**/api/admin/candidates**', async (route) => {
     const req = route.request();
     if (req.method() === 'POST') {
       stub.started.push(req.postDataJSON() as FindStub['started'][number]);
       return route.fulfill({ status: 202, json: { requestId: 'abcd1234ef' } });
     }
-    const state = stub.states[Math.min(polls++, stub.states.length - 1)];
+    const state = stub.states[Math.min(stub.polls++, stub.states.length - 1)];
     return route.fulfill({ json: state });
   });
   await page.route('**/api/admin/sources/deep-house', async (route) => {
@@ -425,14 +433,22 @@ test.describe('Find candidates panel', () => {
     test.skip(testInfo.project.name !== 'chromium', 'chromium only');
   });
 
-  /** One 15 s poll: advances the page clock, waits for the answer and for the next timer. */
-  const tick = async (page: Page) => {
+  /**
+   * One 15 s poll. The page clock is fake, so nothing happens until it is advanced. The panel arms
+   * its timer a moment after a render, which on a slow runner can be after our first advance: an
+   * advance that finds no timer does nothing, so it is repeated until a poll request arrives
+   * (never more than one poll per tick, since a fired timer is gone until the answer re-arms it).
+   */
+  const tick = async (page: Page, stub: FindStub) => {
     await expect(page.getByTestId('find-status')).toContainText('Searching');
-    await page.waitForTimeout(150);
-    const answered = page.waitForResponse((r) => r.url().includes('/api/admin/candidates?'));
-    await page.clock.runFor(15_000);
-    await answered;
-    await page.waitForTimeout(150);
+    const before = stub.polls;
+    for (let i = 0; i < 40 && stub.polls === before; i++) {
+      await page.clock.runFor(15_000);
+      await page.waitForTimeout(100);
+    }
+    await expect.poll(() => stub.polls).toBe(before + 1);
+    // Let the page take the answer in (and re-arm) before the caller looks or ticks again.
+    await page.waitForTimeout(100);
   };
 
   const open = async (page: Page) => {
@@ -466,11 +482,11 @@ test.describe('Find candidates panel', () => {
     // Nothing can be started twice while it runs.
     await expect(page.getByRole('button', { name: 'Find candidates', exact: true })).toBeDisabled();
 
-    await tick(page);
-    await tick(page);
+    await tick(page, stub);
+    await tick(page, stub);
     await expect(page.getByRole('link', { name: 'Watch the run' })).toBeVisible();
-    await tick(page);
-    await tick(page);
+    await tick(page, stub);
+    await tick(page, stub);
     await expect(page.getByTestId('find-result')).toHaveText('2 new candidates');
     await expect(page.getByTestId('find-status')).toContainText('Artist – New One');
     await expect.poll(() => snapshotReads).toBeGreaterThan(reads);
@@ -506,7 +522,7 @@ test.describe('Find candidates panel', () => {
 
     await page.getByRole('button', { name: 'Find candidates', exact: true }).click();
     expect(stub.started).toEqual([{ slug: 'deep-house', mode: 'playlists' }]);
-    await tick(page);
+    await tick(page, stub);
     await expect(page.getByTestId('find-result')).toHaveText('No new tracks found');
 
     await page.getByRole('button', { name: 'Remove Deep Cuts' }).click();
@@ -538,7 +554,7 @@ test.describe('Find candidates panel', () => {
     await page.getByLabel('Tracks, one Artist – Title per line').fill(text);
     await start.click();
     expect(stub.started).toEqual([{ slug: 'deep-house', mode: 'list', text }]);
-    await tick(page);
+    await tick(page, stub);
     await expect(page.getByTestId('find-result')).toHaveText('1 new candidate');
     await expect(page.getByTestId('find-lines').getByText('Nobody – Nothing Here')).toBeVisible();
     await expect(page.getByTestId('find-status')).toContainText('1 already in the list');
@@ -549,12 +565,12 @@ test.describe('Find candidates panel', () => {
     page,
   }) => {
     await stubAdminApi(page);
-    await stubFind(page, [
+    const stub = await stubFind(page, [
       { state: 'failed', runUrl: 'https://github.com/o/r/actions/runs/9', conclusion: 'failure' },
     ]);
     await open(page);
     await page.getByRole('button', { name: 'Find candidates', exact: true }).click();
-    await tick(page);
+    await tick(page, stub);
     await expect(page.getByRole('alert')).toContainText('The search did not finish.');
     await expect(page.getByRole('link', { name: 'Open the run on GitHub' })).toHaveAttribute(
       'href',
