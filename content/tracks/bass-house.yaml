@@ -295,6 +295,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: juos-techno-tupac-side-man
+    title: Side Man
+    artist_display: Juos, Techno Tupac
+    providers:
+      deezer_id: 3485107351
+      isrc: QZFPL2500086
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: ac-slater-swingin
     title: Swingin'
     artist_display: AC Slater
