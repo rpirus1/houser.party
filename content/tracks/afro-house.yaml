@@ -68,6 +68,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Shimza'
+  - id: shimza-elderbrook-falling
+    title: Falling
+    artist_display: Shimza, Elderbrook
+    providers:
+      deezer_id: 3720618802
+      isrc: QZUCN2202501
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Shimza'
   - id: and-me-black-coffee-the-rapture-pt-iii
     title: The Rapture Pt.III
     artist_display: '&ME, Black Coffee'
@@ -113,19 +126,6 @@ tracks:
     providers:
       deezer_id: 4387234131
       isrc: QZUCN2202947
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Shimza'
-  - id: shimza-elderbrook-falling
-    title: Falling
-    artist_display: Shimza, Elderbrook
-    providers:
-      deezer_id: 3720618802
-      isrc: QZUCN2202501
     preview_duration: 30
     labels:
       - subgenre: afro-house
