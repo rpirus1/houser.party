@@ -135,20 +135,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: AC Slater'
-  - id: ac-slater-roll-up
-    title: Roll Up
-    artist_display: AC Slater
-    providers:
-      deezer_id: 98571756
-      isrc: USQY51466855
-    bpm: 126.8
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: tchami-kaleem-taylor-promesses-feat-kaleem-taylor
     title: Promesses (feat. Kaleem Taylor)
     artist_display: Tchami, Kaleem Taylor
@@ -230,6 +216,20 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Habstrakt'
+  - id: ac-slater-roll-up
+    title: Roll Up
+    artist_display: AC Slater
+    providers:
+      deezer_id: 98571756
+      isrc: USQY51466855
+    bpm: 126.8
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: ac-slater-swingin
     title: Swingin'
     artist_display: AC Slater
