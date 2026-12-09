@@ -131,6 +131,23 @@ export async function handleAdminRequest(
         return json(200, { discarded: n });
       }
 
+      if (rest.startsWith('compare/')) {
+        const side = sent['side'];
+        const track = sent['track'];
+        const v = sent['version'];
+        if (side !== 'a' && side !== 'b') return json(400, { error: 'side must be "a" or "b"' });
+        if (track !== null && (typeof track !== 'string' || track === '' || track.length > 200)) {
+          return json(400, { error: 'track must be a track id, or null to follow #1' });
+        }
+        if (v !== undefined && (typeof v !== 'string' || v.length > 100)) {
+          return json(400, { error: 'version must be the text token from the last list' });
+        }
+        return json(
+          200,
+          await writer.setCompareTrack(rest.slice('compare/'.length), side, track, { version: v }),
+        );
+      }
+
       const version = sent['version'];
       if (version !== undefined && (typeof version !== 'string' || version.length > 100)) {
         return json(400, { error: 'version must be the text token from the last snapshot' });
@@ -182,6 +199,7 @@ export async function handleAdminRequest(
     }
     const m = /^curate\/([^/]+)$/.exec(rest);
     if (m?.[1]) return json(200, await writer.snapshot(m[1]));
+    if (rest === 'compare') return json(200, { rows: await writer.compareRows() });
     if (rest === 'publish') return json(200, await publisher.state());
     if (rest === 'publish/count') return json(200, { unpublished: await publisher.unpublished() });
     if (rest === 'publish/checks') return json(200, { checks: await publisher.checks() });

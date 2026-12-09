@@ -244,6 +244,19 @@ describe('the admin API with a valid token', () => {
     expect(gh.merges).toEqual([]);
   });
 
+  it('lists compare pages and validates a pick before touching GitHub', async () => {
+    const token = await sign(key, claims());
+    const list = await call(`${HOST}/api/admin/compare`, {}, token);
+    expect(list.status).toBe(200);
+    expect(await list.json()).toEqual({ rows: [] });
+    expect((await post('compare/a-vs-b', { side: 'c', track: null })).status).toBe(400);
+    expect((await post('compare/a-vs-b', { side: 'a', track: 5 })).status).toBe(400);
+    expect((await post('compare/a-vs-b', { side: 'a' })).status).toBe(400);
+    expect((await post('compare/a-vs-b', { side: 'a', track: null, version: 7 })).status).toBe(400);
+    expect((await post('compare/a-vs-b', { side: 'a', track: null })).status).toBe(404);
+    expect(gh.count('POST /git/blobs')).toBe(0);
+  });
+
   it('discards only when the count matches', async () => {
     await post('curate/deep-house', { id: 'alpha-one', action: { type: 'approve' } });
     expect((await post('publish/discard', { expected: 7 })).status).toBe(409);

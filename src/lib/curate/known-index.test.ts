@@ -72,6 +72,7 @@ describe('scanTracks', () => {
           title: t.title,
           artist: t.artist_display,
           ...(t.providers.deezer_id !== undefined ? { deezerId: t.providers.deezer_id } : {}),
+          ...(t.providers.itunes_id !== undefined ? { itunesId: t.providers.itunes_id } : {}),
           ...(t.providers.isrc ? { isrc: t.providers.isrc } : {}),
           status: t.status,
           labels: t.labels.map((l) => ({

@@ -32,6 +32,8 @@ import {
 /** One file that must change: its text as read, and the text to write. */
 export interface FileChange {
   slug: string;
+  /** Repository path, for files that are not `content/tracks/<slug>.yaml` (a comparison). */
+  path?: string;
   original: string;
   next: string;
 }
