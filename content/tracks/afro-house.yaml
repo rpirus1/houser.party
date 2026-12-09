@@ -121,19 +121,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Da Capo'
-  - id: culoe-de-song-judgement-dance
-    title: Judgement Dance
-    artist_display: Culoe De Song
-    providers:
-      deezer_id: 3838093061
-      isrc: GBKQU2615944
-    preview_duration: 30
-    labels:
-      - subgenre: afro-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Culoe De Song'
   - id: shimza-elderbrook-falling
     title: Falling
     artist_display: Shimza, Elderbrook
@@ -258,6 +245,19 @@ tracks:
       deezer_id: 4766075
       isrc: ZAO600900009
     bpm: 123.8
+    preview_duration: 30
+    labels:
+      - subgenre: afro-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Culoe De Song'
+  - id: culoe-de-song-judgement-dance
+    title: Judgement Dance
+    artist_display: Culoe De Song
+    providers:
+      deezer_id: 3838093061
+      isrc: GBKQU2615944
     preview_duration: 30
     labels:
       - subgenre: afro-house
