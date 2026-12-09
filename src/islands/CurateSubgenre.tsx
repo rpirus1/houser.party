@@ -13,12 +13,13 @@ import {
 } from '../core/curate';
 import { readJson } from '../lib/admin/http';
 import { DEFAULT_API_BASE, DEFAULT_PAGE_BASE } from '../lib/admin/paths';
-import { current as playing, play, toggle } from '../lib/audio';
+import { current as playing, play, toggle, useAtom } from '../lib/audio';
 import '../styles/curate.css';
 import CurateAddTrack from './CurateAddTrack';
 import MoreSheet from './curate/MoreSheet';
 import MoveNotice from './curate/MoveNotice';
 import RankControls from './curate/RankControls';
+import PlayProgress from './curate/PlayProgress';
 import Spinner from './curate/Spinner';
 import TopTenDivider from './curate/TopTenDivider';
 import type { ActResult, ApiError, Snapshot } from './curate/types';
@@ -147,6 +148,8 @@ function CurateList({
   const [announcement, setAnnouncement] = useState('');
   /** Saves in flight (the queue sends one at a time), and an add or search in progress. */
   const [pending, setPending] = useState(0);
+  /** A track is loaded in the global player: the bar shows its progress. */
+  const loaded = !!useAtom(playing);
   const [addBusy, setAddBusy] = useState(false);
   const [drag, setDragState] = useState<DragState | null>(null);
   const [switcher, setSwitcher] = useState<{
@@ -933,8 +936,9 @@ function CurateList({
         </>
       )}
 
-      {showBar || hasToast ? (
+      {showBar || hasToast || loaded ? (
         <div className="curate-bar" data-curate-bar>
+          <PlayProgress />
           {saving ? (
             <p aria-hidden="true" className="px-1">
               <Spinner label="Saving…" />
