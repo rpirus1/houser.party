@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { SubgenreChange } from '../../lib/admin/change-summary';
+import { compareLine, type CompareChange } from '../../lib/admin/compare-line';
 import { readJson } from '../../lib/admin/http';
 import { ADMIN_CHANGED_EVENT } from './UnpublishedBar';
 
@@ -15,6 +16,7 @@ interface State {
   unpublished: number;
   diffUrl: string;
   changes: SubgenreChange[];
+  compareChanges?: CompareChange[];
   truncated: boolean;
   pr?: Pr;
 }
@@ -220,6 +222,16 @@ export default function PublishScreen() {
               </li>
             ))}
           </ul>
+          {state.compareChanges && state.compareChanges.length > 0 ? (
+            <div className="mt-4" data-testid="publish-compare">
+              <h2 className="text-lg font-bold">Compare pages</h2>
+              <ul className="mt-1 list-disc pl-5">
+                {state.compareChanges.map((c) => (
+                  <li key={`${c.slug}-${c.side}`}>{compareLine(c)}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           {state.truncated ? (
             <p className="mt-2 text-text-muted">More files changed than are listed here.</p>
           ) : null}

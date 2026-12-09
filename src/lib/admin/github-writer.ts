@@ -29,11 +29,16 @@ import {
   type Snapshot,
 } from '../curate/snapshot';
 import { readTracks } from '../curate/yaml-edit';
+import { parsePairSlug } from '../../core/compare';
+import { setCompareTrack, type Side } from './compare-edit';
+import { buildCompareRow, scanner, topPlayable, type CompareRow } from './compare-rows';
+import { scanTracks } from '../curate/known-index';
 import { compare, ensureBranch, headOf, readBranch } from './branch';
 import { createGh, ghFailed, logRefusal, type Gh } from './github-api';
 import { createGitHubStore, type GitHubStore } from './github-store';
 
 const TRACKS_DIR = 'content/tracks';
+const COMPARE_DIR = 'content/comparisons';
 
 export interface GitHubWriterOptions {
   repo: string;
@@ -48,6 +53,15 @@ export interface GitHubWriterOptions {
 export interface GitHubWriter extends CurateStore {
   /** The read store for the branch reads should use right now (curation, or main when published). */
   reader(): Promise<GitHubStore>;
+  /** Every published comparison with the track each side plays and the choices. */
+  compareRows(): Promise<CompareRow[]>;
+  /** Sets (`track` = an id) or clears (`null`: follow #1) one side of a comparison: one commit. */
+  setCompareTrack(
+    pair: string,
+    side: Side,
+    track: string | null,
+    o?: { version?: string | undefined },
+  ): Promise<CompareRow>;
 }
 
 /** The ref moved under us (422 on a fast-forward-only update). */
@@ -106,7 +120,7 @@ export function createGitHubWriter(opts: GitHubWriterOptions): GitHubWriter {
     const tree = await gh.json<{ sha: string }>('POST', '/git/trees', 'saving the change', {
       base_tree: parent.tree.sha,
       tree: changes.map((c) => ({
-        path: `${TRACKS_DIR}/${c.slug}.yaml`,
+        path: c.path ?? `${TRACKS_DIR}/${c.slug}.yaml`,
         mode: '100644',
         type: 'blob',
         sha: blobs.get(c.slug),
@@ -192,6 +206,58 @@ export function createGitHubWriter(opts: GitHubWriterOptions): GitHubWriter {
   return {
     async reader() {
       return storeAt(await readBranch(gh, opts.branch));
+    },
+
+    async compareRows() {
+      const store = await this.reader();
+      const [comps, tracks] = await Promise.all([
+        store.readDir(COMPARE_DIR, '.md'),
+        store.allFiles(),
+      ]);
+      const rows: CompareRow[] = [];
+      const scan = scanner(tracks);
+      for (const [slug, f] of comps) {
+        const row = buildCompareRow(slug, f.text, f.sha, tracks, scan);
+        if (row) rows.push(row);
+      }
+      return rows.sort((x, y) => x.slug.localeCompare(y.slug));
+    },
+
+    async setCompareTrack(pair, side, track, o = {}) {
+      const slugs = parsePairSlug(pair);
+      if (!slugs) throw new CurateError(404, `no comparison "${pair}"`);
+      const sub = side === 'a' ? slugs.a : slugs.b;
+      const { result, store, blobs } = await write(
+        () => commitMessage('compare', `${pair} side ${side}`, track ?? 'follow #1'),
+        async (store) => {
+          const f = (await store.readDir(COMPARE_DIR, '.md')).get(pair);
+          if (!f) throw new CurateError(404, `no comparison "${pair}"`);
+          if (o.version !== undefined && o.version !== f.sha) throw stale(`${pair}.md`);
+          if (track !== null) {
+            const top = topPlayable(scanTracks((await store.file(sub)).text));
+            if (!top.some((t) => t.id === track)) {
+              throw new CurateError(
+                422,
+                `"${track}" is not one of the published tracks (top 10) of ${sub}.`,
+              );
+            }
+          }
+          const next = setCompareTrack(f.text, side, track);
+          return {
+            changes:
+              next === f.text
+                ? []
+                : [{ slug: pair, path: `${COMPARE_DIR}/${pair}.md`, original: f.text, next }],
+            text: next,
+            sha: f.sha,
+          };
+        },
+      );
+      const sides = new Map<string, string>();
+      for (const s of new Set([slugs.a, slugs.b])) sides.set(s, (await store.file(s)).text);
+      const row = buildCompareRow(pair, result.text, blobs.get(pair) ?? result.sha, sides);
+      if (!row) throw new CurateError(500, `${pair}.md has no readable front-matter`);
+      return row;
     },
 
     async overview() {

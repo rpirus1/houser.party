@@ -46,6 +46,8 @@ export interface GitHubStore extends ReadStore {
   allFiles(): Promise<Map<string, string>>;
   /** slug → display name of every track file. */
   names(): Promise<Map<string, string>>;
+  /** Text and blob sha of every `<name><ext>` file in a directory at the ref read; `_` files left out. */
+  readDir(dir: string, ext: string): Promise<Map<string, { sha: string; text: string }>>;
   /** One cheap authenticated call: proves the token works and learns its expiry. */
   ping(): Promise<void>;
 }
@@ -196,6 +198,20 @@ export function createGitHubStore(opts: GitHubStoreOptions): GitHubStore {
     },
 
     names,
+
+    async readDir(dir, ext) {
+      const { ref } = await resolve();
+      const entries = (await list(ref, dir)) ?? [];
+      const picked = entries.filter((e) => e.path.endsWith(ext) && !e.path.startsWith('_'));
+      return new Map(
+        await Promise.all(
+          picked.map(
+            async (e) =>
+              [e.path.slice(0, -ext.length), { sha: e.sha, text: await text(e.sha) }] as const,
+          ),
+        ),
+      );
+    },
 
     tokenExpires: () => expires,
 

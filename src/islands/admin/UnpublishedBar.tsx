@@ -81,6 +81,10 @@ export default function UnpublishedBar() {
       <a href="/admin/" className="underline">
         All subgenres
       </a>
+      <span aria-hidden="true">·</span>
+      <a href="/admin/compare/" className="underline">
+        Compare pages
+      </a>
     </div>
   );
 }

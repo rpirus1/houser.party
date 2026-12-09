@@ -24,13 +24,14 @@ export interface LightTrack {
   title: string;
   artist: string;
   deezerId?: number;
+  itunesId?: number;
   isrc?: string;
   status: CurateStatus;
   labels: LightLabel[];
 }
 
 /** The text of a YAML scalar on one line: quotes removed, a trailing ` # comment` dropped. */
-function scalar(raw: string): string {
+export function scalar(raw: string): string {
   const v = raw.replace(/\r$/, '').trim();
   if (v.startsWith("'")) {
     const end = v.lastIndexOf("'");
@@ -69,10 +70,13 @@ export function scanTracks(text: string): LightTrack[] {
       if (m[1] === 'title') cur.title = v;
       else if (m[1] === 'artist_display') cur.artist = v;
       else if (STATUSES.includes(v)) cur.status = v as CurateStatus;
-    } else if ((m = /^ {6}(deezer_id|isrc):\s*(.*)$/.exec(line))) {
+    } else if ((m = /^ {6}(deezer_id|itunes_id|isrc):\s*(.*)$/.exec(line))) {
       const v = scalar(m[2] as string);
       if (m[1] === 'isrc') cur.isrc = v;
-      else if (/^\d+$/.test(v)) cur.deezerId = Number(v);
+      else if (/^\d+$/.test(v)) {
+        if (m[1] === 'itunes_id') cur.itunesId = Number(v);
+        else cur.deezerId = Number(v);
+      }
     } else if ((m = /^ {6}- subgenre:\s*(.*)$/.exec(line))) {
       label = { subgenre: scalar(m[1] as string), confidence: 0, source: '' };
       cur.labels.push(label);
