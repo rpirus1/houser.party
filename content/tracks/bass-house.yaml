@@ -81,20 +81,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Joyryde'
-  - id: skrillex-habstrakt-chicken-soup
-    title: Chicken Soup
-    artist_display: Skrillex, Habstrakt
-    providers:
-      deezer_id: 356138291
-      isrc: USAT21701093
-    bpm: 126.1
-    preview_duration: 30
-    labels:
-      - subgenre: bass-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Habstrakt'
   - id: jauz-feel-the-volume
     title: Feel The Volume
     artist_display: Jauz
@@ -209,6 +195,20 @@ tracks:
     providers:
       deezer_id: 4215109152
       isrc: CBEFB2605483
+    preview_duration: 30
+    labels:
+      - subgenre: bass-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Habstrakt'
+  - id: skrillex-habstrakt-chicken-soup
+    title: Chicken Soup
+    artist_display: Skrillex, Habstrakt
+    providers:
+      deezer_id: 356138291
+      isrc: USAT21701093
+    bpm: 126.1
     preview_duration: 30
     labels:
       - subgenre: bass-house
