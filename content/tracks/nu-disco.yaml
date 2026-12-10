@@ -43,6 +43,20 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Aeroplane'
+  - id: joey-negro-diane-charlemagne-prove-that-you-re-feeling-me
+    title: Prove That You're Feeling Me
+    artist_display: Joey Negro, Diane Charlemagne
+    providers:
+      deezer_id: 375944821
+      isrc: GBPKF1700043
+    bpm: 113.9
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Joey Negro'
   - id: joey-negro-dave-lee-make-a-move-on-me
     title: Make A Move On Me
     artist_display: Joey Negro, Dave Lee
@@ -83,20 +97,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Aeroplane'
-  - id: joey-negro-diane-charlemagne-prove-that-you-re-feeling-me
-    title: Prove That You're Feeling Me
-    artist_display: Joey Negro, Diane Charlemagne
-    providers:
-      deezer_id: 375944821
-      isrc: GBPKF1700043
-    bpm: 113.9
-    preview_duration: 30
-    labels:
-      - subgenre: nu-disco
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Joey Negro'
   - id: pete-heller-s-big-love-big-love
     title: Big Love
     artist_display: Pete Heller's Big Love
