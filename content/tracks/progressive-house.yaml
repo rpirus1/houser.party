@@ -16,6 +16,20 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: deadmau5-strobe-radio-edit
+    title: Strobe (Radio Edit)
+    artist_display: Deadmau5
+    providers:
+      deezer_id: 5150299
+      isrc: GBTDG0900152
+    bpm: 128
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: bedrock-john-digweed-nick-muir-marsh-heaven-scent-marsh-remi
     title: Heaven Scent (Marsh Remix)
     artist_display: Bedrock, John Digweed, Nick Muir, Marsh
@@ -129,20 +143,6 @@ tracks:
     providers:
       deezer_id: 995732
       isrc: GBARK9900011
-    bpm: 128
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: deadmau5-strobe-radio-edit
-    title: Strobe (Radio Edit)
-    artist_display: Deadmau5
-    providers:
-      deezer_id: 5150299
-      isrc: GBTDG0900152
     bpm: 128
     preview_duration: 30
     labels:
