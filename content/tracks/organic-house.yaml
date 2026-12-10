@@ -133,6 +133,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Bedouin'
+  - id: anton-ishutin-lamp-extended-mix
+    title: Lamp (Extended Mix)
+    artist_display: Anton Ishutin
+    providers:
+      deezer_id: 2013272087
+      isrc: US83Z2237256
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: bedouin-petra
     title: Petra
     artist_display: Bedouin
@@ -231,19 +244,6 @@ tracks:
     providers:
       deezer_id: 3296728821
       isrc: USNRS2544075
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: anton-ishutin-lamp-extended-mix
-    title: Lamp (Extended Mix)
-    artist_display: Anton Ishutin
-    providers:
-      deezer_id: 2013272087
-      isrc: US83Z2237256
     preview_duration: 30
     labels:
       - subgenre: organic-house
