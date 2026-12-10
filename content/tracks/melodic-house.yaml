@@ -41,6 +41,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Tinlicker'
+  - id: tinlicker-hero-baldwin-rebirth
+    title: Rebirth
+    artist_display: Tinlicker, Hero Baldwin
+    providers:
+      deezer_id: 1562797262
+      isrc: GBEWA2105251
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Tinlicker'
   - id: tinlicker-helsloot-because-you-move-me
     title: Because You Move Me
     artist_display: Tinlicker, Helsloot
@@ -210,19 +223,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Eli & Fur'
-  - id: tinlicker-hero-baldwin-rebirth
-    title: Rebirth
-    artist_display: Tinlicker, Hero Baldwin
-    providers:
-      deezer_id: 1562797262
-      isrc: GBEWA2105251
-    preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Tinlicker'
   - id: yotto-dakota-deep-dive
     title: Deep Dive
     artist_display: YOTTO, Dakota
