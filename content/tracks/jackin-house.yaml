@@ -41,19 +41,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Green Velvet'
-  - id: derrick-carter-where-u-at
-    title: Where U At?
-    artist_display: Derrick Carter
-    providers:
-      deezer_id: 1342733482
-      isrc: GBPUP0725141
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: dj-sneak-u-can-t-hide-from-your-bud-original-mix
     title: U Can't Hide From Your Bud (Original Mix)
     artist_display: DJ Sneak
@@ -255,6 +242,19 @@ tracks:
     providers:
       deezer_id: 3704810372
       isrc: ITA061302958
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: derrick-carter-where-u-at
+    title: Where U At?
+    artist_display: Derrick Carter
+    providers:
+      deezer_id: 1342733482
+      isrc: GBPUP0725141
     preview_duration: 30
     labels:
       - subgenre: jackin-house
