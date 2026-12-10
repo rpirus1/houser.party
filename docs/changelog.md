@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ### Added
 
+- Fix: the compare e2e expects the tracks the site's own resolver picks (`resolveComparisonTracks` over the track files), so a pinned track that is reset to candidate no longer fails it (it blocked a publish PR).
 - Fix: files written by the admin pass `prettier --check` (D63). `_sources.yaml` is written as block YAML (the first version wrote flow YAML and failed a publish PR), old flow files are read and rewritten as block on the next edit, a test runs Prettier over every kind of admin write and over the find-candidates output, and the workflow formats `content/tracks` before committing.
 - Admin: transient GitHub errors are retried (a shared wrapper for the write and read clients). Only GETs are retried (502/503/504 and network errors: 2 retries after ~300 ms and ~900 ms; a short `Retry-After` on 429/403 once); a POST or PATCH is never repeated. When GitHub still does not answer the page says so ("Your changes are safe on the curation branch. Try again in a minute.") and the unpublished bar, Publish screen and compare list get a Try again button. Each retry logs its status and path only.
 - P-01d fix (D63): Find candidates accepts Deezer albums as well as playlists, and every Deezer link shape: address-bar URLs with any locale or query, the app's share links (`link.deezer.com/s/…`, opened by the Worker, Deezer hosts only, 3 redirects at most) and bare ids. Saved items show their type and title.
