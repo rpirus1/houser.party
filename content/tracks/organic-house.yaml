@@ -2,169 +2,12 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
-  - id: lee-burridge-lost-desert-ash-and-ember-extended-mix
-    title: Ash & Ember (Extended Mix)
-    artist_display: Lee Burridge, Lost Desert
+  - id: antdot-maz-dougwav-i-see-the-sun
+    title: I See The Sun
+    artist_display: Antdot, Maz, Dougwav
     providers:
-      deezer_id: 4140967891
-      isrc: QMFMF2594497
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Lee Burridge'
-  - id: sebastien-leger-rocket-to-lee-s-little-cloud
-    title: Rocket To Lee's Little Cloud
-    artist_display: Sébastien Léger
-    providers:
-      deezer_id: 2197562237
-      isrc: GBJX36116097
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Sébastien Léger'
-  - id: bedouin-hologram
-    title: Hologram
-    artist_display: Bedouin
-    providers:
-      deezer_id: 1924309097
-      isrc: DEBE71600016
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Bedouin'
-  - id: bedouin-now-or-never
-    title: Now or Never
-    artist_display: Bedouin
-    providers:
-      deezer_id: 1916414987
-      isrc: DEBE71500023
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Bedouin'
-  - id: lee-burridge-tim-green-satellite-girl-tim-green-remix
-    title: Satellite Girl (Tim Green Remix)
-    artist_display: Lee Burridge, Tim Green
-    providers:
-      deezer_id: 2211366547
-      isrc: UKSP42100003
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Lee Burridge'
-  - id: sebastien-leger-blowfish
-    title: Blowfish
-    artist_display: Sébastien Léger
-    providers:
-      deezer_id: 2197160267
-      isrc: GBJX36116091
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Sébastien Léger'
-  - id: bedouin-up-in-flames
-    title: Up In Flames
-    artist_display: Bedouin
-    providers:
-      deezer_id: 2195645507
-      isrc: GBJX32157020
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Bedouin'
-  - id: lee-burridge-matthew-dekay-fur-die-liebe
-    title: Für Die Liebe
-    artist_display: Lee Burridge, Matthew Dekay
-    providers:
-      deezer_id: 2208539407
-      isrc: DEDL81102461
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Lee Burridge'
-  - id: sebastien-leger-secret
-    title: Secret
-    artist_display: Sébastien Léger
-    providers:
-      deezer_id: 2208354717
-      isrc: UKSP42000010
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Sébastien Léger'
-  - id: bedouin-petra
-    title: Petra
-    artist_display: Bedouin
-    providers:
-      deezer_id: 3514967301
-      isrc: FR59R2212314
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Bedouin'
-  - id: monolink-acid-pauli-new-morning
-    title: New Morning
-    artist_display: Monolink, Acid Pauli
-    providers:
-      deezer_id: 1422146742
-      isrc: DEU671501589
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Monolink'
-  - id: sebastien-leger-lost-miracle-grooba
-    title: Grooba
-    artist_display: Sébastien Léger, Lost Miracle
-    providers:
-      deezer_id: 4251463591
-      isrc: QMDA72627606
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Sébastien Léger'
-  - id: kiasmos-looped
-    title: Looped
-    artist_display: Kiasmos
-    providers:
-      deezer_id: 625689732
-      isrc: GBWZD1406203
-    bpm: 119.8
+      deezer_id: 3491890601
+      isrc: BX0BA2500109
     preview_duration: 30
     labels:
       - subgenre: organic-house
@@ -186,64 +29,77 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: volen-sentir-the-great-escape
-    title: The Great Escape
-    artist_display: Volen Sentir
-    providers:
-      deezer_id: 856591872
-      isrc: DEY031901550
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: nico-de-andrea-i-m-here
-    title: I'm Here
-    artist_display: Nico de Andrea
-    providers:
-      deezer_id: 3509827081
-      isrc: QMDA72574550
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: monkey-safari-take-my-soul
-    title: Take My Soul
-    artist_display: Monkey Safari
-    providers:
-      deezer_id: 3228292441
-      isrc: FR2X42532422
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: antdot-maz-dougwav-i-see-the-sun
-    title: I See The Sun
-    artist_display: Antdot, Maz, Dougwav
-    providers:
-      deezer_id: 3491890601
-      isrc: BX0BA2500109
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: sllash-and-doppe-bekaboo
     title: Bekaboo
     artist_display: Sllash & Doppe
     providers:
       deezer_id: 2347723645
       isrc: DEY472370740
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: anton-ishutin-lamp-extended-mix
+    title: Lamp (Extended Mix)
+    artist_display: Anton Ishutin
+    providers:
+      deezer_id: 2013272087
+      isrc: US83Z2237256
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: lee-burridge-lost-desert-ash-and-ember-extended-mix
+    title: Ash & Ember (Extended Mix)
+    artist_display: Lee Burridge, Lost Desert
+    providers:
+      deezer_id: 4140967891
+      isrc: QMFMF2594497
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Lee Burridge'
+  - id: moblack-gruwski-voyager
+    title: Voyager
+    artist_display: MoBlack, Gruwski
+    providers:
+      deezer_id: 3186537041
+      isrc: ITFGO2500005
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: andrea-oliva-grigore-serve-cold-ninae-closure
+    title: Closure
+    artist_display: Andrea Oliva, Grigore, Serve Cold, NINAE
+    providers:
+      deezer_id: 3674518702
+      isrc: QMFMG2561211
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: kazko-sun-dance
+    title: Sun Dance
+    artist_display: KAZKO
+    providers:
+      deezer_id: 2037307927
+      isrc: US83Z2236919
     preview_duration: 30
     labels:
       - subgenre: organic-house
@@ -264,6 +120,246 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: makebo-amonita-savage
+    title: Savage
+    artist_display: Makebo, Amonita
+    providers:
+      deezer_id: 1923912877
+      isrc: GBKQU2287460
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: monolink-acid-pauli-new-morning
+    title: New Morning
+    artist_display: Monolink, Acid Pauli
+    providers:
+      deezer_id: 1422146742
+      isrc: DEU671501589
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Monolink'
+  - id: bedouin-now-or-never
+    title: Now or Never
+    artist_display: Bedouin
+    providers:
+      deezer_id: 1916414987
+      isrc: DEBE71500023
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Bedouin'
+  - id: bedouin-up-in-flames
+    title: Up In Flames
+    artist_display: Bedouin
+    providers:
+      deezer_id: 2195645507
+      isrc: GBJX32157020
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Bedouin'
+  - id: bedouin-petra
+    title: Petra
+    artist_display: Bedouin
+    providers:
+      deezer_id: 3514967301
+      isrc: FR59R2212314
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Bedouin'
+  - id: nico-de-andrea-i-m-here
+    title: I'm Here
+    artist_display: Nico de Andrea
+    providers:
+      deezer_id: 3509827081
+      isrc: QMDA72574550
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: arodes-th-en-henri-bergmann-beobe-show-me
+    title: Show Me
+    artist_display: arodes, th;en, Henri Bergmann, Beobe
+    providers:
+      deezer_id: 3288578781
+      isrc: NLF712501744
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: eleonora-underher-made-by-pete-calling-made-by-pete-remix
+    title: Calling (Made by Pete Remix)
+    artist_display: Eleonora, UNDERHER, Made By Pete
+    providers:
+      deezer_id: 1603989662
+      isrc: US83Z2151533
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: loofy-forever
+    title: Forever
+    artist_display: Loofy
+    providers:
+      deezer_id: 3296728821
+      isrc: USNRS2544075
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: bedouin-hologram
+    title: Hologram
+    artist_display: Bedouin
+    providers:
+      deezer_id: 1924309097
+      isrc: DEBE71600016
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Bedouin'
+  - id: monkey-safari-take-my-soul
+    title: Take My Soul
+    artist_display: Monkey Safari
+    providers:
+      deezer_id: 3228292441
+      isrc: FR2X42532422
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: volen-sentir-the-great-escape
+    title: The Great Escape
+    artist_display: Volen Sentir
+    providers:
+      deezer_id: 856591872
+      isrc: DEY031901550
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: mass-digital-cafe-de-anatolia-thoughts-of-u
+    title: Thoughts of U
+    artist_display: Mass Digital, Cafe De Anatolia
+    providers:
+      deezer_id: 2005191487
+      isrc: US83Z2236396
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: kiasmos-looped
+    title: Looped
+    artist_display: Kiasmos
+    providers:
+      deezer_id: 625689732
+      isrc: GBWZD1406203
+    bpm: 119.8
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: Added by hand
+  - id: sebastien-leger-lost-miracle-grooba
+    title: Grooba
+    artist_display: Sébastien Léger, Lost Miracle
+    providers:
+      deezer_id: 4251463591
+      isrc: QMDA72627606
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Sébastien Léger'
+  - id: lee-burridge-matthew-dekay-fur-die-liebe
+    title: Für Die Liebe
+    artist_display: Lee Burridge, Matthew Dekay
+    providers:
+      deezer_id: 2208539407
+      isrc: DEDL81102461
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Lee Burridge'
+  - id: sebastien-leger-secret
+    title: Secret
+    artist_display: Sébastien Léger
+    providers:
+      deezer_id: 2208354717
+      isrc: UKSP42000010
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Sébastien Léger'
+  - id: sebastien-leger-blowfish
+    title: Blowfish
+    artist_display: Sébastien Léger
+    providers:
+      deezer_id: 2197160267
+      isrc: GBJX36116091
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Sébastien Léger'
+  - id: lee-burridge-tim-green-satellite-girl-tim-green-remix
+    title: Satellite Girl (Tim Green Remix)
+    artist_display: Lee Burridge, Tim Green
+    providers:
+      deezer_id: 2211366547
+      isrc: UKSP42100003
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Lee Burridge'
+  - id: sebastien-leger-rocket-to-lee-s-little-cloud
+    title: Rocket To Lee's Little Cloud
+    artist_display: Sébastien Léger
+    providers:
+      deezer_id: 2197562237
+      isrc: GBJX36116097
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Sébastien Léger'
   - id: lee-burridge-lost-desert-junior-lingala
     title: Lingala
     artist_display: Lee Burridge, Lost Desert, Junior
@@ -272,18 +368,8 @@ tracks:
       isrc: GBJX36116008
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Lee Burridge'
-  - id: moblack-bedouin-feki-station-salif-keita-mandjou
-    title: Mandjou
-    artist_display: MoBlack, Bedouin, Feki Station, Salif Keita
-    providers:
-      deezer_id: 4159334302
-      isrc: FRUM72601739
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: Bedouin'
   - id: sebastien-leger-extassy
     title: Extassy
     artist_display: Sébastien Léger

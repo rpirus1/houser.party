@@ -2,51 +2,159 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: elypsis-constellations
+    title: Constellations
+    artist_display: Elypsis
+    providers:
+      deezer_id: 1204615782
+      isrc: CA6D22000515
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: a-m-r-sound-quelle-voyager-sound-quelle-remix-mixed
+    title: Voyager (Sound Quelle Remix) (Mixed)
+    artist_display: A.M.R, Sound Quelle
+    providers:
+      deezer_id: 1186643652
+      isrc: CA6D22000495
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: ezequiel-arias-psychodelia
+    title: Psychodelia
+    artist_display: Ezequiel Arias
+    providers:
+      deezer_id: 4015284321
+      isrc: GBEWA2602250
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: pryda-allein
+    title: Allein
+    artist_display: Pryda
+    providers:
+      deezer_id: 28883331
+      isrc: GB6CM1200011
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: something-good-rhythm-of-the-night
+    title: Rhythm (Of The Night)
+    artist_display: Something Good
+    providers:
+      deezer_id: 2123995377
+      isrc: NLF712207543
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: vintage-and-morelli-aurora
+    title: Aurora
+    artist_display: Vintage & Morelli
+    providers:
+      deezer_id: 1359056512
+      isrc: US83Z1783079
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: chicane-moya-brennan-saltwater
+    title: Saltwater
+    artist_display: Chicane, Moya Brennan
+    providers:
+      deezer_id: 55074011
+      isrc: NLF711203806
+    bpm: 130.8
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: deadmau5-strobe-radio-edit
+    title: Strobe (Radio Edit)
+    artist_display: Deadmau5
+    providers:
+      deezer_id: 5150299
+      isrc: GBTDG0900152
+    bpm: 128
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: talamanca-roald-velden-morrison-kiers-savannah-mixed
+    title: Savannah (Mixed)
+    artist_display: Talamanca, Roald Velden, Morrison Kiers
+    providers:
+      deezer_id: 1359056102
+      isrc: US83Z1798319
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: eric-prydz-generate
+    title: Generate
+    artist_display: Eric Prydz
+    providers:
+      deezer_id: 118585318
+      isrc: GBUM71507634
+    bpm: 126.8
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Eric Prydz'
+  - id: swedish-house-mafia-one-radio-edit
+    title: One (Radio Edit)
+    artist_display: Swedish House Mafia
+    providers:
+      deezer_id: 6588200
+      isrc: GBAAA1000110
+    bpm: 166.7
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: bedrock-john-digweed-nick-muir-marsh-heaven-scent-marsh-remi
     title: Heaven Scent (Marsh Remix)
     artist_display: Bedrock, John Digweed, Nick Muir, Marsh
     providers:
       deezer_id: 3207589661
       isrc: GBEPM2502145
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: John Digweed'
-  - id: guy-j-cosmos
-    title: Cosmos
-    artist_display: Guy J
-    providers:
-      deezer_id: 2515626371
-      isrc: DEXO32325736
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Guy J'
-  - id: hernan-cattaneo-marcelo-vasami-scope
-    title: Scope
-    artist_display: Hernan Cattaneo, Marcelo Vasami
-    providers:
-      deezer_id: 1474597772
-      isrc: AUXN21919105
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Hernan Cattaneo'
-  - id: john-digweed-marc-romboy-nick-muir-sigani-meomchun
-    title: Sigani Meomchun
-    artist_display: John Digweed, Marc Romboy, Nick Muir
-    providers:
-      deezer_id: 3474843081
-      isrc: GBEPM2502199
     preview_duration: 30
     labels:
       - subgenre: progressive-house
@@ -67,20 +175,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Hernan Cattaneo'
-  - id: eric-prydz-generate
-    title: Generate
-    artist_display: Eric Prydz
-    providers:
-      deezer_id: 118585318
-      isrc: GBUM71507634
-    bpm: 126.8
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Eric Prydz'
   - id: juan-pablo-torrez-kamilo-sanclemente-hernan-cattaneo-marcelo
     title: Deep Truth (Hernan Cattaneo & Marcelo Vasami Extended Mix)
     artist_display: Juan Pablo Torrez, Kamilo Sanclemente, Hernan Cattaneo, Marcelo Vasami
@@ -162,61 +256,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: chicane-moya-brennan-saltwater
-    title: Saltwater
-    artist_display: Chicane, Moya Brennan
-    providers:
-      deezer_id: 55074011
-      isrc: NLF711203806
-    bpm: 130.8
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: deadmau5-strobe-radio-edit
-    title: Strobe (Radio Edit)
-    artist_display: Deadmau5
-    providers:
-      deezer_id: 5150299
-      isrc: GBTDG0900152
-    bpm: 128
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: pryda-shadows
-    title: Shadows
-    artist_display: Pryda
-    providers:
-      deezer_id: 28883201
-      isrc: GB6CM1200001
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: swedish-house-mafia-one-radio-edit
-    title: One (Radio Edit)
-    artist_display: Swedish House Mafia
-    providers:
-      deezer_id: 6588200
-      isrc: GBAAA1000110
-    bpm: 166.7
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: rnx-utah-mixed
     title: Utah (Mixed)
     artist_display: RNX
@@ -230,12 +269,38 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: vintage-and-morelli-aurora
-    title: Aurora
-    artist_display: Vintage & Morelli
+  - id: guy-j-cosmos
+    title: Cosmos
+    artist_display: Guy J
     providers:
-      deezer_id: 1359056512
-      isrc: US83Z1783079
+      deezer_id: 2515626371
+      isrc: DEXO32325736
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Guy J'
+  - id: hernan-cattaneo-marcelo-vasami-scope
+    title: Scope
+    artist_display: Hernan Cattaneo, Marcelo Vasami
+    providers:
+      deezer_id: 1474597772
+      isrc: AUXN21919105
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Hernan Cattaneo'
+  - id: protoculture-in-bloom
+    title: In Bloom
+    artist_display: Protoculture
+    providers:
+      deezer_id: 2721754832
+      isrc: UKU932422904
     preview_duration: 30
     labels:
       - subgenre: progressive-house
@@ -243,12 +308,12 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: talamanca-roald-velden-morrison-kiers-savannah-mixed
-    title: Savannah (Mixed)
-    artist_display: Talamanca, Roald Velden, Morrison Kiers
+  - id: ltn-ghostbeat-through-the-darkness
+    title: Through The Darkness
+    artist_display: LTN, Ghostbeat
     providers:
-      deezer_id: 1359056102
-      isrc: US83Z1798319
+      deezer_id: 1359006712
+      isrc: US83Z2013696
     preview_duration: 30
     labels:
       - subgenre: progressive-house
@@ -256,6 +321,16 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: john-digweed-marc-romboy-nick-muir-sigani-meomchun
+    title: Sigani Meomchun
+    artist_display: John Digweed, Marc Romboy, Nick Muir
+    providers:
+      deezer_id: 3474843081
+      isrc: GBEPM2502199
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: John Digweed'
   - id: chris-lake-sebastien-leger-aqualight
     title: Aqualight
     artist_display: Chris Lake, Sébastien Léger

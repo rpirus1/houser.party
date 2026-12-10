@@ -2,6 +2,33 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: low-steppa-thijs-koning-the-dub-24
+    title: The Dub 24
+    artist_display: Low Steppa, Thijs Koning
+    providers:
+      deezer_id: 3167277311
+      isrc: GBKQU2500175
+    preview_duration: 30
+    labels:
+      - subgenre: uk-garage
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: sweet-female-attitude-sunship-flowers-sunship-edit
+    title: Flowers (Sunship Edit)
+    artist_display: Sweet Female Attitude, Sunship
+    providers:
+      deezer_id: 106807216
+      isrc: GBCMH0000026
+    bpm: 131.7
+    preview_duration: 30
+    labels:
+      - subgenre: uk-garage
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: mj-cole-nova-caspar-jay-dee-sincere-re-cue-d
     title: Sincere (Re-Cue'D)
     artist_display: MJ Cole, Nova Caspar, Jay Dee
@@ -180,20 +207,6 @@ tracks:
     providers:
       deezer_id: 3722163792
       isrc: US23A9062089
-    preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: sweet-female-attitude-sunship-flowers-sunship-edit
-    title: Flowers (Sunship Edit)
-    artist_display: Sweet Female Attitude, Sunship
-    providers:
-      deezer_id: 106807216
-      isrc: GBCMH0000026
-    bpm: 131.7
     preview_duration: 30
     labels:
       - subgenre: uk-garage

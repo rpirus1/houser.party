@@ -346,6 +346,32 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: hatiras-sebb-junior-gravitate-edit
+    title: Gravitate (Edit)
+    artist_display: Hatiras, Sebb Junior
+    providers:
+      deezer_id: 1157823452
+      isrc: QMBZ92074431
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: rene-amesz-leiiya-into-the-dark-extended-mix
+    title: Into The Dark (Extended Mix)
+    artist_display: René Amesz, LEIIYA
+    providers:
+      deezer_id: 3079766781
+      isrc: GBJAJ2401549
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: ron-trent-magic-is
     title: Magic Is
     artist_display: Ron Trent
