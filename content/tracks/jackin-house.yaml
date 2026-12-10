@@ -145,6 +145,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: leyo-sweat
+    title: Sweat
+    artist_display: Leyo
+    providers:
+      deezer_id: 3274481651
+      isrc: GBKQU2522771
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: pyralis-want-me
     title: Want Me
     artist_display: Pyralis
@@ -229,19 +242,6 @@ tracks:
     providers:
       deezer_id: 69956741
       isrc: QMLA71300087
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: leyo-sweat
-    title: Sweat
-    artist_display: Leyo
-    providers:
-      deezer_id: 3274481651
-      isrc: GBKQU2522771
     preview_duration: 30
     labels:
       - subgenre: jackin-house
