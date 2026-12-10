@@ -119,6 +119,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Tinlicker'
+  - id: yotto-dakota-deep-dive
+    title: Deep Dive
+    artist_display: YOTTO, Dakota
+    providers:
+      deezer_id: 4160548372
+      isrc: NLF712604553
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Yotto'
   - id: eli-and-fur-strange
     title: Strange
     artist_display: Eli & Fur
@@ -223,19 +236,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Eli & Fur'
-  - id: yotto-dakota-deep-dive
-    title: Deep Dive
-    artist_display: YOTTO, Dakota
-    providers:
-      deezer_id: 4160548372
-      isrc: NLF712604553
-    preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Yotto'
   - id: eli-and-fur-nils-hoffmann-otherside-nils-hoffmann-remix
     title: Otherside (Nils Hoffmann Remix)
     artist_display: Eli & Fur, Nils Hoffmann
