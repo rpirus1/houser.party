@@ -2,19 +2,6 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
-  - id: lee-burridge-lost-desert-junior-lingala
-    title: Lingala
-    artist_display: Lee Burridge, Lost Desert, Junior
-    providers:
-      deezer_id: 2195518787
-      isrc: GBJX36116008
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Lee Burridge'
   - id: lee-burridge-lost-desert-ash-and-ember-extended-mix
     title: Ash & Ember (Extended Mix)
     artist_display: Lee Burridge, Lost Desert
@@ -277,6 +264,16 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: lee-burridge-lost-desert-junior-lingala
+    title: Lingala
+    artist_display: Lee Burridge, Lost Desert, Junior
+    providers:
+      deezer_id: 2195518787
+      isrc: GBJX36116008
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Lee Burridge'
   - id: moblack-bedouin-feki-station-salif-keita-mandjou
     title: Mandjou
     artist_display: MoBlack, Bedouin, Feki Station, Salif Keita
