@@ -378,8 +378,11 @@ tracks:
       deezer_id: 140895679
       isrc: FR96X1508946
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'From Deezer album: Nu Disco, Vol. 1'
   - id: lindstrom-christabelle-lovesick
     title: Lovesick
