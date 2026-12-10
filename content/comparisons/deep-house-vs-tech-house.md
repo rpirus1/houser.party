@@ -16,7 +16,6 @@ cues:
     side: b
   - text: Short repeated vocal phrases in both, smooth in deep, chopped in tech.
     side: both
-track_a: kerri-chandler-dennis-quin-troy-denari-you-are-in-my-system
 track_b: wade-patrick-topping-rule-number-1
 status: reviewed
 ---
