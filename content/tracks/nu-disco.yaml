@@ -352,17 +352,6 @@ tracks:
     labels: []
     status: candidate
     notes: 'Anchor artist: Prins Thomas'
-  - id: joey-negro-dave-lee-the-sunburst-band-angela-johnson-in-the
-    title: In The Thick of It (Album Mix)
-    artist_display: Joey Negro, Dave Lee, The Sunburst Band, Angela Johnson
-    providers:
-      deezer_id: 357859531
-      isrc: GBPKF1200079
-    bpm: 123.1
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: Joey Negro'
   - id: anton-ishutin-irina-makosh-devil-in-my-head
     title: Devil in My Head
     artist_display: Anton Ishutin, Irina Makosh
