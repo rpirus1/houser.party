@@ -93,6 +93,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Eli & Fur'
+  - id: ben-bohmer-panama-jamesjamesjames-weightless-jamesjamesjames
+    title: Weightless (jamesjamesjames Remix)
+    artist_display: Ben Böhmer, Panama, jamesjamesjames
+    providers:
+      deezer_id: 2471717361
+      isrc: AUFF02100039
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Ben Böhmer'
   - id: lane-8-kasablanca-you
     title: You
     artist_display: Lane 8, Kasablanca
@@ -262,19 +275,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Tinlicker'
-  - id: ben-bohmer-panama-jamesjamesjames-weightless-jamesjamesjames
-    title: Weightless (jamesjamesjames Remix)
-    artist_display: Ben Böhmer, Panama, jamesjamesjames
-    providers:
-      deezer_id: 2471717361
-      isrc: AUFF02100039
-    preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Ben Böhmer'
   - id: bedouin-iveta-mukuchyan-notre-dame-make-me-feel-notre-dame-r
     title: Make Me Feel (Notre Dame Remix)
     artist_display: Bedouin, Iveta Mukuchyan, Notre Dame
