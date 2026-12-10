@@ -350,7 +350,7 @@ tracks:
       isrc: NOSTS1800310
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Prins Thomas'
   - id: joey-negro-the-sunburst-band-everyday
     title: Everyday
