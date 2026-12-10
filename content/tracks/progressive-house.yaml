@@ -2,6 +2,19 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: elypsis-constellations
+    title: Constellations
+    artist_display: Elypsis
+    providers:
+      deezer_id: 1204615782
+      isrc: CA6D22000515
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: chicane-moya-brennan-saltwater
     title: Saltwater
     artist_display: Chicane, Moya Brennan
@@ -327,19 +340,6 @@ tracks:
     providers:
       deezer_id: 1359006712
       isrc: US83Z2013696
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: elypsis-constellations
-    title: Constellations
-    artist_display: Elypsis
-    providers:
-      deezer_id: 1204615782
-      isrc: CA6D22000515
     preview_duration: 30
     labels:
       - subgenre: progressive-house
