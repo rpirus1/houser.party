@@ -250,11 +250,8 @@ tracks:
       deezer_id: 3474843081
       isrc: GBEPM2502199
     preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
+    labels: []
+    status: candidate
     notes: 'Anchor artist: John Digweed'
   - id: chris-lake-sebastien-leger-aqualight
     title: Aqualight
