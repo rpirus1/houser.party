@@ -394,6 +394,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: mass-digital-cafe-de-anatolia-thoughts-of-u
+    title: Thoughts of U
+    artist_display: Mass Digital, Cafe De Anatolia
+    providers:
+      deezer_id: 2005191487
+      isrc: US83Z2236396
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: lee-burridge-lost-desert-junior-lingala
     title: Lingala
     artist_display: Lee Burridge, Lost Desert, Junior
