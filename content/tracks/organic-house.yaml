@@ -274,16 +274,6 @@ tracks:
     labels: []
     status: candidate
     notes: 'Anchor artist: Lee Burridge'
-  - id: moblack-bedouin-feki-station-salif-keita-mandjou
-    title: Mandjou
-    artist_display: MoBlack, Bedouin, Feki Station, Salif Keita
-    providers:
-      deezer_id: 4159334302
-      isrc: FRUM72601739
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: Bedouin'
   - id: sebastien-leger-extassy
     title: Extassy
     artist_display: Sébastien Léger
