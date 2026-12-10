@@ -106,19 +106,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: buogo-mood-child-older
-    title: Older
-    artist_display: Buogo, Mood Child
-    providers:
-      deezer_id: 4332013722
-      isrc: GBLV62611020
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: lefti-muchacho
     title: Muchacho
     artist_display: Lefti
@@ -333,6 +320,19 @@ tracks:
     providers:
       deezer_id: 4315307092
       isrc: ITBHZ1301251
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: buogo-mood-child-older
+    title: Older
+    artist_display: Buogo, Mood Child
+    providers:
+      deezer_id: 4332013722
+      isrc: GBLV62611020
     preview_duration: 30
     labels:
       - subgenre: jackin-house
