@@ -94,6 +94,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Kerri Chandler'
+  - id: alex-bone-snog
+    title: Snog
+    artist_display: Alex Bone
+    providers:
+      deezer_id: 2829664982
+      isrc: QZNWR2472223
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: kerri-chandler-lady-linn-you-get-lost-in-it-the-warehouse-pr
     title: You Get Lost In It [The Warehouse Project] (Full Vocal Main Mix)
     artist_display: Kerri Chandler, Lady Linn
@@ -313,19 +326,6 @@ tracks:
     providers:
       deezer_id: 2951338681
       isrc: USRE12400439
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: alex-bone-snog
-    title: Snog
-    artist_display: Alex Bone
-    providers:
-      deezer_id: 2829664982
-      isrc: QZNWR2472223
     preview_duration: 30
     labels:
       - subgenre: deep-house
