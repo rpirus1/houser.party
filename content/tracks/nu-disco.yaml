@@ -319,6 +319,69 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Todd Terje'
+  - id: lindstrom-algorytme
+    title: Algorytme
+    artist_display: Lindstrøm
+    providers:
+      deezer_id: 4314837562
+      isrc: NOFEE1602010
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Lindstrøm'
+  - id: prins-thomas-matt-karmil-biosphere-andre-bratten-gigi-masin
+    title: Morals / With Their Paddles in a Puddle / Minor Misconception / Planetarium (Gigi Masin Remix) (Remix)
+    artist_display: Prins Thomas, Matt Karmil, Biosphere, Andre Bratten, Gigi Masin
+    providers:
+      deezer_id: 878467982
+      isrc: NOSTS1800310
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Prins Thomas'
+  - id: joey-negro-dave-lee-the-sunburst-band-angela-johnson-in-the
+    title: In The Thick of It (Album Mix)
+    artist_display: Joey Negro, Dave Lee, The Sunburst Band, Angela Johnson
+    providers:
+      deezer_id: 357859531
+      isrc: GBPKF1200079
+    bpm: 123.1
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Joey Negro'
+  - id: kate-stein-lord-fascinator-aeroplane-fascinator-asteroid-aer
+    title: Asteroid (Aeroplane Remix)
+    artist_display: Kate Stein, Lord Fascinator, Aeroplane, Fascinator
+    providers:
+      deezer_id: 3431384751
+      isrc: BEN582500004
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Aeroplane'
+  - id: anton-ishutin-irina-makosh-devil-in-my-head
+    title: Devil in My Head
+    artist_display: Anton Ishutin, Irina Makosh
+    providers:
+      deezer_id: 140895677
+      isrc: FR2X41407441
+    bpm: 111.4
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'From Deezer album: Nu Disco, Vol. 1'
+  - id: joey-negro-the-sunburst-band-everyday
+    title: Everyday
+    artist_display: Joey Negro, The Sunburst Band
+    providers:
+      deezer_id: 85447020
+      isrc: GBPKF0600202
+    bpm: 105.2
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: "Anchor artist: Joey Negro; Deezer BPM 105.2 is outside this style's 115–125 (possibly a half/double-time or detection error)"
   - id: lindstrom-i-feel-space
     title: I Feel Space
     artist_display: Lindstrøm
