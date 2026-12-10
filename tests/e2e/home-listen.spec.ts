@@ -199,6 +199,30 @@ test.describe('home listening strip (phone)', () => {
     await expect.poll(() => playingSrcs(page)).toEqual([urlFor(k0)]);
   });
 
+  // PROTOTYPE: pick one before merge. Each `?p=` progress variant draws its own indicator.
+  for (const [query, indicator] of [
+    ['', '[data-testid="progress-fill"]'],
+    ['?p=1', '[data-testid="progress-fill"]'],
+    ['?p=2', '[data-testid="progress-trace"]'],
+    ['?p=3', '[data-testid="progress-ticks"]'],
+    ['?p=4', '.listen-print-muted'],
+  ] as const) {
+    test(`progress variant ${query || 'default (p1)'} shows its indicator`, async ({ page }) => {
+      await mockNetwork(page);
+      await page.goto(`/${query}`);
+      await strip(page).scrollIntoViewIfNeeded();
+      await expect(strip(page)).toHaveAttribute('data-enhanced', '');
+      await sound(page).click();
+      const card = strip(page).locator(':scope > li[data-focused]');
+      await expect(card).toHaveAttribute('data-listening', '');
+      await expect(card.locator(indicator)).toHaveCount(1);
+      await expect(card.locator(indicator)).toBeVisible();
+      expect(
+        Number(await card.evaluate((el) => el.style.getPropertyValue('--p'))),
+      ).toBeGreaterThanOrEqual(0);
+    });
+  }
+
   test('a card is still a plain link', async ({ page }) => {
     await open(page);
     const first = strip(page).locator(':scope > li').first();
