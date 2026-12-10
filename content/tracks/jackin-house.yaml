@@ -340,6 +340,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: disko-cream-flashback
+    title: Flashback
+    artist_display: disko Cream
+    providers:
+      deezer_id: 2030004117
+      isrc: GBKQU2228092
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: cajmere-dajae-satisfy-original-mix
     title: Satisfy (Original Mix)
     artist_display: Cajmere, Dajaé
