@@ -1,11 +1,13 @@
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { check, resolveConfig } from 'prettier';
 import { afterEach, describe, expect, it } from 'vitest';
-import { parse as parseYaml } from 'yaml';
+import { parse as parseYaml, parseDocument } from 'yaml';
 import { trackFileSchema } from '../src/core/content-schema';
 import { changedEntries } from './lib/entries';
 import { run } from './find-candidates';
+import { normalizeDir } from './normalize-tracks';
 import type { DeezerApi, DeezerTopTrack } from './lib/candidates';
 
 const dirs: string[] = [];
@@ -385,5 +387,54 @@ describe('existing entries stay byte-identical', () => {
       }),
     ).rejects.toThrow(/layout this check cannot read/);
     expect(readFileSync(fileOf(dir), 'utf8')).toBe(flow);
+  });
+});
+
+describe('what the workflow commits passes prettier --check', () => {
+  it('after every mode and normalize-tracks, with awkward titles', async () => {
+    const dir = contentCopy();
+    writeFileSync(
+      path.join(dir, 'tracks', '_sources.yaml'),
+      `${slug}:\n  deezer_playlists:\n    - id: 500\n      title: List 500\n  deezer_albums:\n    - id: 600\n      title: Album 600\n`,
+    );
+    const awkward = (id: number, title: string, artist = 'X') => mk(id, title, artist);
+    const api = fakeApi({
+      top: [
+        awkward(11, 'Colon: Title #1', 'Example Artist One'),
+        awkward(12, 'It\'s "Quoted"', 'Example Artist One'),
+      ],
+      playlists: { 500: [awkward(21, 'Yes', 'No'), awkward(22, '123', 'Null')] },
+      albums: {
+        600: [awkward(31, '- dash start', 'A One'), awkward(32, 'Trailing colon:', 'A Two')],
+      },
+      search: { 'artist:"List" track:"Hash # Title"': [awkward(41, 'Hash # Title', 'List')] },
+    });
+    for (const mode of ['artists', 'playlists'] as const) {
+      await run({ contentDir: dir, slugs: [slug], mode, add: 4, limit: 99, dryRun: false, api });
+    }
+    await run({
+      contentDir: dir,
+      slugs: [slug],
+      mode: 'list',
+      listText: 'List – Hash # Title',
+      limit: 99,
+      dryRun: false,
+      api,
+    });
+    normalizeDir(path.join(dir, 'tracks'), { write: true });
+
+    const file = fileOf(dir);
+    expect(idsIn(dir).length).toBeGreaterThan(5);
+    // The temp copy has no config of its own: use the repo's, as the real files get.
+    const repoFile = path.resolve(import.meta.dirname, '../content/tracks', `${slug}.yaml`);
+    const options = { ...(await resolveConfig(repoFile)), filepath: repoFile };
+    const text = readFileSync(file, 'utf8');
+    if (!(await check(text, options))) {
+      const { format } = await import('prettier');
+      expect(text).toBe(await format(text, options));
+    }
+    expect(await check(text, options)).toBe(true);
+    // ... and the yaml library leaves it unchanged, as curate.test.ts requires of every track file.
+    expect(parseDocument(text).toString({ lineWidth: 0, singleQuote: true })).toBe(text);
   });
 });

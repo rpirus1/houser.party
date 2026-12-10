@@ -17,9 +17,11 @@ describe('_sources.yaml edits', () => {
     ]);
     expect(readSources(three, 'deep-house')).toEqual([al(200, 'Deep')]);
     expect(three).toContain('deezer_albums:');
-    // Only the new line (and its key) differs from the file before.
-    const a = two.split('\n');
-    expect(three.split('\n').filter((l) => !a.includes(l))).toHaveLength(1);
+    // Everything that was there stays, line for line; only the new album is added.
+    const before = two.split('\n');
+    const after = three.split('\n');
+    expect(before.every((l) => after.includes(l))).toBe(true);
+    expect(after.filter((l) => !before.includes(l))).toHaveLength(2);
   });
 
   it('a playlist and an album may share a number; the same source twice is a no-op', () => {
