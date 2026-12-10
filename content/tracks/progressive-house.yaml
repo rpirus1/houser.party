@@ -30,6 +30,20 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: swedish-house-mafia-one-radio-edit
+    title: One (Radio Edit)
+    artist_display: Swedish House Mafia
+    providers:
+      deezer_id: 6588200
+      isrc: GBAAA1000110
+    bpm: 166.7
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: bedrock-john-digweed-nick-muir-marsh-heaven-scent-marsh-remi
     title: Heaven Scent (Marsh Remix)
     artist_display: Bedrock, John Digweed, Nick Muir, Marsh
@@ -157,20 +171,6 @@ tracks:
     providers:
       deezer_id: 28883201
       isrc: GB6CM1200001
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: swedish-house-mafia-one-radio-edit
-    title: One (Radio Edit)
-    artist_display: Swedish House Mafia
-    providers:
-      deezer_id: 6588200
-      isrc: GBAAA1000110
-    bpm: 166.7
     preview_duration: 30
     labels:
       - subgenre: progressive-house
