@@ -201,6 +201,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: gennaro-so-good-heat-mix
+    title: So Good (Heat Mix)
+    artist_display: GENNARO
+    providers:
+      deezer_id: 2868641462
+      isrc: GBKQU2464060
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: ricardo-villalobos-max-loderbauer-recat
     title: Recat
     artist_display: Ricardo Villalobos, Max Loderbauer
