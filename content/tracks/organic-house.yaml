@@ -381,6 +381,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: kazko-sun-dance
+    title: Sun Dance
+    artist_display: KAZKO
+    providers:
+      deezer_id: 2037307927
+      isrc: US83Z2236919
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: lee-burridge-lost-desert-junior-lingala
     title: Lingala
     artist_display: Lee Burridge, Lost Desert, Junior
