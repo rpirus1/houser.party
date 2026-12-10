@@ -252,6 +252,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: grant-nelson-solara-last-dance-club-mix
+    title: Last Dance (Club Mix)
+    artist_display: Grant Nelson, Solara
+    providers:
+      deezer_id: 831432032
+      isrc: GBDAP1910251
+    preview_duration: 30
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: frankie-knuckles-director-s-cut-eric-kupper-b-slade-dj-meme
     title: You Make Me Feel (Mighty Real) (DJ Meme's Mix of Epic Proportions)
     artist_display: Frankie Knuckles, Director's Cut, Eric Kupper, B. Slade, DJ Meme
