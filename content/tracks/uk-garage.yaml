@@ -2,6 +2,19 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: low-steppa-thijs-koning-the-dub-24
+    title: The Dub 24
+    artist_display: Low Steppa, Thijs Koning
+    providers:
+      deezer_id: 3167277311
+      isrc: GBKQU2500175
+    preview_duration: 30
+    labels:
+      - subgenre: uk-garage
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: mj-cole-nova-caspar-jay-dee-sincere-re-cue-d
     title: Sincere (Re-Cue'D)
     artist_display: MJ Cole, Nova Caspar, Jay Dee
@@ -261,19 +274,6 @@ tracks:
     providers:
       deezer_id: 3157820201
       isrc: NL8RL2426145
-    preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: low-steppa-thijs-koning-the-dub-24
-    title: The Dub 24
-    artist_display: Low Steppa, Thijs Koning
-    providers:
-      deezer_id: 3167277311
-      isrc: GBKQU2500175
     preview_duration: 30
     labels:
       - subgenre: uk-garage
