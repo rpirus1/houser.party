@@ -54,19 +54,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: gramophonedzie-why-don-t-you-radio-edit
-    title: Why Don't You (Radio Edit)
-    artist_display: Gramophonedzie
-    providers:
-      deezer_id: 1233569372
-      isrc: GBAAA0900967
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: junior-sanchez-da-groove
     title: Da Groove
     artist_display: Junior Sanchez
@@ -320,6 +307,19 @@ tracks:
     providers:
       deezer_id: 3855512201
       isrc: GBKQU2619216
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: gramophonedzie-why-don-t-you-radio-edit
+    title: Why Don't You (Radio Edit)
+    artist_display: Gramophonedzie
+    providers:
+      deezer_id: 1233569372
+      isrc: GBAAA0900967
     preview_duration: 30
     labels:
       - subgenre: jackin-house
