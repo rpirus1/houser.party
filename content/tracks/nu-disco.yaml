@@ -2,19 +2,6 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
-  - id: todd-terje-inspector-norse
-    title: Inspector Norse
-    artist_display: Todd Terje
-    providers:
-      deezer_id: 1855675487
-      isrc: NOSTS1219010
-    preview_duration: 30
-    labels:
-      - subgenre: nu-disco
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Todd Terje'
   - id: aeroplane-purple-disco-machine-sambal
     title: Sambal
     artist_display: Aeroplane, Purple Disco Machine
@@ -319,6 +306,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: todd-terje-inspector-norse
+    title: Inspector Norse
+    artist_display: Todd Terje
+    providers:
+      deezer_id: 1855675487
+      isrc: NOSTS1219010
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Todd Terje'
   - id: lindstrom-i-feel-space
     title: I Feel Space
     artist_display: Lindstrøm
