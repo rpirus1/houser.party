@@ -2,6 +2,19 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: ben-bohmer-jonah-caught-up-in-the-fire
+    title: Caught Up In The Fire
+    artist_display: Ben Böhmer, Jonah
+    providers:
+      deezer_id: 3629161832
+      isrc: GBCFB2500533
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Ben Böhmer'
   - id: lane-8-kasbo-bjoern-world-is-mine
     title: World Is Mine
     artist_display: Lane 8, Kasbo, Bjoern
@@ -80,19 +93,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Tinlicker'
-  - id: ben-bohmer-jonah-caught-up-in-the-fire
-    title: Caught Up In The Fire
-    artist_display: Ben Böhmer, Jonah
-    providers:
-      deezer_id: 3629161832
-      isrc: GBCFB2500533
-    preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Ben Böhmer'
   - id: eli-and-fur-strange
     title: Strange
     artist_display: Eli & Fur
