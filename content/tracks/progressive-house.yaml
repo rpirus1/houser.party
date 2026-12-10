@@ -321,6 +321,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: ltn-ghostbeat-through-the-darkness
+    title: Through The Darkness
+    artist_display: LTN, Ghostbeat
+    providers:
+      deezer_id: 1359006712
+      isrc: US83Z2013696
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: john-digweed-marc-romboy-nick-muir-sigani-meomchun
     title: Sigani Meomchun
     artist_display: John Digweed, Marc Romboy, Nick Muir
