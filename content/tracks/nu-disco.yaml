@@ -110,6 +110,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Aeroplane'
+  - id: stardust-benjamin-diamond-alan-braxe-thomas-bangalter-music
+    title: Music Sounds Better With You
+    artist_display: Stardust, Benjamin Diamond, Alan Braxe, Thomas Bangalter
+    providers:
+      deezer_id: 695110932
+      isrc: FR11Q9800000
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: massimo-voci-everybody-in-the-club-crying
     title: Everybody In The Club Crying
     artist_display: Massimo Voci
@@ -155,19 +168,6 @@ tracks:
     providers:
       deezer_id: 3155963371
       isrc: GBAMY9900002
-    preview_duration: 30
-    labels:
-      - subgenre: nu-disco
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: stardust-benjamin-diamond-alan-braxe-thomas-bangalter-music
-    title: Music Sounds Better With You
-    artist_display: Stardust, Benjamin Diamond, Alan Braxe, Thomas Bangalter
-    providers:
-      deezer_id: 695110932
-      isrc: FR11Q9800000
     preview_duration: 30
     labels:
       - subgenre: nu-disco
