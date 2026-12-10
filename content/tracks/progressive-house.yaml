@@ -41,6 +41,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: pryda-allein
+    title: Allein
+    artist_display: Pryda
+    providers:
+      deezer_id: 28883331
+      isrc: GB6CM1200011
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: chicane-moya-brennan-saltwater
     title: Saltwater
     artist_display: Chicane, Moya Brennan
@@ -301,19 +314,6 @@ tracks:
     providers:
       deezer_id: 2123995377
       isrc: NLF712207543
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: pryda-allein
-    title: Allein
-    artist_display: Pryda
-    providers:
-      deezer_id: 28883331
-      isrc: GB6CM1200011
     preview_duration: 30
     labels:
       - subgenre: progressive-house
