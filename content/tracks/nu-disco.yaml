@@ -345,6 +345,46 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Lindstrøm'
+  - id: oden-and-fatzo-lauren-i-can-t-stay-forever
+    title: Lauren (I Can't Stay Forever)
+    artist_display: Oden & Fatzo
+    providers:
+      deezer_id: 1498985822
+      isrc: DEE862102011
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'From Deezer playlist: Nu Disco | Ministry of Sound'
+  - id: duck-sauce-a-trak-armand-van-helden-ask-me
+    title: Ask Me
+    artist_display: Duck Sauce, A-Trak, Armand Van Helden
+    providers:
+      deezer_id: 3157769221
+      isrc: QM4TW2177532
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'From Deezer playlist: Nu Disco | Ministry of Sound'
+  - id: ffunk-about-you
+    title: About You
+    artist_display: Ffunk
+    providers:
+      deezer_id: 140895679
+      isrc: FR96X1508946
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'From Deezer album: Nu Disco, Vol. 1'
+  - id: lindstrom-christabelle-lovesick
+    title: Lovesick
+    artist_display: Lindstrøm, Christabelle
+    providers:
+      deezer_id: 581164852
+      isrc: NOFEE0902020
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Lindstrøm'
   - id: prins-thomas-matt-karmil-biosphere-andre-bratten-gigi-masin
     title: Morals / With Their Paddles in a Puddle / Minor Misconception / Planetarium (Gigi Masin Remix) (Remix)
     artist_display: Prins Thomas, Matt Karmil, Biosphere, Andre Bratten, Gigi Masin
