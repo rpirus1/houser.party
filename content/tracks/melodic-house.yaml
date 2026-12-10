@@ -314,6 +314,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: avoure-aura
+    title: Aura
+    artist_display: Avoure
+    providers:
+      deezer_id: 854974082
+      isrc: FR96X1894878
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: camelphat-artbat-rhodes-for-a-feeling-feat-rhodes
     title: For a Feeling (feat. RHODES)
     artist_display: CAMELPHAT, Artbat, Rhodes
