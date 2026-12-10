@@ -55,6 +55,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: sllash-and-doppe-bekaboo
+    title: Bekaboo
+    artist_display: Sllash & Doppe
+    providers:
+      deezer_id: 2347723645
+      isrc: DEY472370740
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: lee-burridge-lost-desert-ash-and-ember-extended-mix
     title: Ash & Ember (Extended Mix)
     artist_display: Lee Burridge, Lost Desert
@@ -165,19 +178,6 @@ tracks:
     providers:
       deezer_id: 3509827081
       isrc: QMDA72574550
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: sllash-and-doppe-bekaboo
-    title: Bekaboo
-    artist_display: Sllash & Doppe
-    providers:
-      deezer_id: 2347723645
-      isrc: DEY472370740
     preview_duration: 30
     labels:
       - subgenre: organic-house
