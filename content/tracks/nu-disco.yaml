@@ -16,6 +16,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Joey Negro'
+  - id: dave-lee-joey-negro-the-sunburst-band-the-reflex-the-secret
+    title: The Secret Life of Us (The Reflex Revision)
+    artist_display: Dave Lee, Joey Negro, The Sunburst Band, The Reflex
+    providers:
+      deezer_id: 1415894852
+      isrc: GBPKF1500025
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Joey Negro'
   - id: aeroplane-purple-disco-machine-sambal
     title: Sambal
     artist_display: Aeroplane, Purple Disco Machine
@@ -57,19 +70,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Aeroplane'
-  - id: dave-lee-joey-negro-the-sunburst-band-the-reflex-the-secret
-    title: The Secret Life of Us (The Reflex Revision)
-    artist_display: Dave Lee, Joey Negro, The Sunburst Band, The Reflex
-    providers:
-      deezer_id: 1415894852
-      isrc: GBPKF1500025
-    preview_duration: 30
-    labels:
-      - subgenre: nu-disco
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Joey Negro'
   - id: ben-westbeech-rahh-aeroplane-whatever-is-missing-in-you-aero
     title: Whatever Is Missing In You (Aeroplane Motion Mix)
     artist_display: Ben Westbeech, RAHH, Aeroplane
