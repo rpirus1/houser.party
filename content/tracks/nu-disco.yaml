@@ -319,6 +319,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Todd Terje'
+  - id: kate-stein-lord-fascinator-aeroplane-fascinator-asteroid-aer
+    title: Asteroid (Aeroplane Remix)
+    artist_display: Kate Stein, Lord Fascinator, Aeroplane, Fascinator
+    providers:
+      deezer_id: 3431384751
+      isrc: BEN582500004
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Aeroplane'
   - id: lindstrom-algorytme
     title: Algorytme
     artist_display: Lindstrøm
@@ -350,16 +363,6 @@ tracks:
     labels: []
     status: candidate
     notes: 'Anchor artist: Joey Negro'
-  - id: kate-stein-lord-fascinator-aeroplane-fascinator-asteroid-aer
-    title: Asteroid (Aeroplane Remix)
-    artist_display: Kate Stein, Lord Fascinator, Aeroplane, Fascinator
-    providers:
-      deezer_id: 3431384751
-      isrc: BEN582500004
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: Aeroplane'
   - id: anton-ishutin-irina-makosh-devil-in-my-head
     title: Devil in My Head
     artist_display: Anton Ishutin, Irina Makosh
