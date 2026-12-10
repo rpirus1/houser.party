@@ -301,6 +301,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: leyo-sweat
+    title: Sweat
+    artist_display: Leyo
+    providers:
+      deezer_id: 3274481651
+      isrc: GBKQU2522771
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: claude-vonstroke-deep-throat
     title: Deep Throat
     artist_display: Claude VonStroke
