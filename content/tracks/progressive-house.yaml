@@ -28,6 +28,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: ezequiel-arias-psychodelia
+    title: Psychodelia
+    artist_display: Ezequiel Arias
+    providers:
+      deezer_id: 4015284321
+      isrc: GBEWA2602250
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: chicane-moya-brennan-saltwater
     title: Saltwater
     artist_display: Chicane, Moya Brennan
@@ -301,19 +314,6 @@ tracks:
     providers:
       deezer_id: 28883331
       isrc: GB6CM1200011
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: ezequiel-arias-psychodelia
-    title: Psychodelia
-    artist_display: Ezequiel Arias
-    providers:
-      deezer_id: 4015284321
-      isrc: GBEWA2602250
     preview_duration: 30
     labels:
       - subgenre: progressive-house
