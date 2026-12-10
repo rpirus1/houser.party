@@ -303,6 +303,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: eleonora-underher-made-by-pete-calling-made-by-pete-remix
+    title: Calling (Made by Pete Remix)
+    artist_display: Eleonora, UNDERHER, Made By Pete
+    providers:
+      deezer_id: 1603989662
+      isrc: US83Z2151533
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: lee-burridge-lost-desert-junior-lingala
     title: Lingala
     artist_display: Lee Burridge, Lost Desert, Junior
