@@ -11,7 +11,16 @@
  * Worker edits it and the find-candidates script reads it. Edits go through the YAML Document, so
  * comments and the other subgenres' entries stay as they are.
  */
-import { isMap, isSeq, parse, parseDocument, type Document } from 'yaml';
+import {
+  YAMLMap,
+  isCollection,
+  isMap,
+  isSeq,
+  parse,
+  parseDocument,
+  visit,
+  type Document,
+} from 'yaml';
 import { type SourceKind } from './deezer-links';
 import { YAML_OPTIONS } from './yaml-edit';
 
@@ -59,10 +68,23 @@ const HEADER = `# Where "Find candidates" looks besides the anchor artists (P-01
 `;
 
 function doc(text: string | undefined): Document {
-  return parseDocument(text && text.trim() !== '' ? text : HEADER + '{}\n');
+  const d = parseDocument(text && text.trim() !== '' ? text : HEADER);
+  // A new file is a block map (the header comment, then keys), never `{}`.
+  if (d.contents === null) d.contents = new YAMLMap() as unknown as typeof d.contents;
+  return d;
 }
 
+/**
+ * Block style only. The file is checked by `prettier --check` in CI like any other, and Prettier
+ * writes block YAML: a flow map or sequence (how the first version wrote it, and what an older file
+ * on the curation branch may still contain) would fail the check. Every edit rewrites to block.
+ */
 function render(d: Document): string {
+  visit(d, {
+    Collection(_key, node) {
+      if (isCollection(node)) node.flow = false;
+    },
+  });
   return d.toString(YAML_OPTIONS);
 }
 
@@ -75,10 +97,16 @@ export function addSource(text: string | undefined, slug: string, p: SourceRef):
   }
   const d = doc(text);
   const node = d.createNode({ id: p.id, title: p.title });
-  if (isMap(node)) node.flow = true;
   const seq = d.getIn([slug, KEY[p.kind]], true);
   if (isSeq(seq)) seq.add(node);
-  else d.setIn([slug, KEY[p.kind]], d.createNode([node]));
+  else {
+    let entry = d.get(slug, true);
+    if (!isMap(entry)) {
+      entry = new YAMLMap();
+      d.set(slug, entry);
+    }
+    (entry as YAMLMap).set(KEY[p.kind], d.createNode([node]));
+  }
   return render(d);
 }
 
