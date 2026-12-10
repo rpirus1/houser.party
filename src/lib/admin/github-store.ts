@@ -23,6 +23,8 @@ import {
   type Snapshot,
   type SubgenreOverview,
 } from '../curate/snapshot';
+import { ghFailed } from './github-api';
+import { isTransientStatus, retryingFetch } from './retry';
 import { lightOverviewRow } from '../curate/known-index';
 
 export interface GitHubStoreOptions {
@@ -77,7 +79,7 @@ interface TreeEntry {
 }
 
 export function createGitHubStore(opts: GitHubStoreOptions): GitHubStore {
-  const doFetch = opts.fetch ?? fetch;
+  const doFetch = retryingFetch(opts.fetch ?? fetch);
   let expires: string | undefined;
 
   async function gh(path: string, accept = 'application/vnd.github+json'): Promise<Response> {
@@ -96,12 +98,14 @@ export function createGitHubStore(opts: GitHubStoreOptions): GitHubStore {
 
   /** Never includes the token or the response body. */
   const failed = (what: string, res: Response) =>
-    new CurateError(
-      502,
-      res.status === 401 || res.status === 403
-        ? `GitHub refused the token (${res.status}) while ${what}. Check GITHUB_TOKEN and its expiry.`
-        : `GitHub answered ${res.status} while ${what}.`,
-    );
+    isTransientStatus(res.status)
+      ? ghFailed(what, res)
+      : new CurateError(
+          502,
+          res.status === 401 || res.status === 403
+            ? `GitHub refused the token (${res.status}) while ${what}. Check GITHUB_TOKEN and its expiry.`
+            : `GitHub answered ${res.status} while ${what}.`,
+        );
 
   /** Entries of a directory at `ref`; `null` when the ref or the directory does not exist. */
   async function list(ref: string, dir: string): Promise<TreeEntry[] | null> {
