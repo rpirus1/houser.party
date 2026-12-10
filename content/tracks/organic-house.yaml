@@ -54,19 +54,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Bedouin'
-  - id: lee-burridge-matthew-dekay-fur-die-liebe
-    title: Für Die Liebe
-    artist_display: Lee Burridge, Matthew Dekay
-    providers:
-      deezer_id: 2208539407
-      isrc: DEDL81102461
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Lee Burridge'
   - id: bedouin-petra
     title: Petra
     artist_display: Bedouin
@@ -355,6 +342,16 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: lee-burridge-matthew-dekay-fur-die-liebe
+    title: Für Die Liebe
+    artist_display: Lee Burridge, Matthew Dekay
+    providers:
+      deezer_id: 2208539407
+      isrc: DEDL81102461
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Lee Burridge'
   - id: sebastien-leger-secret
     title: Secret
     artist_display: Sébastien Léger
