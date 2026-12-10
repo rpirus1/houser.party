@@ -330,17 +330,6 @@ tracks:
     labels: []
     status: candidate
     notes: 'Anchor artist: Ron Trent'
-  - id: moodymann-mahogany-brown
-    title: Mahogany Brown
-    artist_display: Moodymann
-    providers:
-      deezer_id: 447562752
-      isrc: GBEWK9800022
-    bpm: 119.8
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: Moodymann'
   - id: moodymann-wednesday-night-people
     title: Wednesday Night People
     artist_display: Moodymann
@@ -362,6 +351,17 @@ tracks:
     preview_duration: 30
     labels: []
     status: candidate
+    notes: 'Anchor artist: Moodymann'
+  - id: moodymann-mahogany-brown
+    title: Mahogany Brown
+    artist_display: Moodymann
+    providers:
+      deezer_id: 447562752
+      isrc: GBEWK9800022
+    bpm: 119.8
+    preview_duration: 30
+    labels: []
+    status: rejected
     notes: 'Anchor artist: Moodymann'
   - id: theo-parrish-maurissa-rose-it-s-out-of-your-control
     title: It's Out of Your Control
