@@ -353,6 +353,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: deadmau5-kaskade-john-summit-i-remember-john-summit-remix
+    title: I Remember (John Summit Remix)
+    artist_display: Deadmau5, Kaskade, John Summit
+    providers:
+      deezer_id: 2353878735
+      isrc: GBTDG1302722
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: camelphat-artbat-rhodes-for-a-feeling-feat-rhodes
     title: For a Feeling (feat. RHODES)
     artist_display: CAMELPHAT, Artbat, Rhodes
