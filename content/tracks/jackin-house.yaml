@@ -15,6 +15,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: matheo-velez-gimme-love
+    title: Gimme Love
+    artist_display: Matheo Velez
+    providers:
+      deezer_id: 4366967231
+      isrc: QZWDE2634060
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: cajmere-dajae-marco-lys-brighter-days-marco-lys-remix
     title: Brighter Days (Marco Lys Remix)
     artist_display: Cajmere, Dajaé, Marco Lys
@@ -112,19 +125,6 @@ tracks:
     providers:
       deezer_id: 4096994041
       isrc: US83Z2641280
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: matheo-velez-gimme-love
-    title: Gimme Love
-    artist_display: Matheo Velez
-    providers:
-      deezer_id: 4366967231
-      isrc: QZWDE2634060
     preview_duration: 30
     labels:
       - subgenre: jackin-house
