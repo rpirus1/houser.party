@@ -32,8 +32,13 @@ import { parseAction } from '../curate/action';
 import { CurateError, SLUG_RE } from '../curate/snapshot';
 import { verifyAccessJwt, type AccessDeps } from './access';
 import { createGitHubWriter } from './github-writer';
-import { parsePlaylistInput } from '../curate/sources';
-import { createCandidates, lookupPlaylist, validateStart } from './candidates';
+import {
+  LINK_ERROR,
+  parseSourceInput,
+  resolveShortLink,
+  type SourceKind,
+} from '../curate/deezer-links';
+import { createCandidates, lookupSource, validateStart } from './candidates';
 import { createPublisher } from './publish';
 
 export const ADMIN_API = '/api/admin';
@@ -150,28 +155,43 @@ export async function handleAdminRequest(
       if (src?.[1]) {
         const slug = src[1];
         if (!SLUG_RE.test(slug) || slug.startsWith('_')) return json(404, { error: 'Not found' });
+        // "kind" is the curator's choice for a bare id (default playlist); links carry their own.
+        const chosen = sent['kind'];
+        if (chosen !== undefined && chosen !== 'playlist' && chosen !== 'album') {
+          return json(400, { error: 'kind must be "playlist" or "album"' });
+        }
+        const bareKind: SourceKind = chosen ?? 'playlist';
         if (typeof sent['remove'] === 'number' && Number.isInteger(sent['remove'])) {
           return json(200, {
-            playlists: await writer.editSources(slug, { remove: sent['remove'] }),
+            playlists: await writer.editSources(slug, {
+              remove: { kind: bareKind, id: sent['remove'] },
+            }),
           });
         }
         const input = sent['add'];
-        if (typeof input !== 'string' || input.length > 300) {
-          return json(400, { error: 'add must be a Deezer playlist link or id' });
+        if (typeof input !== 'string' || input.length > 600) {
+          return json(400, { error: LINK_ERROR });
         }
-        const parsed = parsePlaylistInput(input);
+        const parsed = parseSourceInput(input);
         if (!parsed.ok) return json(400, { error: parsed.message });
-        const info = await lookupPlaylist(
-          deps.fetch ?? fetch,
-          parsed.id,
-          env.HOUSER_USER_AGENT || undefined,
-        );
+        const ua = env.HOUSER_USER_AGENT || undefined;
+        let kind: SourceKind;
+        let id: number;
+        if ('short' in parsed) {
+          const r = await resolveShortLink(deps.fetch ?? fetch, parsed.short, ua);
+          if (!r.ok) return json(400, { error: r.message });
+          ({ kind, id } = r);
+        } else {
+          kind = parsed.kind ?? bareKind;
+          id = parsed.id;
+        }
+        const info = await lookupSource(deps.fetch ?? fetch, kind, id, ua);
         const playlists = await writer.editSources(slug, {
-          add: { id: info.id, title: info.title },
+          add: { kind, id: info.id, title: info.title },
         });
         return json(200, {
           playlists,
-          added: { id: info.id, title: info.title, tracks: info.tracks },
+          added: { kind, id: info.id, title: info.title, tracks: info.tracks },
         });
       }
 

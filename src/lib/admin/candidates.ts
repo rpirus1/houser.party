@@ -11,6 +11,7 @@
  */
 import { CurateError, SLUG_RE } from '../curate/snapshot';
 import { FIND_MODES, MAX_LIST_LINES, type FindMode, type FindResult } from '../curate/find-result';
+import type { SourceKind } from '../curate/deezer-links';
 import { createGh, ghFailed, logRefusal, type Gh } from './github-api';
 
 export const WORKFLOW_FILE = 'find-candidates.yml';
@@ -193,42 +194,43 @@ export async function unzipSingleFile(buf: ArrayBuffer): Promise<string> {
   return new Response(stream).text();
 }
 
-export interface PlaylistInfo {
+export interface SourceInfo {
+  kind: SourceKind;
   id: number;
   title: string;
   tracks: number;
 }
 
 /**
- * Checks a playlist id with Deezer (`/playlist/{id}`) before it is saved, and returns its title so
- * the panel can show what was added. One subrequest.
+ * Checks a playlist or album id with Deezer (`/playlist/{id}`, `/album/{id}`) before it is saved,
+ * and returns its title so the panel can show what was added. One subrequest.
  */
-export async function lookupPlaylist(
+export async function lookupSource(
   doFetch: typeof fetch,
+  kind: SourceKind,
   id: number,
   userAgent?: string,
-): Promise<PlaylistInfo> {
+): Promise<SourceInfo> {
   let res: Response;
   try {
-    res = await doFetch(`https://api.deezer.com/playlist/${id}`, {
+    res = await doFetch(`https://api.deezer.com/${kind}/${id}`, {
       headers: userAgent ? { 'User-Agent': userAgent } : {},
     });
   } catch {
-    throw new CurateError(502, 'Could not reach Deezer to check the playlist. Try again.');
+    throw new CurateError(502, `Could not reach Deezer to check the ${kind}. Try again.`);
   }
-  if (!res.ok) throw new CurateError(502, `Deezer answered ${res.status} for that playlist.`);
+  if (!res.ok) throw new CurateError(502, `Deezer answered ${res.status} for that ${kind}.`);
   const body = (await res.json().catch(() => null)) as {
-    id?: number;
     title?: string;
     nb_tracks?: number;
     public?: boolean;
     error?: unknown;
   } | null;
   if (!body || body.error || typeof body.title !== 'string' || body.title === '') {
-    throw new CurateError(404, `Deezer has no playlist ${id}. Check the link.`);
+    throw new CurateError(404, `Deezer has no ${kind} ${id}. Check the link.`);
   }
-  if (body.public === false) {
+  if (kind === 'playlist' && body.public === false) {
     throw new CurateError(422, 'That playlist is private on Deezer. Make it public, then add it.');
   }
-  return { id, title: body.title.slice(0, 120), tracks: body.nb_tracks ?? 0 };
+  return { kind, id, title: body.title.slice(0, 120), tracks: body.nb_tracks ?? 0 };
 }

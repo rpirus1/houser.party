@@ -32,10 +32,10 @@ import { readTracks } from '../curate/yaml-edit';
 import { parsePairSlug } from '../../core/compare';
 import {
   SOURCES_FILE,
-  addPlaylist,
-  readPlaylists,
-  removePlaylist,
-  type PlaylistRef,
+  addSource,
+  readSources,
+  removeSource,
+  type SourceRef,
 } from '../curate/sources';
 import { setCompareTrack, type Side } from './compare-edit';
 import { buildCompareRow, scanner, topPlayable, type CompareRow } from './compare-rows';
@@ -62,13 +62,13 @@ export interface GitHubWriter extends CurateStore {
   reader(): Promise<GitHubStore>;
   /** Every published comparison with the track each side plays and the choices. */
   compareRows(): Promise<CompareRow[]>;
-  /** The Deezer playlists saved for a subgenre (content/tracks/_sources.yaml). */
-  sources(slug: string): Promise<PlaylistRef[]>;
-  /** Adds or removes one saved playlist: one commit, or none when nothing changes. */
+  /** The Deezer playlists and albums saved for a subgenre (content/tracks/_sources.yaml). */
+  sources(slug: string): Promise<SourceRef[]>;
+  /** Adds or removes one saved playlist or album: one commit, or none when nothing changes. */
   editSources(
     slug: string,
-    change: { add: PlaylistRef } | { remove: number },
-  ): Promise<PlaylistRef[]>;
+    change: { add: SourceRef } | { remove: { kind: SourceRef['kind']; id: number } },
+  ): Promise<SourceRef[]>;
   /** Sets (`track` = an id) or clears (`null`: follow #1) one side of a comparison: one commit. */
   setCompareTrack(
     pair: string,
@@ -239,7 +239,7 @@ export function createGitHubWriter(opts: GitHubWriterOptions): GitHubWriter {
 
     async sources(slug) {
       const store = await this.reader();
-      return readPlaylists(await store.rawFile(`${TRACKS_DIR}/${SOURCES_FILE}`), slug);
+      return readSources(await store.rawFile(`${TRACKS_DIR}/${SOURCES_FILE}`), slug);
     },
 
     async editSources(slug, change) {
@@ -248,8 +248,8 @@ export function createGitHubWriter(opts: GitHubWriterOptions): GitHubWriter {
         () =>
           commitMessage(
             slug,
-            'add' in change ? 'add playlist' : 'remove playlist',
-            String('add' in change ? change.add.id : change.remove),
+            'add' in change ? `add ${change.add.kind}` : `remove ${change.remove.kind}`,
+            String('add' in change ? change.add.id : change.remove.id),
           ),
         async (store) => {
           const original = await store.rawFile(path);
@@ -257,17 +257,17 @@ export function createGitHubWriter(opts: GitHubWriterOptions): GitHubWriter {
           try {
             next =
               'add' in change
-                ? addPlaylist(original, slug, change.add)
-                : removePlaylist(original, slug, change.remove);
+                ? addSource(original, slug, change.add)
+                : removeSource(original, slug, change.remove.kind, change.remove.id);
           } catch (e) {
-            throw new CurateError(422, e instanceof Error ? e.message : 'cannot save the playlist');
+            throw new CurateError(422, e instanceof Error ? e.message : 'cannot save the source');
           }
           return {
             changes:
               next === (original ?? '')
                 ? []
                 : [{ slug: '_sources', path, original: original ?? '', next }],
-            list: readPlaylists(next, slug),
+            list: readSources(next, slug),
           };
         },
       );
