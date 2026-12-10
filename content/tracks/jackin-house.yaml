@@ -80,19 +80,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: tony-romera-get-fonky
-    title: Get Fonky
-    artist_display: Tony Romera
-    providers:
-      deezer_id: 4315307092
-      isrc: ITBHZ1301251
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: kirik-touch-paradise
     title: Touch Paradise
     artist_display: KiRiK
@@ -340,6 +327,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Cajmere'
+  - id: tony-romera-get-fonky
+    title: Get Fonky
+    artist_display: Tony Romera
+    providers:
+      deezer_id: 4315307092
+      isrc: ITBHZ1301251
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: claude-vonstroke-deep-throat
     title: Deep Throat
     artist_display: Claude VonStroke
