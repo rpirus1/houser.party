@@ -384,6 +384,16 @@ tracks:
         source: curator
     status: approved
     notes: 'From Deezer album: Nu Disco, Vol. 1'
+  - id: satin-jackets-just-like-you
+    title: Just Like You
+    artist_display: Satin Jackets
+    providers:
+      deezer_id: 622658182
+      isrc: BEN581801212
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'From Deezer playlist: Nu Disco by Satin Jackets'
   - id: lindstrom-christabelle-lovesick
     title: Lovesick
     artist_display: Lindstrøm, Christabelle
