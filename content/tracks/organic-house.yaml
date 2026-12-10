@@ -2,19 +2,6 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
-  - id: moblack-bedouin-feki-station-salif-keita-mandjou
-    title: Mandjou
-    artist_display: MoBlack, Bedouin, Feki Station, Salif Keita
-    providers:
-      deezer_id: 4159334302
-      isrc: FRUM72601739
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.75
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Bedouin'
   - id: lee-burridge-lost-desert-junior-lingala
     title: Lingala
     artist_display: Lee Burridge, Lost Desert, Junior
@@ -290,6 +277,16 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: moblack-bedouin-feki-station-salif-keita-mandjou
+    title: Mandjou
+    artist_display: MoBlack, Bedouin, Feki Station, Salif Keita
+    providers:
+      deezer_id: 4159334302
+      isrc: FRUM72601739
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Bedouin'
   - id: sebastien-leger-extassy
     title: Extassy
     artist_display: Sébastien Léger
