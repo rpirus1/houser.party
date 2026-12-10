@@ -121,6 +121,20 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: eric-prydz-generate
+    title: Generate
+    artist_display: Eric Prydz
+    providers:
+      deezer_id: 118585318
+      isrc: GBUM71507634
+    bpm: 126.8
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Eric Prydz'
   - id: swedish-house-mafia-one-radio-edit
     title: One (Radio Edit)
     artist_display: Swedish House Mafia
@@ -161,20 +175,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Hernan Cattaneo'
-  - id: eric-prydz-generate
-    title: Generate
-    artist_display: Eric Prydz
-    providers:
-      deezer_id: 118585318
-      isrc: GBUM71507634
-    bpm: 126.8
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Eric Prydz'
   - id: juan-pablo-torrez-kamilo-sanclemente-hernan-cattaneo-marcelo
     title: Deep Truth (Hernan Cattaneo & Marcelo Vasami Extended Mix)
     artist_display: Juan Pablo Torrez, Kamilo Sanclemente, Hernan Cattaneo, Marcelo Vasami
