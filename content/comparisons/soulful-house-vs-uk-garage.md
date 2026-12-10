@@ -18,7 +18,6 @@ cues:
     side: a
   - text: A wobbly sub-bass bounces between the kicks.
     side: b
-track_b: low-steppa-thijs-koning-the-dub-24
 status: reviewed
 ---
 
