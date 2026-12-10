@@ -29,20 +29,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Joey Negro'
-  - id: aeroplane-we-can-t-fly-radio-edit
-    title: We Can't Fly (Radio Edit)
-    artist_display: Aeroplane
-    providers:
-      deezer_id: 14830271
-      isrc: BEN581000203
-    bpm: 99.9
-    preview_duration: 30
-    labels:
-      - subgenre: nu-disco
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: "Anchor artist: Aeroplane; Deezer BPM 99.9 is outside this style's 115–125 (possibly a half/double-time or detection error)"
   - id: joey-negro-horse-meat-disco-angela-johnson-dancing-into-the
     title: Dancing Into The Stars
     artist_display: Joey Negro, Horse Meat Disco, Angela Johnson
@@ -397,6 +383,17 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: aeroplane-we-can-t-fly-radio-edit
+    title: We Can't Fly (Radio Edit)
+    artist_display: Aeroplane
+    providers:
+      deezer_id: 14830271
+      isrc: BEN581000203
+    bpm: 99.9
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: "Anchor artist: Aeroplane; Deezer BPM 99.9 is outside this style's 115–125 (possibly a half/double-time or detection error)"
   - id: satin-jackets-just-like-you
     title: Just Like You
     artist_display: Satin Jackets
