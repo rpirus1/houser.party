@@ -55,6 +55,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Joey Negro'
+  - id: milk-and-sugar-james-hurr-i-love-music-extended-mix
+    title: I Love Music (Extended Mix)
+    artist_display: Milk & Sugar, James Hurr
+    providers:
+      deezer_id: 2939448081
+      isrc: GBJAJ2401146
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: aeroplane-purple-disco-machine-sambal
     title: Sambal
     artist_display: Aeroplane, Purple Disco Machine
@@ -75,19 +88,6 @@ tracks:
     providers:
       deezer_id: 687555802
       isrc: BEN581900394
-    preview_duration: 30
-    labels:
-      - subgenre: nu-disco
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: milk-and-sugar-james-hurr-i-love-music-extended-mix
-    title: I Love Music (Extended Mix)
-    artist_display: Milk & Sugar, James Hurr
-    providers:
-      deezer_id: 2939448081
-      isrc: GBJAJ2401146
     preview_duration: 30
     labels:
       - subgenre: nu-disco
