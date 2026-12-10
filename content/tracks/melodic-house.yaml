@@ -295,11 +295,8 @@ tracks:
       deezer_id: 931449452
       isrc: GBARL2000333
     preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
+    labels: []
+    status: candidate
     notes: Added by hand
   - id: adriatique-ray
     title: Ray
