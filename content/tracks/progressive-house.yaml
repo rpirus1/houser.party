@@ -243,6 +243,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Hernan Cattaneo'
+  - id: deadmau5-kaskade-john-summit-i-remember-john-summit-remix
+    title: I Remember (John Summit Remix)
+    artist_display: Deadmau5, Kaskade, John Summit
+    providers:
+      deezer_id: 2353878735
+      isrc: GBTDG1302722
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: john-digweed-marc-romboy-nick-muir-sigani-meomchun
     title: Sigani Meomchun
     artist_display: John Digweed, Marc Romboy, Nick Muir
