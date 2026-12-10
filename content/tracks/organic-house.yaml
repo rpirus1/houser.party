@@ -41,19 +41,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Bedouin'
-  - id: sebastien-leger-blowfish
-    title: Blowfish
-    artist_display: Sébastien Léger
-    providers:
-      deezer_id: 2197160267
-      isrc: GBJX36116091
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Sébastien Léger'
   - id: bedouin-up-in-flames
     title: Up In Flames
     artist_display: Bedouin
@@ -381,6 +368,16 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: sebastien-leger-blowfish
+    title: Blowfish
+    artist_display: Sébastien Léger
+    providers:
+      deezer_id: 2197160267
+      isrc: GBJX36116091
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Sébastien Léger'
   - id: lee-burridge-tim-green-satellite-girl-tim-green-remix
     title: Satellite Girl (Tim Green Remix)
     artist_display: Lee Burridge, Tim Green
