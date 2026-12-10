@@ -365,8 +365,11 @@ tracks:
       deezer_id: 3157769221
       isrc: QM4TW2177532
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'From Deezer playlist: Nu Disco | Ministry of Sound'
   - id: ffunk-about-you
     title: About You
