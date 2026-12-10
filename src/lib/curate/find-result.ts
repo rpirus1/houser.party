@@ -25,9 +25,18 @@ export interface FindResult {
   ignored: number;
   /** Anchor artists Deezer has no exact match for. */
   unresolvedArtists: string[];
-  playlists: { id: number; title: string; poolSize: number; added: number }[];
+  /** Playlists and albums searched. */
+  playlists: {
+    kind: 'playlist' | 'album';
+    id: number;
+    title: string;
+    poolSize: number;
+    added: number;
+  }[];
   /** Saved playlist ids Deezer no longer knows. */
   missingPlaylists: number[];
+  /** Saved album ids Deezer no longer knows. */
+  missingAlbums: number[];
 }
 
 export const emptyResult = (slug: string, mode: FindMode): FindResult => ({
@@ -42,4 +51,5 @@ export const emptyResult = (slug: string, mode: FindMode): FindResult => ({
   unresolvedArtists: [],
   playlists: [],
   missingPlaylists: [],
+  missingAlbums: [],
 });

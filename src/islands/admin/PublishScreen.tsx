@@ -152,9 +152,16 @@ export default function PublishScreen() {
   if (phase.kind === 'loading') return <p className="mt-6 text-text-muted">Loading…</p>;
   if (phase.kind === 'error') {
     return (
-      <p role="alert" className="mt-6 text-danger">
-        Could not read what changed: {phase.message}
-      </p>
+      <div role="alert" className="mt-6 text-danger">
+        <p>Could not read what changed: {phase.message}</p>
+        <button
+          type="button"
+          onClick={() => void load()}
+          className="ml-3 min-h-11 rounded-md border border-border px-4 font-semibold"
+        >
+          Try again
+        </button>
+      </div>
     );
   }
   if (phase.kind === 'published') {

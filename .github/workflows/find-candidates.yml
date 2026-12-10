@@ -110,6 +110,13 @@ jobs:
         run: |
           pnpm tsx scripts/normalize-tracks.ts "$RUNNER_TEMP/data/content/tracks"
           pnpm tsx scripts/check-entries.ts "$RUNNER_TEMP/tracks-before" "$RUNNER_TEMP/data/content/tracks"
+          # What is committed must pass `prettier --check` in the publish PR (pnpm check). The data
+          # checkout has no node_modules, so use the code checkout's Prettier and config.
+          fmt() { pnpm exec prettier --config "$GITHUB_WORKSPACE/.prettierrc" "$@" "$RUNNER_TEMP/data/content/tracks/"; }
+          if ! fmt --check; then
+            fmt --write
+            pnpm tsx scripts/check-entries.ts "$RUNNER_TEMP/tracks-before" "$RUNNER_TEMP/data/content/tracks"
+          fi
 
       - name: Commit and push to curation
         run: |

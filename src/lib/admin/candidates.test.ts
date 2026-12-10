@@ -226,6 +226,7 @@ describe('admin routes', () => {
   let key: TestKey;
   let gh: FakeGitHub;
   let posted: Record<string, unknown>[];
+  let shortLinkRequests: string[];
   let deezer: Record<number, unknown>;
   beforeEach(async () => {
     resetAccessKeyCache();
@@ -233,17 +234,32 @@ describe('admin routes', () => {
     gh = new FakeGitHub('o/r');
     gh.seedMain({ 'content/tracks/deep-house.yaml': YAML });
     posted = [];
+    shortLinkRequests = [];
     deezer = {
       1234567: { id: 1234567, title: 'Deep Cuts', nb_tracks: 40, public: true },
+      660780761: { id: 660780761, title: 'The Best of Jackin House', nb_tracks: 30 },
       999: { error: {} },
     };
   });
   const fetchMock = async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
     if (url.endsWith('/cdn-cgi/access/certs')) return certsResponse(key);
-    if (url.startsWith('https://api.deezer.com/playlist/')) {
+    if (
+      url.startsWith('https://api.deezer.com/playlist/') ||
+      url.startsWith('https://api.deezer.com/album/')
+    ) {
       const id = Number(url.split('/').pop());
       return Response.json(deezer[id] ?? { error: {} });
+    }
+    if (url.startsWith('https://link.deezer.com/s/')) {
+      shortLinkRequests.push(url);
+      return new Response(null, {
+        status: 301,
+        headers: {
+          Location:
+            'https://link.deezer.com/?awf=x&dest=https%3A%2F%2Fwww.deezer.com%2Falbum%2F660780761%3Futm_source%3Ddeezer',
+        },
+      });
     }
     if (url.includes('/dispatches')) {
       posted.push(JSON.parse(String(init?.body)));
@@ -299,15 +315,15 @@ describe('admin routes', () => {
     });
     expect(add.status).toBe(200);
     expect(await add.json()).toMatchObject({
-      playlists: [{ id: 1234567, title: 'Deep Cuts' }],
-      added: { tracks: 40 },
+      playlists: [{ kind: 'playlist', id: 1234567, title: 'Deep Cuts' }],
+      added: { kind: 'playlist', tracks: 40 },
     });
     expect(gh.read('curation', SOURCES)).toContain('deep-house:');
     expect(gh.refs.get('curation')).toBeDefined();
     const msg = [...gh.commits.values()].at(-1)?.message;
     expect(msg).toBe('curate(deep-house): add playlist 1234567');
     expect(await (await call('sources/deep-house')).json()).toEqual({
-      playlists: [{ id: 1234567, title: 'Deep Cuts' }],
+      playlists: [{ kind: 'playlist', id: 1234567, title: 'Deep Cuts' }],
     });
     // the same one again is not a second commit
     const before = gh.commits.size;
@@ -315,6 +331,52 @@ describe('admin routes', () => {
     expect(gh.commits.size).toBe(before);
     const rm = await call('sources/deep-house', { remove: 1234567 });
     expect(await rm.json()).toEqual({ playlists: [] });
+  });
+
+  it('saves the albums Ruslan pasted: three address shapes and the app share link', async () => {
+    for (const input of [
+      'https://www.deezer.com/us/album/660780761',
+      'https://www.deezer.com/en/album/660780761',
+      'https://www.deezer.com/nl/album/660780761?utm_source=deezer',
+      'https://link.deezer.com/s/35cj6C0AXNsZNXG24550e',
+    ]) {
+      const res = await call('sources/deep-house', { add: input });
+      expect(res.status, input).toBe(200);
+      expect(await res.json(), input).toMatchObject({
+        playlists: [{ kind: 'album', id: 660780761, title: 'The Best of Jackin House' }],
+        added: { kind: 'album', title: 'The Best of Jackin House' },
+      });
+    }
+    // The first save is the only commit: the others are the same album.
+    expect(
+      [...gh.commits.values()].filter((c) => c.message.startsWith('curate(deep-house)')),
+    ).toHaveLength(1);
+    expect(shortLinkRequests).toEqual(['https://link.deezer.com/s/35cj6C0AXNsZNXG24550e']);
+    expect(gh.read('curation', SOURCES)).toContain('deezer_albums:');
+    const rm = await call('sources/deep-house', { remove: 660780761, kind: 'album' });
+    expect(await rm.json()).toEqual({ playlists: [] });
+  });
+
+  it('a bare id is a playlist unless the curator says album; a wrong kind is refused', async () => {
+    deezer[4242] = { id: 4242, title: 'Same number', nb_tracks: 3, public: true };
+    expect(
+      await (await call('sources/deep-house', { add: '4242', kind: 'album' })).json(),
+    ).toMatchObject({
+      added: { kind: 'album' },
+    });
+    expect(await (await call('sources/deep-house', { add: '4242' })).json()).toMatchObject({
+      added: { kind: 'playlist' },
+    });
+    expect((await call('sources/deep-house', { add: '4242', kind: 'artist' })).status).toBe(400);
+  });
+
+  it('answers a refused or unreadable share link with the link message and writes nothing', async () => {
+    const res = await call('sources/deep-house', { add: 'https://example.com/album/1' });
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({
+      error: 'Paste a Deezer playlist or album link (from the Share button or the address bar).',
+    });
+    expect(gh.refs.has('curation')).toBe(false);
   });
 
   it('refuses Spotify, unknown and private playlists without writing', async () => {

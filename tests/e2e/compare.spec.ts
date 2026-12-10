@@ -3,10 +3,12 @@ import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
 import { parse } from 'yaml';
+import { resolveComparisonTracks } from '../../src/core/compare';
+import { trackFileSchema, type TrackFile } from '../../src/core/content-schema';
 import { statusOf } from './content-status';
 
 /**
- * Compare pages (W2-03). Expected pairs and tracks are read straight from `content/`. The network
+ * Compare pages (W2-03). Expected pairs are read straight from `content/`; the expected tracks come from the site's own resolver (`resolveComparisonTracks`: pinned track if approved and playable, else the subgenre's top track) over the same track files, so live curation cannot break the test. The network
  * is mocked: `/api/previews` answers with a local WAV, `/api/e` just records what the page sends.
  * The cue-seek test needs the fixture build (`HOUSER_DEV_PAGES=1`, set by the web server in
  * `playwright.config.ts`), because no real cue has an `at` yet.
@@ -23,11 +25,6 @@ interface RawComparison {
   track_b?: string;
   cues: { text: string; side: string }[];
 }
-interface RawTrack {
-  id: string;
-  title: string;
-  artist_display: string;
-}
 
 const frontmatter = (file: string) =>
   parse(readFileSync(file, 'utf8').split(/^---\s*$/m)[1] ?? '') as RawComparison;
@@ -39,13 +36,21 @@ const PAIRS = readdirSync(path.join(ROOT, 'content/comparisons'))
     data: frontmatter(path.join(ROOT, 'content/comparisons', f)),
   }));
 
-const trackById = (slug: string, id: string | undefined): RawTrack => {
-  const file = parse(readFileSync(path.join(ROOT, 'content/tracks', `${slug}.yaml`), 'utf8')) as {
-    tracks: RawTrack[];
-  };
-  const t = file.tracks.find((x) => x.id === id);
-  if (!t) throw new Error(`${slug}: track ${id} not found`);
-  return t;
+/** Every track file, parsed with the schema the build uses (parked `_` files are not subgenres). */
+const TRACK_FILES: ReadonlyMap<string, TrackFile> = new Map(
+  readdirSync(path.join(ROOT, 'content/tracks'))
+    .filter((f) => f.endsWith('.yaml') && !f.startsWith('_'))
+    .map((f) => [
+      f.slice(0, -5),
+      trackFileSchema.parse(parse(readFileSync(path.join(ROOT, 'content/tracks', f), 'utf8'))),
+    ]),
+);
+
+/** The two tracks the page must play for `data`: what the site's resolver picks. */
+const expectedTracks = (data: RawComparison) => {
+  const { a, b } = resolveComparisonTracks(data, TRACK_FILES);
+  if (!a || !b) throw new Error(`${data.subgenre_a} vs ${data.subgenre_b}: no playable track`);
+  return { a, b };
 };
 
 /** A subgenre's display name (the H1 uses it, in title case). */
@@ -63,8 +68,7 @@ const pairData = (() => {
   if (!p) throw new Error(`missing comparison ${PAIR}`);
   return p.data;
 })();
-const trackA = trackById(pairData.subgenre_a, pairData.track_a);
-const trackB = trackById(pairData.subgenre_b, pairData.track_b);
+const { a: trackA, b: trackB } = expectedTracks(pairData);
 
 // --------------------------------------------------------------------- mocks
 
@@ -219,14 +223,9 @@ const compareBeacons = (m: Mocks) => m.beacons.filter((b) => b['e'] === 'compare
 // --------------------------------------------------------------------- tests
 
 test.describe('compare pages: content', () => {
-  test('every comparison has an approved track pair in the files', () => {
+  test('every comparison resolves a playable track on both sides', () => {
     expect(PAIRS).toHaveLength(10);
-    for (const p of PAIRS) {
-      expect(p.data.track_a, p.slug).toBeTruthy();
-      expect(p.data.track_b, p.slug).toBeTruthy();
-      trackById(p.data.subgenre_a, p.data.track_a);
-      trackById(p.data.subgenre_b, p.data.track_b);
-    }
+    for (const p of PAIRS) expectedTracks(p.data);
   });
 
   test('the index lists all 10 pairs with 0 KB of JS', async ({ page }) => {
@@ -254,12 +253,9 @@ test.describe('compare pages: content', () => {
       );
       await expect(page.getByTestId('summary')).not.toBeEmpty();
       await expect(player(page)).toBeVisible();
-      await expect(sideBtn(page, 'a')).toContainText(
-        trackById(p.data.subgenre_a, p.data.track_a).title,
-      );
-      await expect(sideBtn(page, 'b')).toContainText(
-        trackById(p.data.subgenre_b, p.data.track_b).title,
-      );
+      const want = expectedTracks(p.data);
+      await expect(sideBtn(page, 'a')).toContainText(want.a.title);
+      await expect(sideBtn(page, 'b')).toContainText(want.b.title);
       await expect(page.getByTestId('dna').locator('svg.dna--pair')).toHaveCount(1);
       await expect(page.getByTestId('cue')).toHaveCount(p.data.cues.length);
       await expect(page.getByTestId('subgenre-links').getByRole('link')).toHaveCount(2);
@@ -348,7 +344,7 @@ test.describe('A/B player', () => {
     await sideBtn(page, 'a').click();
     await settled(page, 1);
     await expect(page.getByTestId('ab-announce')).toHaveText(
-      `Now playing A: ${trackA.title} – ${trackA.artist_display}`,
+      `Now playing A: ${trackA.title} – ${trackA.artist}`,
     );
 
     // A → B
@@ -361,7 +357,7 @@ test.describe('A/B player', () => {
     const bStart = (await startsOf(page, 1)).at(-1) ?? -1;
     expect(Math.abs(bStart - tA), `A was at ${tA}s, B started at ${bStart}s`).toBeLessThan(0.5);
     await expect(page.getByTestId('ab-announce')).toHaveText(
-      `Now playing B: ${trackB.title} – ${trackB.artist_display}`,
+      `Now playing B: ${trackB.title} – ${trackB.artist}`,
     );
 
     // B → A

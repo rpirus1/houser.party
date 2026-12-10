@@ -73,6 +73,15 @@ export default function UnpublishedBar() {
             ? 'No unpublished changes'
             : `${count} unpublished change${count === 1 ? '' : 's'}`}
       </p>
+      {failed && count === null ? (
+        <button
+          type="button"
+          onClick={() => void refresh()}
+          className="min-h-11 rounded-md border border-border px-4 font-semibold"
+        >
+          Try again
+        </button>
+      ) : null}
       <span aria-hidden="true">·</span>
       <a href="/admin/publish/" className="font-semibold underline">
         {count ? 'Publish' : 'Publish screen'}

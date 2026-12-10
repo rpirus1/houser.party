@@ -1,11 +1,13 @@
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { check, resolveConfig } from 'prettier';
 import { afterEach, describe, expect, it } from 'vitest';
-import { parse as parseYaml } from 'yaml';
+import { parse as parseYaml, parseDocument } from 'yaml';
 import { trackFileSchema } from '../src/core/content-schema';
 import { changedEntries } from './lib/entries';
 import { run } from './find-candidates';
+import { normalizeDir } from './normalize-tracks';
 import type { DeezerApi, DeezerTopTrack } from './lib/candidates';
 
 const dirs: string[] = [];
@@ -43,12 +45,14 @@ const detailOf = (t: DeezerTopTrack) => ({
 function fakeApi(opts: {
   top?: DeezerTopTrack[];
   playlists?: Record<number, DeezerTopTrack[]>;
+  albums?: Record<number, DeezerTopTrack[]>;
   search?: Record<string, DeezerTopTrack[]>;
 }): DeezerApi & { calls: string[] } {
   const all = new Map<number, DeezerTopTrack>();
   for (const t of [
     ...(opts.top ?? []),
     ...Object.values(opts.playlists ?? {}).flat(),
+    ...Object.values(opts.albums ?? {}).flat(),
     ...Object.values(opts.search ?? {}).flat(),
   ])
     all.set(t.id, t);
@@ -62,6 +66,15 @@ function fakeApi(opts: {
       opts.playlists?.[id]
         ? { id, title: `List ${id}`, tracks: opts.playlists[id] as DeezerTopTrack[] }
         : null,
+    album: async (id) =>
+      opts.albums?.[id]
+        ? {
+            kind: 'album',
+            id,
+            title: `Album ${id}`,
+            tracks: opts.albums[id] as DeezerTopTrack[],
+          }
+        : null,
     searchTracks: async (q) => (calls.push(`search:${q}`), opts.search?.[q] ?? []),
   };
 }
@@ -74,10 +87,16 @@ const idsIn = (dir: string) =>
   );
 
 describe('playlists mode', () => {
-  const sources = (dir: string, ids: number[]) =>
+  const sources = (dir: string, ids: number[], albumIds: number[] = []) =>
     writeFileSync(
       path.join(dir, 'tracks', '_sources.yaml'),
-      `${slug}:\n  deezer_playlists:\n${ids.map((i) => `    - { id: ${i}, title: List ${i} }\n`).join('')}`,
+      `${slug}:\n` +
+        (ids.length
+          ? `  deezer_playlists:\n${ids.map((i) => `    - { id: ${i}, title: List ${i} }\n`).join('')}`
+          : '') +
+        (albumIds.length
+          ? `  deezer_albums:\n${albumIds.map((i) => `    - { id: ${i}, title: Album ${i} }\n`).join('')}`
+          : ''),
     );
 
   it('interleaves the playlist pool with the artist pool and notes where each came from', async () => {
@@ -117,7 +136,9 @@ describe('playlists mode', () => {
       'From Deezer playlist: List 500',
     );
     expect(added.every((t) => t.status === 'candidate' && t.labels.length === 0)).toBe(true);
-    expect(r.report?.playlists).toEqual([{ id: 500, title: 'List 500', poolSize: 3, added: 2 }]);
+    expect(r.report?.playlists).toEqual([
+      { kind: 'playlist', id: 500, title: 'List 500', poolSize: 3, added: 2 },
+    ]);
   });
 
   it('applies the same filters: no preview, DJ mixes, too short or long, re-releases of one song', async () => {
@@ -161,7 +182,7 @@ describe('playlists mode', () => {
         dryRun: true,
         api: fakeApi({}),
       }),
-    ).rejects.toThrow(/no Deezer playlists saved/);
+    ).rejects.toThrow(/no Deezer playlists or albums saved/);
     sources(dir, [999]);
     const r = await run({
       contentDir: dir,
@@ -176,6 +197,76 @@ describe('playlists mode', () => {
     await expect(
       run({ contentDir: dir, mode: 'playlists', limit: 5, dryRun: true, api: fakeApi({}) }),
     ).rejects.toThrow(/exactly one/);
+  });
+});
+
+describe('albums', () => {
+  it('pulls /album tracks with the same filters, dedupes, interleaves and notes the source', async () => {
+    const dir = contentCopy();
+    writeFileSync(
+      path.join(dir, 'tracks', '_sources.yaml'),
+      `${slug}:\n  deezer_albums:\n    - { id: 660780761, title: The Best of Jackin House }\n`,
+    );
+    const api = fakeApi({
+      top: [mk(11, 'Artist One', 'Example Artist One'), mk(12, 'Artist Two', 'Example Artist One')],
+      albums: {
+        660780761: [
+          mk(31, 'Comp One', 'C One'),
+          mk(32, 'Comp One (Radio Edit)', 'C One'),
+          mk(33, 'Megamix Vol 1', 'C Two'),
+          mk(34, 'No Preview', 'C Three', { preview: '' }),
+          mk(35, 'Comp Two', 'C Four'),
+        ],
+      },
+    });
+    const r = await run({
+      contentDir: dir,
+      slugs: [slug],
+      mode: 'playlists',
+      add: 4,
+      limit: 99,
+      dryRun: false,
+      api,
+    });
+    expect(r.report?.playlists).toEqual([
+      { kind: 'album', id: 660780761, title: 'Album 660780761', poolSize: 2, added: 2 },
+    ]);
+    const added = trackFileSchema
+      .parse(parseYaml(readFileSync(fileOf(dir), 'utf8')))
+      .tracks.filter((t) => t.id !== 'example-track-1');
+    expect(
+      added.map((t) => ((t.notes ?? '').startsWith('From Deezer album:') ? 'B' : 'A')).join(''),
+    ).toMatch(/^(AB|BA){2}$/);
+    expect(added.find((t) => t.notes?.startsWith('From Deezer album'))?.notes).toBe(
+      'From Deezer album: Album 660780761',
+    );
+  });
+
+  it('mixes playlists and albums, and reports a saved album Deezer no longer has', async () => {
+    const dir = contentCopy();
+    writeFileSync(
+      path.join(dir, 'tracks', '_sources.yaml'),
+      `${slug}:\n  deezer_playlists:\n    - { id: 500, title: P }\n  deezer_albums:\n    - { id: 600, title: A }\n    - { id: 601, title: Gone }\n`,
+    );
+    const api = fakeApi({
+      playlists: { 500: [mk(21, 'Playlist One', 'P One')] },
+      albums: { 600: [mk(31, 'Album One', 'A One')] },
+    });
+    const r = await run({
+      contentDir: dir,
+      slugs: [slug],
+      mode: 'playlists',
+      add: 5,
+      limit: 99,
+      dryRun: false,
+      api,
+    });
+    expect(r.report?.playlists.map((p) => [p.kind, p.id, p.added])).toEqual([
+      ['playlist', 500, 1],
+      ['album', 600, 1],
+    ]);
+    expect(r.report?.missingAlbums).toEqual([601]);
+    expect(r.report?.missingPlaylists).toEqual([]);
   });
 });
 
@@ -296,5 +387,54 @@ describe('existing entries stay byte-identical', () => {
       }),
     ).rejects.toThrow(/layout this check cannot read/);
     expect(readFileSync(fileOf(dir), 'utf8')).toBe(flow);
+  });
+});
+
+describe('what the workflow commits passes prettier --check', () => {
+  it('after every mode and normalize-tracks, with awkward titles', async () => {
+    const dir = contentCopy();
+    writeFileSync(
+      path.join(dir, 'tracks', '_sources.yaml'),
+      `${slug}:\n  deezer_playlists:\n    - id: 500\n      title: List 500\n  deezer_albums:\n    - id: 600\n      title: Album 600\n`,
+    );
+    const awkward = (id: number, title: string, artist = 'X') => mk(id, title, artist);
+    const api = fakeApi({
+      top: [
+        awkward(11, 'Colon: Title #1', 'Example Artist One'),
+        awkward(12, 'It\'s "Quoted"', 'Example Artist One'),
+      ],
+      playlists: { 500: [awkward(21, 'Yes', 'No'), awkward(22, '123', 'Null')] },
+      albums: {
+        600: [awkward(31, '- dash start', 'A One'), awkward(32, 'Trailing colon:', 'A Two')],
+      },
+      search: { 'artist:"List" track:"Hash # Title"': [awkward(41, 'Hash # Title', 'List')] },
+    });
+    for (const mode of ['artists', 'playlists'] as const) {
+      await run({ contentDir: dir, slugs: [slug], mode, add: 4, limit: 99, dryRun: false, api });
+    }
+    await run({
+      contentDir: dir,
+      slugs: [slug],
+      mode: 'list',
+      listText: 'List – Hash # Title',
+      limit: 99,
+      dryRun: false,
+      api,
+    });
+    normalizeDir(path.join(dir, 'tracks'), { write: true });
+
+    const file = fileOf(dir);
+    expect(idsIn(dir).length).toBeGreaterThan(5);
+    // The temp copy has no config of its own: use the repo's, as the real files get.
+    const repoFile = path.resolve(import.meta.dirname, '../content/tracks', `${slug}.yaml`);
+    const options = { ...(await resolveConfig(repoFile)), filepath: repoFile };
+    const text = readFileSync(file, 'utf8');
+    if (!(await check(text, options))) {
+      const { format } = await import('prettier');
+      expect(text).toBe(await format(text, options));
+    }
+    expect(await check(text, options)).toBe(true);
+    // ... and the yaml library leaves it unchanged, as curate.test.ts requires of every track file.
+    expect(parseDocument(text).toString({ lineWidth: 0, singleQuote: true })).toBe(text);
   });
 });

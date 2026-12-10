@@ -75,6 +75,11 @@ async function stubAdminApi(page: Page, status: object = { email: 'x@example.com
   return seen;
 }
 
+// The site registers a service worker that takes over the page a moment after it loads. Requests
+// that go through it bypass `page.route`, so a stubbed API would suddenly answer 401 from the real
+// Worker partway through a test (and only on a slow or a second run). Not needed by any test here.
+test.use({ serviceWorkers: 'block' });
+
 test.describe('admin shells', () => {
   test.beforeEach(({ browserName: _b }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium', 'chromium only');
@@ -109,6 +114,32 @@ test.describe('admin shells', () => {
     await page.getByRole('tab', { name: /^To hear/ }).click();
     await expect(page.getByRole('button', { name: /Approve/ })).toBeVisible();
     await expect(page.getByRole('button', { name: /play/i }).first()).toBeVisible();
+  });
+
+  test('a failed read of the unpublished count offers Try again, and it works', async ({
+    page,
+  }) => {
+    await stubAdminApi(page);
+    let failures = 0;
+    await page.route('**/api/admin/publish/count', (route) => {
+      if (failures++ === 0) {
+        return route.fulfill({
+          status: 502,
+          json: {
+            error:
+              'GitHub is not answering right now (504). Your changes are safe on the curation branch. Try again in a minute.',
+          },
+        });
+      }
+      return route.fallback();
+    });
+    await page.goto('/admin/deep-house/');
+    await expect(page.getByTestId('unpublished-count')).toHaveText(
+      'Could not read the unpublished changes.',
+    );
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await expect(page.getByTestId('unpublished-count')).toHaveText('No unpublished changes');
+    await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
   });
 
   test('approve saves through the API and the bar then counts one unpublished change', async ({
@@ -371,12 +402,14 @@ interface FindStub {
   started: { slug: string; mode: string; text?: string }[];
   /** Answers of GET candidates, one per poll; the last one repeats. */
   states: object[];
-  playlists: { id: number; title: string }[];
+  playlists: { kind: 'playlist' | 'album'; id: number; title: string }[];
   sourcePosts: object[];
   addError?: string;
   snapshots: number;
   /** GET candidates answered so far: one per poll. */
   polls: number;
+  /** While set, the last state is held back until it is released: a run that is still going. */
+  hold?: Promise<void>;
 }
 
 async function stubFind(page: Page, states: object[]): Promise<FindStub> {
@@ -394,19 +427,32 @@ async function stubFind(page: Page, states: object[]): Promise<FindStub> {
       stub.started.push(req.postDataJSON() as FindStub['started'][number]);
       return route.fulfill({ status: 202, json: { requestId: 'abcd1234ef' } });
     }
-    const state = stub.states[Math.min(stub.polls++, stub.states.length - 1)];
+    const n = stub.polls++;
+    if (stub.hold && n >= stub.states.length - 1) await stub.hold;
+    const state = stub.states[Math.min(n, stub.states.length - 1)];
     return route.fulfill({ json: state });
   });
   await page.route('**/api/admin/sources/deep-house', async (route) => {
     const req = route.request();
     if (req.method() === 'POST') {
-      const body = req.postDataJSON() as { add?: string; remove?: number };
+      const body = req.postDataJSON() as { add?: string; remove?: number; kind?: string };
       stub.sourcePosts.push(body);
       if (body.add !== undefined) {
         if (stub.addError) return route.fulfill({ status: 404, json: { error: stub.addError } });
-        stub.playlists = [...stub.playlists, { id: 1234567, title: 'Deep Cuts' }];
+        // Albums and share links become albums, as the Worker would resolve them.
+        const album =
+          /\/album\/|link\.deezer\.com/.test(body.add) ||
+          (/^\d+$/.test(body.add) && body.kind === 'album');
+        stub.playlists = [
+          ...stub.playlists,
+          album
+            ? { kind: 'album', id: 660780761, title: 'The Best of Jackin House' }
+            : { kind: 'playlist', id: 1234567, title: 'Deep Cuts' },
+        ];
       } else {
-        stub.playlists = stub.playlists.filter((p) => p.id !== body.remove);
+        stub.playlists = stub.playlists.filter(
+          (p) => !(p.id === body.remove && p.kind === (body.kind ?? 'playlist')),
+        );
       }
     }
     return route.fulfill({ json: { playlists: stub.playlists } });
@@ -426,6 +472,7 @@ const RESULT = {
   unresolvedArtists: [],
   playlists: [],
   missingPlaylists: [],
+  missingAlbums: [],
 };
 
 test.describe('Find candidates panel', () => {
@@ -434,30 +481,18 @@ test.describe('Find candidates panel', () => {
   });
 
   /**
-   * One 15 s poll. The page clock is fake, so nothing happens until it is advanced. The panel arms
-   * its timer a moment after a render, which on a slow runner can be after our first advance: an
-   * advance that finds no timer does nothing, so it is repeated until a poll request arrives
-   * (never more than one poll per tick, since a fired timer is gone until the answer re-arms it).
+   * Real timers. The panel polls every 15 s in production (a unit test pins that); the page is told
+   * to poll every 300 ms here, so nothing depends on a fake clock or on when the timer is armed.
    */
-  const tick = async (page: Page, stub: FindStub) => {
-    await expect(page.getByTestId('find-status')).toContainText('Searching');
-    const before = stub.polls;
-    for (let i = 0; i < 40 && stub.polls === before; i++) {
-      await page.clock.runFor(15_000);
-      await page.waitForTimeout(100);
-    }
-    await expect.poll(() => stub.polls).toBe(before + 1);
-    // Let the page take the answer in (and re-arm) before the caller looks or ticks again.
-    await page.waitForTimeout(100);
-  };
-
   const open = async (page: Page) => {
-    await page.clock.install();
+    await page.addInitScript(() => {
+      (window as unknown as Record<string, number>).__HOUSER_FIND_POLL_MS__ = 300;
+    });
     await page.goto('/admin/deep-house/');
     await page.getByTestId('find-candidates').locator('summary').click();
   };
 
-  test('anchor artists: starts, shows the searching state, polls every 15 s, then refreshes the list', async ({
+  test('anchor artists: starts, shows the searching state, keeps polling, then refreshes the list', async ({
     page,
   }) => {
     await stubAdminApi(page);
@@ -475,6 +510,9 @@ test.describe('Find candidates panel', () => {
     await open(page);
     await expect(page.getByTestId('track-row')).toHaveCount(1);
     const reads = snapshotReads;
+    // The run keeps going until we say it is done.
+    let release!: () => void;
+    stub.hold = new Promise<void>((r) => (release = r));
 
     await page.getByRole('button', { name: 'Find candidates', exact: true }).click();
     await expect(page.getByTestId('find-status')).toContainText('Searching… usually 2–3 minutes');
@@ -482,11 +520,12 @@ test.describe('Find candidates panel', () => {
     // Nothing can be started twice while it runs.
     await expect(page.getByRole('button', { name: 'Find candidates', exact: true })).toBeDisabled();
 
-    await tick(page, stub);
-    await tick(page, stub);
+    // At least two more polls come on their own, and the state follows the answers.
+    await expect.poll(() => stub.polls).toBeGreaterThanOrEqual(3);
     await expect(page.getByRole('link', { name: 'Watch the run' })).toBeVisible();
-    await tick(page, stub);
-    await tick(page, stub);
+    await expect(page.getByTestId('find-status')).toContainText('Searching…');
+    await expect(page.getByTestId('find-result')).toHaveCount(0);
+    release();
     await expect(page.getByTestId('find-result')).toHaveText('2 new candidates');
     await expect(page.getByTestId('find-status')).toContainText('Artist – New One');
     await expect.poll(() => snapshotReads).toBeGreaterThan(reads);
@@ -504,29 +543,66 @@ test.describe('Find candidates panel', () => {
       },
     ]);
     await open(page);
-    await page.getByRole('radio', { name: 'Deezer playlists' }).click();
-    await expect(page.getByText('No playlists saved for this subgenre yet.')).toBeVisible();
+    await page.getByRole('radio', { name: 'Playlists and albums' }).click();
+    await expect(
+      page.getByText('No playlists or albums saved for this subgenre yet.'),
+    ).toBeVisible();
     await expect(page.getByRole('button', { name: 'Find candidates', exact: true })).toBeDisabled();
 
     stub.addError = 'Deezer has no playlist 1234567. Check the link.';
     await page
-      .getByLabel('Deezer playlist link or id')
+      .getByLabel('Deezer playlist or album link')
       .fill('https://www.deezer.com/en/playlist/1234567');
-    await page.getByRole('button', { name: 'Add playlist' }).click();
+    await page.getByRole('button', { name: 'Add', exact: true }).click();
     await expect(page.getByRole('alert')).toContainText('Deezer has no playlist');
 
     stub.addError = undefined;
-    await page.getByRole('button', { name: 'Add playlist' }).click();
-    await expect(page.getByRole('link', { name: 'Deep Cuts' })).toBeVisible();
+    await page.getByRole('button', { name: 'Add', exact: true }).click();
+    await expect(page.getByRole('link', { name: 'Playlist: Deep Cuts' })).toBeVisible();
     expect(stub.sourcePosts[1]).toEqual({ add: 'https://www.deezer.com/en/playlist/1234567' });
 
     await page.getByRole('button', { name: 'Find candidates', exact: true }).click();
     expect(stub.started).toEqual([{ slug: 'deep-house', mode: 'playlists' }]);
-    await tick(page, stub);
     await expect(page.getByTestId('find-result')).toHaveText('No new tracks found');
 
     await page.getByRole('button', { name: 'Remove Deep Cuts' }).click();
-    await expect(page.getByText('No playlists saved for this subgenre yet.')).toBeVisible();
+    await expect(
+      page.getByText('No playlists or albums saved for this subgenre yet.'),
+    ).toBeVisible();
+  });
+
+  test('albums: the Deezer app share link is saved as an album with its title; a bare id asks which kind', async ({
+    page,
+  }) => {
+    await stubAdminApi(page);
+    const stub = await stubFind(page, [
+      {
+        state: 'done',
+        runUrl: 'u',
+        result: { ...RESULT, mode: 'playlists', added: 0, addedTitles: [] },
+      },
+    ]);
+    await open(page);
+    await page.getByRole('radio', { name: 'Playlists and albums' }).click();
+    const input = page.getByLabel('Deezer playlist or album link');
+    await input.fill('https://link.deezer.com/s/35cj6C0AXNsZNXG24550e');
+    await page.getByRole('button', { name: 'Add', exact: true }).click();
+    await expect(
+      page.getByRole('link', { name: 'Album: The Best of Jackin House' }),
+    ).toHaveAttribute('href', 'https://www.deezer.com/album/660780761');
+    expect(stub.sourcePosts[0]).toEqual({ add: 'https://link.deezer.com/s/35cj6C0AXNsZNXG24550e' });
+    // The search is now possible, with an album as the only source.
+    await expect(page.getByRole('button', { name: 'Find candidates', exact: true })).toBeEnabled();
+
+    // A link says what it is; only a bare number needs the chooser.
+    await expect(page.getByLabel('A bare id is a')).toHaveCount(0);
+    await input.fill('660780761');
+    await page.getByLabel('A bare id is a').selectOption('album');
+    await page.getByRole('button', { name: 'Add', exact: true }).click();
+    expect(stub.sourcePosts[1]).toEqual({ add: '660780761', kind: 'album' });
+
+    await page.getByRole('button', { name: 'Remove The Best of Jackin House' }).first().click();
+    expect(stub.sourcePosts.at(-1)).toEqual({ remove: 660780761, kind: 'album' });
   });
 
   test('paste a list: sends the text, reports the lines Deezer did not match', async ({ page }) => {
@@ -554,7 +630,6 @@ test.describe('Find candidates panel', () => {
     await page.getByLabel('Tracks, one Artist – Title per line').fill(text);
     await start.click();
     expect(stub.started).toEqual([{ slug: 'deep-house', mode: 'list', text }]);
-    await tick(page, stub);
     await expect(page.getByTestId('find-result')).toHaveText('1 new candidate');
     await expect(page.getByTestId('find-lines').getByText('Nobody – Nothing Here')).toBeVisible();
     await expect(page.getByTestId('find-status')).toContainText('1 already in the list');
@@ -565,12 +640,11 @@ test.describe('Find candidates panel', () => {
     page,
   }) => {
     await stubAdminApi(page);
-    const stub = await stubFind(page, [
+    await stubFind(page, [
       { state: 'failed', runUrl: 'https://github.com/o/r/actions/runs/9', conclusion: 'failure' },
     ]);
     await open(page);
     await page.getByRole('button', { name: 'Find candidates', exact: true }).click();
-    await tick(page, stub);
     await expect(page.getByRole('alert')).toContainText('The search did not finish.');
     await expect(page.getByRole('link', { name: 'Open the run on GitHub' })).toHaveAttribute(
       'href',
