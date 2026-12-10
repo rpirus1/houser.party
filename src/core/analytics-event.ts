@@ -22,6 +22,8 @@ export const EVENT_NAMES = [
   'compare_play',
   'share_tap',
   'practice_round',
+  'home_sound_on',
+  'home_listen',
 ] as const;
 export type EventName = (typeof EVENT_NAMES)[number];
 
@@ -68,6 +70,10 @@ export interface EventProps {
   share_tap: { path?: string; score?: number; method?: ShareMethod };
   /** `/practice` answer (W2-07). No round number or difficulty: practice has neither. */
   practice_round: { path?: string; correct: boolean; hint_used: boolean; subgenre: string };
+  /** Home listening strip (H-01): the sound toggle was switched on. */
+  home_sound_on: { path?: string };
+  /** Home listening strip (H-01): a subgenre's #1 track started. `subgenre` is its slug. */
+  home_listen: { path?: string; subgenre: string };
 }
 
 /** The wire format: `{ e: <event name>, ...props }`. */
@@ -189,6 +195,8 @@ const SCHEMAS: Record<EventName, { required: Schema; optional: Schema }> = {
     required: { correct: bool, hint_used: bool, subgenre: slugProp },
     optional: { path: pathProp },
   },
+  home_sound_on: { required: {}, optional: { path: pathProp } },
+  home_listen: { required: { subgenre: slugProp }, optional: { path: pathProp } },
   share_tap: {
     required: {},
     optional: {

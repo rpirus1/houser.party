@@ -20,6 +20,8 @@ visitor's device, and nothing in a data point can identify a visitor: no IP, no 
 | `compare_play`   | **not wired yet** (W2-03)                      | `path`, `subgenre` (comparison slug)                                                                 |
 | `share_tap`      | the result screen (W2-06): Share or Save story | `path`, optional `score`, optional `method` (`web_share` / `clipboard` / `story`)                    |
 | `practice_round` | `Practice` after each answer (W2-07)           | `path`, `correct`, `hint_used`, `subgenre` (the right answer's slug). No round number, no difficulty |
+| `home_sound_on`  | home listening strip (H-01): sound toggled on  | `path`                                                                                               |
+| `home_listen`    | home listening strip (H-01): a #1 track starts | `path`, `subgenre` (the card's slug)                                                                 |
 
 `path` is the page path with no query string or fragment and no trailing slash (`/daily`, not
 `/daily/?date=…`). The server cuts a query or fragment off if a client ever sends one.
@@ -34,19 +36,19 @@ client ignores every answer.
 One data point per event. Columns in SQL are `index1`, `blob1…blob6`, `double1…double4`, plus
 Cloudflare's own `timestamp` and `_sample_interval`.
 
-| Column    | Field      | Meaning                                                                                                  |
-| --------- | ---------- | -------------------------------------------------------------------------------------------------------- |
-| `index1`  | event name | `page_view`, `game_start`, `game_round`, `game_complete`, `compare_play`, `share_tap`, `practice_round`  |
-| `blob1`   | path       | page path (see above)                                                                                    |
-| `blob2`   | subgenre   | `game_round`: the round's right answer. `compare_play`: comparison slug. Else `''`                       |
-| `blob3`   | difficulty | `easy` / `medium` / `hard` for `game_round`; the share method for `share_tap`; else `''`                 |
-| `blob4`   | country    | two-character code from `request.cf.country` (`NL`, `T1` for Tor…), `''` if unknown                      |
-| `blob5`   | device     | `mobile` or `desktop`, from the user agent, which is then dropped                                        |
-| `blob6`   | cohort     | `game_start`: the coarse days-since-first-play bucket (`0`, `1`, `2-6`, `7-29`, `30+`, W2-07); else `''` |
-| `double1` | round      | 1–5 in `game_round`, else 0                                                                              |
-| `double2` | correct    | 1 / 0 in `game_round`, else 0                                                                            |
-| `double3` | score      | `game_complete` and `share_tap`: 0–5, else 0                                                             |
-| `double4` | hint_used  | `game_round`: 1 / 0. `game_complete`: the number of rounds that used a hint                              |
+| Column    | Field      | Meaning                                                                                                                                 |
+| --------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `index1`  | event name | `page_view`, `game_start`, `game_round`, `game_complete`, `compare_play`, `share_tap`, `practice_round`, `home_sound_on`, `home_listen` |
+| `blob1`   | path       | page path (see above)                                                                                                                   |
+| `blob2`   | subgenre   | `game_round`: the round's right answer. `compare_play`: comparison slug. `home_listen`: the card's slug. Else `''`                      |
+| `blob3`   | difficulty | `easy` / `medium` / `hard` for `game_round`; the share method for `share_tap`; else `''`                                                |
+| `blob4`   | country    | two-character code from `request.cf.country` (`NL`, `T1` for Tor…), `''` if unknown                                                     |
+| `blob5`   | device     | `mobile` or `desktop`, from the user agent, which is then dropped                                                                       |
+| `blob6`   | cohort     | `game_start`: the coarse days-since-first-play bucket (`0`, `1`, `2-6`, `7-29`, `30+`, W2-07); else `''`                                |
+| `double1` | round      | 1–5 in `game_round`, else 0                                                                                                             |
+| `double2` | correct    | 1 / 0 in `game_round`, else 0                                                                                                           |
+| `double3` | score      | `game_complete` and `share_tap`: 0–5, else 0                                                                                            |
+| `double4` | hint_used  | `game_round`: 1 / 0. `game_complete`: the number of rounds that used a hint                                                             |
 
 Always use `SUM(_sample_interval)` instead of `COUNT()`, and weight averages by it: Analytics Engine
 may sample at high volume. The layout is fixed in `src/core/analytics-event.ts`; changing it means
