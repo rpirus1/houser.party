@@ -108,19 +108,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: volen-sentir-the-great-escape
-    title: The Great Escape
-    artist_display: Volen Sentir
-    providers:
-      deezer_id: 856591872
-      isrc: DEY031901550
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: nico-de-andrea-i-m-here
     title: I'm Here
     artist_display: Nico de Andrea
@@ -322,6 +309,19 @@ tracks:
     providers:
       deezer_id: 2037307927
       isrc: US83Z2236919
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: volen-sentir-the-great-escape
+    title: The Great Escape
+    artist_display: Volen Sentir
+    providers:
+      deezer_id: 856591872
+      isrc: DEY031901550
     preview_duration: 30
     labels:
       - subgenre: organic-house
