@@ -314,6 +314,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: alec-carlsson-j-paul-getto-paris-fried-chicken-j-paul-getto
+    title: Paris Fried Chicken (J Paul Getto Remix)
+    artist_display: Alec Carlsson, J Paul Getto
+    providers:
+      deezer_id: 1970696067
+      isrc: QMXJK1100019
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: claude-vonstroke-deep-throat
     title: Deep Throat
     artist_display: Claude VonStroke
