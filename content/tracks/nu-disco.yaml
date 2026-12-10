@@ -361,7 +361,7 @@ tracks:
     bpm: 105.2
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: "Anchor artist: Joey Negro; Deezer BPM 105.2 is outside this style's 115–125 (possibly a half/double-time or detection error)"
   - id: anton-ishutin-irina-makosh-devil-in-my-head
     title: Devil in My Head
