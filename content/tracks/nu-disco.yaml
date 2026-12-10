@@ -82,6 +82,20 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Joey Negro'
+  - id: aeroplane-purple-disco-machine-aloe-blacc-counting-on-me-fea
+    title: Counting On Me (feat. Aloe Blacc)
+    artist_display: Aeroplane, Purple Disco Machine, Aloe Blacc
+    providers:
+      deezer_id: 459713492
+      isrc: NLZ541601319
+    bpm: 119.8
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Aeroplane'
   - id: aeroplane-purple-disco-machine-sambal
     title: Sambal
     artist_display: Aeroplane, Purple Disco Machine
@@ -122,20 +136,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Joey Negro'
-  - id: aeroplane-purple-disco-machine-aloe-blacc-counting-on-me-fea
-    title: Counting On Me (feat. Aloe Blacc)
-    artist_display: Aeroplane, Purple Disco Machine, Aloe Blacc
-    providers:
-      deezer_id: 459713492
-      isrc: NLZ541601319
-    bpm: 119.8
-    preview_duration: 30
-    labels:
-      - subgenre: nu-disco
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Aeroplane'
   - id: ben-westbeech-rahh-aeroplane-whatever-is-missing-in-you-aero
     title: Whatever Is Missing In You (Aeroplane Motion Mix)
     artist_display: Ben Westbeech, RAHH, Aeroplane
