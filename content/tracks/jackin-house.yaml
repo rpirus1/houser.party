@@ -353,6 +353,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: chemars-move-your-body
+    title: Move Your Body
+    artist_display: Chemars
+    providers:
+      deezer_id: 2068777287
+      isrc: GBLV62210157
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: cajmere-dajae-satisfy-original-mix
     title: Satisfy (Original Mix)
     artist_display: Cajmere, Dajaé
