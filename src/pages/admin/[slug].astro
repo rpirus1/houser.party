@@ -4,6 +4,7 @@
  * at build time; the data is fetched from `/api/admin/curate/<slug>` when the page opens.
  */
 import { readdirSync } from 'node:fs';
+import FindCandidatesPanel from '../../islands/admin/FindCandidatesPanel';
 import AdminSubgenre from '../../lib/admin/islands/AdminSubgenre';
 import { trackSlugs } from '../../lib/curate/snapshot';
 import AdminShell from './_AdminShell.astro';
@@ -16,6 +17,7 @@ const { slug } = Astro.params;
 ---
 
 <AdminShell title={`Curate ${slug}`}>
+  <FindCandidatesPanel client:only="react" slug={slug} />
   <AdminSubgenre client:only="react" slug={slug} />
   <div class="h-32" aria-hidden="true"></div>
 </AdminShell>

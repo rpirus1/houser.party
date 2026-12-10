@@ -14,6 +14,10 @@
  *   POST /api/admin/publish         → opens the PR, or reuses the open one
  *   POST /api/admin/publish/merge   → merges it, only if `ci` and `lighthouse` are green
  *   POST /api/admin/publish/discard → { expected } resets `curation` to `main`
+ *   POST /api/admin/candidates      → { slug, mode, text? } starts the Find-candidates workflow → { requestId }
+ *   GET  /api/admin/candidates?request=<id> → { state, runUrl?, result? }
+ *   GET  /api/admin/sources/<slug>  → { playlists }  (saved Deezer playlists, D63)
+ *   POST /api/admin/sources/<slug>  → { add: <link or id> } or { remove: <id> } → { playlists }
  *
  * Same shapes as the dev-only curation API (`src/lib/curate/handler.ts`), so the curation islands
  * read both. The Access check comes first and covers every path and method: a request that fails
@@ -28,6 +32,8 @@ import { parseAction } from '../curate/action';
 import { CurateError, SLUG_RE } from '../curate/snapshot';
 import { verifyAccessJwt, type AccessDeps } from './access';
 import { createGitHubWriter } from './github-writer';
+import { parsePlaylistInput } from '../curate/sources';
+import { createCandidates, lookupPlaylist, validateStart } from './candidates';
 import { createPublisher } from './publish';
 
 export const ADMIN_API = '/api/admin';
@@ -101,6 +107,11 @@ export async function handleAdminRequest(
     ),
   });
   const publisher = createPublisher(common);
+  const candidates = createCandidates({
+    repo: common.repo,
+    token: common.token,
+    ...(deps.fetch ? { fetch: deps.fetch } : {}),
+  });
 
   try {
     if (method === 'POST') {
@@ -129,6 +140,39 @@ export async function handleAdminRequest(
         }
         await publisher.discard(n);
         return json(200, { discarded: n });
+      }
+
+      if (rest === 'candidates') {
+        const started = await candidates.start(validateStart(sent));
+        return json(202, started);
+      }
+      const src = /^sources\/([^/]+)$/.exec(rest);
+      if (src?.[1]) {
+        const slug = src[1];
+        if (!SLUG_RE.test(slug) || slug.startsWith('_')) return json(404, { error: 'Not found' });
+        if (typeof sent['remove'] === 'number' && Number.isInteger(sent['remove'])) {
+          return json(200, {
+            playlists: await writer.editSources(slug, { remove: sent['remove'] }),
+          });
+        }
+        const input = sent['add'];
+        if (typeof input !== 'string' || input.length > 300) {
+          return json(400, { error: 'add must be a Deezer playlist link or id' });
+        }
+        const parsed = parsePlaylistInput(input);
+        if (!parsed.ok) return json(400, { error: parsed.message });
+        const info = await lookupPlaylist(
+          deps.fetch ?? fetch,
+          parsed.id,
+          env.HOUSER_USER_AGENT || undefined,
+        );
+        const playlists = await writer.editSources(slug, {
+          add: { id: info.id, title: info.title },
+        });
+        return json(200, {
+          playlists,
+          added: { id: info.id, title: info.title, tracks: info.tracks },
+        });
       }
 
       if (rest.startsWith('compare/')) {
@@ -199,6 +243,15 @@ export async function handleAdminRequest(
     }
     const m = /^curate\/([^/]+)$/.exec(rest);
     if (m?.[1]) return json(200, await writer.snapshot(m[1]));
+    if (rest === 'candidates') {
+      return json(200, await candidates.status(url.searchParams.get('request') ?? ''));
+    }
+    const srcGet = /^sources\/([^/]+)$/.exec(rest);
+    if (srcGet?.[1]) {
+      if (!SLUG_RE.test(srcGet[1]) || srcGet[1].startsWith('_'))
+        return json(404, { error: 'Not found' });
+      return json(200, { playlists: await writer.sources(srcGet[1]) });
+    }
     if (rest === 'compare') return json(200, { rows: await writer.compareRows() });
     if (rest === 'publish') return json(200, await publisher.state());
     if (rest === 'publish/count') return json(200, { unpublished: await publisher.unpublished() });

@@ -48,6 +48,8 @@ export interface GitHubStore extends ReadStore {
   names(): Promise<Map<string, string>>;
   /** Text and blob sha of every `<name><ext>` file in a directory at the ref read; `_` files left out. */
   readDir(dir: string, ext: string): Promise<Map<string, { sha: string; text: string }>>;
+  /** A repository file at the ref read (not only track files); `undefined` when it does not exist. */
+  rawFile(path: string): Promise<string | undefined>;
   /** One cheap authenticated call: proves the token works and learns its expiry. */
   ping(): Promise<void>;
 }
@@ -211,6 +213,17 @@ export function createGitHubStore(opts: GitHubStoreOptions): GitHubStore {
           ),
         ),
       );
+    },
+
+    async rawFile(path) {
+      const { ref } = await resolve();
+      const res = await gh(
+        `/contents/${path}?ref=${encodeURIComponent(ref)}`,
+        'application/vnd.github.raw+json',
+      );
+      if (res.status === 404) return undefined;
+      if (!res.ok) throw failed(`reading ${path}`, res);
+      return res.text();
     },
 
     tokenExpires: () => expires,

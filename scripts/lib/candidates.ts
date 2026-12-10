@@ -41,10 +41,21 @@ export interface DeezerTrackDetail {
   contributors?: { name?: string }[];
 }
 
+/** A Deezer playlist: its title and (the first page of) its tracks. */
+export interface DeezerPlaylist {
+  id: number;
+  title: string;
+  tracks: DeezerTopTrack[];
+}
+
 export interface DeezerApi {
   searchArtists(name: string): Promise<DeezerArtist[]>;
   artistTop(artistId: number): Promise<DeezerTopTrack[]>;
   track(id: number): Promise<DeezerTrackDetail | null>;
+  /** `null` when Deezer has no such playlist. Only the playlists and list modes call this. */
+  playlist?(id: number): Promise<DeezerPlaylist | null>;
+  /** `/search/track?q=…`, for the pasted-list mode. */
+  searchTracks?(query: string): Promise<DeezerTopTrack[]>;
 }
 
 // ------------------------------------------------------------- normalisation
@@ -213,12 +224,19 @@ export function hasPreview(d: { preview?: string; readable?: boolean }): boolean
 
 export function buildTrack(
   d: DeezerTrackDetail,
-  ctx: { anchorArtist: string; bpmMin: number; bpmMax: number; taken: ReadonlySet<string> },
+  ctx: {
+    anchorArtist: string;
+    bpmMin: number;
+    bpmMax: number;
+    taken: ReadonlySet<string>;
+    /** Replaces "Anchor artist: …" in the note, for tracks that did not come from an artist. */
+    source?: string;
+  },
 ): Track | undefined {
   const artist = artistDisplay(d);
   if (!artist || !d.title.trim() || !hasPreview(d)) return undefined;
   const bpm = d.bpm && d.bpm > 0 ? Math.round(d.bpm * 10) / 10 : undefined;
-  const notes = [`Anchor artist: ${ctx.anchorArtist}`];
+  const notes = [ctx.source ?? `Anchor artist: ${ctx.anchorArtist}`];
   if (bpm !== undefined && (bpm < ctx.bpmMin - 8 || bpm > ctx.bpmMax + 8)) {
     notes.push(
       `Deezer BPM ${bpm} is outside this style's ${ctx.bpmMin}–${ctx.bpmMax} (possibly a half/double-time or detection error)`,
@@ -251,6 +269,20 @@ export interface CollectOptions {
   min?: number;
   /** Anchor name → Deezer artist id, for names the exact-match lookup gets wrong. */
   overrides?: Readonly<Record<string, number>>;
+  /**
+   * Deezer playlists saved for this subgenre (P-01d). Their tracks form one more pool, taken
+   * round-robin with the artists' so neither crowds out the other. Same filters as artist tracks.
+   */
+  playlists?: readonly DeezerPlaylist[];
+  /** Leave the anchor artists out: only the playlists are searched. */
+  skipArtists?: boolean;
+}
+
+export interface PlaylistOutcome {
+  id: number;
+  title: string;
+  poolSize: number;
+  added: number;
 }
 
 export interface ArtistOutcome {
@@ -263,6 +295,7 @@ export interface ArtistOutcome {
 
 export interface CollectResult extends MergeResult {
   artists: ArtistOutcome[];
+  playlists: PlaylistOutcome[];
   unresolved: string[];
   /** How many entries short of `min` the file is (0 = fine). */
   shortfall: number;
@@ -288,12 +321,14 @@ export async function collectSubgenre(
   const names = subgenre.anchors.artists;
   const artists: ArtistOutcome[] = [];
   const unresolved: string[] = [];
-  const pools: { anchor: string; t: DeezerTopTrack }[][] = [];
-  const cap = Math.max(8, Math.ceil(opts.limit / Math.max(1, names.length)) + 2);
+  const playlists: PlaylistOutcome[] = [];
+  const pools: { anchor: string; t: DeezerTopTrack; playlist?: DeezerPlaylist }[][] = [];
+  const poolCount = (opts.skipArtists ? 0 : names.length) + (opts.playlists?.length ?? 0);
+  const cap = Math.max(8, Math.ceil(opts.limit / Math.max(1, poolCount)) + 2);
 
   // Nothing to find when the file already holds enough: skip the network entirely.
   if (liveCount(existing) < opts.limit) {
-    for (const name of names) {
+    for (const name of opts.skipArtists ? [] : names) {
       const override = opts.overrides?.[name];
       const artist =
         override !== undefined
@@ -314,6 +349,19 @@ export async function collectSubgenre(
       pools.push(usable.map((t) => ({ anchor: name, t })));
       artists.push({ name, deezerId: artist.id, poolSize: usable.length, added: 0 });
     }
+
+    for (const pl of opts.playlists ?? []) {
+      const seen = new Set<string>();
+      const usable = pl.tracks.filter((t) => {
+        if (!hasPreview(t) || !isUsableRelease(t.title, t.duration)) return false;
+        const k = `${normalizeName(t.artist?.name ?? '')}|${titleKey(t.title)}`;
+        if (seen.has(k)) return false; // another release of a song already in this playlist
+        seen.add(k);
+        return true;
+      });
+      pools.push(usable.map((t) => ({ anchor: `playlist ${pl.id}`, t, playlist: pl })));
+      playlists.push({ id: pl.id, title: pl.title, poolSize: usable.length, added: 0 });
+    }
   }
 
   // Detail calls (BPM, ISRC) are spent only on tracks that could actually be added.
@@ -331,7 +379,7 @@ export async function collectSubgenre(
       Infinity,
     ),
   ];
-  for (const { anchor, t } of order) {
+  for (const { anchor, t, playlist } of order) {
     if (liveCount(existing) + built.length >= opts.limit) break;
     if (known.hasDeezerId(t.id) || index.hasDeezerId(t.id)) continue;
     const detail = await api.track(t.id);
@@ -341,19 +389,26 @@ export async function collectSubgenre(
       bpmMin: subgenre.bpm_min,
       bpmMax: subgenre.bpm_max,
       taken,
+      ...(playlist ? { source: `From Deezer playlist: ${playlist.title}` } : {}),
     });
     if (!track || known.has(track) || index.has(track)) continue;
     taken.add(track.id);
     index.add(track);
     built.push(track);
-    const outcome = artists.find((a) => a.name === anchor);
-    if (outcome) outcome.added++;
+    if (playlist) {
+      const p = playlists.find((x) => x.id === playlist.id);
+      if (p) p.added++;
+    } else {
+      const outcome = artists.find((a) => a.name === anchor);
+      if (outcome) outcome.added++;
+    }
   }
 
   const merged = mergeTracks(existing, built, opts.limit, known);
   return {
     ...merged,
     artists,
+    playlists,
     unresolved,
     shortfall: Math.max(0, (opts.min ?? 20) - liveCount(merged.tracks)),
   };
