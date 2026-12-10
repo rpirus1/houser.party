@@ -272,7 +272,7 @@ tracks:
       isrc: GBJX36116008
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Lee Burridge'
   - id: sebastien-leger-extassy
     title: Extassy
