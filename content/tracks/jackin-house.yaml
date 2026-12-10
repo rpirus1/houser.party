@@ -28,19 +28,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mark Farina'
-  - id: cajmere-dajae-satisfy-original-mix
-    title: Satisfy (Original Mix)
-    artist_display: Cajmere, Dajaé
-    providers:
-      deezer_id: 496495872
-      isrc: USCEI1135304
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Cajmere'
   - id: shermanology-green-velvet-hotter
     title: Hotter
     artist_display: Shermanology, Green Velvet
@@ -340,6 +327,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: cajmere-dajae-satisfy-original-mix
+    title: Satisfy (Original Mix)
+    artist_display: Cajmere, Dajaé
+    providers:
+      deezer_id: 496495872
+      isrc: USCEI1135304
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Cajmere'
   - id: claude-vonstroke-deep-throat
     title: Deep Throat
     artist_display: Claude VonStroke
