@@ -199,29 +199,23 @@ test.describe('home listening strip (phone)', () => {
     await expect.poll(() => playingSrcs(page)).toEqual([urlFor(k0)]);
   });
 
-  // PROTOTYPE: pick one before merge. Each `?p=` progress variant draws its own indicator.
-  for (const [query, indicator] of [
-    ['', '[data-testid="progress-fill"]'],
-    ['?p=1', '[data-testid="progress-fill"]'],
-    ['?p=2', '[data-testid="progress-trace"]'],
-    ['?p=3', '[data-testid="progress-ticks"]'],
-    ['?p=4', '.listen-print-muted'],
-  ] as const) {
-    test(`progress variant ${query || 'default (p1)'} shows its indicator`, async ({ page }) => {
-      await mockNetwork(page);
-      await page.goto(`/${query}`);
-      await strip(page).scrollIntoViewIfNeeded();
-      await expect(strip(page)).toHaveAttribute('data-enhanced', '');
-      await sound(page).click();
-      const card = strip(page).locator(':scope > li[data-focused]');
-      await expect(card).toHaveAttribute('data-listening', '');
-      await expect(card.locator(indicator)).toHaveCount(1);
-      await expect(card.locator(indicator)).toBeVisible();
-      expect(
-        Number(await card.evaluate((el) => el.style.getPropertyValue('--p'))),
-      ).toBeGreaterThanOrEqual(0);
-    });
-  }
+  test('the now-playing chip fills as the clip plays', async ({ page }) => {
+    await open(page);
+    await sound(page).click();
+    const card = strip(page).locator(':scope > li[data-focused]');
+    await expect(card).toHaveAttribute('data-listening', '');
+    const fill = card.getByTestId('progress-fill');
+    await expect(fill).toBeVisible();
+    await expect(fill).toHaveAttribute('aria-hidden', 'true');
+    // The inverted copy carries the same text as the chip's readable label.
+    await expect(fill.locator('.listen-now__fill-text')).toHaveText(
+      await card.locator('.listen-now__label').innerText(),
+    );
+    const share = () => card.evaluate((el) => Number(el.style.getPropertyValue('--p')));
+    await expect.poll(share).toBeGreaterThan(0.1);
+    const clip = await fill.evaluate((el) => getComputedStyle(el).clipPath);
+    expect(clip).toMatch(/^inset\(/);
+  });
 
   test('a card is still a plain link', async ({ page }) => {
     await open(page);
