@@ -2,6 +2,20 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: chicane-moya-brennan-saltwater
+    title: Saltwater
+    artist_display: Chicane, Moya Brennan
+    providers:
+      deezer_id: 55074011
+      isrc: NLF711203806
+    bpm: 130.8
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: bedrock-john-digweed-nick-muir-marsh-heaven-scent-marsh-remi
     title: Heaven Scent (Marsh Remix)
     artist_display: Bedrock, John Digweed, Nick Muir, Marsh
@@ -116,20 +130,6 @@ tracks:
       deezer_id: 995732
       isrc: GBARK9900011
     bpm: 128
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: chicane-moya-brennan-saltwater
-    title: Saltwater
-    artist_display: Chicane, Moya Brennan
-    providers:
-      deezer_id: 55074011
-      isrc: NLF711203806
-    bpm: 130.8
     preview_duration: 30
     labels:
       - subgenre: progressive-house
