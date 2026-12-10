@@ -120,6 +120,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: makebo-amonita-savage
+    title: Savage
+    artist_display: Makebo, Amonita
+    providers:
+      deezer_id: 1923912877
+      isrc: GBKQU2287460
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: monolink-acid-pauli-new-morning
     title: New Morning
     artist_display: Monolink, Acid Pauli
@@ -191,19 +204,6 @@ tracks:
     providers:
       deezer_id: 3288578781
       isrc: NLF712501744
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: makebo-amonita-savage
-    title: Savage
-    artist_display: Makebo, Amonita
-    providers:
-      deezer_id: 1923912877
-      isrc: GBKQU2287460
     preview_duration: 30
     labels:
       - subgenre: organic-house
