@@ -160,19 +160,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: anton-khabbaz-bipolar-sunshine-mor-a-mor-where-s-my-people
-    title: Where's My People
-    artist_display: Anton Khabbaz, Bipolar Sunshine, mor•a•mor
-    providers:
-      deezer_id: 3841492131
-      isrc: USZ4V2600105
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: arodes-th-en-henri-bergmann-beobe-show-me
     title: Show Me
     artist_display: arodes, th;en, Henri Bergmann, Beobe
