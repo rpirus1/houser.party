@@ -15,6 +15,20 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Monolink'
+  - id: sebastien-leger-lanarka
+    title: Lanarka
+    artist_display: Sébastien Léger
+    providers:
+      deezer_id: 619094632
+      isrc: BEN581801233
+    bpm: 122
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: lee-burridge-lost-desert-ash-and-ember-extended-mix
     title: Ash & Ember (Extended Mix)
     artist_display: Lee Burridge, Lost Desert
@@ -87,20 +101,6 @@ tracks:
       deezer_id: 625689732
       isrc: GBWZD1406203
     bpm: 119.8
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: sebastien-leger-lanarka
-    title: Lanarka
-    artist_display: Sébastien Léger
-    providers:
-      deezer_id: 619094632
-      isrc: BEN581801233
-    bpm: 122
     preview_duration: 30
     labels:
       - subgenre: organic-house
