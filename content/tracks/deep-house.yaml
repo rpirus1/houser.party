@@ -333,6 +333,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: chris-stassy-seeing-and-believing
+    title: Seeing & Believing
+    artist_display: CHRIS STASSY
+    providers:
+      deezer_id: 2512826461
+      isrc: DEY472085292
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: ron-trent-magic-is
     title: Magic Is
     artist_display: Ron Trent

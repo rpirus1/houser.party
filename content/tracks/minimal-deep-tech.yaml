@@ -175,19 +175,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: chris-stassy-seeing-and-believing
-    title: Seeing & Believing
-    artist_display: CHRIS STASSY
-    providers:
-      deezer_id: 2512826461
-      isrc: DEY472085292
-    preview_duration: 30
-    labels:
-      - subgenre: minimal-deep-tech
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: toman-subtly
     title: Subtly
     artist_display: Tomàn
