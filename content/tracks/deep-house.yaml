@@ -320,16 +320,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: theo-parrish-maurissa-rose-it-s-out-of-your-control
-    title: It's Out of Your Control
-    artist_display: Theo Parrish, Maurissa Rose
-    providers:
-      deezer_id: 2817165272
-      isrc: QM4TX2227558
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: Theo Parrish'
   - id: ron-trent-magic-is
     title: Magic Is
     artist_display: Ron Trent
@@ -373,6 +363,16 @@ tracks:
     labels: []
     status: candidate
     notes: 'Anchor artist: Moodymann'
+  - id: theo-parrish-maurissa-rose-it-s-out-of-your-control
+    title: It's Out of Your Control
+    artist_display: Theo Parrish, Maurissa Rose
+    providers:
+      deezer_id: 2817165272
+      isrc: QM4TX2227558
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Theo Parrish'
   - id: dj-boring-luuk-van-dijk-precious-diamond
     title: Precious Diamond
     artist_display: DJ Boring, Luuk Van Dijk
