@@ -19,7 +19,6 @@ cues:
   - text: Vocals, when there are any, are wordless or whispered.
     side: b
 track_a: lane-8-kasbo-bjoern-world-is-mine
-track_b: moblack-bedouin-feki-station-salif-keita-mandjou
 status: reviewed
 ---
 
