@@ -19,7 +19,7 @@ import JsonLd from '../components/subgenre/JsonLd.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_CARD_ALT, SITE_CARD_PATH } from '../lib/og';
 import { siteJsonLd } from '../lib/seo';
-import { DESKTOP_HEADING, mobileHeading, mobileHeadings } from '../core/home-listen';
+import { DESKTOP_HEADING, MOBILE_HEADING } from '../core/home-listen';
 import { CONTACT_EMAIL, COFFEE_URL, OWNER_NAME, SOCIAL_PROFILES } from '../lib/site-config';
 import { loadComparisons } from './compare/_data';
 import { loadReferenceTracks, loadSubgenres } from './subgenres/_data';
@@ -37,8 +37,6 @@ const play = 'M8 5v14l11-7z';
 // Each card's #1 track: the one the subgenre page's "Play the #1 track" button plays.
 const tops = await Promise.all(subgenres.map(async (s) => (await loadReferenceTracks(s.id)).at(0)));
 const n = subgenres.length;
-// PROTOTYPE: pick one before the PR. Every option's text, for the `?h=` swap below.
-const headings = mobileHeadings(n);
 ---
 
 <BaseLayout
@@ -93,20 +91,9 @@ const headings = mobileHeadings(n);
     {subgenres.length > 0 && (
       <section class="reveal panel panel-pink" aria-labelledby="learn-h" data-listen-section>
         <h2 id="learn-h" class="text-display-md">
-          <span class="md:hidden" data-listen-heading>
-            {mobileHeading('a', n)}
-          </span>
+          <span class="md:hidden">{MOBILE_HEADING(n)}</span>
           <span class="max-md:hidden">{DESKTOP_HEADING(n)}</span>
         </h2>
-        {/* PROTOTYPE: pick one before the PR. `?h=a|c1|c2|c3` swaps the phone heading. */}
-        <script is:inline define:vars={{ headings }}>
-          // PROTOTYPE: pick one before the PR
-          (function () {
-            const h = (new URLSearchParams(location.search).get('h') || '').toLowerCase();
-            const el = document.querySelector('[data-listen-heading]');
-            if (el && headings[h]) el.textContent = headings[h];
-          })();
-        </script>
         <ul
           class="strip strip-bleed strip-listen mt-6"
           role="list"

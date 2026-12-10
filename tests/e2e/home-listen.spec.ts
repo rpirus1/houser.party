@@ -207,16 +207,11 @@ test.describe('home listening strip (phone)', () => {
     await expect(page).toHaveURL(new RegExp(`/subgenres/${slug}/?$`));
   });
 
-  test('the heading option comes from ?h=, the count from the data', async ({ page }) => {
-    await page.goto('/?h=c2');
-    await expect(page.locator('#learn-h')).toHaveText('15 kinds of house. Sound on, then swipe.', {
+  test('the phone heading, with the count from the data', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#learn-h')).toHaveText('Swipe through 15 kinds of house.', {
       useInnerText: true,
     });
-    await page.goto('/');
-    await expect(page.locator('#learn-h')).toHaveText(
-      '15 kinds of house. Swipe to hear each one.',
-      { useInnerText: true },
-    );
   });
 
   test('without JavaScript: the plain strip and no sound button', async ({ browser }) => {
@@ -238,7 +233,7 @@ test.describe('home listening strip (desktop)', () => {
     page.on('request', (r) => {
       if (r.resourceType() === 'script') scripts.push(r.url());
     });
-    await page.goto('/?h=c1');
+    await page.goto('/');
     await strip(page).scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);
     await expect(page.locator('#learn-h')).toHaveText('15 kinds of house. Each has a shape.', {

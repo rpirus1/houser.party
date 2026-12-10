@@ -2,37 +2,8 @@
  * Home listening strip (H-01): the pure parts. No DOM, no I/O.
  */
 
-// PROTOTYPE: pick one before the PR. The four candidate mobile headings for the subgenre strip,
-// switchable with `?h=a|c1|c2|c3` so Ruslan can compare them on a phone.
-export const HEADING_OPTIONS = ['a', 'c1', 'c2', 'c3'] as const;
-export type HeadingOption = (typeof HEADING_OPTIONS)[number];
-
-export function parseHeadingOption(raw: string | null | undefined): HeadingOption {
-  const v = (raw ?? '').toLowerCase();
-  return (HEADING_OPTIONS as readonly string[]).includes(v) ? (v as HeadingOption) : 'a';
-}
-
-export function mobileHeading(option: HeadingOption, n: number): string {
-  switch (option) {
-    case 'c1':
-      return `Swipe through ${n} kinds of house.`;
-    case 'c2':
-      return `${n} kinds of house. Sound on, then swipe.`;
-    case 'c3':
-      return `Hear ${n} kinds of house, one swipe at a time.`;
-    default:
-      return `${n} kinds of house. Swipe to hear each one.`;
-  }
-}
-
-/** Every option's text, for the inline script that swaps it. */
-export function mobileHeadings(n: number): Record<HeadingOption, string> {
-  return Object.fromEntries(HEADING_OPTIONS.map((o) => [o, mobileHeading(o, n)])) as Record<
-    HeadingOption,
-    string
-  >;
-}
-// END PROTOTYPE
+/** The subgenre strip's heading on phones (H-01: Ruslan picked "c1"). */
+export const MOBILE_HEADING = (n: number): string => `Swipe through ${n} kinds of house.`;
 
 /** From 768 px the heading never changes. */
 export const DESKTOP_HEADING = (n: number): string => `${n} kinds of house. Each has a shape.`;

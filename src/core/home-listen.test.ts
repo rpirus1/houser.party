@@ -1,37 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import {
   DESKTOP_HEADING,
-  HEADING_OPTIONS,
+  MOBILE_HEADING,
   counterLabel,
-  mobileHeading,
-  mobileHeadings,
   nextCard,
-  parseHeadingOption,
   pickFocused,
 } from './home-listen';
 
-describe('heading options (PROTOTYPE)', () => {
-  it('parses a, c1, c2, c3 and falls back to a', () => {
-    expect(HEADING_OPTIONS).toEqual(['a', 'c1', 'c2', 'c3']);
-    for (const o of HEADING_OPTIONS) expect(parseHeadingOption(o)).toBe(o);
-    expect(parseHeadingOption('C2')).toBe('c2');
-    expect(parseHeadingOption(null)).toBe('a');
-    expect(parseHeadingOption('')).toBe('a');
-    expect(parseHeadingOption('b')).toBe('a');
-  });
-
-  it('puts the count from the data into every option', () => {
-    expect(mobileHeading('a', 15)).toBe('15 kinds of house. Swipe to hear each one.');
-    expect(mobileHeading('c1', 15)).toBe('Swipe through 15 kinds of house.');
-    expect(mobileHeading('c2', 12)).toBe('12 kinds of house. Sound on, then swipe.');
-    expect(mobileHeading('c3', 9)).toBe('Hear 9 kinds of house, one swipe at a time.');
-    expect(DESKTOP_HEADING(15)).toBe('15 kinds of house. Each has a shape.');
-    expect(mobileHeadings(3)).toEqual({
-      a: '3 kinds of house. Swipe to hear each one.',
-      c1: 'Swipe through 3 kinds of house.',
-      c2: '3 kinds of house. Sound on, then swipe.',
-      c3: 'Hear 3 kinds of house, one swipe at a time.',
-    });
+describe('headings', () => {
+  it('puts the count from the data into both', () => {
+    expect(MOBILE_HEADING(15)).toBe('Swipe through 15 kinds of house.');
+    expect(DESKTOP_HEADING(12)).toBe('12 kinds of house. Each has a shape.');
   });
 });
 
