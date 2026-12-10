@@ -212,19 +212,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: sebastien-leger-lost-miracle-grooba
-    title: Grooba
-    artist_display: Sébastien Léger, Lost Miracle
-    providers:
-      deezer_id: 4251463591
-      isrc: QMDA72627606
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Sébastien Léger'
   - id: loofy-forever
     title: Forever
     artist_display: Loofy
@@ -329,6 +316,16 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: sebastien-leger-lost-miracle-grooba
+    title: Grooba
+    artist_display: Sébastien Léger, Lost Miracle
+    providers:
+      deezer_id: 4251463591
+      isrc: QMDA72627606
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Sébastien Léger'
   - id: lee-burridge-matthew-dekay-fur-die-liebe
     title: Für Die Liebe
     artist_display: Lee Burridge, Matthew Dekay
