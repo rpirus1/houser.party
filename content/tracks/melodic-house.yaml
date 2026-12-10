@@ -288,19 +288,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Bedouin'
-  - id: adriatique-ray
-    title: Ray
-    artist_display: Adriatique
-    providers:
-      deezer_id: 2543780441
-      isrc: DEEC31850023
-    preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: camelphat-artbat-rhodes-for-a-feeling-feat-rhodes
     title: For a Feeling (feat. RHODES)
     artist_display: CAMELPHAT, Artbat, Rhodes
@@ -313,6 +300,16 @@ tracks:
         confidence: 0.9
         source: curator
     status: approved
+    notes: Added by hand
+  - id: adriatique-ray
+    title: Ray
+    artist_display: Adriatique
+    providers:
+      deezer_id: 2543780441
+      isrc: DEEC31850023
+    preview_duration: 30
+    labels: []
+    status: candidate
     notes: Added by hand
   - id: stephan-bodzin-singularity
     title: Singularity
