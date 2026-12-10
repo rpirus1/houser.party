@@ -268,6 +268,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: low-steppa-thijs-koning-the-dub-24
+    title: The Dub 24
+    artist_display: Low Steppa, Thijs Koning
+    providers:
+      deezer_id: 3167277311
+      isrc: GBKQU2500175
+    preview_duration: 30
+    labels:
+      - subgenre: uk-garage
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: artful-dodger-michelle-escoffery-think-about-me-feat-michell
     title: Think About Me (feat. Michelle Escoffery)
     artist_display: Artful Dodger, Michelle Escoffery
