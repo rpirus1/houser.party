@@ -2,60 +2,19 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
-  - id: todd-terje-inspector-norse
-    title: Inspector Norse
-    artist_display: Todd Terje
+  - id: jessie-ware-freak-me-now
+    title: Freak Me Now
+    artist_display: Jessie Ware
     providers:
-      deezer_id: 1855675487
-      isrc: NOSTS1219010
+      deezer_id: 2248708597
+      isrc: GBUM72300627
     preview_duration: 30
     labels:
       - subgenre: nu-disco
         confidence: 0.9
         source: curator
     status: approved
-    notes: 'Anchor artist: Todd Terje'
-  - id: aeroplane-purple-disco-machine-sambal
-    title: Sambal
-    artist_display: Aeroplane, Purple Disco Machine
-    providers:
-      deezer_id: 452743842
-      isrc: NLZ541600456
-    bpm: 118.1
-    preview_duration: 30
-    labels:
-      - subgenre: nu-disco
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Aeroplane'
-  - id: joey-negro-dave-lee-make-a-move-on-me
-    title: Make A Move On Me
-    artist_display: Joey Negro, Dave Lee
-    providers:
-      deezer_id: 85508318
-      isrc: GBPKF0600007
-    preview_duration: 30
-    labels:
-      - subgenre: nu-disco
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Joey Negro'
-  - id: aeroplane-we-can-t-fly-radio-edit
-    title: We Can't Fly (Radio Edit)
-    artist_display: Aeroplane
-    providers:
-      deezer_id: 14830271
-      isrc: BEN581000203
-    bpm: 99.9
-    preview_duration: 30
-    labels:
-      - subgenre: nu-disco
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: "Anchor artist: Aeroplane; Deezer BPM 99.9 is outside this style's 115–125 (possibly a half/double-time or detection error)"
+    notes: Added by hand
   - id: joey-negro-horse-meat-disco-angela-johnson-dancing-into-the
     title: Dancing Into The Stars
     artist_display: Joey Negro, Horse Meat Disco, Angela Johnson
@@ -63,6 +22,59 @@ tracks:
       deezer_id: 375944871
       isrc: GBPKF1700032
     bpm: 119.8
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Joey Negro'
+  - id: duck-sauce-a-trak-armand-van-helden-ask-me
+    title: Ask Me
+    artist_display: Duck Sauce, A-Trak, Armand Van Helden
+    providers:
+      deezer_id: 3157769221
+      isrc: QM4TW2177532
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'From Deezer playlist: Nu Disco | Ministry of Sound'
+  - id: dave-lee-joey-negro-the-sunburst-band-the-reflex-the-secret
+    title: The Secret Life of Us (The Reflex Revision)
+    artist_display: Dave Lee, Joey Negro, The Sunburst Band, The Reflex
+    providers:
+      deezer_id: 1415894852
+      isrc: GBPKF1500025
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Joey Negro'
+  - id: milk-and-sugar-james-hurr-i-love-music-extended-mix
+    title: I Love Music (Extended Mix)
+    artist_display: Milk & Sugar, James Hurr
+    providers:
+      deezer_id: 2939448081
+      isrc: GBJAJ2401146
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: joey-negro-diane-charlemagne-prove-that-you-re-feeling-me
+    title: Prove That You're Feeling Me
+    artist_display: Joey Negro, Diane Charlemagne
+    providers:
+      deezer_id: 375944821
+      isrc: GBPKF1700043
+    bpm: 113.9
     preview_duration: 30
     labels:
       - subgenre: nu-disco
@@ -84,12 +96,52 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Aeroplane'
-  - id: dave-lee-joey-negro-the-sunburst-band-the-reflex-the-secret
-    title: The Secret Life of Us (The Reflex Revision)
-    artist_display: Dave Lee, Joey Negro, The Sunburst Band, The Reflex
+  - id: aeroplane-purple-disco-machine-sambal
+    title: Sambal
+    artist_display: Aeroplane, Purple Disco Machine
     providers:
-      deezer_id: 1415894852
-      isrc: GBPKF1500025
+      deezer_id: 452743842
+      isrc: NLZ541600456
+    bpm: 118.1
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Aeroplane'
+  - id: stardust-benjamin-diamond-alan-braxe-thomas-bangalter-music
+    title: Music Sounds Better With You
+    artist_display: Stardust, Benjamin Diamond, Alan Braxe, Thomas Bangalter
+    providers:
+      deezer_id: 695110932
+      isrc: FR11Q9800000
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: massimo-voci-everybody-in-the-club-crying
+    title: Everybody In The Club Crying
+    artist_display: Massimo Voci
+    providers:
+      deezer_id: 687555802
+      isrc: BEN581900394
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: joey-negro-dave-lee-make-a-move-on-me
+    title: Make A Move On Me
+    artist_display: Joey Negro, Dave Lee
+    providers:
+      deezer_id: 85508318
+      isrc: GBPKF0600007
     preview_duration: 30
     labels:
       - subgenre: nu-disco
@@ -110,39 +162,12 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Aeroplane'
-  - id: joey-negro-diane-charlemagne-prove-that-you-re-feeling-me
-    title: Prove That You're Feeling Me
-    artist_display: Joey Negro, Diane Charlemagne
-    providers:
-      deezer_id: 375944821
-      isrc: GBPKF1700043
-    bpm: 113.9
-    preview_duration: 30
-    labels:
-      - subgenre: nu-disco
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Joey Negro'
   - id: pete-heller-s-big-love-big-love
     title: Big Love
     artist_display: Pete Heller's Big Love
     providers:
       deezer_id: 3155963371
       isrc: GBAMY9900002
-    preview_duration: 30
-    labels:
-      - subgenre: nu-disco
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: stardust-benjamin-diamond-alan-braxe-thomas-bangalter-music
-    title: Music Sounds Better With You
-    artist_display: Stardust, Benjamin Diamond, Alan Braxe, Thomas Bangalter
-    providers:
-      deezer_id: 695110932
-      isrc: FR11Q9800000
     preview_duration: 30
     labels:
       - subgenre: nu-disco
@@ -280,19 +305,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: jessie-ware-freak-me-now
-    title: Freak Me Now
-    artist_display: Jessie Ware
-    providers:
-      deezer_id: 2248708597
-      isrc: GBUM72300627
-    preview_duration: 30
-    labels:
-      - subgenre: nu-disco
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: dua-lipa-purple-disco-machine-don-t-start-now-purple-disco-m
     title: Don't Start Now (Purple Disco Machine Remix)
     artist_display: Dua Lipa, Purple Disco Machine
@@ -306,6 +318,134 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: todd-terje-inspector-norse
+    title: Inspector Norse
+    artist_display: Todd Terje
+    providers:
+      deezer_id: 1855675487
+      isrc: NOSTS1219010
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Todd Terje'
+  - id: kate-stein-lord-fascinator-aeroplane-fascinator-asteroid-aer
+    title: Asteroid (Aeroplane Remix)
+    artist_display: Kate Stein, Lord Fascinator, Aeroplane, Fascinator
+    providers:
+      deezer_id: 3431384751
+      isrc: BEN582500004
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Aeroplane'
+  - id: lindstrom-algorytme
+    title: Algorytme
+    artist_display: Lindstrøm
+    providers:
+      deezer_id: 4314837562
+      isrc: NOFEE1602010
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Lindstrøm'
+  - id: oden-and-fatzo-lauren-i-can-t-stay-forever
+    title: Lauren (I Can't Stay Forever)
+    artist_display: Oden & Fatzo
+    providers:
+      deezer_id: 1498985822
+      isrc: DEE862102011
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'From Deezer playlist: Nu Disco | Ministry of Sound'
+  - id: ffunk-about-you
+    title: About You
+    artist_display: Ffunk
+    providers:
+      deezer_id: 140895679
+      isrc: FR96X1508946
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'From Deezer album: Nu Disco, Vol. 1'
+  - id: aeroplane-we-can-t-fly-radio-edit
+    title: We Can't Fly (Radio Edit)
+    artist_display: Aeroplane
+    providers:
+      deezer_id: 14830271
+      isrc: BEN581000203
+    bpm: 99.9
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: "Anchor artist: Aeroplane; Deezer BPM 99.9 is outside this style's 115–125 (possibly a half/double-time or detection error)"
+  - id: satin-jackets-just-like-you
+    title: Just Like You
+    artist_display: Satin Jackets
+    providers:
+      deezer_id: 622658182
+      isrc: BEN581801212
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'From Deezer playlist: Nu Disco by Satin Jackets'
+  - id: lindstrom-christabelle-lovesick
+    title: Lovesick
+    artist_display: Lindstrøm, Christabelle
+    providers:
+      deezer_id: 581164852
+      isrc: NOFEE0902020
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Lindstrøm'
+  - id: prins-thomas-matt-karmil-biosphere-andre-bratten-gigi-masin
+    title: Morals / With Their Paddles in a Puddle / Minor Misconception / Planetarium (Gigi Masin Remix) (Remix)
+    artist_display: Prins Thomas, Matt Karmil, Biosphere, Andre Bratten, Gigi Masin
+    providers:
+      deezer_id: 878467982
+      isrc: NOSTS1800310
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Prins Thomas'
+  - id: joey-negro-the-sunburst-band-everyday
+    title: Everyday
+    artist_display: Joey Negro, The Sunburst Band
+    providers:
+      deezer_id: 85447020
+      isrc: GBPKF0600202
+    bpm: 105.2
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: "Anchor artist: Joey Negro; Deezer BPM 105.2 is outside this style's 115–125 (possibly a half/double-time or detection error)"
+  - id: anton-ishutin-irina-makosh-devil-in-my-head
+    title: Devil in My Head
+    artist_display: Anton Ishutin, Irina Makosh
+    providers:
+      deezer_id: 140895677
+      isrc: FR2X41407441
+    bpm: 111.4
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'From Deezer album: Nu Disco, Vol. 1'
   - id: lindstrom-i-feel-space
     title: I Feel Space
     artist_display: Lindstrøm

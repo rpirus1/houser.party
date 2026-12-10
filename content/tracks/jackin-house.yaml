@@ -2,123 +2,6 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
-  - id: cajmere-dajae-marco-lys-brighter-days-marco-lys-remix
-    title: Brighter Days (Marco Lys Remix)
-    artist_display: Cajmere, Dajaé, Marco Lys
-    providers:
-      deezer_id: 2000315707
-      isrc: USCEI1142801
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Cajmere'
-  - id: mark-farina-homero-espinosa-detour-jazz
-    title: Detour Jazz
-    artist_display: Mark Farina, Homero Espinosa
-    providers:
-      deezer_id: 756005212
-      isrc: FR48Z1900084
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Mark Farina'
-  - id: cajmere-dajae-satisfy-original-mix
-    title: Satisfy (Original Mix)
-    artist_display: Cajmere, Dajaé
-    providers:
-      deezer_id: 496495872
-      isrc: USCEI1135304
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Cajmere'
-  - id: shermanology-green-velvet-hotter
-    title: Hotter
-    artist_display: Shermanology, Green Velvet
-    providers:
-      deezer_id: 3398594461
-      isrc: USNRS2544153
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Green Velvet'
-  - id: derrick-carter-where-u-at
-    title: Where U At?
-    artist_display: Derrick Carter
-    providers:
-      deezer_id: 1342733482
-      isrc: GBPUP0725141
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: dj-sneak-u-can-t-hide-from-your-bud-original-mix
-    title: U Can't Hide From Your Bud (Original Mix)
-    artist_display: DJ Sneak
-    providers:
-      deezer_id: 102443434
-      isrc: CA7KG1400031
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: paul-johnson-get-get-down
-    title: Get Get Down
-    artist_display: Paul Johnson
-    providers:
-      deezer_id: 69956741
-      isrc: QMLA71300087
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: gramophonedzie-why-don-t-you-radio-edit
-    title: Why Don't You (Radio Edit)
-    artist_display: Gramophonedzie
-    providers:
-      deezer_id: 1233569372
-      isrc: GBAAA0900967
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: junior-sanchez-da-groove
-    title: Da Groove
-    artist_display: Junior Sanchez
-    providers:
-      deezer_id: 120275972
-      isrc: USNRS1635141
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: mr-belt-and-wezol-millean-alex-hosking-and-it-felt-like
     title: and it felt like..
     artist_display: Mr. Belt & Wezol, Millean., Alex Hosking
@@ -132,12 +15,103 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: tony-romera-get-fonky
-    title: Get Fonky
-    artist_display: Tony Romera
+  - id: matheo-velez-gimme-love
+    title: Gimme Love
+    artist_display: Matheo Velez
     providers:
-      deezer_id: 4315307092
-      isrc: ITBHZ1301251
+      deezer_id: 4366967231
+      isrc: QZWDE2634060
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: cajmere-dajae-marco-lys-brighter-days-marco-lys-remix
+    title: Brighter Days (Marco Lys Remix)
+    artist_display: Cajmere, Dajaé, Marco Lys
+    providers:
+      deezer_id: 2000315707
+      isrc: USCEI1142801
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Cajmere'
+  - id: mattei-and-omich-groove-144-extended-mix
+    title: Groove 144 (Extended Mix)
+    artist_display: Mattei & Omich
+    providers:
+      deezer_id: 3122716321
+      isrc: GBLV62415228
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: leyo-sweat
+    title: Sweat
+    artist_display: Leyo
+    providers:
+      deezer_id: 3274481651
+      isrc: GBKQU2522771
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: mark-farina-homero-espinosa-detour-jazz
+    title: Detour Jazz
+    artist_display: Mark Farina, Homero Espinosa
+    providers:
+      deezer_id: 756005212
+      isrc: FR48Z1900084
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Mark Farina'
+  - id: shermanology-green-velvet-hotter
+    title: Hotter
+    artist_display: Shermanology, Green Velvet
+    providers:
+      deezer_id: 3398594461
+      isrc: USNRS2544153
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Green Velvet'
+  - id: dj-sneak-u-can-t-hide-from-your-bud-original-mix
+    title: U Can't Hide From Your Bud (Original Mix)
+    artist_display: DJ Sneak
+    providers:
+      deezer_id: 102443434
+      isrc: CA7KG1400031
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: junior-sanchez-da-groove
+    title: Da Groove
+    artist_display: Junior Sanchez
+    providers:
+      deezer_id: 120275972
+      isrc: USNRS1635141
     preview_duration: 30
     labels:
       - subgenre: jackin-house
@@ -171,19 +145,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: buogo-mood-child-older
-    title: Older
-    artist_display: Buogo, Mood Child
-    providers:
-      deezer_id: 4332013722
-      isrc: GBLV62611020
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: lefti-muchacho
     title: Muchacho
     artist_display: Lefti
@@ -197,12 +158,12 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: matheo-velez-gimme-love
-    title: Gimme Love
-    artist_display: Matheo Velez
+  - id: mattei-and-omich-funky-situation
+    title: Funky Situation
+    artist_display: Mattei & Omich
     providers:
-      deezer_id: 4366967231
-      isrc: QZWDE2634060
+      deezer_id: 3855512201
+      isrc: GBKQU2619216
     preview_duration: 30
     labels:
       - subgenre: jackin-house
@@ -249,12 +210,12 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: easttown-get-ready
-    title: Get Ready
-    artist_display: Easttown
+  - id: matteo-dentone-people-original-mix
+    title: People (Original Mix)
+    artist_display: Matteo Dentone
     providers:
-      deezer_id: 3549454271
-      isrc: GBKQU2594057
+      deezer_id: 3704810372
+      isrc: ITA061302958
     preview_duration: 30
     labels:
       - subgenre: jackin-house
@@ -262,12 +223,12 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: matteo-dentone-people-original-mix
-    title: People (Original Mix)
-    artist_display: Matteo Dentone
+  - id: derrick-carter-where-u-at
+    title: Where U At?
+    artist_display: Derrick Carter
     providers:
-      deezer_id: 3704810372
-      isrc: ITA061302958
+      deezer_id: 1342733482
+      isrc: GBPUP0725141
     preview_duration: 30
     labels:
       - subgenre: jackin-house
@@ -288,6 +249,133 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: paul-johnson-get-get-down
+    title: Get Get Down
+    artist_display: Paul Johnson
+    providers:
+      deezer_id: 69956741
+      isrc: QMLA71300087
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: alec-carlsson-j-paul-getto-paris-fried-chicken-j-paul-getto
+    title: Paris Fried Chicken (J Paul Getto Remix)
+    artist_display: Alec Carlsson, J Paul Getto
+    providers:
+      deezer_id: 1970696067
+      isrc: QMXJK1100019
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: gramophonedzie-why-don-t-you-radio-edit
+    title: Why Don't You (Radio Edit)
+    artist_display: Gramophonedzie
+    providers:
+      deezer_id: 1233569372
+      isrc: GBAAA0900967
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: tony-romera-get-fonky
+    title: Get Fonky
+    artist_display: Tony Romera
+    providers:
+      deezer_id: 4315307092
+      isrc: ITBHZ1301251
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: buogo-mood-child-older
+    title: Older
+    artist_display: Buogo, Mood Child
+    providers:
+      deezer_id: 4332013722
+      isrc: GBLV62611020
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: easttown-get-ready
+    title: Get Ready
+    artist_display: Easttown
+    providers:
+      deezer_id: 3549454271
+      isrc: GBKQU2594057
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: glaubitz-and-roc-sudad-g-sunshine-day
+    title: Sunshine Day
+    artist_display: Glaubitz & Roc, Sudad G
+    providers:
+      deezer_id: 2826675982
+      isrc: DEPR32000147
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: disko-cream-flashback
+    title: Flashback
+    artist_display: disko Cream
+    providers:
+      deezer_id: 2030004117
+      isrc: GBKQU2228092
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: chemars-move-your-body
+    title: Move Your Body
+    artist_display: Chemars
+    providers:
+      deezer_id: 2068777287
+      isrc: GBLV62210157
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: cajmere-dajae-satisfy-original-mix
+    title: Satisfy (Original Mix)
+    artist_display: Cajmere, Dajaé
+    providers:
+      deezer_id: 496495872
+      isrc: USCEI1135304
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Cajmere'
   - id: claude-vonstroke-deep-throat
     title: Deep Throat
     artist_display: Claude VonStroke

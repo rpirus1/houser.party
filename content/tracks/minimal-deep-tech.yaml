@@ -175,12 +175,12 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: chris-stassy-seeing-and-believing
-    title: Seeing & Believing
-    artist_display: CHRIS STASSY
+  - id: toman-subtly
+    title: Subtly
+    artist_display: Tomàn
     providers:
-      deezer_id: 2512826461
-      isrc: DEY472085292
+      deezer_id: 2496438471
+      isrc: DEY471815736
     preview_duration: 30
     labels:
       - subgenre: minimal-deep-tech
@@ -188,12 +188,38 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: toman-subtly
-    title: Subtly
-    artist_display: Tomàn
+  - id: jamback-positive
+    title: Positive
+    artist_display: Jamback
     providers:
-      deezer_id: 2496438471
-      isrc: DEY471815736
+      deezer_id: 3604108432
+      isrc: QMFMF2549064
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: gennaro-so-good-heat-mix
+    title: So Good (Heat Mix)
+    artist_display: GENNARO
+    providers:
+      deezer_id: 2868641462
+      isrc: GBKQU2464060
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: londonground-breath
+    title: Breath
+    artist_display: LondonGround
+    providers:
+      deezer_id: 3606185652
+      isrc: GBLV62506446
     preview_duration: 30
     labels:
       - subgenre: minimal-deep-tech

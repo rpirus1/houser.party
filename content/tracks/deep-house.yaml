@@ -2,19 +2,6 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
-  - id: vhyce-just-to-make-me
-    title: Just to Make Me
-    artist_display: Vhyce
-    providers:
-      deezer_id: 372787741
-      isrc: BEK451577775
-    preview_duration: 30
-    labels:
-      - subgenre: deep-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: nick-curly-joella-jackson-attention
     title: Attention
     artist_display: Nick Curly, Joëlla Jackson
@@ -107,6 +94,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Kerri Chandler'
+  - id: alex-bone-snog
+    title: Snog
+    artist_display: Alex Bone
+    providers:
+      deezer_id: 2829664982
+      isrc: QZNWR2472223
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: kerri-chandler-lady-linn-you-get-lost-in-it-the-warehouse-pr
     title: You Get Lost In It [The Warehouse Project] (Full Vocal Main Mix)
     artist_display: Kerri Chandler, Lady Linn
@@ -240,6 +240,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Ron Trent'
+  - id: vhyce-just-to-make-me
+    title: Just to Make Me
+    artist_display: Vhyce
+    providers:
+      deezer_id: 372787741
+      isrc: BEK451577775
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: kerri-chandler-rain-original-mix
     title: Rain (Original Mix)
     artist_display: Kerri Chandler
@@ -320,16 +333,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: theo-parrish-maurissa-rose-it-s-out-of-your-control
-    title: It's Out of Your Control
-    artist_display: Theo Parrish, Maurissa Rose
+  - id: chris-stassy-seeing-and-believing
+    title: Seeing & Believing
+    artist_display: CHRIS STASSY
     providers:
-      deezer_id: 2817165272
-      isrc: QM4TX2227558
+      deezer_id: 2512826461
+      isrc: DEY472085292
     preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'Anchor artist: Theo Parrish'
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: ron-trent-magic-is
     title: Magic Is
     artist_display: Ron Trent
@@ -340,13 +356,13 @@ tracks:
     labels: []
     status: candidate
     notes: 'Anchor artist: Ron Trent'
-  - id: moodymann-mahogany-brown
-    title: Mahogany Brown
+  - id: moodymann-don-t-you-want-my-love
+    title: Don't You Want My Love
     artist_display: Moodymann
     providers:
-      deezer_id: 447562752
-      isrc: GBEWK9800022
-    bpm: 119.8
+      deezer_id: 12756238
+      isrc: GBEWK0000005
+    bpm: 113.3
     preview_duration: 30
     labels: []
     status: candidate
@@ -360,19 +376,29 @@ tracks:
     bpm: 119.5
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Moodymann'
-  - id: moodymann-don-t-you-want-my-love
-    title: Don't You Want My Love
+  - id: moodymann-mahogany-brown
+    title: Mahogany Brown
     artist_display: Moodymann
     providers:
-      deezer_id: 12756238
-      isrc: GBEWK0000005
-    bpm: 113.3
+      deezer_id: 447562752
+      isrc: GBEWK9800022
+    bpm: 119.8
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: Moodymann'
+  - id: theo-parrish-maurissa-rose-it-s-out-of-your-control
+    title: It's Out of Your Control
+    artist_display: Theo Parrish, Maurissa Rose
+    providers:
+      deezer_id: 2817165272
+      isrc: QM4TX2227558
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'Anchor artist: Theo Parrish'
   - id: dj-boring-luuk-van-dijk-precious-diamond
     title: Precious Diamond
     artist_display: DJ Boring, Luuk Van Dijk

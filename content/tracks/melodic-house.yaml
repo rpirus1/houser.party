@@ -2,6 +2,45 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: aname-gardenstate-bien-the-best-part
+    title: The Best Part
+    artist_display: anamē, gardenstate, Bien
+    providers:
+      deezer_id: 1426107432
+      isrc: GBEWA2103582
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: avoure-aura
+    title: Aura
+    artist_display: Avoure
+    providers:
+      deezer_id: 854974082
+      isrc: FR96X1894878
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: ben-bohmer-jonah-caught-up-in-the-fire
+    title: Caught Up In The Fire
+    artist_display: Ben Böhmer, Jonah
+    providers:
+      deezer_id: 3629161832
+      isrc: GBCFB2500533
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Ben Böhmer'
   - id: lane-8-kasbo-bjoern-world-is-mine
     title: World Is Mine
     artist_display: Lane 8, Kasbo, Bjoern
@@ -15,6 +54,45 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Lane 8'
+  - id: ben-bohmer-tinlicker-felix-raphael-run-away
+    title: Run Away
+    artist_display: Ben Böhmer, Tinlicker, Felix Raphael
+    providers:
+      deezer_id: 1205964732
+      isrc: GBEWA2100120
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Tinlicker'
+  - id: tinlicker-hero-baldwin-rebirth
+    title: Rebirth
+    artist_display: Tinlicker, Hero Baldwin
+    providers:
+      deezer_id: 1562797262
+      isrc: GBEWA2105251
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Tinlicker'
+  - id: ben-bohmer-panama-jamesjamesjames-weightless-jamesjamesjames
+    title: Weightless (jamesjamesjames Remix)
+    artist_display: Ben Böhmer, Panama, jamesjamesjames
+    providers:
+      deezer_id: 2471717361
+      isrc: AUFF02100039
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Ben Böhmer'
   - id: tinlicker-helsloot-because-you-move-me
     title: Because You Move Me
     artist_display: Tinlicker, Helsloot
@@ -80,19 +158,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Tinlicker'
-  - id: ben-bohmer-jonah-caught-up-in-the-fire
-    title: Caught Up In The Fire
-    artist_display: Ben Böhmer, Jonah
+  - id: yotto-dakota-deep-dive
+    title: Deep Dive
+    artist_display: YOTTO, Dakota
     providers:
-      deezer_id: 3629161832
-      isrc: GBCFB2500533
+      deezer_id: 4160548372
+      isrc: NLF712604553
     preview_duration: 30
     labels:
       - subgenre: melodic-house
         confidence: 0.9
         source: curator
     status: approved
-    notes: 'Anchor artist: Ben Böhmer'
+    notes: 'Anchor artist: Yotto'
   - id: eli-and-fur-strange
     title: Strange
     artist_display: Eli & Fur
@@ -119,19 +197,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Lane 8'
-  - id: ben-bohmer-tinlicker-felix-raphael-run-away
-    title: Run Away
-    artist_display: Ben Böhmer, Tinlicker, Felix Raphael
-    providers:
-      deezer_id: 1205964732
-      isrc: GBEWA2100120
-    preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Tinlicker'
   - id: ben-bohmer-purple-line
     title: Purple Line
     artist_display: Ben Böhmer
@@ -210,45 +275,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Eli & Fur'
-  - id: tinlicker-hero-baldwin-rebirth
-    title: Rebirth
-    artist_display: Tinlicker, Hero Baldwin
-    providers:
-      deezer_id: 1562797262
-      isrc: GBEWA2105251
-    preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Tinlicker'
-  - id: yotto-dakota-deep-dive
-    title: Deep Dive
-    artist_display: YOTTO, Dakota
-    providers:
-      deezer_id: 4160548372
-      isrc: NLF712604553
-    preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Yotto'
-  - id: eli-and-fur-nils-hoffmann-otherside-nils-hoffmann-remix
-    title: Otherside (Nils Hoffmann Remix)
-    artist_display: Eli & Fur, Nils Hoffmann
-    providers:
-      deezer_id: 1225790962
-      isrc: NLZ542100057
-    preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Eli & Fur'
   - id: lane-8-jyll-stay-still-a-little-while
     title: Stay Still, A Little While
     artist_display: Lane 8, jyll
@@ -275,19 +301,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Tinlicker'
-  - id: ben-bohmer-panama-jamesjamesjames-weightless-jamesjamesjames
-    title: Weightless (jamesjamesjames Remix)
-    artist_display: Ben Böhmer, Panama, jamesjamesjames
-    providers:
-      deezer_id: 2471717361
-      isrc: AUFF02100039
-    preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Ben Böhmer'
   - id: bedouin-iveta-mukuchyan-notre-dame-make-me-feel-notre-dame-r
     title: Make Me Feel (Notre Dame Remix)
     artist_display: Bedouin, Iveta Mukuchyan, Notre Dame
@@ -301,39 +314,12 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Bedouin'
-  - id: recondite-levo
-    title: Levo
-    artist_display: Recondite
+  - id: ben-bohmer-malou-beautiful
+    title: Beautiful
+    artist_display: Ben Böhmer, Malou
     providers:
-      deezer_id: 86397579
-      isrc: DEEC31400025
-    bpm: 123
-    preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: stephan-bodzin-singularity
-    title: Singularity
-    artist_display: Stephan Bodzin
-    providers:
-      deezer_id: 99272940
-      isrc: DET751400078
-    preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: adriatique-ray
-    title: Ray
-    artist_display: Adriatique
-    providers:
-      deezer_id: 2543780441
-      isrc: DEEC31850023
+      deezer_id: 2833595112
+      isrc: GBCFB2400395
     preview_duration: 30
     labels:
       - subgenre: melodic-house
@@ -348,12 +334,50 @@ tracks:
       deezer_id: 931449452
       isrc: GBARL2000333
     preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
+    labels: []
+    status: candidate
     notes: Added by hand
+  - id: adriatique-ray
+    title: Ray
+    artist_display: Adriatique
+    providers:
+      deezer_id: 2543780441
+      isrc: DEEC31850023
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: Added by hand
+  - id: stephan-bodzin-singularity
+    title: Singularity
+    artist_display: Stephan Bodzin
+    providers:
+      deezer_id: 99272940
+      isrc: DET751400078
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: Added by hand
+  - id: recondite-levo
+    title: Levo
+    artist_display: Recondite
+    providers:
+      deezer_id: 86397579
+      isrc: DEEC31400025
+    bpm: 123
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: Added by hand
+  - id: eli-and-fur-nils-hoffmann-otherside-nils-hoffmann-remix
+    title: Otherside (Nils Hoffmann Remix)
+    artist_display: Eli & Fur, Nils Hoffmann
+    providers:
+      deezer_id: 1225790962
+      isrc: NLZ542100057
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Eli & Fur'
   - id: dj-boring-tension
     title: Tension
     artist_display: DJ Boring
@@ -365,7 +389,7 @@ tracks:
       - subgenre: melodic-house
         confidence: 0.9
         source: curator
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: DJ Boring'
   - id: cassian-yotto-da-hool-love-parade
     title: Love Parade
