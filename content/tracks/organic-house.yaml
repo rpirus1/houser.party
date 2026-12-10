@@ -15,6 +15,20 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: sebastien-leger-lanarka
+    title: Lanarka
+    artist_display: Sébastien Léger
+    providers:
+      deezer_id: 619094632
+      isrc: BEN581801233
+    bpm: 122
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: anton-ishutin-lamp-extended-mix
     title: Lamp (Extended Mix)
     artist_display: Anton Ishutin
@@ -41,20 +55,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Monolink'
-  - id: sebastien-leger-lanarka
-    title: Lanarka
-    artist_display: Sébastien Léger
-    providers:
-      deezer_id: 619094632
-      isrc: BEN581801233
-    bpm: 122
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: sllash-and-doppe-bekaboo
     title: Bekaboo
     artist_display: Sllash & Doppe
