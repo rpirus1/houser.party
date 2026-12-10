@@ -288,6 +288,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Bedouin'
+  - id: ben-bohmer-malou-beautiful
+    title: Beautiful
+    artist_display: Ben Böhmer, Malou
+    providers:
+      deezer_id: 2833595112
+      isrc: GBCFB2400395
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: camelphat-artbat-rhodes-for-a-feeling-feat-rhodes
     title: For a Feeling (feat. RHODES)
     artist_display: CAMELPHAT, Artbat, Rhodes
