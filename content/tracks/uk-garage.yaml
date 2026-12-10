@@ -42,6 +42,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: MJ Cole'
+  - id: sammy-virji-chris-lake-roro-925
+    title: '925'
+    artist_display: Sammy Virji, Chris Lake, RoRo
+    providers:
+      deezer_id: 3509469501
+      isrc: GBUM72502755
+    preview_duration: 30
+    labels:
+      - subgenre: uk-garage
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: todd-edwards-is-it-wrong-todd-edwards-dub
     title: Is It Wrong (Todd Edwards Dub)
     artist_display: Todd Edwards
@@ -248,19 +261,6 @@ tracks:
     providers:
       deezer_id: 3157820201
       isrc: NL8RL2426145
-    preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: sammy-virji-chris-lake-roro-925
-    title: '925'
-    artist_display: Sammy Virji, Chris Lake, RoRo
-    providers:
-      deezer_id: 3509469501
-      isrc: GBUM72502755
     preview_duration: 30
     labels:
       - subgenre: uk-garage
