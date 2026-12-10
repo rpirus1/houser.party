@@ -392,16 +392,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: camelphat-artbat-rhodes-for-a-feeling-feat-rhodes
-    title: For a Feeling (feat. RHODES)
-    artist_display: CAMELPHAT, Artbat, Rhodes
-    providers:
-      deezer_id: 931449452
-      isrc: GBARL2000333
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: Added by hand
   - id: adriatique-ray
     title: Ray
     artist_display: Adriatique
@@ -443,6 +433,16 @@ tracks:
     labels: []
     status: candidate
     notes: 'Anchor artist: Eli & Fur'
+  - id: camelphat-artbat-rhodes-for-a-feeling-feat-rhodes
+    title: For a Feeling (feat. RHODES)
+    artist_display: CAMELPHAT, Artbat, Rhodes
+    providers:
+      deezer_id: 931449452
+      isrc: GBARL2000333
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: Added by hand
   - id: dj-boring-tension
     title: Tension
     artist_display: DJ Boring
