@@ -55,6 +55,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Lee Burridge'
+  - id: beije-empty
+    title: Empty
+    artist_display: Beije
+    providers:
+      deezer_id: 2765224941
+      isrc: US83Z2479126
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: bedouin-hologram
     title: Hologram
     artist_display: Bedouin
@@ -140,19 +153,6 @@ tracks:
     providers:
       deezer_id: 2347723645
       isrc: DEY472370740
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: beije-empty
-    title: Empty
-    artist_display: Beije
-    providers:
-      deezer_id: 2765224941
-      isrc: US83Z2479126
     preview_duration: 30
     labels:
       - subgenre: organic-house
