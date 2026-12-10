@@ -365,7 +365,7 @@ tracks:
       - subgenre: melodic-house
         confidence: 0.9
         source: curator
-    status: candidate
+    status: rejected
     notes: 'Anchor artist: DJ Boring'
   - id: cassian-yotto-da-hool-love-parade
     title: Love Parade
