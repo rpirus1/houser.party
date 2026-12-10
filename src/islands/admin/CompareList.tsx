@@ -31,9 +31,16 @@ export default function CompareList() {
 
   if (error && !rows) {
     return (
-      <p role="alert" className="mt-6 text-danger">
-        Could not load the compare pages: {error}
-      </p>
+      <div role="alert" className="mt-6 text-danger">
+        <p>Could not load the compare pages: {error}</p>
+        <button
+          type="button"
+          onClick={() => void load()}
+          className="ml-3 min-h-11 rounded-md border border-border px-4 font-semibold"
+        >
+          Try again
+        </button>
+      </div>
     );
   }
   if (!rows) return <p className="mt-6 text-text-muted">Loading…</p>;

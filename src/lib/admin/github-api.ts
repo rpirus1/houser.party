@@ -4,6 +4,7 @@
  * small copy of the same call for historical reasons (P-01a); both send the same headers.
  */
 import { CurateError } from '../curate/snapshot';
+import { isTransientStatus, retryingFetch, wasRead } from './retry';
 
 const API = 'https://api.github.com';
 
@@ -25,6 +26,15 @@ export interface Gh {
 
 /** Never includes the token or the response body. */
 export function ghFailed(what: string, res: Response): CurateError {
+  // GitHub itself hiccuping (reads were already retried): say so, and say whether anything was at risk.
+  if (isTransientStatus(res.status)) {
+    return new CurateError(
+      502,
+      wasRead(res)
+        ? `GitHub is not answering right now (${res.status}). Your changes are safe on the curation branch. Try again in a minute.`
+        : `GitHub is not answering right now (${res.status}) while ${what}. The change may not have been saved: reload the page to check, then try again.`,
+    );
+  }
   return new CurateError(
     502,
     res.status === 401 || res.status === 403
@@ -49,7 +59,7 @@ export async function logRefusal(what: string, res: Response): Promise<void> {
 }
 
 export function createGh(opts: GhOptions): Gh {
-  const doFetch = opts.fetch ?? fetch;
+  const doFetch = retryingFetch(opts.fetch ?? fetch);
   const call: Gh['call'] = (method, path, init = {}) =>
     doFetch(`${API}/repos/${opts.repo}${path}`, {
       method,

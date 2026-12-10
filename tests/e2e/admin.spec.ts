@@ -116,6 +116,32 @@ test.describe('admin shells', () => {
     await expect(page.getByRole('button', { name: /play/i }).first()).toBeVisible();
   });
 
+  test('a failed read of the unpublished count offers Try again, and it works', async ({
+    page,
+  }) => {
+    await stubAdminApi(page);
+    let failures = 0;
+    await page.route('**/api/admin/publish/count', (route) => {
+      if (failures++ === 0) {
+        return route.fulfill({
+          status: 502,
+          json: {
+            error:
+              'GitHub is not answering right now (504). Your changes are safe on the curation branch. Try again in a minute.',
+          },
+        });
+      }
+      return route.fallback();
+    });
+    await page.goto('/admin/deep-house/');
+    await expect(page.getByTestId('unpublished-count')).toHaveText(
+      'Could not read the unpublished changes.',
+    );
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await expect(page.getByTestId('unpublished-count')).toHaveText('No unpublished changes');
+    await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
+  });
+
   test('approve saves through the API and the bar then counts one unpublished change', async ({
     page,
   }) => {
