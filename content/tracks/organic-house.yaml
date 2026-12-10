@@ -121,19 +121,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: monkey-safari-take-my-soul
-    title: Take My Soul
-    artist_display: Monkey Safari
-    providers:
-      deezer_id: 3228292441
-      isrc: FR2X42532422
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: antdot-maz-dougwav-i-see-the-sun
     title: I See The Sun
     artist_display: Antdot, Maz, Dougwav
@@ -309,6 +296,19 @@ tracks:
     providers:
       deezer_id: 2037307927
       isrc: US83Z2236919
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: monkey-safari-take-my-soul
+    title: Take My Soul
+    artist_display: Monkey Safari
+    providers:
+      deezer_id: 3228292441
+      isrc: FR2X42532422
     preview_duration: 30
     labels:
       - subgenre: organic-house
