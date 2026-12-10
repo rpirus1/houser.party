@@ -54,6 +54,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Cajmere'
+  - id: leyo-sweat
+    title: Sweat
+    artist_display: Leyo
+    providers:
+      deezer_id: 3274481651
+      isrc: GBKQU2522771
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: mark-farina-homero-espinosa-detour-jazz
     title: Detour Jazz
     artist_display: Mark Farina, Homero Espinosa
@@ -151,19 +164,6 @@ tracks:
     providers:
       deezer_id: 3855512201
       isrc: GBKQU2619216
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: leyo-sweat
-    title: Sweat
-    artist_display: Leyo
-    providers:
-      deezer_id: 3274481651
-      isrc: GBKQU2522771
     preview_duration: 30
     labels:
       - subgenre: jackin-house
