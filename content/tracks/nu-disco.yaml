@@ -384,6 +384,19 @@ tracks:
         source: curator
     status: approved
     notes: 'From Deezer album: Nu Disco, Vol. 1'
+  - id: massimo-voci-everybody-in-the-club-crying
+    title: Everybody In The Club Crying
+    artist_display: Massimo Voci
+    providers:
+      deezer_id: 687555802
+      isrc: BEN581900394
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: satin-jackets-just-like-you
     title: Just Like You
     artist_display: Satin Jackets
