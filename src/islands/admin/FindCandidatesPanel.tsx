@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { readJson } from '../../lib/admin/http';
 import type { FindMode, FindResult } from '../../lib/curate/find-result';
+import { pollInterval } from './find-poll';
 import { ADMIN_CHANGED_EVENT } from './UnpublishedBar';
 
 /** Dispatched on `window` when a run added tracks: the track list reloads (see AdminSubgenre). */
 export const CANDIDATES_ADDED_EVENT = 'houser:candidates-added';
 
 const API = '/api/admin';
-const POLL_MS = 15_000;
 const GIVE_UP_MS = 30 * 60_000;
 const MAX_POLL_ERRORS = 4;
 
@@ -66,7 +66,7 @@ async function api<T>(path: string, body?: unknown): Promise<T> {
  */
 export default function FindCandidatesPanel({
   slug,
-  pollMs = POLL_MS,
+  pollMs = pollInterval(),
 }: {
   slug: string;
   pollMs?: number;
