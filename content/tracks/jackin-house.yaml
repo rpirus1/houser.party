@@ -2,6 +2,19 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: mr-belt-and-wezol-millean-alex-hosking-and-it-felt-like
+    title: and it felt like..
+    artist_display: Mr. Belt & Wezol, Millean., Alex Hosking
+    providers:
+      deezer_id: 3466071331
+      isrc: BE5KW2500796
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: cajmere-dajae-marco-lys-brighter-days-marco-lys-remix
     title: Brighter Days (Marco Lys Remix)
     artist_display: Cajmere, Dajaé, Marco Lys
@@ -60,19 +73,6 @@ tracks:
     providers:
       deezer_id: 120275972
       isrc: USNRS1635141
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: mr-belt-and-wezol-millean-alex-hosking-and-it-felt-like
-    title: and it felt like..
-    artist_display: Mr. Belt & Wezol, Millean., Alex Hosking
-    providers:
-      deezer_id: 3466071331
-      isrc: BE5KW2500796
     preview_duration: 30
     labels:
       - subgenre: jackin-house
