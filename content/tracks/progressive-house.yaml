@@ -67,6 +67,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: vintage-and-morelli-aurora
+    title: Aurora
+    artist_display: Vintage & Morelli
+    providers:
+      deezer_id: 1359056512
+      isrc: US83Z1783079
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: chicane-moya-brennan-saltwater
     title: Saltwater
     artist_display: Chicane, Moya Brennan
@@ -262,19 +275,6 @@ tracks:
     providers:
       deezer_id: 1359055962
       isrc: US83Z1798305
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: vintage-and-morelli-aurora
-    title: Aurora
-    artist_display: Vintage & Morelli
-    providers:
-      deezer_id: 1359056512
-      isrc: US83Z1783079
     preview_duration: 30
     labels:
       - subgenre: progressive-house
