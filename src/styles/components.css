@@ -871,6 +871,197 @@
   margin-top: 0.35rem;
 }
 
+/* ---------- Home listening strip (H-01), phones only. Desktop keeps the plain strip.
+ * One big card (~82% of the visible strip) with the next one peeking in; under it a counter and
+ * dots, and a round sound button that sticks to the bottom right while the panel is on screen.
+ * `src/lib/home-listen.ts` sets [data-enhanced] on the strip and [data-focused] on one card. */
+@media (width < 48rem) {
+  .strip-listen {
+    grid-auto-columns: calc((100% + 2 * var(--panel-pad, 1.5rem)) * 0.82);
+    gap: 0.9rem;
+  }
+  .strip-listen > li {
+    position: relative;
+  }
+  .strip-listen .card-compact {
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+  .strip-listen .card-compact > :first-child {
+    width: 88%;
+  }
+  /* The print moves on the card in the middle of the strip, not as the page scrolls past:
+     before the script runs, by the strip's own (inline) scroll position… */
+  @media not ((hover: hover) and (pointer: fine)) {
+    @supports (animation-timeline: view()) {
+      .strip-listen .dna[data-motion='row'] {
+        animation-timeline: view(inline);
+      }
+    }
+  }
+  /* …and once it has, only on the focused card. */
+  .strip-listen[data-enhanced] .dna[data-motion='row'] {
+    animation: none;
+    --live: 0;
+  }
+  .strip-listen[data-enhanced] > li[data-focused] .dna[data-motion='row'] {
+    --live: 1;
+  }
+}
+
+/* Counter and dots: phones only (unlayered, so a utility like md:hidden could not win here). */
+.listen-ui {
+  display: none;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.25rem;
+  min-height: 1.5rem;
+}
+@media (width < 48rem) {
+  .listen-ui {
+    display: flex;
+  }
+}
+.listen-count {
+  font: 700 var(--text-sm) / 1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  min-width: 3.5rem;
+}
+.listen-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.listen-dots > li {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--color-ink);
+  transition: width var(--duration-base) var(--ease-standard);
+}
+.listen-dots > li[data-current] {
+  width: 1.2rem;
+  background-color: var(--color-ink);
+}
+
+/* "♪ Title – Artist" and the progress bar, laid over the focused card's print (no layout shift). */
+.listen-now {
+  position: absolute;
+  inset: 0.6rem 0.6rem auto;
+  z-index: 1;
+  pointer-events: none;
+}
+.listen-now__label {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.3rem 0.7rem;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font: 600 var(--text-sm) / 1.3 var(--font-sans);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.listen-now__bar {
+  display: block;
+  height: 3px;
+  margin: 0.4rem 0.8rem 0;
+  border-radius: 2px;
+  background-color: rgb(20 17 15 / 0.2);
+  overflow: hidden;
+}
+.listen-now__bar > span {
+  display: block;
+  height: 100%;
+  background-color: var(--color-ink);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* The sound button's dock: zero height at the end of the panel, sticky to the bottom of the
+   screen (above the tab bar and the safe area), so it rides along only while the panel shows. */
+.listen-dock {
+  position: sticky;
+  bottom: calc(var(--tabbar-space) + 0.75rem);
+  z-index: 20;
+  height: 0;
+}
+.listen-toggle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-ink);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  cursor: pointer;
+}
+.listen-toggle svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.listen-toggle__on,
+.listen-toggle[aria-pressed='true'] .listen-toggle__off {
+  display: none;
+}
+.listen-toggle[aria-pressed='true'] .listen-toggle__on {
+  display: block;
+}
+.listen-toggle[aria-pressed='true'] {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  box-shadow: 4px 4px 0 var(--color-paper);
+}
+.listen-toggle:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.listen-toggle:active {
+  translate: 2px 2px;
+}
+/* Before the first tap: a short wiggle every 4 s while the panel shows. */
+.listen-toggle[data-hint] {
+  animation: listen-wiggle 4s ease-in-out 1s infinite;
+}
+@keyframes listen-wiggle {
+  0%,
+  16%,
+  100% {
+    rotate: 0deg;
+    scale: 1;
+  }
+  4% {
+    rotate: -12deg;
+    scale: 1.08;
+  }
+  8% {
+    rotate: 10deg;
+    scale: 1.08;
+  }
+  12% {
+    rotate: -6deg;
+    scale: 1.04;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .listen-toggle[data-hint] {
+    animation: none;
+  }
+}
+
 /* Home corner prints (hero and compare teaser): a big Star pinned to the panel's top-right
    corner, cut by its edges, still moving. Phones: in the flow above the text, pulled up and right
    past the panel's padding, so it never sits under the words and both hero buttons stay on the
