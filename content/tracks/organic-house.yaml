@@ -329,6 +329,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: loofy-forever
+    title: Forever
+    artist_display: Loofy
+    providers:
+      deezer_id: 3296728821
+      isrc: USNRS2544075
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: lee-burridge-lost-desert-junior-lingala
     title: Lingala
     artist_display: Lee Burridge, Lost Desert, Junior
