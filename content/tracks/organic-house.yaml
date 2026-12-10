@@ -316,6 +316,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: moblack-gruwski-voyager
+    title: Voyager
+    artist_display: MoBlack, Gruwski
+    providers:
+      deezer_id: 3186537041
+      isrc: ITFGO2500005
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: lee-burridge-lost-desert-junior-lingala
     title: Lingala
     artist_display: Lee Burridge, Lost Desert, Junior
