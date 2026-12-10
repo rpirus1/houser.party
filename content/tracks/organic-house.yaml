@@ -2,6 +2,19 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: antdot-maz-dougwav-i-see-the-sun
+    title: I See The Sun
+    artist_display: Antdot, Maz, Dougwav
+    providers:
+      deezer_id: 3491890601
+      isrc: BX0BA2500109
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: monolink-acid-pauli-new-morning
     title: New Morning
     artist_display: Monolink, Acid Pauli
@@ -22,19 +35,6 @@ tracks:
       deezer_id: 619094632
       isrc: BEN581801233
     bpm: 122
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: antdot-maz-dougwav-i-see-the-sun
-    title: I See The Sun
-    artist_display: Antdot, Maz, Dougwav
-    providers:
-      deezer_id: 3491890601
-      isrc: BX0BA2500109
     preview_duration: 30
     labels:
       - subgenre: organic-house
