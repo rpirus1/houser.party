@@ -29,6 +29,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Joey Negro'
+  - id: duck-sauce-a-trak-armand-van-helden-ask-me
+    title: Ask Me
+    artist_display: Duck Sauce, A-Trak, Armand Van Helden
+    providers:
+      deezer_id: 3157769221
+      isrc: QM4TW2177532
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'From Deezer playlist: Nu Disco | Ministry of Sound'
   - id: dave-lee-joey-negro-the-sunburst-band-the-reflex-the-secret
     title: The Secret Life of Us (The Reflex Revision)
     artist_display: Dave Lee, Joey Negro, The Sunburst Band, The Reflex
@@ -56,19 +69,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Aeroplane'
-  - id: duck-sauce-a-trak-armand-van-helden-ask-me
-    title: Ask Me
-    artist_display: Duck Sauce, A-Trak, Armand Van Helden
-    providers:
-      deezer_id: 3157769221
-      isrc: QM4TW2177532
-    preview_duration: 30
-    labels:
-      - subgenre: nu-disco
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'From Deezer playlist: Nu Disco | Ministry of Sound'
   - id: massimo-voci-everybody-in-the-club-crying
     title: Everybody In The Club Crying
     artist_display: Massimo Voci
