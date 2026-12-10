@@ -1,3 +1,3 @@
 # Where "Find candidates" looks besides the anchor artists (P-01d). Edited from the admin panel.
 # <subgenre>: { deezer_playlists: [{ id, title }], deezer_albums: [{ id, title }] }. A `_` file: ignored by the track lists.
-{}
+{ nu-disco: { deezer_playlists: [ { id: 4039565522, title: Nu Disco by Satin Jackets } ] } }
