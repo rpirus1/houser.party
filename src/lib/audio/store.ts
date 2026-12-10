@@ -31,6 +31,11 @@ export const position = atom(0);
 export const duration = atom(30);
 export const attribution = atom<Attribution | null>(null);
 export const error = atom<string | null>(null);
+/**
+ * Set when a preview plays to its end (a new object each time, so listeners fire for a repeat).
+ * The home listening strip (H-01) uses it to advance to the next card.
+ */
+export const ended = atom<{ id: string } | null>(null);
 /** The fade strategy in effect right now (may have degraded from the configured one). */
 export const fade = atom<FadeStrategy>(DEFAULT_FADE);
 
