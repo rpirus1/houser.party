@@ -18,7 +18,7 @@ cues:
     side: b
   - text: A steady, straight beat in both; the tune and build differ, not the groove.
     side: both
-track_a: lane-8-kasbo-bjoern-world-is-mine
+track_a: aname-gardenstate-bien-the-best-part
 track_b: bedrock-john-digweed-nick-muir-marsh-heaven-scent-marsh-remi
 status: reviewed
 ---
