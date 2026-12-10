@@ -256,6 +256,7 @@ export function createController(deps: ControllerDeps = {}) {
       el.currentTime = 0;
       store.position.set(0);
       store.state.set('paused');
+      store.ended.set({ id: ch.id });
     });
     el.addEventListener('error', () => onChannelError(ch));
   }

@@ -152,7 +152,20 @@ describe('valid events', () => {
   });
 
   it('every allowlisted event name has a schema', () => {
-    expect(EVENT_NAMES).toHaveLength(7);
+    expect(EVENT_NAMES).toHaveLength(9);
+  });
+
+  it('home_sound_on and home_listen (H-01) are accepted; home_listen needs a slug', () => {
+    expect(ok({ e: 'home_sound_on', path: '/' })).toMatchObject({
+      ok: true,
+      point: { indexes: ['home_sound_on'], blobs: ['/', '', '', 'NL', 'desktop', ''] },
+    });
+    expect(ok({ e: 'home_listen', path: '/', subgenre: 'deep-house' })).toMatchObject({
+      ok: true,
+      point: { blobs: ['/', 'deep-house', '', 'NL', 'desktop', ''] },
+    });
+    expect(ok({ e: 'home_listen' })).toMatchObject({ ok: false });
+    expect(ok({ e: 'home_sound_on', subgenre: 'deep-house' })).toMatchObject({ ok: false });
   });
 
   it('numbers are clamped and rounded, not rejected', () => {

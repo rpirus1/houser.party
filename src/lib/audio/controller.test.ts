@@ -200,6 +200,20 @@ describe('pause, resume and seek', () => {
     expect(audios[0]?.currentTime).toBe(30);
   });
 
+  it('a clip that plays to its end is announced on `ended`', async () => {
+    const { c, audios } = setup('cut');
+    await c.play('dz:1');
+    await settle();
+    const seen: (string | undefined)[] = [];
+    const off = store.ended.listen((e) => seen.push(e?.id));
+    nth(audios, 0).ended = true;
+    nth(audios, 0).dispatchEvent(new Event('ended'));
+    nth(audios, 0).dispatchEvent(new Event('ended'));
+    off();
+    expect(seen).toEqual(['dz:1', 'dz:1']);
+    expect(store.state.get()).toBe('paused');
+  });
+
   it('stop clears the current track', async () => {
     const { c, audios } = setup();
     await c.play('dz:1');
