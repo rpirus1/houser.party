@@ -340,6 +340,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: double-touch-reigan-storm
+    title: Storm
+    artist_display: Double Touch, Reigan
+    providers:
+      deezer_id: 4136590921
+      isrc: UKSP42200139
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: camelphat-artbat-rhodes-for-a-feeling-feat-rhodes
     title: For a Feeling (feat. RHODES)
     artist_display: CAMELPHAT, Artbat, Rhodes
