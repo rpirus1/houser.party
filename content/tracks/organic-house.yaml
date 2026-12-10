@@ -81,19 +81,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: bedouin-hologram
-    title: Hologram
-    artist_display: Bedouin
-    providers:
-      deezer_id: 1924309097
-      isrc: DEBE71600016
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Bedouin'
   - id: andrea-oliva-grigore-serve-cold-ninae-closure
     title: Closure
     artist_display: Andrea Oliva, Grigore, Serve Cold, NINAE
@@ -264,6 +251,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: bedouin-hologram
+    title: Hologram
+    artist_display: Bedouin
+    providers:
+      deezer_id: 1924309097
+      isrc: DEBE71600016
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Bedouin'
   - id: monkey-safari-take-my-soul
     title: Take My Soul
     artist_display: Monkey Safari
