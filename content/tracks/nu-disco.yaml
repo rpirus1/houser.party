@@ -2,6 +2,19 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: jessie-ware-freak-me-now
+    title: Freak Me Now
+    artist_display: Jessie Ware
+    providers:
+      deezer_id: 2248708597
+      isrc: GBUM72300627
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: joey-negro-horse-meat-disco-angela-johnson-dancing-into-the
     title: Dancing Into The Stars
     artist_display: Joey Negro, Horse Meat Disco, Angela Johnson
@@ -246,19 +259,6 @@ tracks:
     providers:
       deezer_id: 3457131421
       isrc: QZ5FN2304101
-    preview_duration: 30
-    labels:
-      - subgenre: nu-disco
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: jessie-ware-freak-me-now
-    title: Freak Me Now
-    artist_display: Jessie Ware
-    providers:
-      deezer_id: 2248708597
-      isrc: GBUM72300627
     preview_duration: 30
     labels:
       - subgenre: nu-disco
