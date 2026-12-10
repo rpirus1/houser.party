@@ -2,6 +2,19 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: nora-en-pure-teahupoo
+    title: Teahupoo
+    artist_display: Nora En Pure
+    providers:
+      deezer_id: 3524011641
+      isrc: CH3132420239
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: aname-gardenstate-bien-the-best-part
     title: The Best Part
     artist_display: anamē, gardenstate, Bien
@@ -372,19 +385,6 @@ tracks:
     providers:
       deezer_id: 28883201
       isrc: GB6CM1200001
-    preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: nora-en-pure-teahupoo
-    title: Teahupoo
-    artist_display: Nora En Pure
-    providers:
-      deezer_id: 3524011641
-      isrc: CH3132420239
     preview_duration: 30
     labels:
       - subgenre: melodic-house
