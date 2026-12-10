@@ -327,6 +327,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: mattei-and-omich-funky-situation
+    title: Funky Situation
+    artist_display: Mattei & Omich
+    providers:
+      deezer_id: 3855512201
+      isrc: GBKQU2619216
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: claude-vonstroke-deep-throat
     title: Deep Throat
     artist_display: Claude VonStroke
