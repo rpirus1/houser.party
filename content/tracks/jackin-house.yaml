@@ -54,19 +54,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: paul-johnson-get-get-down
-    title: Get Get Down
-    artist_display: Paul Johnson
-    providers:
-      deezer_id: 69956741
-      isrc: QMLA71300087
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: gramophonedzie-why-don-t-you-radio-edit
     title: Why Don't You (Radio Edit)
     artist_display: Gramophonedzie
@@ -281,6 +268,19 @@ tracks:
     providers:
       deezer_id: 3122716321
       isrc: GBLV62415228
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: paul-johnson-get-get-down
+    title: Get Get Down
+    artist_display: Paul Johnson
+    providers:
+      deezer_id: 69956741
+      isrc: QMLA71300087
     preview_duration: 30
     labels:
       - subgenre: jackin-house
