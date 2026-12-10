@@ -2,6 +2,19 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: aname-gardenstate-bien-the-best-part
+    title: The Best Part
+    artist_display: anamē, gardenstate, Bien
+    providers:
+      deezer_id: 1426107432
+      isrc: GBEWA2103582
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: ben-bohmer-jonah-caught-up-in-the-fire
     title: Caught Up In The Fire
     artist_display: Ben Böhmer, Jonah
@@ -294,19 +307,6 @@ tracks:
     providers:
       deezer_id: 2833595112
       isrc: GBCFB2400395
-    preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: aname-gardenstate-bien-the-best-part
-    title: The Best Part
-    artist_display: anamē, gardenstate, Bien
-    providers:
-      deezer_id: 1426107432
-      isrc: GBEWA2103582
     preview_duration: 30
     labels:
       - subgenre: melodic-house
