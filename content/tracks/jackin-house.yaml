@@ -171,19 +171,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: easttown-get-ready
-    title: Get Ready
-    artist_display: Easttown
-    providers:
-      deezer_id: 3549454271
-      isrc: GBKQU2594057
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: matteo-dentone-people-original-mix
     title: People (Original Mix)
     artist_display: Matteo Dentone
@@ -333,6 +320,19 @@ tracks:
     providers:
       deezer_id: 4332013722
       isrc: GBLV62611020
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: easttown-get-ready
+    title: Get Ready
+    artist_display: Easttown
+    providers:
+      deezer_id: 3549454271
+      isrc: GBKQU2594057
     preview_duration: 30
     labels:
       - subgenre: jackin-house
