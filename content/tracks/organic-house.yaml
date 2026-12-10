@@ -67,19 +67,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Lee Burridge'
-  - id: sebastien-leger-secret
-    title: Secret
-    artist_display: Sébastien Léger
-    providers:
-      deezer_id: 2208354717
-      isrc: UKSP42000010
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Sébastien Léger'
   - id: bedouin-petra
     title: Petra
     artist_display: Bedouin
@@ -368,6 +355,16 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: sebastien-leger-secret
+    title: Secret
+    artist_display: Sébastien Léger
+    providers:
+      deezer_id: 2208354717
+      isrc: UKSP42000010
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Sébastien Léger'
   - id: sebastien-leger-blowfish
     title: Blowfish
     artist_display: Sébastien Léger
