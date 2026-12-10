@@ -94,6 +94,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Bedouin'
+  - id: andrea-oliva-grigore-serve-cold-ninae-closure
+    title: Closure
+    artist_display: Andrea Oliva, Grigore, Serve Cold, NINAE
+    providers:
+      deezer_id: 3674518702
+      isrc: QMFMG2561211
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: bedouin-now-or-never
     title: Now or Never
     artist_display: Bedouin
@@ -218,19 +231,6 @@ tracks:
     providers:
       deezer_id: 3296728821
       isrc: USNRS2544075
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: andrea-oliva-grigore-serve-cold-ninae-closure
-    title: Closure
-    artist_display: Andrea Oliva, Grigore, Serve Cold, NINAE
-    providers:
-      deezer_id: 3674518702
-      isrc: QMFMG2561211
     preview_duration: 30
     labels:
       - subgenre: organic-house
