@@ -2,6 +2,20 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: joey-negro-horse-meat-disco-angela-johnson-dancing-into-the
+    title: Dancing Into The Stars
+    artist_display: Joey Negro, Horse Meat Disco, Angela Johnson
+    providers:
+      deezer_id: 375944871
+      isrc: GBPKF1700032
+    bpm: 119.8
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Joey Negro'
   - id: aeroplane-purple-disco-machine-sambal
     title: Sambal
     artist_display: Aeroplane, Purple Disco Machine
@@ -22,20 +36,6 @@ tracks:
     providers:
       deezer_id: 85508318
       isrc: GBPKF0600007
-    preview_duration: 30
-    labels:
-      - subgenre: nu-disco
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Joey Negro'
-  - id: joey-negro-horse-meat-disco-angela-johnson-dancing-into-the
-    title: Dancing Into The Stars
-    artist_display: Joey Negro, Horse Meat Disco, Angela Johnson
-    providers:
-      deezer_id: 375944871
-      isrc: GBPKF1700032
-    bpm: 119.8
     preview_duration: 30
     labels:
       - subgenre: nu-disco
