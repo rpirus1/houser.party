@@ -15,19 +15,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: John Digweed'
-  - id: guy-j-cosmos
-    title: Cosmos
-    artist_display: Guy J
-    providers:
-      deezer_id: 2515626371
-      isrc: DEXO32325736
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Guy J'
   - id: hernan-cattaneo-marcelo-vasami-scope
     title: Scope
     artist_display: Hernan Cattaneo, Marcelo Vasami
@@ -256,6 +243,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: guy-j-cosmos
+    title: Cosmos
+    artist_display: Guy J
+    providers:
+      deezer_id: 2515626371
+      isrc: DEXO32325736
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Guy J'
   - id: chris-lake-sebastien-leger-aqualight
     title: Aqualight
     artist_display: Chris Lake, Sébastien Léger
