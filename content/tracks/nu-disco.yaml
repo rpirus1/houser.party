@@ -405,7 +405,7 @@ tracks:
       isrc: BEN581801212
     preview_duration: 30
     labels: []
-    status: candidate
+    status: rejected
     notes: 'From Deezer playlist: Nu Disco by Satin Jackets'
   - id: lindstrom-christabelle-lovesick
     title: Lovesick
