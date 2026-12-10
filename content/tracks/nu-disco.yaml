@@ -352,17 +352,6 @@ tracks:
     labels: []
     status: candidate
     notes: 'Anchor artist: Prins Thomas'
-  - id: anton-ishutin-irina-makosh-devil-in-my-head
-    title: Devil in My Head
-    artist_display: Anton Ishutin, Irina Makosh
-    providers:
-      deezer_id: 140895677
-      isrc: FR2X41407441
-    bpm: 111.4
-    preview_duration: 30
-    labels: []
-    status: candidate
-    notes: 'From Deezer album: Nu Disco, Vol. 1'
   - id: joey-negro-the-sunburst-band-everyday
     title: Everyday
     artist_display: Joey Negro, The Sunburst Band
@@ -374,6 +363,17 @@ tracks:
     labels: []
     status: candidate
     notes: "Anchor artist: Joey Negro; Deezer BPM 105.2 is outside this style's 115–125 (possibly a half/double-time or detection error)"
+  - id: anton-ishutin-irina-makosh-devil-in-my-head
+    title: Devil in My Head
+    artist_display: Anton Ishutin, Irina Makosh
+    providers:
+      deezer_id: 140895677
+      isrc: FR2X41407441
+    bpm: 111.4
+    preview_duration: 30
+    labels: []
+    status: rejected
+    notes: 'From Deezer album: Nu Disco, Vol. 1'
   - id: lindstrom-i-feel-space
     title: I Feel Space
     artist_display: Lindstrøm
