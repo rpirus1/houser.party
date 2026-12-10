@@ -8,8 +8,10 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { check, resolveConfig } from 'prettier';
 import { describe, expect, it } from 'vitest';
+import { parseDocument } from 'yaml';
 import type { CurateAction } from '../../core/curate';
 import { editAct, editAdd } from '../curate/edit';
+import { YAML_OPTIONS } from '../curate/yaml-edit';
 import { addSource, removeSource } from '../curate/sources';
 import { setCompareTrack } from './compare-edit';
 
@@ -28,6 +30,11 @@ async function expectFormatted(text: string, file: string) {
     expect(text, `${file} is not what Prettier writes`).toBe(await format(text, options));
   }
   expect(ok, file).toBe(true);
+  // And the yaml library must leave it alone too (curate.test.ts: "re-serialising every real track
+  // file changes nothing"): no form may pass one check and fail the other.
+  if (file.endsWith('.yaml')) {
+    expect(parseDocument(text).toString(YAML_OPTIONS), `${file} does not round-trip`).toBe(text);
+  }
 }
 
 const DEEP = read('tests/fixtures/curate/deep-house.yaml');

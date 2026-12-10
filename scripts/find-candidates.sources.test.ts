@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { check, resolveConfig } from 'prettier';
 import { afterEach, describe, expect, it } from 'vitest';
-import { parse as parseYaml } from 'yaml';
+import { parse as parseYaml, parseDocument } from 'yaml';
 import { trackFileSchema } from '../src/core/content-schema';
 import { changedEntries } from './lib/entries';
 import { run } from './find-candidates';
@@ -434,5 +434,7 @@ describe('what the workflow commits passes prettier --check', () => {
       expect(text).toBe(await format(text, options));
     }
     expect(await check(text, options)).toBe(true);
+    // ... and the yaml library leaves it unchanged, as curate.test.ts requires of every track file.
+    expect(parseDocument(text).toString({ lineWidth: 0, singleQuote: true })).toBe(text);
   });
 });
