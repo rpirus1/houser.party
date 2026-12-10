@@ -236,19 +236,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Eli & Fur'
-  - id: eli-and-fur-nils-hoffmann-otherside-nils-hoffmann-remix
-    title: Otherside (Nils Hoffmann Remix)
-    artist_display: Eli & Fur, Nils Hoffmann
-    providers:
-      deezer_id: 1225790962
-      isrc: NLZ542100057
-    preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Eli & Fur'
   - id: lane-8-jyll-stay-still-a-little-while
     title: Stay Still, A Little While
     artist_display: Lane 8, jyll
@@ -354,6 +341,16 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: eli-and-fur-nils-hoffmann-otherside-nils-hoffmann-remix
+    title: Otherside (Nils Hoffmann Remix)
+    artist_display: Eli & Fur, Nils Hoffmann
+    providers:
+      deezer_id: 1225790962
+      isrc: NLZ542100057
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Eli & Fur'
   - id: dj-boring-tension
     title: Tension
     artist_display: DJ Boring
