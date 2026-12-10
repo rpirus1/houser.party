@@ -133,6 +133,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Bedouin'
+  - id: kazko-sun-dance
+    title: Sun Dance
+    artist_display: KAZKO
+    providers:
+      deezer_id: 2037307927
+      isrc: US83Z2236919
+    preview_duration: 30
+    labels:
+      - subgenre: organic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: anton-ishutin-lamp-extended-mix
     title: Lamp (Extended Mix)
     artist_display: Anton Ishutin
@@ -244,19 +257,6 @@ tracks:
     providers:
       deezer_id: 3296728821
       isrc: USNRS2544075
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: kazko-sun-dance
-    title: Sun Dance
-    artist_display: KAZKO
-    providers:
-      deezer_id: 2037307927
-      isrc: US83Z2236919
     preview_duration: 30
     labels:
       - subgenre: organic-house
