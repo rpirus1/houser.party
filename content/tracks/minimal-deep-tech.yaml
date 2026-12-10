@@ -188,6 +188,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: jamback-positive
+    title: Positive
+    artist_display: Jamback
+    providers:
+      deezer_id: 3604108432
+      isrc: QMFMF2549064
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: ricardo-villalobos-max-loderbauer-recat
     title: Recat
     artist_display: Ricardo Villalobos, Max Loderbauer
