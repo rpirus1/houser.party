@@ -339,8 +339,11 @@ tracks:
       deezer_id: 4314837562
       isrc: NOFEE1602010
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Lindstrøm'
   - id: prins-thomas-matt-karmil-biosphere-andre-bratten-gigi-masin
     title: Morals / With Their Paddles in a Puddle / Minor Misconception / Planetarium (Gigi Masin Remix) (Remix)
