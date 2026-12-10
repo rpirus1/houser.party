@@ -288,20 +288,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Bedouin'
-  - id: recondite-levo
-    title: Levo
-    artist_display: Recondite
-    providers:
-      deezer_id: 86397579
-      isrc: DEEC31400025
-    bpm: 123
-    preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: stephan-bodzin-singularity
     title: Singularity
     artist_display: Stephan Bodzin
@@ -340,6 +326,17 @@ tracks:
         confidence: 0.9
         source: curator
     status: approved
+    notes: Added by hand
+  - id: recondite-levo
+    title: Levo
+    artist_display: Recondite
+    providers:
+      deezer_id: 86397579
+      isrc: DEEC31400025
+    bpm: 123
+    preview_duration: 30
+    labels: []
+    status: candidate
     notes: Added by hand
   - id: eli-and-fur-nils-hoffmann-otherside-nils-hoffmann-remix
     title: Otherside (Nils Hoffmann Remix)
