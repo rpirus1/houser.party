@@ -159,20 +159,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Bedouin'
-  - id: kiasmos-looped
-    title: Looped
-    artist_display: Kiasmos
-    providers:
-      deezer_id: 625689732
-      isrc: GBWZD1406203
-    bpm: 119.8
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: nico-de-andrea-i-m-here
     title: I'm Here
     artist_display: Nico de Andrea
@@ -302,6 +288,17 @@ tracks:
         confidence: 0.9
         source: curator
     status: approved
+    notes: Added by hand
+  - id: kiasmos-looped
+    title: Looped
+    artist_display: Kiasmos
+    providers:
+      deezer_id: 625689732
+      isrc: GBWZD1406203
+    bpm: 119.8
+    preview_duration: 30
+    labels: []
+    status: candidate
     notes: Added by hand
   - id: sebastien-leger-lost-miracle-grooba
     title: Grooba
