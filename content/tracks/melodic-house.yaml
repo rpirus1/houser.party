@@ -379,6 +379,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: nora-en-pure-teahupoo
+    title: Teahupoo
+    artist_display: Nora En Pure
+    providers:
+      deezer_id: 3524011641
+      isrc: CH3132420239
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: camelphat-artbat-rhodes-for-a-feeling-feat-rhodes
     title: For a Feeling (feat. RHODES)
     artist_display: CAMELPHAT, Artbat, Rhodes
