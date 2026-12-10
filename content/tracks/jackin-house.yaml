@@ -327,6 +327,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: glaubitz-and-roc-sudad-g-sunshine-day
+    title: Sunshine Day
+    artist_display: Glaubitz & Roc, Sudad G
+    providers:
+      deezer_id: 2826675982
+      isrc: DEPR32000147
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: cajmere-dajae-satisfy-original-mix
     title: Satisfy (Original Mix)
     artist_display: Cajmere, Dajaé
