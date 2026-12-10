@@ -16,19 +16,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: MJ Cole'
-  - id: artful-dodger-michelle-escoffery-think-about-me-feat-michell
-    title: Think About Me (feat. Michelle Escoffery)
-    artist_display: Artful Dodger, Michelle Escoffery
-    providers:
-      deezer_id: 1785913227
-      isrc: GBAMY0000170
-    preview_duration: 30
-    labels:
-      - subgenre: uk-garage
-        confidence: 0.75
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Artful Dodger'
   - id: todd-edwards-mph-thank-you-mph-remix
     title: Thank You (MPH Remix)
     artist_display: Todd Edwards, MPH
@@ -281,6 +268,16 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: artful-dodger-michelle-escoffery-think-about-me-feat-michell
+    title: Think About Me (feat. Michelle Escoffery)
+    artist_display: Artful Dodger, Michelle Escoffery
+    providers:
+      deezer_id: 1785913227
+      isrc: GBAMY0000170
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Artful Dodger'
   - id: mj-cole-freya-ridings-waking-up
     title: Waking Up
     artist_display: MJ Cole, Freya Ridings
