@@ -268,6 +268,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: sammy-virji-chris-lake-roro-925
+    title: '925'
+    artist_display: Sammy Virji, Chris Lake, RoRo
+    providers:
+      deezer_id: 3509469501
+      isrc: GBUM72502755
+    preview_duration: 30
+    labels:
+      - subgenre: uk-garage
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: mj-cole-freya-ridings-waking-up
     title: Waking Up
     artist_display: MJ Cole, Freya Ridings
