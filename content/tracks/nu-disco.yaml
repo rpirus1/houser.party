@@ -69,6 +69,19 @@ tracks:
         source: curator
     status: approved
     notes: 'From Deezer playlist: Nu Disco | Ministry of Sound'
+  - id: massimo-voci-everybody-in-the-club-crying
+    title: Everybody In The Club Crying
+    artist_display: Massimo Voci
+    providers:
+      deezer_id: 687555802
+      isrc: BEN581900394
+    preview_duration: 30
+    labels:
+      - subgenre: nu-disco
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: milk-and-sugar-james-hurr-i-love-music-extended-mix
     title: I Love Music (Extended Mix)
     artist_display: Milk & Sugar, James Hurr
@@ -370,19 +383,6 @@ tracks:
         source: curator
     status: approved
     notes: 'From Deezer album: Nu Disco, Vol. 1'
-  - id: massimo-voci-everybody-in-the-club-crying
-    title: Everybody In The Club Crying
-    artist_display: Massimo Voci
-    providers:
-      deezer_id: 687555802
-      isrc: BEN581900394
-    preview_duration: 30
-    labels:
-      - subgenre: nu-disco
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: aeroplane-we-can-t-fly-radio-edit
     title: We Can't Fly (Radio Edit)
     artist_display: Aeroplane
