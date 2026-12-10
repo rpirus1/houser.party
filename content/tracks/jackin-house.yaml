@@ -366,6 +366,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: osner-it-s-good
+    title: It's Good
+    artist_display: Osner
+    providers:
+      deezer_id: 3392973711
+      isrc: GBCPZ2524496
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: cajmere-dajae-satisfy-original-mix
     title: Satisfy (Original Mix)
     artist_display: Cajmere, Dajaé
