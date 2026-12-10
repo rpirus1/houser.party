@@ -15,19 +15,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: John Digweed'
-  - id: hernan-cattaneo-marcelo-vasami-scope
-    title: Scope
-    artist_display: Hernan Cattaneo, Marcelo Vasami
-    providers:
-      deezer_id: 1474597772
-      isrc: AUXN21919105
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Hernan Cattaneo'
   - id: john-digweed-marc-romboy-nick-muir-sigani-meomchun
     title: Sigani Meomchun
     artist_display: John Digweed, Marc Romboy, Nick Muir
@@ -256,6 +243,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Guy J'
+  - id: hernan-cattaneo-marcelo-vasami-scope
+    title: Scope
+    artist_display: Hernan Cattaneo, Marcelo Vasami
+    providers:
+      deezer_id: 1474597772
+      isrc: AUXN21919105
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Hernan Cattaneo'
   - id: chris-lake-sebastien-leger-aqualight
     title: Aqualight
     artist_display: Chris Lake, Sébastien Léger
