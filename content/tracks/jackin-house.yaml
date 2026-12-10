@@ -28,19 +28,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: mattei-and-omich-groove-144-extended-mix
-    title: Groove 144 (Extended Mix)
-    artist_display: Mattei & Omich
-    providers:
-      deezer_id: 3122716321
-      isrc: GBLV62415228
-    preview_duration: 30
-    labels:
-      - subgenre: jackin-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: cajmere-dajae-marco-lys-brighter-days-marco-lys-remix
     title: Brighter Days (Marco Lys Remix)
     artist_display: Cajmere, Dajaé, Marco Lys
@@ -54,6 +41,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Cajmere'
+  - id: mattei-and-omich-groove-144-extended-mix
+    title: Groove 144 (Extended Mix)
+    artist_display: Mattei & Omich
+    providers:
+      deezer_id: 3122716321
+      isrc: GBLV62415228
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: leyo-sweat
     title: Sweat
     artist_display: Leyo
