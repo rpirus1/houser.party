@@ -9,7 +9,7 @@
  *
  * Admin panel modes (P-01d; one subgenre, run by .github/workflows/find-candidates.yml):
  *   --mode artists     the anchor artists (the default, as above)
- *   --mode playlists   the anchor artists AND the Deezer playlists saved in tracks/_sources.yaml,
+ *   --mode playlists   the anchor artists AND the Deezer playlists and albums saved in tracks/_sources.yaml,
  *                      taken round-robin so neither crowds out the other
  *   --mode list --list-file <file>   lines of "Artist – Title" matched one by one on Deezer
  *   --add <n>          target = the file's current count + n (instead of --limit)
@@ -40,7 +40,7 @@ import {
   type FindMode,
   type FindResult,
 } from '../src/lib/curate/find-result.ts';
-import { SOURCES_FILE, readPlaylists } from '../src/lib/curate/sources.ts';
+import { SOURCES_FILE, readSources } from '../src/lib/curate/sources.ts';
 import {
   subgenreSchema,
   trackFileSchema,
@@ -90,6 +90,16 @@ export function createApi(client: DeezerClient): DeezerApi {
         id,
         title: meta.title ?? `Playlist ${id}`,
         tracks: await rows(`/playlist/${id}/tracks?limit=100`),
+      };
+    },
+    async album(id): Promise<DeezerPlaylist | null> {
+      const meta = (await client.get(`/album/${id}`)) as { title?: string } | null;
+      if (!meta) return null;
+      return {
+        kind: 'album',
+        id,
+        title: meta.title ?? `Album ${id}`,
+        tracks: await rows(`/album/${id}/tracks?limit=100`),
       };
     },
     searchTracks: (q) => rows(`/search/track?q=${encodeURIComponent(q)}&limit=10`),
@@ -204,17 +214,18 @@ export async function run(opts: RunOptions): Promise<RunSummary> {
       const playlists: DeezerPlaylist[] = [];
       if (mode === 'playlists') {
         const sources = path.join(opts.contentDir, 'tracks', SOURCES_FILE);
-        const saved = readPlaylists(
+        const saved = readSources(
           existsSync(sources) ? readFileSync(sources, 'utf8') : undefined,
           slug,
         );
         if (saved.length === 0)
-          throw new Error(`${slug}: no Deezer playlists saved in ${SOURCES_FILE}`);
-        if (!opts.api.playlist) throw new Error('this Deezer client cannot read playlists');
+          throw new Error(`${slug}: no Deezer playlists or albums saved in ${SOURCES_FILE}`);
         for (const p of saved) {
-          const pl = await opts.api.playlist(p.id);
-          if (pl) playlists.push(pl);
-          else report.missingPlaylists.push(p.id);
+          const read = p.kind === 'album' ? opts.api.album : opts.api.playlist;
+          if (!read) throw new Error(`this Deezer client cannot read ${p.kind}s`);
+          const pl = await read.call(opts.api, p.id);
+          if (pl) playlists.push({ ...pl, kind: p.kind });
+          else (p.kind === 'album' ? report.missingAlbums : report.missingPlaylists).push(p.id);
         }
       }
       const limit = opts.add !== undefined ? liveCount(before) + opts.add : opts.limit;

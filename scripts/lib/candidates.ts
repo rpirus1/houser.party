@@ -41,8 +41,10 @@ export interface DeezerTrackDetail {
   contributors?: { name?: string }[];
 }
 
-/** A Deezer playlist: its title and (the first page of) its tracks. */
+/** A Deezer playlist or album (P-01d): its title and (the first page of) its tracks. */
 export interface DeezerPlaylist {
+  /** Default `playlist`. */
+  kind?: 'playlist' | 'album';
   id: number;
   title: string;
   tracks: DeezerTopTrack[];
@@ -54,6 +56,8 @@ export interface DeezerApi {
   track(id: number): Promise<DeezerTrackDetail | null>;
   /** `null` when Deezer has no such playlist. Only the playlists and list modes call this. */
   playlist?(id: number): Promise<DeezerPlaylist | null>;
+  /** `null` when Deezer has no such album. Same use as `playlist`. */
+  album?(id: number): Promise<DeezerPlaylist | null>;
   /** `/search/track?q=…`, for the pasted-list mode. */
   searchTracks?(query: string): Promise<DeezerTopTrack[]>;
 }
@@ -279,6 +283,7 @@ export interface CollectOptions {
 }
 
 export interface PlaylistOutcome {
+  kind: 'playlist' | 'album';
   id: number;
   title: string;
   poolSize: number;
@@ -359,8 +364,9 @@ export async function collectSubgenre(
         seen.add(k);
         return true;
       });
-      pools.push(usable.map((t) => ({ anchor: `playlist ${pl.id}`, t, playlist: pl })));
-      playlists.push({ id: pl.id, title: pl.title, poolSize: usable.length, added: 0 });
+      const kind = pl.kind ?? 'playlist';
+      pools.push(usable.map((t) => ({ anchor: `${kind} ${pl.id}`, t, playlist: pl })));
+      playlists.push({ kind, id: pl.id, title: pl.title, poolSize: usable.length, added: 0 });
     }
   }
 
@@ -389,14 +395,18 @@ export async function collectSubgenre(
       bpmMin: subgenre.bpm_min,
       bpmMax: subgenre.bpm_max,
       taken,
-      ...(playlist ? { source: `From Deezer playlist: ${playlist.title}` } : {}),
+      ...(playlist
+        ? { source: `From Deezer ${playlist.kind ?? 'playlist'}: ${playlist.title}` }
+        : {}),
     });
     if (!track || known.has(track) || index.has(track)) continue;
     taken.add(track.id);
     index.add(track);
     built.push(track);
     if (playlist) {
-      const p = playlists.find((x) => x.id === playlist.id);
+      const p = playlists.find(
+        (x) => x.id === playlist.id && x.kind === (playlist.kind ?? 'playlist'),
+      );
       if (p) p.added++;
     } else {
       const outcome = artists.find((a) => a.name === anchor);

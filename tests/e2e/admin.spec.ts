@@ -371,7 +371,7 @@ interface FindStub {
   started: { slug: string; mode: string; text?: string }[];
   /** Answers of GET candidates, one per poll; the last one repeats. */
   states: object[];
-  playlists: { id: number; title: string }[];
+  playlists: { kind: 'playlist' | 'album'; id: number; title: string }[];
   sourcePosts: object[];
   addError?: string;
   snapshots: number;
@@ -400,13 +400,24 @@ async function stubFind(page: Page, states: object[]): Promise<FindStub> {
   await page.route('**/api/admin/sources/deep-house', async (route) => {
     const req = route.request();
     if (req.method() === 'POST') {
-      const body = req.postDataJSON() as { add?: string; remove?: number };
+      const body = req.postDataJSON() as { add?: string; remove?: number; kind?: string };
       stub.sourcePosts.push(body);
       if (body.add !== undefined) {
         if (stub.addError) return route.fulfill({ status: 404, json: { error: stub.addError } });
-        stub.playlists = [...stub.playlists, { id: 1234567, title: 'Deep Cuts' }];
+        // Albums and share links become albums, as the Worker would resolve them.
+        const album =
+          /\/album\/|link\.deezer\.com/.test(body.add) ||
+          (/^\d+$/.test(body.add) && body.kind === 'album');
+        stub.playlists = [
+          ...stub.playlists,
+          album
+            ? { kind: 'album', id: 660780761, title: 'The Best of Jackin House' }
+            : { kind: 'playlist', id: 1234567, title: 'Deep Cuts' },
+        ];
       } else {
-        stub.playlists = stub.playlists.filter((p) => p.id !== body.remove);
+        stub.playlists = stub.playlists.filter(
+          (p) => !(p.id === body.remove && p.kind === (body.kind ?? 'playlist')),
+        );
       }
     }
     return route.fulfill({ json: { playlists: stub.playlists } });
@@ -426,6 +437,7 @@ const RESULT = {
   unresolvedArtists: [],
   playlists: [],
   missingPlaylists: [],
+  missingAlbums: [],
 };
 
 test.describe('Find candidates panel', () => {
@@ -504,20 +516,22 @@ test.describe('Find candidates panel', () => {
       },
     ]);
     await open(page);
-    await page.getByRole('radio', { name: 'Deezer playlists' }).click();
-    await expect(page.getByText('No playlists saved for this subgenre yet.')).toBeVisible();
+    await page.getByRole('radio', { name: 'Playlists and albums' }).click();
+    await expect(
+      page.getByText('No playlists or albums saved for this subgenre yet.'),
+    ).toBeVisible();
     await expect(page.getByRole('button', { name: 'Find candidates', exact: true })).toBeDisabled();
 
     stub.addError = 'Deezer has no playlist 1234567. Check the link.';
     await page
-      .getByLabel('Deezer playlist link or id')
+      .getByLabel('Deezer playlist or album link')
       .fill('https://www.deezer.com/en/playlist/1234567');
-    await page.getByRole('button', { name: 'Add playlist' }).click();
+    await page.getByRole('button', { name: 'Add', exact: true }).click();
     await expect(page.getByRole('alert')).toContainText('Deezer has no playlist');
 
     stub.addError = undefined;
-    await page.getByRole('button', { name: 'Add playlist' }).click();
-    await expect(page.getByRole('link', { name: 'Deep Cuts' })).toBeVisible();
+    await page.getByRole('button', { name: 'Add', exact: true }).click();
+    await expect(page.getByRole('link', { name: 'Playlist: Deep Cuts' })).toBeVisible();
     expect(stub.sourcePosts[1]).toEqual({ add: 'https://www.deezer.com/en/playlist/1234567' });
 
     await page.getByRole('button', { name: 'Find candidates', exact: true }).click();
@@ -526,7 +540,43 @@ test.describe('Find candidates panel', () => {
     await expect(page.getByTestId('find-result')).toHaveText('No new tracks found');
 
     await page.getByRole('button', { name: 'Remove Deep Cuts' }).click();
-    await expect(page.getByText('No playlists saved for this subgenre yet.')).toBeVisible();
+    await expect(
+      page.getByText('No playlists or albums saved for this subgenre yet.'),
+    ).toBeVisible();
+  });
+
+  test('albums: the Deezer app share link is saved as an album with its title; a bare id asks which kind', async ({
+    page,
+  }) => {
+    await stubAdminApi(page);
+    const stub = await stubFind(page, [
+      {
+        state: 'done',
+        runUrl: 'u',
+        result: { ...RESULT, mode: 'playlists', added: 0, addedTitles: [] },
+      },
+    ]);
+    await open(page);
+    await page.getByRole('radio', { name: 'Playlists and albums' }).click();
+    const input = page.getByLabel('Deezer playlist or album link');
+    await input.fill('https://link.deezer.com/s/35cj6C0AXNsZNXG24550e');
+    await page.getByRole('button', { name: 'Add', exact: true }).click();
+    await expect(
+      page.getByRole('link', { name: 'Album: The Best of Jackin House' }),
+    ).toHaveAttribute('href', 'https://www.deezer.com/album/660780761');
+    expect(stub.sourcePosts[0]).toEqual({ add: 'https://link.deezer.com/s/35cj6C0AXNsZNXG24550e' });
+    // The search is now possible, with an album as the only source.
+    await expect(page.getByRole('button', { name: 'Find candidates', exact: true })).toBeEnabled();
+
+    // A link says what it is; only a bare number needs the chooser.
+    await expect(page.getByLabel('A bare id is a')).toHaveCount(0);
+    await input.fill('660780761');
+    await page.getByLabel('A bare id is a').selectOption('album');
+    await page.getByRole('button', { name: 'Add', exact: true }).click();
+    expect(stub.sourcePosts[1]).toEqual({ add: '660780761', kind: 'album' });
+
+    await page.getByRole('button', { name: 'Remove The Best of Jackin House' }).first().click();
+    expect(stub.sourcePosts.at(-1)).toEqual({ remove: 660780761, kind: 'album' });
   });
 
   test('paste a list: sends the text, reports the lines Deezer did not match', async ({ page }) => {

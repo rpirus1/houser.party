@@ -11,10 +11,14 @@ const POLL_MS = 15_000;
 const GIVE_UP_MS = 30 * 60_000;
 const MAX_POLL_ERRORS = 4;
 
+type SourceKind = 'playlist' | 'album';
 interface Playlist {
+  kind: SourceKind;
   id: number;
   title: string;
 }
+
+const KIND_LABEL: Record<SourceKind, string> = { playlist: 'Playlist', album: 'Album' };
 type Phase =
   | { kind: 'idle' }
   | { kind: 'starting' }
@@ -28,7 +32,11 @@ const MODES: { id: FindMode; label: string; hint: string }[] = [
     label: 'Anchor artists',
     hint: 'Top tracks of the artists named in the subgenre page.',
   },
-  { id: 'playlists', label: 'Deezer playlists', hint: 'The playlists saved below.' },
+  {
+    id: 'playlists',
+    label: 'Playlists and albums',
+    hint: 'The Deezer playlists and albums saved below.',
+  },
   {
     id: 'list',
     label: 'Paste a list',
@@ -67,6 +75,8 @@ export default function FindCandidatesPanel({
   const [text, setText] = useState('');
   const [playlists, setPlaylists] = useState<Playlist[] | null>(null);
   const [link, setLink] = useState('');
+  /** Only used when the pasted text is a bare id: a link says what it is. */
+  const [bareKind, setBareKind] = useState<SourceKind>('playlist');
   const [listError, setListError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
@@ -177,7 +187,10 @@ export default function FindCandidatesPanel({
     setBusy(true);
     setListError(null);
     try {
-      const r = await api<{ playlists: Playlist[] }>(`sources/${slug}`, { add: link });
+      const r = await api<{ playlists: Playlist[] }>(`sources/${slug}`, {
+        add: link,
+        ...(isBareId ? { kind: bareKind } : {}),
+      });
       setPlaylists(r.playlists);
       setLink('');
       window.dispatchEvent(new Event(ADMIN_CHANGED_EVENT));
@@ -188,12 +201,13 @@ export default function FindCandidatesPanel({
     }
   };
 
-  const removePlaylist = async (id: number) => {
+  const removePlaylist = async (p: Playlist) => {
     setBusy(true);
     setListError(null);
     try {
       setPlaylists(
-        (await api<{ playlists: Playlist[] }>(`sources/${slug}`, { remove: id })).playlists,
+        (await api<{ playlists: Playlist[] }>(`sources/${slug}`, { remove: p.id, kind: p.kind }))
+          .playlists,
       );
       window.dispatchEvent(new Event(ADMIN_CHANGED_EVENT));
     } catch (e) {
@@ -203,6 +217,7 @@ export default function FindCandidatesPanel({
     }
   };
 
+  const isBareId = /^\s*(dz:)?\d{3,}\s*$/i.test(link);
   const searching = phase.kind === 'starting' || phase.kind === 'searching';
   const canStart =
     !searching &&
@@ -243,23 +258,23 @@ export default function FindCandidatesPanel({
             {playlists === null ? (
               <p className="text-text-muted">Loading…</p>
             ) : playlists.length === 0 ? (
-              <p>No playlists saved for this subgenre yet.</p>
+              <p>No playlists or albums saved for this subgenre yet.</p>
             ) : (
               <ul className="space-y-1">
                 {playlists.map((p) => (
-                  <li key={p.id} className="flex items-center gap-3">
+                  <li key={`${p.kind}-${p.id}`} className="flex items-center gap-3">
                     <a
                       className="underline"
-                      href={`https://www.deezer.com/playlist/${p.id}`}
+                      href={`https://www.deezer.com/${p.kind}/${p.id}`}
                       target="_blank"
                       rel="noreferrer noopener"
                     >
-                      {p.title || `Playlist ${p.id}`}
+                      {KIND_LABEL[p.kind]}: {p.title || p.id}
                     </a>
                     <button
                       type="button"
                       disabled={busy || searching}
-                      onClick={() => void removePlaylist(p.id)}
+                      onClick={() => void removePlaylist(p)}
                       className="min-h-11 rounded-md border border-border px-3"
                       aria-label={`Remove ${p.title || p.id}`}
                     >
@@ -271,23 +286,34 @@ export default function FindCandidatesPanel({
             )}
             <div className="flex flex-wrap items-center gap-2">
               <label className="flex-1">
-                <span className="sr-only">Deezer playlist link or id</span>
+                <span className="sr-only">Deezer playlist or album link</span>
                 <input
                   type="text"
                   value={link}
                   onChange={(e) => setLink(e.target.value)}
-                  placeholder="Paste a Deezer playlist link"
-                  aria-label="Deezer playlist link or id"
+                  placeholder="Paste a Deezer playlist or album link"
+                  aria-label="Deezer playlist or album link"
                   className="min-h-11 w-full min-w-48 rounded-md border border-border bg-transparent px-3"
                 />
               </label>
+              {isBareId ? (
+                <select
+                  value={bareKind}
+                  onChange={(e) => setBareKind(e.target.value as SourceKind)}
+                  aria-label="A bare id is a"
+                  className="min-h-11 rounded-md border border-border bg-transparent px-2"
+                >
+                  <option value="playlist">Playlist</option>
+                  <option value="album">Album</option>
+                </select>
+              ) : null}
               <button
                 type="button"
                 disabled={busy || searching || link.trim() === ''}
                 onClick={() => void addPlaylist()}
                 className="min-h-11 rounded-md border border-border px-4 font-semibold"
               >
-                Add playlist
+                Add
               </button>
             </div>
             {listError ? (
@@ -380,6 +406,8 @@ function Result({ result, runUrl }: { result: FindResult | null; runUrl: string 
   if (result.ignored > 0) notes.push(`${result.ignored} beyond the 100-line limit`);
   if (result.missingPlaylists.length > 0)
     notes.push(`${result.missingPlaylists.length} saved playlist(s) not found on Deezer`);
+  if ((result.missingAlbums ?? []).length > 0)
+    notes.push(`${result.missingAlbums.length} saved album(s) not found on Deezer`);
   if (result.unresolvedArtists.length > 0)
     notes.push(`no Deezer match for ${result.unresolvedArtists.join(', ')}`);
   return (
