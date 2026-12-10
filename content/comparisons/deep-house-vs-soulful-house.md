@@ -18,7 +18,7 @@ cues:
     side: b
   - text: Warm chords over a steady kick in both, so mood alone won't settle it.
     side: both
-track_a: kerri-chandler-dennis-quin-troy-denari-you-are-in-my-system
+track_a: nick-curly-joella-jackson-attention
 track_b: louie-vega-the-martinez-brothers-marc-e-bassy-let-it-go
 status: reviewed
 ---
