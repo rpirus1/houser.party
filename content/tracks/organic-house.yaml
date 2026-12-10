@@ -15,19 +15,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Lee Burridge'
-  - id: sebastien-leger-rocket-to-lee-s-little-cloud
-    title: Rocket To Lee's Little Cloud
-    artist_display: Sébastien Léger
-    providers:
-      deezer_id: 2197562237
-      isrc: GBJX36116097
-    preview_duration: 30
-    labels:
-      - subgenre: organic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Sébastien Léger'
   - id: bedouin-hologram
     title: Hologram
     artist_display: Bedouin
@@ -407,6 +394,16 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: sebastien-leger-rocket-to-lee-s-little-cloud
+    title: Rocket To Lee's Little Cloud
+    artist_display: Sébastien Léger
+    providers:
+      deezer_id: 2197562237
+      isrc: GBJX36116097
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Sébastien Léger'
   - id: lee-burridge-lost-desert-junior-lingala
     title: Lingala
     artist_display: Lee Burridge, Lost Desert, Junior
