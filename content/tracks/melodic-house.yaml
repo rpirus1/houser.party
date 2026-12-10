@@ -28,6 +28,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Lane 8'
+  - id: ben-bohmer-tinlicker-felix-raphael-run-away
+    title: Run Away
+    artist_display: Ben Böhmer, Tinlicker, Felix Raphael
+    providers:
+      deezer_id: 1205964732
+      isrc: GBEWA2100120
+    preview_duration: 30
+    labels:
+      - subgenre: melodic-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Tinlicker'
   - id: tinlicker-helsloot-because-you-move-me
     title: Because You Move Me
     artist_display: Tinlicker, Helsloot
@@ -119,19 +132,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Lane 8'
-  - id: ben-bohmer-tinlicker-felix-raphael-run-away
-    title: Run Away
-    artist_display: Ben Böhmer, Tinlicker, Felix Raphael
-    providers:
-      deezer_id: 1205964732
-      isrc: GBEWA2100120
-    preview_duration: 30
-    labels:
-      - subgenre: melodic-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Tinlicker'
   - id: ben-bohmer-purple-line
     title: Purple Line
     artist_display: Ben Böhmer
