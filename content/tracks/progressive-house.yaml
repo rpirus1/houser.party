@@ -30,6 +30,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: talamanca-roald-velden-morrison-kiers-savannah-mixed
+    title: Savannah (Mixed)
+    artist_display: Talamanca, Roald Velden, Morrison Kiers
+    providers:
+      deezer_id: 1359056102
+      isrc: US83Z1798319
+    preview_duration: 30
+    labels:
+      - subgenre: progressive-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: swedish-house-mafia-one-radio-edit
     title: One (Radio Edit)
     artist_display: Swedish House Mafia
@@ -197,19 +210,6 @@ tracks:
     providers:
       deezer_id: 1359056512
       isrc: US83Z1783079
-    preview_duration: 30
-    labels:
-      - subgenre: progressive-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
-  - id: talamanca-roald-velden-morrison-kiers-savannah-mixed
-    title: Savannah (Mixed)
-    artist_display: Talamanca, Roald Velden, Morrison Kiers
-    providers:
-      deezer_id: 1359056102
-      isrc: US83Z1798319
     preview_duration: 30
     labels:
       - subgenre: progressive-house
