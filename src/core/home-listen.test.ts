@@ -4,10 +4,8 @@ import {
   MOBILE_HEADING,
   counterLabel,
   nextCard,
-  parseProgressVariant,
   pickFocused,
   progressShare,
-  steppedShare,
 } from './home-listen';
 
 describe('headings', () => {
@@ -44,19 +42,11 @@ describe('nextCard and counterLabel', () => {
   });
 });
 
-describe('progress (PROTOTYPE variants)', () => {
-  it('parses ?p=1…4, defaulting to 1', () => {
-    for (const v of ['1', '2', '3', '4']) expect(parseProgressVariant(v)).toBe(v);
-    expect(parseProgressVariant(null)).toBe('1');
-    expect(parseProgressVariant('5')).toBe('1');
-  });
-
-  it('turns the playhead into a share, whole or in steps', () => {
+describe('progressShare', () => {
+  it('turns the playhead into a share of the clip', () => {
     expect(progressShare(15, 30)).toBe(0.5);
     expect(progressShare(40, 30)).toBe(1);
     expect(progressShare(5, 0)).toBe(0);
     expect(progressShare(-1, 30)).toBe(0);
-    expect(steppedShare(14.9, 30, 30)).toBeCloseTo(14 / 30);
-    expect(steppedShare(30, 30, 30)).toBe(1);
   });
 });

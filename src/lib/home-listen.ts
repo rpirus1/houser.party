@@ -13,14 +13,7 @@
  * track in one prefetch (the resolver sends at most 10 ids per request, so 15 cards are 2) and
  * plays the focused one inside the tap (iOS needs that for the AudioContext).
  */
-import {
-  counterLabel,
-  nextCard,
-  parseProgressVariant,
-  pickFocused,
-  progressShare,
-  steppedShare,
-} from '../core/home-listen';
+import { counterLabel, nextCard, pickFocused, progressShare } from '../core/home-listen';
 import { track } from './analytics';
 import { pause, play, prefetch, stop } from './audio/engine';
 import * as store from './audio/store';
@@ -38,9 +31,6 @@ const SETTLE_MS = 300;
 /** If a smooth scroll fires no scroll events at all, still play the next card after this. */
 const ADVANCE_FALLBACK_MS = 900;
 const NUDGE_PX = 24;
-/** Ticks in the "30 ticks" progress (one per second of a 30 s preview). */
-const TICKS = 30;
-const SVG_NS = 'http://www.w3.org/2000/svg';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, hidden = false) {
   const e = document.createElement(tag);
@@ -111,14 +101,10 @@ export function enhance(strip: HTMLElement): void {
   let finished: number | null = null;
   let settleTimer: ReturnType<typeof setTimeout> | undefined;
 
-  // PROTOTYPE: pick one before merge. `?p=1|2|3|4` picks how the playing card shows progress
-  // (see components.css, "Progress variants"). All four read --p (0…1) / --ps (whole seconds)
-  // set on the focused card, so the JS is the same for each; only the extra pieces differ.
-  const variant = parseProgressVariant(new URLSearchParams(location.search).get('p'));
-  strip.dataset['progress'] = variant;
-
-  // The "now playing" chip, moved into whichever card is focused. Its text is the one thing a
-  // screen reader gets; every progress visual is aria-hidden.
+  // The "now playing" chip, moved into whichever card is focused. The chip is also the progress
+  // bar: a copy of its content in inverted colours (card-tone fill, ink text) is clipped to the
+  // played share (--p on the card, set from the audio store), so the text reads on both sides of
+  // the edge. The copy is aria-hidden; the chip's own text is what a screen reader gets.
   const now = el('div', 'listen-now');
   now.hidden = true;
   now.dataset['testid'] = 'home-now';
@@ -128,59 +114,11 @@ export function enhance(strip: HTMLElement): void {
   const nowLabel = el('p', 'listen-now__label');
   chip.append(note, nowLabel);
   now.append(chip);
-  /** p1: the same text in inverted colours, clipped to the played part. */
   const fillText = el('span', 'listen-now__fill-text');
-  if (variant === '1') {
-    const fill = el('span', 'listen-now__fill', true);
-    fill.dataset['testid'] = 'progress-fill';
-    fill.append(note.cloneNode(true), fillText);
-    chip.append(fill);
-  }
-  if (variant === '3') {
-    const eq = el('span', 'listen-now__eq', true);
-    eq.append(el('i', ''), el('i', ''), el('i', ''));
-    const ticks = el('span', 'listen-now__ticks', true);
-    ticks.dataset['testid'] = 'progress-ticks';
-    chip.prepend(eq);
-    now.append(ticks);
-  }
-  /** p2: a stroke tracing the card's rounded edge, inserted into the (tilted) card itself. */
-  const trace = document.createElementNS(SVG_NS, 'svg');
-  if (variant === '2') {
-    trace.setAttribute('class', 'listen-trace');
-    trace.setAttribute('aria-hidden', 'true');
-    trace.dataset['testid'] = 'progress-trace';
-    const rect = document.createElementNS(SVG_NS, 'rect');
-    rect.setAttribute('pathLength', '1');
-    trace.append(rect);
-  }
-  /** p4: a muted copy of each print under the real one, which rises bottom to top. */
-  if (variant === '4') {
-    for (const c of cards) {
-      const print = c.li.querySelector('.dna__print');
-      if (!print) continue;
-      const muted = print.cloneNode(true) as Element;
-      muted.classList.add('listen-print-muted');
-      print.classList.add('listen-print-live');
-      print.before(muted);
-      // The halftone runs past the star, so scale the wipe to the star's own height: the
-      // inset is measured on the print's inner group, in that group's coordinates.
-      const inner = print.firstElementChild as SVGGraphicsElement | null;
-      const body = c.li.querySelector<SVGGraphicsElement>('.dna__body');
-      if (inner && body) {
-        const g = inner.getBBox();
-        const star = body.getBBox();
-        const dy = inner.transform.baseVal.consolidate()?.matrix.f ?? 0;
-        if (g.height > 0) {
-          const top = (star.y - (g.y + dy)) / g.height;
-          const bottom = (star.y + star.height - (g.y + dy)) / g.height;
-          c.li.style.setProperty('--wipe-top', String(Math.max(0, top)));
-          c.li.style.setProperty('--wipe-bottom', String(Math.min(1, bottom)));
-        }
-      }
-    }
-  }
-  // END PROTOTYPE
+  const fill = el('span', 'listen-now__fill', true);
+  fill.dataset['testid'] = 'progress-fill';
+  fill.append(note.cloneNode(true), fillText);
+  chip.append(fill);
 
   ui.classList.remove('invisible');
   dock.hidden = false;
@@ -195,8 +133,6 @@ export function enhance(strip: HTMLElement): void {
     button.toggleAttribute('data-hint', !tapped && sectionVisible && !reduced);
     const c = focusedCard();
     if (now.parentElement !== c.li) c.li.append(now);
-    const card = c.li.querySelector('.card-print');
-    if (variant === '2' && card && trace.parentElement !== card) card.append(trace);
     const cur = store.current.get();
     let text = '';
     let listening = false;
@@ -211,9 +147,7 @@ export function enhance(strip: HTMLElement): void {
     now.hidden = !text;
     nowLabel.textContent = text;
     fillText.textContent = text;
-    // [data-listening]: progress shows; [data-playing]: it moves (the p3 equaliser bounces).
     c.li.toggleAttribute('data-listening', listening);
-    c.li.toggleAttribute('data-playing', listening && st() === 'playing');
     progress();
   }
 
@@ -223,7 +157,6 @@ export function enhance(strip: HTMLElement): void {
     const pos = mine ? store.position.get() : 0;
     const d = store.duration.get() || 30;
     c.li.style.setProperty('--p', String(progressShare(pos, d)));
-    c.li.style.setProperty('--ps', String(steppedShare(pos, d, TICKS)));
   }
 
   function setFocus(i: number) {
@@ -231,9 +164,7 @@ export function enhance(strip: HTMLElement): void {
     const old = cards[focused]?.li;
     old?.removeAttribute('data-focused');
     old?.removeAttribute('data-listening');
-    old?.removeAttribute('data-playing');
     old?.style.removeProperty('--p');
-    old?.style.removeProperty('--ps');
     focused = i;
     finished = null;
     focusedCard().li.dataset['focused'] = '';

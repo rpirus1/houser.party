@@ -984,12 +984,10 @@
   text-overflow: ellipsis;
 }
 
-/* ---------- Progress variants (PROTOTYPE: pick one before merge; `?p=1|2|3|4`).
- * Driven by --p (0…1) and --ps (whole seconds, 0…1) on the focused card, set from the audio
- * store; nothing moves while paused, and a new track starts again at 0. All aria-hidden. */
-
-/* p1 "fill chip": the chip is the bar. A copy of its content in inverted colours (card-tone ink
-   on dark text) is clipped to the played part, so the text reads on both sides of the edge. */
+/* The chip is the progress bar. A copy of its content in inverted colours (card-tone fill, ink
+   text) is clipped to the played share, so the text reads on both sides of the edge. --p (0…1)
+   is set on the focused card from the audio store: it holds still while paused and starts again
+   at 0 with a new track. */
 .listen-now__fill {
   position: absolute;
   inset: 0;
@@ -997,116 +995,10 @@
   color: var(--color-ink);
   clip-path: inset(0 calc((1 - var(--p, 0)) * 100%) 0 0);
 }
-
-/* p2 "tracing outline": a stroke runs clockwise round the card's rounded edge. */
-.listen-trace {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.listen-trace rect {
-  x: 5px;
-  y: 5px;
-  width: calc(100% - 10px);
-  height: calc(100% - 10px);
-  rx: calc(var(--radius-lg) - 5px);
-  fill: none;
-  stroke: var(--listen-ink);
-  stroke-width: 6px;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--p, 0));
-  opacity: 0;
-}
-[data-listening] .listen-trace rect {
-  opacity: 1;
-}
-
-/* p3 "30 ticks": one segment per second under the chip; an equaliser replaces the ♪ while it
-   plays (still under reduced motion). */
-.listen-now__ticks {
-  display: block;
-  height: 5px;
-  margin: 0.4rem 0.3rem 0;
-  background: linear-gradient(
-    to right,
-    var(--color-ink) calc(var(--ps, 0) * 100%),
-    rgb(20 17 15 / 0.18) 0
-  );
-  mask: repeating-linear-gradient(
-    to right,
-    #000 0 calc(100% / 30 - 3px),
-    transparent 0 calc(100% / 30)
-  );
-}
-.listen-now__eq {
-  display: none;
-  align-items: flex-end;
-  gap: 2px;
-  height: 0.8rem;
-}
-.listen-now__eq > i {
-  width: 3px;
-  height: 40%;
-  border-radius: 1px;
-  background-color: var(--listen-ink);
-}
-[data-playing] .listen-now__eq {
-  display: inline-flex;
-}
-[data-playing] .listen-now__eq + .listen-now__note {
-  display: none;
-}
+/* Between store updates (~4 a second) the edge glides rather than jumps. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-playing] .listen-now__eq > i {
-    animation: listen-eq 0.9s ease-in-out infinite alternate;
-  }
-  [data-playing] .listen-now__eq > i:nth-child(2) {
-    animation-delay: -0.3s;
-  }
-  [data-playing] .listen-now__eq > i:nth-child(3) {
-    animation-delay: -0.6s;
-  }
-}
-@keyframes listen-eq {
-  from {
-    height: 25%;
-  }
-  to {
-    height: 100%;
-  }
-}
-
-/* p4 "print wipe": the print sits muted, and the full-ink print rises over it bottom to top.
-   The inset clips the print's inner group: the group itself keeps its star clip-path attribute. */
-.listen-print-muted {
-  display: none;
-  opacity: 0.25;
-}
-[data-listening] .listen-print-muted {
-  display: inline;
-}
-[data-listening] .listen-print-live > g {
-  /* From the star's bottom edge (--wipe-bottom) up to its top (--wipe-top), as shares of the group. */
-  clip-path: inset(
-    calc(
-        (var(--wipe-bottom, 1) - var(--p, 0) * (var(--wipe-bottom, 1) - var(--wipe-top, 0))) * 100%
-      )
-      0 0 0
-  );
-}
-
-/* Between store updates (~4 a second) the edges glide rather than jump. */
-@media (prefers-reduced-motion: no-preference) {
-  .listen-now__fill,
-  [data-listening] .listen-print-live > g {
+  .listen-now__fill {
     transition: clip-path 0.25s linear;
-  }
-  .listen-trace rect {
-    transition: stroke-dashoffset 0.25s linear;
   }
 }
 

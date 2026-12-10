@@ -33,25 +33,8 @@ export function counterLabel(index: number, count: number): string {
   return `${index + 1} / ${count}`;
 }
 
-// PROTOTYPE: pick one before merge. Four looks for the playing card's progress, switchable with
-// `?p=1|2|3|4` (default 1): 1 fill chip, 2 tracing outline, 3 thirty ticks, 4 print wipe.
-export const PROGRESS_VARIANTS = ['1', '2', '3', '4'] as const;
-export type ProgressVariant = (typeof PROGRESS_VARIANTS)[number];
-
-export function parseProgressVariant(raw: string | null | undefined): ProgressVariant {
-  return (PROGRESS_VARIANTS as readonly string[]).includes(raw ?? '')
-    ? (raw as ProgressVariant)
-    : '1';
-}
-// END PROTOTYPE
-
 /** Share of the clip played, 0…1 (0 when the length is unknown). */
 export function progressShare(position: number, duration: number): number {
   if (!(duration > 0) || !(position > 0)) return 0;
   return Math.min(1, position / duration);
-}
-
-/** The same, in whole steps (one tick per second for a 30 s clip). */
-export function steppedShare(position: number, duration: number, steps: number): number {
-  return Math.floor(progressShare(position, duration) * steps) / steps;
 }
