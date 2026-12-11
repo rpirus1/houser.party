@@ -66,17 +66,30 @@ test.describe('focus mode', () => {
       let o = await overflow(page);
       expect(o.scrollHeight, 'round').toBeLessThanOrEqual(o.innerHeight);
 
-      // The wrong answer has the most on screen (the key under the Star).
+      // Only the five circles on top: no "01 / 05" counter.
+      await expect(page.locator('.game-count__n')).toHaveCount(0);
+      await expect(page.getByTestId('round-dots')).toBeVisible();
+
+      // Wrong has the most on screen (the key under the Star); right is checked on the next game.
       await page.getByTestId(`option-${wrongPick(first)}`).click();
       await expect(page.getByTestId('reveal')).toBeVisible();
       o = await overflow(page);
-      expect(o.scrollHeight, 'reveal').toBeLessThanOrEqual(o.innerHeight);
-      // The tab bar does not cover the buttons.
+      expect(o.scrollHeight, 'reveal, wrong').toBeLessThanOrEqual(o.innerHeight);
+      // The tab bar does not cover the buttons, and the "i" sits between them.
       const tabs = await page.locator('.site-nav').boundingBox();
-      for (const id of ['next', 'like']) {
+      for (const id of ['next', 'like', 'reveal-info']) {
         const box = await page.getByTestId(id).boundingBox();
         expect(box && tabs && box.y + box.height <= tabs.y, `${id} above the tab bar`).toBe(true);
       }
+      const x = async (id: string) => (await page.getByTestId(id).boundingBox())?.x ?? 0;
+      expect(await x('like')).toBeLessThan(await x('reveal-info'));
+      expect(await x('reveal-info')).toBeLessThan(await x('next'));
+
+      await page.getByTestId('next').click();
+      await page.getByTestId(`option-${(rounds[1] as DailyRound).answer}`).click();
+      await expect(page.getByTestId('reveal')).toHaveAttribute('data-correct', 'true');
+      o = await overflow(page);
+      expect(o.scrollHeight, 'reveal, right').toBeLessThanOrEqual(o.innerHeight);
     });
   }
 
@@ -149,7 +162,7 @@ test.describe('resume', () => {
 
     const card = page.getByTestId('daily-resume');
     await expect(card).toBeVisible();
-    await expect(card).toContainText('Paused · Track 2 of 5');
+    await expect(card).toContainText('Track 2 of 5');
     await expect(page.getByTestId('daily-intro')).toHaveCount(0);
     await page.getByRole('button', { name: 'Resume' }).click();
 
@@ -185,7 +198,7 @@ test.describe('resume', () => {
 
     await page.goto('/learn');
     await page.goto('/daily');
-    await expect(page.getByTestId('daily-resume')).toContainText('Paused · Track 1 of 5');
+    await expect(page.getByTestId('daily-resume')).toContainText('Track 1 of 5');
     await page.getByRole('button', { name: 'Resume' }).click();
     await expect(page.getByTestId('reveal')).toBeVisible();
     await expect(page.getByTestId('reveal')).toHaveAttribute('data-correct', 'false');

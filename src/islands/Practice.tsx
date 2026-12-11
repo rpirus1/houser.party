@@ -407,7 +407,7 @@ function Session({
               actions={
                 <button
                   type="button"
-                  className="btn btn-secondary max-sm:order-3 max-sm:col-span-2"
+                  className="btn btn-secondary max-sm:order-4 max-sm:basis-full"
                   data-testid="change-filter"
                   onClick={onChangeFilter}
                 >

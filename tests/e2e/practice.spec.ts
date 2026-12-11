@@ -132,6 +132,7 @@ test('practice does not touch the daily game', async ({ page }) => {
 
 test('a wrong daily answer links to practice for that pair', async ({ page }) => {
   await playDaily(page, { wrong: [1] });
+  await page.getByTestId('result-info-1').click();
   const link = page.getByTestId('practice-pair-1');
   await expect(link).toBeVisible();
   const href = (await link.getAttribute('href')) ?? '';

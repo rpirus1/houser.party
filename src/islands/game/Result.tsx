@@ -31,7 +31,7 @@ import {
 } from '../../lib/share';
 import { composeStory, storyBasePath } from '../../lib/story-card';
 import SoundDna from '../dna/SoundDna';
-import { Icon } from './Icon';
+import InfoLinks, { type InfoLink } from './InfoLinks';
 import { pairKey, type SubgenreInfo } from './info';
 
 interface Props {
@@ -54,6 +54,9 @@ const STICKER_INKS = {
   fill: 'var(--color-pink)',
   paper: 'var(--color-paper)',
 };
+
+/** Screen-reader text of a round's sticker. */
+const KIND_TEXT = { correct: 'Correct', hint: 'Correct, with a hint', wrong: 'Wrong' } as const;
 
 /** One Wrapped-style line per score (D44: cheeky, short, numbers). */
 export function scoreLine(score: number, total: number): string {
@@ -224,13 +227,24 @@ export default function Result({
             const answer = info(g.answer);
             const pick = info(r.picked);
             const compareHref = r.correct ? undefined : compare[pairKey(r.picked, g.answer)];
+            const kind = roundKind(r);
+            const links: InfoLink[] = r.correct
+              ? []
+              : [
+                  { href: `/subgenres/${answer.slug}`, label: `More on ${answer.name}` },
+                  ...(compareHref
+                    ? [{ href: compareHref, label: `Hear ${answer.name} vs ${pick.name}` }]
+                    : []),
+                  {
+                    href: `/practice?pair=${pairId(r.picked, g.answer)}`,
+                    label: 'Practice the two',
+                    newTab: false,
+                    testId: `practice-pair-${i + 1}`,
+                  },
+                ];
             return (
-              <li
-                key={i}
-                data-testid={`result-${i + 1}`}
-                className="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1"
-              >
-                <div className={r.correct ? undefined : 'row-span-2'}>
+              <li key={i} data-testid={`result-${i + 1}`} className="flex items-center gap-3">
+                <div className="w-12 shrink-0">
                   <SoundDna
                     dna={answer.dna}
                     bpm={answer.bpm ?? 120}
@@ -240,36 +254,28 @@ export default function Result({
                     className="w-12"
                   />
                 </div>
-                <p className="m-0 flex flex-wrap items-center gap-x-2 font-semibold">
-                  <span className="game-verdict">
-                    <Icon kind={r.correct ? 'check' : 'cross'} size={14} />
-                    {r.correct ? 'Correct' : 'Wrong'}
-                  </span>
-                  <span>{answer.name}</span>
-                  {r.correct ? null : (
-                    <span className="font-normal opacity-75">you said {pick.name}</span>
-                  )}
+                <svg
+                  viewBox={STICKER_VIEWBOX}
+                  aria-hidden="true"
+                  data-kind={kind}
+                  className="result-sticker"
+                  dangerouslySetInnerHTML={{ __html: stickerShapes(kind, STICKER_INKS) }}
+                />
+                <span className="sr-only">{KIND_TEXT[kind]}. </span>
+                <p className="m-0 min-w-0 flex-1 truncate text-sm opacity-75 max-sm:sr-only">
+                  {r.correct ? `Round ${i + 1}` : `You said ${pick.name}`}
                 </p>
-                {r.correct ? null : (
-                  <p className="m-0 flex flex-wrap gap-x-4 text-sm">
-                    <a href={`/subgenres/${answer.slug}`} target="_blank" rel="noopener">
-                      More on {answer.name}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                    {compareHref ? (
-                      <a href={compareHref} target="_blank" rel="noopener">
-                        Hear {answer.name} vs {pick.name}
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    ) : null}
-                    <a
-                      href={`/practice?pair=${pairId(r.picked, g.answer)}`}
-                      data-testid={`practice-pair-${i + 1}`}
-                    >
-                      Practice the two
-                    </a>
-                  </p>
-                )}
+                <span className="result-chip max-sm:ml-auto" title={answer.name}>
+                  {answer.name}
+                </span>
+                <span className="flex w-10 shrink-0 justify-end">
+                  <InfoLinks
+                    title="Dig deeper"
+                    label={`More about ${answer.name}`}
+                    testId={`result-info-${i + 1}`}
+                    links={links}
+                  />
+                </span>
               </li>
             );
           })}

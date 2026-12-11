@@ -1339,6 +1339,9 @@
 .game-count__n span {
   color: var(--color-text-muted);
 }
+.game-count--dots {
+  justify-content: center;
+}
 .game-dots {
   display: flex;
   align-items: center;
@@ -1385,6 +1388,77 @@ html[data-game='on'] .daily__head {
 }
 html[data-game='on'] main {
   padding-bottom: calc(var(--tabbar-space) + 0.5rem);
+}
+
+/* The "i" sticker: opens the overlay with the tertiary links (InfoLinks). */
+.info-btn {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-full);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font: italic 800 1.25rem / 1 var(--font-display);
+  box-shadow: 3px 3px 0 var(--color-ink);
+  cursor: pointer;
+}
+@media (max-width: 639px) {
+  .info-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+.info-btn:active {
+  translate: 2px 2px;
+  box-shadow: 1px 1px 0 var(--color-ink);
+}
+.info-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.info-links a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.95rem;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-full);
+  color: var(--color-ink);
+  font: 600 0.95rem / 1.2 var(--font-sans);
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .info-links a:hover {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+/* Result rows: the subgenre is a chip on the right edge, cut with an ellipsis when long. */
+.result-sticker {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  overflow: visible;
+}
+.result-chip {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 50%;
+  overflow: hidden;
+  padding: 0.3rem 0.8rem;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-full);
+  font: 700 0.9rem / 1.2 var(--font-sans);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* "Wrong subgenre?": small, quiet, same size as the track line. */

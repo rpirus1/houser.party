@@ -182,11 +182,21 @@ function FlagDialog({
           It&rsquo;s labelled {labelledName}. Your pick helps fix the label.
         </p>
         <ul className="flag-dialog__chips" data-testid="flag-choices">
-          {choices.map((s, i) => (
+          <li>
+            <button
+              type="button"
+              ref={first}
+              className="flag-chip flag-chip--other"
+              data-slug={NOT_SURE}
+              onClick={() => onPick(NOT_SURE)}
+            >
+              Not sure, just not {labelledName}
+            </button>
+          </li>
+          {choices.map((s) => (
             <li key={s.slug}>
               <button
                 type="button"
-                ref={i === 0 ? first : undefined}
                 className="flag-chip"
                 data-slug={s.slug}
                 onClick={() => onPick(s.slug)}
@@ -195,16 +205,6 @@ function FlagDialog({
               </button>
             </li>
           ))}
-          <li>
-            <button
-              type="button"
-              className="flag-chip flag-chip--other"
-              data-slug={NOT_SURE}
-              onClick={() => onPick(NOT_SURE)}
-            >
-              Not sure, just not {labelledName}
-            </button>
-          </li>
         </ul>
       </div>
     </dialog>

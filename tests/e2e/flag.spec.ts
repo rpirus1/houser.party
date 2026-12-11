@@ -70,6 +70,8 @@ test.describe('flagging a track at the reveal', () => {
     await expect(chips).toHaveCount(SUBGENRES);
     await expect(dialog.locator(`[data-slug="${first.answer}"]`)).toHaveCount(0);
     await expect(dialog.locator('[data-slug="other"]')).toContainText('Not sure, just not');
+    // "Not sure" comes first, so it never hides below the fold on a small screen.
+    await expect(chips.first()).toHaveAttribute('data-slug', 'other');
     // Focus starts on the first chip.
     await expect(chips.first()).toBeFocused();
 

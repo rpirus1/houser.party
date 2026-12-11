@@ -357,11 +357,7 @@ function Playing({
 
       {(s.phase === 'round' || s.phase === 'reveal') && round && (
         <>
-          <div className="game-count" data-testid="progress">
-            <p className="game-count__n" aria-hidden="true">
-              {String(s.index + 1).padStart(2, '0')}
-              <span> / {String(total).padStart(2, '0')}</span>
-            </p>
+          <div className="game-count game-count--dots" data-testid="progress">
             <p className="sr-only">
               Round {s.index + 1} of {total}
             </p>
@@ -503,9 +499,9 @@ function ResumeCard({
           </span>
         </div>
         <div>
-          <p className="eyebrow">Houser Daily #{day}</p>
+          <p className="eyebrow">Paused &middot; Houser Daily #{day}</p>
           <h2 id="resume-h" className="text-display-md mt-1">
-            Paused &middot; Track {at} of {total}
+            Track {at} of {total}
           </h2>
         </div>
       </div>
