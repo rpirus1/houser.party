@@ -121,7 +121,9 @@ const { viewport, userAgent, deviceScaleFactor, isMobile, hasTouch } = devices['
 const pixel = { viewport, userAgent, deviceScaleFactor, isMobile, hasTouch };
 
 test.describe('home listening strip (phone)', () => {
-  test.use({ ...pixel, reducedMotion: 'reduce' });
+  // The service worker takes over the page a moment after load; requests through it bypass
+  // `page.route`, so the real /api/previews would answer partway through (as in admin.spec.ts).
+  test.use({ ...pixel, reducedMotion: 'reduce', serviceWorkers: 'block' });
 
   async function open(page: Page) {
     const mocks = await mockNetwork(page);
