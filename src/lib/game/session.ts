@@ -25,13 +25,20 @@ export interface Session {
 }
 
 export type Action =
-  { type: 'start' } | { type: 'hint' } | { type: 'pick'; slug: string } | { type: 'next' };
+  | { type: 'start' }
+  | { type: 'hint' }
+  | { type: 'pick'; slug: string }
+  | { type: 'next' }
+  /** Continue a paused game (G-01): only from the intro, with a session read by saved-session.ts. */
+  | { type: 'restore'; session: Session };
 
 export const initialSession: Session = { phase: 'intro', index: 0, hintShown: false, results: [] };
 
 export function reduce(state: Session, action: Action, game: DailyGame): Session {
   const round = game.rounds[state.index];
   switch (action.type) {
+    case 'restore':
+      return state.phase === 'intro' ? action.session : state;
     case 'start':
       return state.phase === 'intro' && round ? { ...state, phase: 'round' } : state;
     case 'hint':
