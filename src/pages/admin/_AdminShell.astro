@@ -28,11 +28,28 @@ const { title } = Astro.props;
     hidden
     class="mb-4 rounded-md border-2 border-accent px-3 py-2 font-semibold"
   ></p>
+  <p class="mb-3">
+    <a id="admin-flags-link" href="/admin/flags/" class="font-semibold underline">
+      Flags
+    </a>
+  </p>
   <UnpublishedBar client:only="react" />
   <slot />
 </BaseLayout>
 
 <script>
+  // "Flags (N)": how many "Wrong subgenre?" flags are open (G-01). Refreshed after "Mark handled".
+  const flagsLink = document.getElementById('admin-flags-link');
+  const showFlagCount = () =>
+    fetch('/api/admin/flags/count', { headers: { Accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((c: { open?: number } | null) => {
+        if (flagsLink && typeof c?.open === 'number') flagsLink.textContent = `Flags (${c.open})`;
+      })
+      .catch(() => {});
+  void showFlagCount();
+  window.addEventListener('houser:admin-flags-changed', () => void showFlagCount());
+
   const DAY = 24 * 60 * 60 * 1000;
   const banner = document.getElementById('admin-token-banner');
   fetch('/api/admin/status', { headers: { Accept: 'application/json' } })

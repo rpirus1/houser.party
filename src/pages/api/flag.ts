@@ -53,12 +53,13 @@ async function knownSlugs(): Promise<string[]> {
 export const POST: APIRoute = async ({ request }) => {
   const host = new URL(request.url).host;
   const from = request.headers.get('origin') ?? request.headers.get('referer');
-  let fromHost: string | null = null;
-  try {
-    fromHost = from ? new URL(from).host : null;
-  } catch {
-    fromHost = null;
-  }
+  const fromHost = (() => {
+    try {
+      return from ? new URL(from).host : null;
+    } catch {
+      return null;
+    }
+  })();
   if (fromHost !== host) return reply(403, 'cross-origin');
 
   const body = await readCapped(request);

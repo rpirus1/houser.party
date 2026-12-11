@@ -30,6 +30,7 @@ import { isLiked } from '../core/progress';
 import type { Dna } from '../core/types';
 import { track } from '../lib/analytics';
 import { play, prefetch, stop } from '../lib/audio';
+import { localDate } from '../lib/game/date';
 import { previewKey } from '../lib/game/loader';
 import { useProgress } from '../lib/progress/react';
 import { progress } from '../lib/progress/store';
@@ -402,6 +403,7 @@ function Session({
               onToggleLike={onToggleLike}
               nextLabel="Next round"
               onNext={onNext}
+              flag={{ trackId: round.trackId, source: 'practice', date: localDate(), subgenres }}
               actions={
                 <button
                   type="button"

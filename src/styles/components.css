@@ -1339,21 +1339,145 @@
 .game-count__n span {
   color: var(--color-text-muted);
 }
-.game-pips {
+.game-dots {
   display: flex;
-  gap: 0.4rem;
+  align-items: center;
+  gap: 0.35rem;
 }
-.game-pips span {
-  width: 1.75rem;
-  height: 0.5rem;
+/* The brag card's stickers at the size of the "0X" digits. Played rounds keep their sticker
+   shapes (correct, hint, wrong); the current round is an outline with a soft pulse, the rest a
+   faint outline. */
+.game-dot {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  overflow: visible;
+}
+.game-dot[data-state='todo'] {
+  color: var(--color-text);
+  opacity: 0.28;
+}
+.game-dot[data-state='now'] {
+  color: var(--color-text);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .game-dot[data-state='now'] {
+    animation: game-dot-pulse 1.8s ease-in-out infinite;
+  }
+}
+@keyframes game-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+  50% {
+    opacity: 0.55;
+    scale: 0.88;
+  }
+}
+
+/* Focus mode (G-01): while a game is on the page is only the game. No footer, no page header (it
+   only matters before you play); the phone's tab bar stays, so the page keeps its room. */
+html[data-game='on'] .site-footer,
+html[data-game='on'] .daily__head {
+  display: none;
+}
+html[data-game='on'] main {
+  padding-bottom: calc(var(--tabbar-space) + 0.5rem);
+}
+
+/* "Wrong subgenre?": small, quiet, same size as the track line. */
+.flag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  opacity: 0.75;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.flag-btn[aria-disabled='true'] {
+  text-decoration: none;
+  cursor: default;
+}
+@media (hover: hover) {
+  .flag-btn:not([aria-disabled='true']):hover {
+    opacity: 1;
+  }
+}
+
+/* The flag picker: a native dialog on a paper sheet; chips are real buttons (solid, not the
+   dashed "label" chips). */
+.flag-dialog {
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 6px 6px 0 var(--color-pink);
+  --color-focus: var(--color-ink);
+}
+.flag-dialog::backdrop {
+  background-color: rgb(20 17 15 / 0.7);
+}
+.flag-dialog__body {
+  position: relative;
+  padding: 1.5rem 1.25rem 1.25rem;
+}
+.flag-dialog__body h2 {
+  padding-right: 2.5rem;
+}
+.flag-dialog__close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
   border-radius: var(--radius-full);
-  background-color: color-mix(in srgb, currentColor 18%, transparent);
+  background: none;
+  color: inherit;
+  cursor: pointer;
 }
-.game-pips .is-done {
-  background-color: var(--color-pink);
+.flag-dialog__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
 }
-.game-pips .is-now {
-  background-color: var(--color-text);
+.flag-chip {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.95rem;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-full);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font: 600 0.95rem / 1.2 var(--font-sans);
+  cursor: pointer;
+}
+.flag-chip--other {
+  border-style: dashed;
+}
+@media (hover: hover) {
+  .flag-chip:hover {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
 }
 
 /* The big play disc: a record in the middle of the round. While it plays, rings go out of it on
@@ -1490,6 +1614,17 @@
   font-size: 0.45em;
   letter-spacing: 0;
 }
+/* Phones: the reveal is tightened so it fits above the tab bar without scrolling (G-01). */
+@media (max-width: 639px) {
+  .reveal .dna-key {
+    gap: 0.15rem 0.9rem;
+    font-size: 0.75rem;
+  }
+  .reveal__links {
+    font-size: 0.8125rem;
+  }
+}
+
 /* Phones: four answers in a 2 × 2 grid, so the whole round fits above the tab bar. */
 @media (max-width: 639px) {
   .game-option {

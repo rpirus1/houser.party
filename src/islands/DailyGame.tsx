@@ -9,6 +9,11 @@
  * own key handler; a focused button keeps Space for itself, so focus sits on a heading, not a
  * button, during a round).
  *
+ * Focus and resume (G-01, D65): while a game is on, `<html data-game="on">` hides the footer and
+ * the page header and the page does not scroll; leaving mid-game saves the state
+ * (`src/lib/game/saved-session.ts`), and coming back within an hour shows a "Paused" card whose
+ * button resumes it.
+ *
  * Progress (W2-07): a finished game is recorded on the device (`src/lib/progress`); a day that is
  * already recorded opens straight on its result screen, so the daily cannot be replayed; the
  * result shows the streak; "I like this" at each reveal is a taste signal (D14).
@@ -19,11 +24,18 @@ import { daysSinceFirstPlay, firstPlayBucket, isLiked, recordDay, streak } from 
 import { track } from '../lib/analytics';
 import { prefetch, play, stop } from '../lib/audio';
 import { localDate, isValidDate } from '../lib/game/date';
+import {
+  SESSION_KEY,
+  clearSavedSession,
+  loadSavedSession,
+  saveSession,
+} from '../lib/game/saved-session';
 import { loadDailyGame, previewKey, type LoadResult } from '../lib/game/loader';
 import { hintsUsed, initialSession, reduce, score, type Session } from '../lib/game/session';
 import { dayNumber } from '../core/share';
 import type { Dna } from '../core/types';
 import { useProgress } from '../lib/progress/react';
+import { localStorageAdapter } from '../lib/progress/storage';
 import { progress } from '../lib/progress/store';
 import { SITE_URL } from '../lib/site-config';
 import Result from './game/Result';
@@ -31,6 +43,7 @@ import Reveal from './game/Reveal';
 import RoundPanel from './game/RoundPanel';
 import { makeDnaLookup, makeInfo, type SubgenreInfo } from './game/info';
 import { restoreSession, toRecords } from './game/restore';
+import RoundDots from './game/RoundDots';
 import PanelGrain from './PanelGrain';
 import SoundDna from './dna/SoundDna';
 import { useGameKeys } from './game/useGameKeys';
@@ -176,6 +189,12 @@ function Playing({
     (st: Session, a: Parameters<typeof reduce>[1]) => reduce(st, a, game),
     restored.current ?? initialSession,
   );
+  // A game left half-way within the last hour (not for a day that is already recorded).
+  const store = useRef(localStorageAdapter(undefined, SESSION_KEY));
+  const pausedAtLoad = useRef(
+    restored.current ? null : loadSavedSession(store.current, game, Date.now()),
+  );
+  const [paused, setPaused] = useState<Session | null>(pausedAtLoad.current);
   const { state: saved, status } = useProgress();
   const total = game.rounds.length;
   const round = game.rounds[s.index];
@@ -189,10 +208,20 @@ function Playing({
     else stop();
   };
 
+  // One batch for the whole game; `play` joins it.
+  const prefetchAll = () => prefetch([...new Set(keys.filter((k): k is string => k !== null))]);
+  const onResume = () => {
+    if (s.phase !== 'intro' || !paused) return;
+    prefetchAll();
+    dispatch({ type: 'restore', session: paused });
+    setPaused(null);
+    // Round or reveal, the track plays again from 0 (the reveal's "Listen on" link needs it).
+    startRound(paused.index);
+  };
   const onStart = () => {
     if (s.phase !== 'intro') return;
-    // One batch for the whole game; `play` below joins it.
-    prefetch([...new Set(keys.filter((k): k is string => k !== null))]);
+    if (paused) return onResume();
+    prefetchAll();
     dispatch({ type: 'start' });
     startRound(0);
   };
@@ -232,10 +261,13 @@ function Playing({
   // Analytics (W2-10, D35). Derived from state in effects, so a double click or a re-render cannot
   // send an event twice, and fire-and-forget: `track` never throws or waits, so a failing endpoint
   // cannot affect the game. Ids and storage are never involved.
+  // A paused game was started (and its rounds counted) before: nothing is sent twice.
   const sent = useRef(
     restored.current
       ? { start: true, rounds: s.results.length, complete: true }
-      : { start: false, rounds: 0, complete: false },
+      : pausedAtLoad.current
+        ? { start: true, rounds: pausedAtLoad.current.results.length, complete: false }
+        : { start: false, rounds: 0, complete: false },
   );
   useEffect(() => {
     const done = sent.current;
@@ -272,6 +304,26 @@ function Playing({
     progress().recordDay(game.date, toRecords(game, s.results));
   }, [s.phase, s.results, game]);
 
+  // Pause on every action (the hour counts from the last one); the score screen clears it.
+  useEffect(() => {
+    if (s.phase === 'round' || s.phase === 'reveal') {
+      saveSession(store.current, game, s, Date.now());
+    } else if (s.phase === 'done') {
+      clearSavedSession(store.current);
+    }
+  }, [s, game]);
+
+  // Focus mode: no footer, no page header and no scrolling while a game is on (see components.css).
+  const inGame = s.phase === 'round' || s.phase === 'reveal';
+  useEffect(() => {
+    if (!inGame) return;
+    const root = document.documentElement;
+    root.dataset['game'] = 'on';
+    return () => {
+      delete root.dataset['game'];
+    };
+  }, [inGame]);
+
   // Live announcement, derived from state so it can never get out of step with the screen.
   const last = s.results[s.results.length - 1];
   let announcement = '';
@@ -284,13 +336,23 @@ function Playing({
   }
 
   return (
-    <div className="flex flex-col gap-6" data-phase={s.phase}>
+    <div className="flex flex-col gap-6 max-sm:gap-3" data-phase={s.phase}>
       <p role="status" aria-live="polite" className="sr-only" data-testid="announcer">
         {announcement}
       </p>
 
-      {s.phase === 'intro' && (
+      {s.phase === 'intro' && !paused && (
         <IntroCard day={dayNumber(game.date)} total={total} startRef={startRef} onStart={onStart} />
+      )}
+
+      {s.phase === 'intro' && paused && (
+        <ResumeCard
+          day={dayNumber(game.date)}
+          at={paused.index + 1}
+          total={total}
+          startRef={startRef}
+          onResume={onResume}
+        />
       )}
 
       {(s.phase === 'round' || s.phase === 'reveal') && round && (
@@ -303,20 +365,7 @@ function Playing({
             <p className="sr-only">
               Round {s.index + 1} of {total}
             </p>
-            <div aria-hidden="true" className="game-pips">
-              {game.rounds.map((_, i) => (
-                <span
-                  key={i}
-                  className={
-                    i < s.index || (i === s.index && s.phase === 'reveal')
-                      ? 'is-done'
-                      : i === s.index
-                        ? 'is-now'
-                        : ''
-                  }
-                />
-              ))}
-            </div>
+            <RoundDots total={total} index={s.index} results={s.results} />
           </div>
 
           {s.phase === 'round' && (
@@ -346,6 +395,7 @@ function Playing({
               nextLabel={s.index >= total - 1 ? 'See your score' : 'Next track'}
               onNext={onNext}
               index={s.index}
+              flag={{ trackId: round.trackId, source: 'daily', date: game.date, subgenres }}
             />
           )}
         </>
@@ -420,6 +470,52 @@ function IntroCard({
             <path d="M8 5v14l11-7z" />
           </svg>
           Play today&rsquo;s five
+        </button>
+      </p>
+    </section>
+  );
+}
+
+// -------------------------------------------------------------------------------- resume card
+
+/** A game left half-way, within the hour. The button is the tap that lets audio start (iOS). */
+function ResumeCard({
+  day,
+  at,
+  total,
+  startRef,
+  onResume,
+}: {
+  day: number;
+  at: number;
+  total: number;
+  startRef: RefObject<HTMLButtonElement | null>;
+  onResume: () => void;
+}) {
+  return (
+    <section className="panel panel-paper" aria-labelledby="resume-h" data-testid="daily-resume">
+      <PanelGrain />
+      <div className="flex items-center gap-5 md:gap-8">
+        <div className="relative w-24 shrink-0 md:w-40">
+          <SoundDna dna={MYSTERY} bpm={122} label="Your game, paused" />
+          <span className="sticker" aria-hidden="true" style={STICKER}>
+            ?
+          </span>
+        </div>
+        <div>
+          <p className="eyebrow">Houser Daily #{day}</p>
+          <h2 id="resume-h" className="text-display-md mt-1">
+            Paused &middot; Track {at} of {total}
+          </h2>
+        </div>
+      </div>
+      <p className="mt-5 max-w-[44ch] text-lg">Pick up where you left off.</p>
+      <p className="mt-6 mb-0">
+        <button type="button" ref={startRef} className="btn btn-primary" onClick={onResume}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          Resume
         </button>
       </p>
     </section>
