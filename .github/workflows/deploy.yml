@@ -1,6 +1,6 @@
 name: Deploy
 
-# main  → `wrangler deploy` (production, https://houser.party; also houser.<account>.workers.dev)
+# main  → D1 migrations, then `wrangler deploy` (production, https://houser.party; also houser.<account>.workers.dev)
 # PRs   → `wrangler versions upload` (a preview version; URL is commented on the PR)
 # Credentials come only from the repo secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID.
 
@@ -32,6 +32,11 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      # New tables first, then the code that uses them (G-01, D65). Applied migrations are skipped,
+      # so this is a no-op most deploys. Only here: PR previews share the production database and
+      # must not change its schema.
+      - name: Apply D1 migrations
+        run: pnpm exec wrangler d1 migrations apply houser --remote
       - name: Deploy to Cloudflare Workers
         run: pnpm exec wrangler deploy
 
