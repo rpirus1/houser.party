@@ -24,6 +24,7 @@ export const EVENT_NAMES = [
   'practice_round',
   'home_sound_on',
   'home_listen',
+  'track_flag',
 ] as const;
 export type EventName = (typeof EVENT_NAMES)[number];
 
@@ -74,6 +75,8 @@ export interface EventProps {
   home_sound_on: { path?: string };
   /** Home listening strip (H-01): a subgenre's #1 track started. `subgenre` is its slug. */
   home_listen: { path?: string; subgenre: string };
+  /** "Wrong subgenre?" flag sent (G-01): the label, the pick (`other` = not sure) and where. */
+  track_flag: { path?: string; labelled: string; suggested: string; source: 'daily' | 'practice' };
 }
 
 /** The wire format: `{ e: <event name>, ...props }`. */
@@ -145,6 +148,9 @@ export function deviceClass(userAgent: string | null | undefined): DeviceClass {
 interface Fields {
   path?: string;
   subgenre?: string;
+  labelled?: string;
+  suggested?: string;
+  source?: string;
   difficulty?: string;
   method?: string;
   days_since_first_play?: string;
@@ -197,6 +203,14 @@ const SCHEMAS: Record<EventName, { required: Schema; optional: Schema }> = {
   },
   home_sound_on: { required: {}, optional: { path: pathProp } },
   home_listen: { required: { subgenre: slugProp }, optional: { path: pathProp } },
+  track_flag: {
+    required: {
+      labelled: slugProp,
+      suggested: slugProp,
+      source: (r) => (r === 'daily' || r === 'practice' ? r : null),
+    },
+    optional: { path: pathProp },
+  },
   share_tap: {
     required: {},
     optional: {
@@ -259,13 +273,15 @@ export function parseEvent(body: string, ctx: Context): Parsed {
       indexes: [v.event],
       blobs: [
         f.path ?? '',
-        f.subgenre ?? '',
-        // game_round: the difficulty; share_tap: how it was shared. Never both on one event.
-        f.difficulty ?? f.method ?? '',
+        // track_flag: the label the track carries.
+        f.subgenre ?? f.labelled ?? '',
+        // game_round: the difficulty; share_tap: how it was shared; track_flag: daily / practice.
+        f.difficulty ?? f.method ?? f.source ?? '',
         normaliseCountry(ctx.country),
         ctx.device,
         // game_start: the coarse days-since-first-play bucket (W2-07); '' elsewhere.
-        f.days_since_first_play ?? '',
+        // track_flag: the player's pick (a slug or `other`).
+        f.days_since_first_play ?? f.suggested ?? '',
       ],
       doubles: [
         f.round ?? 0,

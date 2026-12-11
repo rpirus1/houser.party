@@ -4,6 +4,9 @@
  *
  *   GET /api/admin/curate          → { subgenres: [{ slug, name, summary }], target }
  *   GET /api/admin/curate/<slug>   → snapshot (tracks, summary, subgenre list)
+ *   GET /api/admin/flags           → { flags } open "Wrong subgenre?" flags grouped by track (G-01)
+ *   GET /api/admin/flags/count     → { open }                                (the nav)
+ *   POST /api/admin/flags/<track>/resolve → marks that track's open flags handled → { resolved }
  *   GET /api/admin/status          → { email, branch, fallback, tokenExpires? }
  *   GET /api/admin/curate/_search?q=…         → Deezer hits for "Add a track"
  *   POST /api/admin/curate/<slug>             → { id, action, version? } → snapshot (+ rank / moved)
@@ -40,6 +43,7 @@ import {
 } from '../curate/deezer-links';
 import { createCandidates, lookupSource, validateStart } from './candidates';
 import { createPublisher } from './publish';
+import { countOpenFlags, listOpenFlags, resolveTrackFlags, type TrackInfo } from './flags';
 
 export const ADMIN_API = '/api/admin';
 
@@ -55,6 +59,19 @@ export interface AdminEnv {
   GITHUB_TOKEN?: string;
   /** Optional: the User-Agent for Deezer calls (D12). */
   HOUSER_USER_AGENT?: string;
+  /** D1 database `houser` (flags, G-01). */
+  DB?: D1Database;
+}
+
+/** What the Worker route adds to the Access dependencies. */
+export interface AdminDeps extends AccessDeps {
+  /**
+   * Local dev only (`astro dev`): skip the Access check so `/admin` can be tried without a
+   * Cloudflare token. The route sets it from `import.meta.env.DEV`, which is false in every build.
+   */
+  devBypass?: boolean;
+  /** Title and artist for a flagged track id (from `content/tracks`); loaded only for the flags list. */
+  loadTrackInfo?: () => Promise<(id: string) => TrackInfo | undefined>;
 }
 
 const JSON_HEADERS = {
@@ -73,17 +90,19 @@ const unauthorized = () =>
 export async function handleAdminRequest(
   request: Request,
   env: AdminEnv,
-  deps: AccessDeps = {},
+  deps: AdminDeps = {},
 ): Promise<Response> {
-  const user = await verifyAccessJwt(
-    request.headers.get('cf-access-jwt-assertion'),
-    {
-      teamDomain: env.ACCESS_TEAM_DOMAIN ?? '',
-      aud: env.ACCESS_AUD ?? '',
-      adminEmails: env.ADMIN_EMAILS ?? '',
-    },
-    deps,
-  );
+  const user = deps.devBypass
+    ? { email: 'dev@localhost' }
+    : await verifyAccessJwt(
+        request.headers.get('cf-access-jwt-assertion'),
+        {
+          teamDomain: env.ACCESS_TEAM_DOMAIN ?? '',
+          aud: env.ACCESS_AUD ?? '',
+          adminEmails: env.ADMIN_EMAILS ?? '',
+        },
+        deps,
+      );
   if (!user) return unauthorized();
 
   const url = new URL(request.url);
@@ -95,6 +114,10 @@ export async function handleAdminRequest(
       headers: { ...JSON_HEADERS, Allow: 'GET, POST' },
     });
   }
+
+  // Flags live in D1: they need neither GitHub nor the curation branch.
+  if (rest === 'flags' || rest.startsWith('flags/'))
+    return handleFlags(rest, method, request, env, deps);
 
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) {
     return json(503, { error: 'GitHub access is not configured (GITHUB_REPO, GITHUB_TOKEN).' });
@@ -282,5 +305,43 @@ export async function handleAdminRequest(
       return json(e.status, e.code ? { error: e.message, code: e.code } : { error: e.message });
     }
     return json(500, { error: 'unexpected error' });
+  }
+}
+
+// -------------------------------------------------------------------------------------- flags
+
+/** `flags`, `flags/count` and `flags/<track>/resolve` (G-01). Access has already been checked. */
+async function handleFlags(
+  rest: string,
+  method: string,
+  request: Request,
+  env: AdminEnv,
+  deps: AdminDeps,
+): Promise<Response> {
+  const db = env.DB;
+  if (!db) return json(503, { error: 'The database is not available.' });
+  try {
+    if (method === 'GET' && rest === 'flags') {
+      return json(200, { flags: await listOpenFlags(db, await deps.loadTrackInfo?.()) });
+    }
+    if (method === 'GET' && rest === 'flags/count') {
+      return json(200, { open: await countOpenFlags(db) });
+    }
+    const m = /^flags\/([^/]+)\/resolve$/.exec(rest);
+    if (method === 'POST' && m?.[1]) {
+      const origin = request.headers.get('origin');
+      if (origin !== null && new URL(origin).host !== new URL(request.url).host) {
+        return json(403, { error: 'cross-origin request refused' });
+      }
+      if (
+        !(request.headers.get('content-type') ?? '').toLowerCase().startsWith('application/json')
+      ) {
+        return json(415, { error: 'send application/json' });
+      }
+      return json(200, { resolved: await resolveTrackFlags(db, decodeURIComponent(m[1])) });
+    }
+    return json(404, { error: 'Not found' });
+  } catch {
+    return json(503, { error: 'The database could not answer.' });
   }
 }

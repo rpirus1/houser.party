@@ -27,6 +27,29 @@ const request = (over: Partial<EventRequest> = {}): EventRequest => ({
 });
 
 describe('valid events', () => {
+  it('track_flag keeps the label, the source and the pick, and nothing else', () => {
+    expect(
+      ok({
+        e: 'track_flag',
+        path: '/daily',
+        labelled: 'deep-house',
+        suggested: 'other',
+        source: 'daily',
+      }),
+    ).toEqual({
+      ok: true,
+      point: {
+        indexes: ['track_flag'],
+        blobs: ['/daily', 'deep-house', 'daily', 'NL', 'desktop', 'other'],
+        doubles: [0, 0, 0, 0],
+      },
+    });
+    expect(ok({ e: 'track_flag', labelled: 'deep-house', suggested: 'x', source: 'home' })).toEqual(
+      { ok: false, error: 'bad or missing prop: source' },
+    );
+    expect(ok({ e: 'track_flag', labelled: 'deep-house', source: 'daily' }).ok).toBe(false);
+  });
+
   it('page_view', () => {
     expect(ok({ e: 'page_view', path: '/subgenres/deep-house' })).toEqual({
       ok: true,
@@ -152,7 +175,7 @@ describe('valid events', () => {
   });
 
   it('every allowlisted event name has a schema', () => {
-    expect(EVENT_NAMES).toHaveLength(9);
+    expect(EVENT_NAMES).toHaveLength(10);
   });
 
   it('home_sound_on and home_listen (H-01) are accepted; home_listen needs a slug', () => {
