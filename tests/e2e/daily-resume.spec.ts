@@ -127,7 +127,7 @@ test('the round markers show correct, hint, wrong, current and not played', asyn
   expect((await dots(page)).slice(0, 3)).toEqual([r1.hint ? 'hint' : 'correct', 'wrong', 'todo']);
   // A text equivalent, and the dots themselves are hidden from assistive tech.
   await expect(page.getByTestId('progress')).toContainText('Round 2 of 5');
-  await expect(page.getByTestId('progress')).toContainText(/Round 2 wrong/);
+  await expect(page.getByTestId('progress')).toContainText(/round 2 wrong/);
   await expect(page.getByTestId('round-dots')).toHaveAttribute('aria-hidden', 'true');
 });
 
