@@ -1,0 +1,17 @@
+---
+/**
+ * /admin/flags/: "Wrong subgenre?" flags from the daily game and practice, grouped by track
+ * (G-01, D65). Prerendered: the HTML holds no data; the island reads `/api/admin/flags`.
+ */
+import FlagList from '../../../islands/admin/FlagList';
+import AdminShell from '../_AdminShell.astro';
+---
+
+<AdminShell title="Flagged tracks">
+  <h1 class="text-3xl font-bold">Flagged tracks</h1>
+  <p class="mt-2 text-text-muted">
+    Players can say a track does not sound like its label. The most flagged come first; use them
+    when you curate, then mark them handled.
+  </p>
+  <FlagList client:only="react" />
+</AdminShell>

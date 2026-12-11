@@ -197,7 +197,8 @@ test.describe('full game, keyboard only', () => {
       await expect(reveal).toBeVisible();
       await expect(reveal).toHaveAttribute('data-correct', String(wanted[i]));
       await expect(page.getByTestId('verdict')).toHaveText(wanted[i] ? 'Correct' : 'Not quite');
-      await expect(reveal.locator('h2 svg[aria-hidden="true"]')).toHaveCount(1);
+      // No chip or icon: the circles above show the outcome, the heading says it to screen readers.
+      await expect(reveal.locator('h2 svg')).toHaveCount(0);
       await expect(page.locator('#reveal-h')).toBeFocused();
       await expect(page.getByTestId('announcer')).toHaveText(
         wanted[i] ? /^Correct\. It was / : /^Not quite\. It was .* You picked /,
@@ -211,9 +212,14 @@ test.describe('full game, keyboard only', () => {
       await expect(page.getByTestId('dna-overlay').locator('.dna-key')).toHaveCount(
         wanted[i] ? 0 : 1,
       );
-      await expect(page.getByTestId('reveal-links').getByRole('link')).toHaveCount(
-        wanted[i] ? 1 : 2,
-      );
+      // The tertiary links sit behind the "i": More on the answer, and the compare or the pick.
+      await page.getByTestId('reveal-info').click();
+      const info = page.getByTestId('info-dialog');
+      await expect(info.getByRole('link')).toHaveCount(wanted[i] ? 1 : 2);
+      await expect(info.getByRole('link').first()).toHaveAttribute('target', '_blank');
+      await page.keyboard.press('Escape');
+      await expect(info).toHaveCount(0);
+      await page.locator('#reveal-h').focus();
 
       await page.keyboard.press('Enter');
     }

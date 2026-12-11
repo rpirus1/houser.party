@@ -103,11 +103,13 @@ test.describe('result screen', () => {
     // Every round lists its answer; a missed one also links to the subgenre.
     for (let i = 1; i <= 5; i++) {
       const row = page.getByTestId(`result-${i}`);
-      const more = row.getByRole('link', { name: /^More on / });
       if ((await row.textContent())?.includes('Wrong')) {
+        await page.getByTestId(`result-info-${i}`).click();
+        const more = page.getByTestId('info-dialog').getByRole('link', { name: /^More on / });
         await expect(more).toHaveAttribute('href', /^\/subgenres\/[a-z0-9-]+$/);
+        await page.keyboard.press('Escape');
       } else {
-        await expect(more).toHaveCount(0);
+        await expect(page.getByTestId(`result-info-${i}`)).toHaveCount(0);
       }
     }
 

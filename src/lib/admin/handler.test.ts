@@ -273,3 +273,147 @@ describe('the admin API with a valid token', () => {
     expect(res.status).toBe(503);
   });
 });
+
+// ------------------------------------------------------------------------------------ flags
+
+/** A tiny in-memory stand-in for the `track_flag` table, answering the three queries by shape. */
+function fakeDb(rows: Record<string, unknown>[]) {
+  const stmt = (sql: string, args: unknown[] = []) => ({
+    bind: (...a: unknown[]) => stmt(sql, a),
+    all: async () => ({
+      results: rows.filter((r) => r['resolved_at'] === null),
+      success: true,
+      meta: {},
+    }),
+    first: async () => ({ n: rows.filter((r) => r['resolved_at'] === null).length }),
+    run: async () => {
+      let changes = 0;
+      for (const r of rows) {
+        if (r['track_id'] === args[0] && r['resolved_at'] === null) {
+          r['resolved_at'] = 'now';
+          changes++;
+        }
+      }
+      return { results: [], success: true, meta: { changes } };
+    },
+  });
+  return { prepare: (sql: string) => stmt(sql), batch: vi.fn(), exec: vi.fn() };
+}
+
+const flagRow = (track: string, suggested: string, at = '2026-12-10 09:00:00') => ({
+  track_id: track,
+  labelled: 'deep-house',
+  suggested,
+  game_date: '2026-12-10',
+  created_at: at,
+  resolved_at: null,
+});
+
+describe('flags', () => {
+  const rows = () => [
+    flagRow('t1', 'tech-house'),
+    flagRow('t1', 'tech-house'),
+    flagRow('t1', 'other'),
+    flagRow('t2', 'afro-house'),
+  ];
+  const run = async (
+    path: string,
+    init: RequestInit = {},
+    opts: { token?: boolean; env?: AdminEnv; devBypass?: boolean } = {},
+  ) => {
+    const headers = new Headers(init.headers);
+    if (opts.token !== false) headers.set('Cf-Access-Jwt-Assertion', await sign(key, claims()));
+    return handleAdminRequest(
+      new Request(`${HOST}/api/admin/${path}`, { ...init, headers }),
+      opts.env ?? ENV,
+      {
+        fetch: fetchMock as unknown as typeof fetch,
+        now: () => NOW,
+        ...(opts.devBypass ? { devBypass: true } : {}),
+        loadTrackInfo: async () => (id) =>
+          id === 't1' ? { title: 'Attention', artist: 'Nick Curly' } : undefined,
+      },
+    );
+  };
+  const post = (path: string, opts: Parameters<typeof run>[2] = {}) =>
+    run(
+      path,
+      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' },
+      opts,
+    );
+
+  it('needs Access like every other admin route', async () => {
+    const env = { ...ENV, DB: fakeDb(rows()) as unknown as D1Database };
+    for (const p of ['flags', 'flags/count']) {
+      expect((await run(p, {}, { token: false, env })).status, p).toBe(401);
+    }
+    expect((await post('flags/t1/resolve', { token: false, env })).status).toBe(401);
+  });
+
+  it('lists open flags grouped by track, most flagged first, with title and artist', async () => {
+    const env = { ...ENV, DB: fakeDb(rows()) as unknown as D1Database };
+    const res = await run('flags', {}, { env });
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { flags: Record<string, unknown>[] };
+    expect(body.flags.map((f) => f['track'])).toEqual(['t1', 't2']);
+    expect(body.flags[0]).toMatchObject({
+      title: 'Attention',
+      artist: 'Nick Curly',
+      total: 3,
+      suggestions: [
+        { suggested: 'tech-house', count: 2 },
+        { suggested: 'other', count: 1 },
+      ],
+    });
+    expect(body.flags[1]).not.toHaveProperty('title');
+  });
+
+  it('counts, and marks a track handled so it leaves the list', async () => {
+    const env = { ...ENV, DB: fakeDb(rows()) as unknown as D1Database };
+    expect(await (await run('flags/count', {}, { env })).json()).toEqual({ open: 4 });
+    const done = await post('flags/t1/resolve', { env });
+    expect(await done.json()).toEqual({ resolved: 3 });
+    expect(await (await run('flags/count', {}, { env })).json()).toEqual({ open: 1 });
+    const body = (await (await run('flags', {}, { env })).json()) as { flags: { track: string }[] };
+    expect(body.flags.map((f) => f.track)).toEqual(['t2']);
+  });
+
+  it('does not touch GitHub, and works without a GitHub token', async () => {
+    const env = { ...ENV, GITHUB_TOKEN: undefined, DB: fakeDb(rows()) as unknown as D1Database };
+    expect((await run('flags', {}, { env })).status).toBe(200);
+    expect(gh.count('POST /git/blobs')).toBe(0);
+  });
+
+  it('refuses a cross-origin or non-JSON resolve, and an unknown path', async () => {
+    const env = { ...ENV, DB: fakeDb(rows()) as unknown as D1Database };
+    const cross = await run(
+      'flags/t1/resolve',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example' },
+        body: '{}',
+      },
+      { env },
+    );
+    expect(cross.status).toBe(403);
+    const text = await run('flags/t1/resolve', { method: 'POST', body: 'x' }, { env });
+    expect(text.status).toBe(415);
+    expect((await run('flags/nope/extra', {}, { env })).status).toBe(404);
+  });
+
+  it('says so when there is no database or it fails', async () => {
+    expect((await run('flags')).status).toBe(503);
+    const broken = {
+      prepare: () => {
+        throw new Error('boom');
+      },
+    } as unknown as D1Database;
+    expect((await run('flags', {}, { env: { ...ENV, DB: broken } })).status).toBe(503);
+  });
+
+  it('skips Access only with the dev bypass the route sets in `astro dev`', async () => {
+    const env = { ...ENV, DB: fakeDb(rows()) as unknown as D1Database };
+    expect((await run('flags', {}, { token: false, env })).status).toBe(401);
+    expect((await run('flags', {}, { token: false, env, devBypass: true })).status).toBe(200);
+  });
+});

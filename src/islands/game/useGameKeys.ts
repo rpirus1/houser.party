@@ -32,6 +32,8 @@ export function useGameKeys(keys: GameKeys): void {
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el?.isContentEditable) {
         return;
       }
+      // A dialog (the flag picker) has its own keys: nothing here may reach the game behind it.
+      if (el?.closest('dialog')) return;
       const k = latest.current;
       if (e.key === 'Enter') {
         // A focused button or link acts on Enter itself.

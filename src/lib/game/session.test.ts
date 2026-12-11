@@ -92,3 +92,12 @@ describe('session', () => {
     expect(run([{ type: 'next' }, { type: 'start' }], done)).toEqual(done);
   });
 });
+
+describe('restore', () => {
+  it('replaces the intro with a paused session, and only the intro', () => {
+    const paused: Session = { phase: 'reveal', index: 1, hintShown: false, results: [] };
+    expect(reduce(initialSession, { type: 'restore', session: paused }, game)).toBe(paused);
+    const playing = run([{ type: 'start' }]);
+    expect(reduce(playing, { type: 'restore', session: paused }, game)).toBe(playing);
+  });
+});
