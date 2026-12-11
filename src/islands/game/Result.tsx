@@ -254,26 +254,28 @@ export default function Result({
                     className="w-12"
                   />
                 </div>
-                <svg
-                  viewBox={STICKER_VIEWBOX}
-                  aria-hidden="true"
-                  data-kind={kind}
-                  className="result-sticker"
-                  dangerouslySetInnerHTML={{ __html: stickerShapes(kind, STICKER_INKS) }}
-                />
+                {/* Columns: DNA and subgenre on the left; the "i" (when there are links) and the
+                    result sticker on the right. */}
                 <span className="sr-only">{KIND_TEXT[kind]}. </span>
+                <span className="result-chip" title={answer.name}>
+                  {answer.name}
+                </span>
                 <p className="m-0 min-w-0 flex-1 truncate text-sm opacity-75 max-sm:sr-only">
                   {r.correct ? `Round ${i + 1}` : `You said ${pick.name}`}
                 </p>
-                <span className="result-chip max-sm:ml-auto" title={answer.name}>
-                  {answer.name}
-                </span>
-                <span className="flex w-10 shrink-0 justify-end">
+                <span className="ml-auto flex shrink-0 items-center gap-3">
                   <InfoLinks
                     title="Dig deeper"
                     label={`More about ${answer.name}`}
                     testId={`result-info-${i + 1}`}
                     links={links}
+                  />
+                  <svg
+                    viewBox={STICKER_VIEWBOX}
+                    aria-hidden="true"
+                    data-kind={kind}
+                    className="result-sticker"
+                    dangerouslySetInnerHTML={{ __html: stickerShapes(kind, STICKER_INKS) }}
                   />
                 </span>
               </li>

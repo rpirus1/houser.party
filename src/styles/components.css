@@ -1451,7 +1451,6 @@ html[data-game='on'] main {
 .result-chip {
   flex: 0 1 auto;
   min-width: 0;
-  max-width: 50%;
   overflow: hidden;
   padding: 0.3rem 0.8rem;
   border: 2px solid var(--color-ink);
@@ -1459,6 +1458,12 @@ html[data-game='on'] main {
   font: 700 0.9rem / 1.2 var(--font-sans);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+/* From tablet up there is room for the full name; the "You said" text beside it gives way. */
+@media (min-width: 40rem) {
+  .result-chip {
+    flex-shrink: 0;
+  }
 }
 
 /* "Wrong subgenre?": small, quiet, same size as the track line. */
