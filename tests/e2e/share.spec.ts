@@ -106,7 +106,7 @@ test.describe('result screen', () => {
       if ((await row.textContent())?.includes('Wrong')) {
         await page.getByTestId(`result-info-${i}`).click();
         const more = page.getByTestId('info-dialog').getByRole('link', { name: /^More on / });
-        await expect(more).toHaveAttribute('href', /^\/subgenres\/[a-z0-9-]+$/);
+        await expect(more).toHaveAttribute('href', /^\/subgenres\/[a-z0-9-]+\/$/);
         await page.keyboard.press('Escape');
       } else {
         await expect(page.getByTestId(`result-info-${i}`)).toHaveCount(0);

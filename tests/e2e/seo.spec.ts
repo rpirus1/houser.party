@@ -124,6 +124,20 @@ test.describe('built pages', () => {
     }
   });
 
+  test('internal page links are in slash form, so no click goes through a redirect', () => {
+    // Cloudflare 307-redirects `/learn` to `/learn/`; a slashless link costs a hop and shows
+    // Google a second URL. File links (`/favicon.svg`, `/og/x.png`) keep no slash.
+    let checked = 0;
+    for (const p of pages) {
+      for (const [, href = ''] of p.html.matchAll(/href="(\/[^"#?]*)[^"]*"/g)) {
+        if (href.startsWith('/_astro/') || /\.[a-z0-9]+$/i.test(href)) continue;
+        expect(href, `${p.path} links to ${href}`).toMatch(/\/$/);
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(100);
+  });
+
   test('JSON-LD URLs are canonical URLs of pages that exist', () => {
     const known = new Set(pages.map((p) => p.path));
     let checked = 0;

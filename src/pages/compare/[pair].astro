@@ -95,8 +95,8 @@ const side = (t: typeof tracks.a, name: string) =>
       />
       <DnaKey
         class="mt-4 justify-center"
-        a={{ name: nameA, href: `${subgenrePath(a.id)}/` }}
-        b={{ name: nameB, href: `${subgenrePath(b.id)}/` }}
+        a={{ name: nameA, href: subgenrePath(a.id) }}
+        b={{ name: nameB, href: subgenrePath(b.id) }}
       />
     </div>
 

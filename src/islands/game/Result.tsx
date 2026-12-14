@@ -231,12 +231,12 @@ export default function Result({
             const links: InfoLink[] = r.correct
               ? []
               : [
-                  { href: `/subgenres/${answer.slug}`, label: `More on ${answer.name}` },
+                  { href: `/subgenres/${answer.slug}/`, label: `More on ${answer.name}` },
                   ...(compareHref
                     ? [{ href: compareHref, label: `Hear ${answer.name} vs ${pick.name}` }]
                     : []),
                   {
-                    href: `/practice?pair=${pairId(r.picked, g.answer)}`,
+                    href: `/practice/?pair=${pairId(r.picked, g.answer)}`,
                     label: 'Practice the two',
                     newTab: false,
                     testId: `practice-pair-${i + 1}`,
@@ -336,10 +336,10 @@ export default function Result({
       <div className="px-2">
         <Countdown date={game.date} />
         <p className="mt-5 mb-0 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <a href="/practice" className="btn btn-secondary">
+          <a href="/practice/" className="btn btn-secondary">
             Keep practising
           </a>
-          <a href="/me">My progress</a>
+          <a href="/me/">My progress</a>
         </p>
       </div>
     </section>
@@ -399,7 +399,7 @@ function Countdown({ date }: { date: string }) {
     <p ref={ref} className="m-0 text-lg" data-testid="countdown-line">
       {newDay ? (
         <>
-          A new game is ready. <a href="/daily">Play it</a>
+          A new game is ready. <a href="/daily/">Play it</a>
         </>
       ) : (
         <>

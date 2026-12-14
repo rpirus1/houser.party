@@ -27,7 +27,7 @@ const comparisons = publishedOnly(await getCollection('comparisons').catch(() =>
 const compare = Object.fromEntries(
   comparisons.map((c) => [
     [c.data.subgenre_a, c.data.subgenre_b].sort().join('|'),
-    `/compare/${c.id}`,
+    `/compare/${c.id}/`,
   ]),
 );
 ---

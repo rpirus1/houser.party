@@ -264,8 +264,10 @@ test.describe('internal links', () => {
     await page.goto('/learn');
     await expect(page.getByRole('link', { name: /See all subgenres/ })).toHaveAttribute(
       'href',
-      '/subgenres',
+      '/subgenres/',
     );
-    await expect(page.getByTestId('style-list').locator('a[href^="/subgenres/"]')).toHaveCount(15);
+    await expect(
+      page.getByTestId('style-list').locator('a[href^="/subgenres/"]:not([href="/subgenres/"])'),
+    ).toHaveCount(15);
   });
 });

@@ -1,5 +1,5 @@
 ---
-import type { Crumb } from '../../lib/seo';
+import { canonicalPath, type Crumb } from '../../lib/seo';
 
 interface Props {
   /** Ancestors, then the current page last (rendered without a link). */
@@ -14,7 +14,7 @@ const { crumbs } = Astro.props;
       <li class="flex items-center gap-2">
         {i < crumbs.length - 1 ? (
           <>
-            <a href={c.path}>{c.name}</a>
+            <a href={canonicalPath(c.path)}>{c.name}</a>
             <span aria-hidden="true">/</span>
           </>
         ) : (

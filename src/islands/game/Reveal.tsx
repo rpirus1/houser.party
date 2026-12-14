@@ -92,11 +92,11 @@ export default function Reveal({
   const track = [round.title, round.artist].filter(Boolean).join(' · ');
 
   const infoLinks: InfoLink[] = [
-    { href: `/subgenres/${answer.slug}`, label: `More on ${answer.name}` },
+    { href: `/subgenres/${answer.slug}/`, label: `More on ${answer.name}` },
     ...(compareHref
       ? [{ href: compareHref, label: `Hear ${answer.name} vs ${pick.name}` }]
       : !correct
-        ? [{ href: `/subgenres/${pick.slug}`, label: `More on ${pick.name}` }]
+        ? [{ href: `/subgenres/${pick.slug}/`, label: `More on ${pick.name}` }]
         : []),
   ];
 

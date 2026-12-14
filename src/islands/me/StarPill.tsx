@@ -14,7 +14,7 @@ interface Props {
 
 export default function StarPill({ sub, tone = 'pink', extra }: Props) {
   return (
-    <a href={`/subgenres/${sub.slug}`} className="btn btn-secondary btn-sm learn-styles__link">
+    <a href={`/subgenres/${sub.slug}/`} className="btn btn-secondary btn-sm learn-styles__link">
       <span className="learn-styles__icon" aria-hidden="true">
         <SoundDna dna={sub.dna} bpm={sub.bpm ?? 120} label={sub.name} motion="none" tone={tone} />
       </span>

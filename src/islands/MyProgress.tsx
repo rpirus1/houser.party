@@ -83,10 +83,10 @@ export default function MyProgress({ subgenres }: Props) {
             device.
           </p>
           <p className="mt-6 mb-0 flex flex-wrap gap-3">
-            <a href="/daily" className="btn btn-primary">
+            <a href="/daily/" className="btn btn-primary">
               Play the daily game
             </a>
-            <a href="/practice" className="btn btn-secondary">
+            <a href="/practice/" className="btn btn-secondary">
               Practise
             </a>
           </p>
@@ -142,7 +142,7 @@ export default function MyProgress({ subgenres }: Props) {
               </p>
             )}
             <p className="mt-6 mb-0">
-              <a href="/practice" className="btn btn-secondary btn-sm">
+              <a href="/practice/" className="btn btn-secondary btn-sm">
                 Practise a subgenre pair
               </a>
             </p>

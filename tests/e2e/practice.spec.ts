@@ -136,7 +136,7 @@ test('a wrong daily answer links to practice for that pair', async ({ page }) =>
   const link = page.getByTestId('practice-pair-1');
   await expect(link).toBeVisible();
   const href = (await link.getAttribute('href')) ?? '';
-  expect(href).toMatch(/^\/practice\?pair=.+-vs-.+$/);
+  expect(href).toMatch(/^\/practice\/\?pair=.+-vs-.+$/);
   await link.click();
   await expect(page.getByTestId('practice-setup')).toBeVisible();
   // The link names a pair; the select preselects it when that pair has tracks on both sides.

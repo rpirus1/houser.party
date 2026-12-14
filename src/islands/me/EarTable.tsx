@@ -61,7 +61,7 @@ export default function EarTable({ ear, info }: Props) {
                         tone={i % 2 ? 'green' : 'pink'}
                       />
                     </span>
-                    <a href={`/subgenres/${sub.slug}`}>{sub.name}</a>
+                    <a href={`/subgenres/${sub.slug}/`}>{sub.name}</a>
                   </span>
                 </th>
                 <td className="py-2 pr-4 text-right tabular-nums max-sm:hidden">{r.correct}</td>
