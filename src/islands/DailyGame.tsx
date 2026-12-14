@@ -120,7 +120,7 @@ export default function DailyGame({ subgenres, compare, siteUrl = SITE_URL }: Pr
             each subgenre sounds like.
           </p>
           <p className="mt-5 flex flex-wrap gap-3">
-            <a href="/subgenres" className="btn btn-primary">
+            <a href="/subgenres/" className="btn btn-primary">
               Browse subgenres
             </a>
             {load.nearest ? (

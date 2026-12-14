@@ -133,14 +133,14 @@ export function subgenreDescription(
 }
 
 export const SUBGENRE_INDEX = {
-  path: '/subgenres',
+  path: '/subgenres/',
   title: pageTitle('House subgenres: BPM and how to tell them apart'),
   description:
     'Every house subgenre and its neighbours at a glance: BPM, era, a sound DNA chart and listening cues to tell them apart by ear.',
 } as const;
 
 export const LEARN = {
-  path: '/learn',
+  path: '/learn/',
   title: pageTitle('Learn house music by ear: subgenres and sound DNA'),
   description:
     'A short guide to hearing the difference between house subgenres: what to listen for, what the six sound DNA dimensions mean, and where to start.',
@@ -294,7 +294,7 @@ export function siteJsonLd(
   ];
 }
 
-export const subgenrePath = (slug: string): string => `/subgenres/${slug}`;
+export const subgenrePath = (slug: string): string => `/subgenres/${slug}/`;
 
 /** `DefinedTerm` for one subgenre, a member of the `DefinedTermSet` on the index. */
 export function definedTerm(slug: string, sg: Subgenre, site?: URL | string): JsonLd {

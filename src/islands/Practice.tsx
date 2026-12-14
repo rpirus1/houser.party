@@ -100,10 +100,10 @@ export default function Practice({ subgenres, compare }: Props) {
             sounds like.
           </p>
           <p className="mt-6 mb-0 flex flex-wrap gap-3">
-            <a href="/subgenres" className="btn btn-primary">
+            <a href="/subgenres/" className="btn btn-primary">
               Browse subgenres
             </a>
-            <a href="/daily" className="btn btn-secondary">
+            <a href="/daily/" className="btn btn-secondary">
               Play the daily game
             </a>
           </p>
@@ -521,7 +521,7 @@ function SetupCard({
           </svg>
           Start
         </button>
-        <a href="/me" className="btn btn-secondary">
+        <a href="/me/" className="btn btn-secondary">
           My progress
         </a>
       </p>

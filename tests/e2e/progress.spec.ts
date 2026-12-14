@@ -150,7 +150,7 @@ test.describe('/me', () => {
     await expect(page.getByTestId(`liked-${liked}`)).toBeVisible();
     await expect(page.getByTestId(`liked-${liked}`).getByRole('link')).toHaveAttribute(
       'href',
-      `/subgenres/${liked}`,
+      `/subgenres/${liked}/`,
     );
     // A like is not an answer: accuracy stays at what was played, and likes add no days.
     await expect(page.getByTestId('stat-days')).toHaveText('1');
