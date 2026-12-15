@@ -252,6 +252,97 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mall Grab'
+  - id: capri-sweat
+    title: Sweat
+    artist_display: Capri
+    providers:
+      deezer_id: 4390046021
+      isrc: GBLV62621198
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: matroda-we-own-this-floor
+    title: We Own This Floor
+    artist_display: Matroda
+    providers:
+      deezer_id: 4250380631
+      isrc: NL8RL2693494
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: dennis-quin-boom
+    title: Boom
+    artist_display: Dennis Quin
+    providers:
+      deezer_id: 4273363722
+      isrc: CBEFB2606386
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: dale-howard-speakerbox-radio-mix
+    title: Speakerbox (Radio Mix)
+    artist_display: Dale Howard
+    providers:
+      deezer_id: 4128762741
+      isrc: GBKQU2671541
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: dale-howard-reckonize-radio-mix
+    title: Reckonize (Radio Mix)
+    artist_display: Dale Howard
+    providers:
+      deezer_id: 4128762731
+      isrc: GBKQU2671540
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: felmann-astrohertz-beat-electric
+    title: Beat Electric
+    artist_display: Felmann, AstroHertz
+    providers:
+      deezer_id: 4092528831
+      isrc: GBKQU2660756
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: dale-howard-on-lock
+    title: On Lock
+    artist_display: Dale Howard
+    providers:
+      deezer_id: 4059152391
+      isrc: GBKQU2660212
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: solardo-maur-free
     title: Free
     artist_display: Solardo, Maur
@@ -259,8 +350,11 @@ tracks:
       deezer_id: 4307366682
       isrc: QZA742634397
     preview_duration: 30
-    labels: []
-    status: candidate
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
     notes: 'Anchor artist: Solardo'
   - id: chris-lake-abel-balder-ease-my-mind
     title: Ease My Mind

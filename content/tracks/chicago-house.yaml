@@ -199,6 +199,60 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Frankie Knuckles'
+  - id: ragtyme-byron-stingily-i-can-t-stay-away-ron-hardy-s-club-mi
+    title: I Can't Stay Away (Ron Hardy's Club Mix) (Ron Hardy)
+    artist_display: Ragtyme, Byron Stingily
+    providers:
+      deezer_id: 137955785
+      isrc: NLL560801663
+    bpm: 119.8
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: mike-dunn-md-iii-personal-problem
+    title: Personal Problem
+    artist_display: Mike Dunn, MD III
+    providers:
+      deezer_id: 3156062801
+      isrc: GBCPZ8817610
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: matt-warren-bang-the-box
+    title: Bang the Box
+    artist_display: Matt Warren
+    providers:
+      deezer_id: 1190577402
+      isrc: UKD2G1871008
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
+  - id: adonis-no-way-back
+    title: No Way Back
+    artist_display: Adonis
+    providers:
+      deezer_id: 573132612
+      isrc: US3VR8600001
+    bpm: 125.3
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: maesic-marshall-jefferson-salome-das-life-is-simple-move-you
     title: Life Is Simple (Move Your Body)
     artist_display: Maesic, Marshall Jefferson, Salomé Das
