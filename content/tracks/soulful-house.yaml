@@ -290,7 +290,7 @@ tracks:
       - subgenre: soulful-house
         confidence: 0.9
         source: curator
-    status: candidate
+    status: approved
     notes: 'Anchor artist: Frankie Knuckles'
   - id: kerri-chandler-abbielee-let-it-give-me-back-my-love
     title: Let It (Give Me Back My Love)
