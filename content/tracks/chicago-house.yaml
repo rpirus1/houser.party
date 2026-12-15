@@ -213,6 +213,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: mike-dunn-md-iii-personal-problem
+    title: Personal Problem
+    artist_display: Mike Dunn, MD III
+    providers:
+      deezer_id: 3156062801
+      isrc: GBCPZ8817610
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: maesic-marshall-jefferson-salome-das-life-is-simple-move-you
     title: Life Is Simple (Move Your Body)
     artist_display: Maesic, Marshall Jefferson, Salomé Das
