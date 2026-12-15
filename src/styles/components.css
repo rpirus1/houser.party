@@ -2235,6 +2235,10 @@ html[data-game='on'] main {
     fill: currentColor;
     stroke: none;
   }
+  /* Nothing moves by itself with reduced motion, so there is nothing to pause. */
+  .lsl[data-reduced] [data-pause] {
+    display: none;
+  }
   .lsl__btn[aria-pressed='true'] [data-icon='pause'],
   .lsl__btn:not([aria-pressed='true']) [data-icon='play'] {
     display: none;

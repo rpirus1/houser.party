@@ -1,14 +1,15 @@
 ---
 /**
- * "Four things to listen for" (L-01): the Learn page's four listening steps. Without JavaScript
- * (and before it loads) it is the list of four steps, every word in the HTML. With JavaScript
- * (`src/lib/listen-slides.ts`) it becomes a slideshow: one step at a time, its illustration in
- * the Sound DNA Star's style acting its idea out on the beat, Lift & Land between steps
- * (`src/lib/listen-motion.ts`), and small controls (steps, previous, pause, next).
+ * "Four things to listen for" (L-01, D67): the Learn page's four listening steps as a slideshow.
+ * One step at a time, its illustration in the Sound DNA Star's style acting its idea out on the
+ * beat, Lift & Land between steps (`src/lib/listen-motion.ts`), and small controls (steps,
+ * previous, pause, next). Every word of all four steps is in the HTML.
  *
- * With scripting on, the slideshow layout is there from the first paint (no shift when the script
- * arrives), the first step and its illustration drawn here. With scripting off (`@media
- * (scripting: none)`) it stays the plain list of four. Styles: `.lsl` in components.css.
+ * With scripting on, the slideshow is there from the first paint, drawn here at its first step in
+ * the default look (`SLIDES_DEFAULTS`), so nothing shifts when the script arrives; the script
+ * (`src/lib/listen-slides.ts`) loads when the section nears the screen. With scripting off
+ * (`@media (scripting: none)`) it stays the plain list of four. Styles: `.lsl` in
+ * components.css. `auto={false}` leaves starting it to the page (the /dev/learn lab).
  */
 import { DNA_R, printElements } from '../../core/dna-shape';
 import { LISTEN_STEPS, artOutline, outlinePath, type ListenArt } from '../../core/listen-art';
@@ -20,9 +21,12 @@ interface Props {
   /** What each step shows (Star or glyph), in step order. */
   arts?: readonly ListenArt[];
   id?: string;
+  /** Start the slideshow by itself (default). */
+  auto?: boolean;
 }
 
-const { arts = SLIDES_DEFAULTS.arts, id = 'steps' } = Astro.props;
+const { arts = SLIDES_DEFAULTS.arts, id = 'steps', auto = true } = Astro.props;
+const look = SLIDES_DEFAULTS;
 const first = LISTEN_STEPS[0];
 const firstPath = first ? outlinePath(artOutline(first, arts[0] ?? 'star')) : '';
 const clipId = `${nextDnaId()}l`;
@@ -36,11 +40,22 @@ const play = 'M8 5v14l11-7z';
   aria-labelledby={`${id}-h`}
   data-testid="steps"
   data-listen={JSON.stringify(arts)}
+  data-auto={auto ? '' : undefined}
 >
   <h2 id={`${id}-h`} class="m-0 text-display-md">
     Four things to listen for
   </h2>
-  <div class="lsl" aria-roledescription="carousel" aria-labelledby={`${id}-h`}>
+  <div
+    class="lsl"
+    aria-roledescription="carousel"
+    aria-labelledby={`${id}-h`}
+    data-text={look.text}
+    data-text-bg={look.textBg}
+    data-controls={look.controls}
+    data-number={look.number}
+    data-size={look.size}
+    style={`--lsl-bpm:${look.bpm ?? 124}`}
+  >
     <div class="lsl__art" aria-hidden="true">
       <svg
         class="dna lsl__svg"
@@ -77,6 +92,7 @@ const play = 'M8 5v14l11-7z';
           id={`${id}-${s.id}`}
           aria-label={`${i + 1} of ${LISTEN_STEPS.length}`}
           data-slide={i}
+          data-current={i === 0 ? '' : undefined}
         >
           <span class="learn-step__n" aria-hidden="true">
             {String(i + 1).padStart(2, '0')}
@@ -95,6 +111,7 @@ const play = 'M8 5v14l11-7z';
             class="lsl__dot"
             aria-label={`Step ${i + 1}: ${s.title}`}
             aria-controls={`${id}-${s.id}`}
+            aria-current={i === 0 ? 'true' : 'false'}
             data-go={i}
           >
             <span class="lsl__fill" />
@@ -133,3 +150,23 @@ const play = 'M8 5v14l11-7z';
     </div>
   </div>
 </section>
+
+<script>
+  // The slideshow's script loads when the section nears the screen (L-01, D67).
+  import type { ListenArt } from '../../core/listen-art';
+
+  document.querySelectorAll<HTMLElement>('[data-listen][data-auto]').forEach((section) => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        const arts = JSON.parse(section.dataset.listen ?? '[]') as ListenArt[];
+        void import('../../lib/listen-slides').then((m) =>
+          m.enhanceListenSlides(section, { arts }),
+        );
+      },
+      { rootMargin: '400px 0px' },
+    );
+    io.observe(section);
+  });
+</script>

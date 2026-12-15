@@ -6,7 +6,8 @@
  * Auto-play moves on by itself. Hovering with a mouse or moving keyboard focus into it holds the
  * current step (the art keeps acting). Choosing a step yourself either keeps auto-play going or
  * holds (`afterTap`). The pause button stops all motion (WCAG 2.2.2). Slide changes are spoken
- * by screen readers only once someone has changed one themselves.
+ * by screen readers only once someone has changed one themselves. With reduced motion nothing moves
+ * by itself: no auto-play, no morph, no acting; the buttons change the step with a short fade.
  */
 import type { ListenArt } from '../core/listen-art';
 import { startListenMotion, type ListenMotion, type ListenOptions } from './listen-motion';
@@ -119,7 +120,7 @@ export function enhanceListenSlides(
     root.dataset.number = s.number;
     root.dataset.size = s.size;
     root.style.setProperty('--lsl-bpm', String(s.bpm ?? 124));
-    root.toggleAttribute('data-reduced', !!s.reduced);
+    root.toggleAttribute('data-reduced', isReduced());
   };
 
   const show = (i: number, entering: boolean) => {
@@ -152,7 +153,10 @@ export function enhanceListenSlides(
     else section.dataset.bg = bg;
   };
 
-  const auto = () => s.auto && !heldByTap && !(s.hoverHold && (hovering || focused));
+  // Reduced motion: nothing moves by itself; steps change by hand, with a short fade.
+  const isReduced = () => s.reduced ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const auto = () =>
+    s.auto && !isReduced() && !heldByTap && !(s.hoverHold && (hovering || focused));
   const syncAuto = () => {
     motion.set({ auto: auto() });
     root.toggleAttribute('data-held', !auto());

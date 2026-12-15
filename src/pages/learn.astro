@@ -1,10 +1,12 @@
 ---
 /**
- * The learn hub (P-02 step 4e): how to listen (four step cards on a pink panel), what the Sound
- * DNA measures (an example Star with labels beside the six dimensions, on paper), and every style
- * as a pill link. 0 KB JS.
+ * The learn hub (P-02 step 4e): how to listen (four steps as a slideshow on a pink panel, L-01,
+ * D67), what the Sound DNA measures (an example Star with labels beside the six dimensions, on
+ * paper), and every style as a pill link. The only JS is the slideshow's, loaded when it nears
+ * the screen; without JS the four steps are a plain list.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ListenSlides from '../components/learn/ListenSlides.astro';
 import Breadcrumbs from '../components/subgenre/Breadcrumbs.astro';
 import JsonLd from '../components/subgenre/JsonLd.astro';
 import SoundDna from '../components/dna/SoundDna.astro';
@@ -32,24 +34,6 @@ const dimensionHelp: Record<Dimension, string> = {
   vocals: 'How much singing: none (0) to vocal-led (10).',
   energy: 'The mood on the floor: laid-back (0) to peak-time (10).',
 };
-const steps = [
-  {
-    title: 'Find the pulse',
-    text: 'Most house has a kick drum on every beat, called four-on-the-floor. Tap along and count roughly how many beats per minute (BPM) you feel: slow is closer to 118, fast closer to 130.',
-  },
-  {
-    title: 'Listen for the groove',
-    text: 'Is the rhythm rigid and mechanical, or does it swing and shuffle? Hi-hats, shakers and hand drums usually give it away.',
-  },
-  {
-    title: 'Follow the bass and chords',
-    text: 'Does a warm bassline lead, or are there big chords and a memorable melody? Melody is what separates, for example, deep house from melodic house.',
-  },
-  {
-    title: 'Notice the voice',
-    text: 'No vocals, a chopped-up sample, or a full song? Vocal style narrows the field quickly.',
-  },
-];
 ---
 
 <BaseLayout
@@ -73,22 +57,7 @@ const steps = [
       </p>
     </header>
 
-    <section class="panel panel-pink" aria-labelledby="steps-h" data-testid="steps">
-      <h2 id="steps-h" class="m-0 text-display-md">
-        Four things to listen for
-      </h2>
-      <ol class="learn-steps">
-        {steps.map((s, i) => (
-          <li class="learn-step">
-            <span class="learn-step__n" aria-hidden="true">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <h3 class="m-0 text-display-sm">{s.title}</h3>
-            <p class="m-0">{s.text}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
+    <ListenSlides />
 
     <section
       class="panel panel-paper learn-dna"
