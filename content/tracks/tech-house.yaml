@@ -252,6 +252,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Mall Grab'
+  - id: capri-sweat
+    title: Sweat
+    artist_display: Capri
+    providers:
+      deezer_id: 4390046021
+      isrc: GBLV62621198
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: solardo-maur-free
     title: Free
     artist_display: Solardo, Maur
