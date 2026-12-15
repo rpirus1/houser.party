@@ -79,14 +79,14 @@ export interface StarMotion {
 const NS = 'http://www.w3.org/2000/svg';
 const REST = 16; // resting shadow offset, as in components.css
 
-interface PrintItem {
+export interface PrintItem {
   el: SVGElement;
   kind: PrintElement['kind'];
   base: number;
   t: number;
 }
 
-function drawPrint(group: SVGGElement, dna: Dna): PrintItem[] {
+export function drawPrint(group: SVGGElement, dna: Dna): PrintItem[] {
   const elements = printElements(dna, 2 * DNA_R);
   const stagger = printStagger(dna, elements);
   const [ox, oy] = printOrigin(dna);
@@ -132,7 +132,7 @@ function drawPrint(group: SVGGElement, dna: Dna): PrintItem[] {
 }
 
 /** Size an element of the print: 0 = gone, 1 = as drawn. */
-function sizeItem(item: PrintItem, k: number) {
+export function sizeItem(item: PrintItem, k: number) {
   const v = Math.max(0, k);
   if (item.kind === 'circle') item.el.setAttribute('r', (item.base * v).toFixed(2));
   else if (item.kind === 'polygon') {

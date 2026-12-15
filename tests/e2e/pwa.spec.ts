@@ -100,7 +100,8 @@ test.describe('manifest and head tags', () => {
   test('the registration script is under 1 KB and is the only executable script on a content page', async ({
     request,
   }) => {
-    const html = await (await request.get('/learn/')).text();
+    // /learn has the slideshow's script since L-01 (D67); the subgenre index still ships none.
+    const html = await (await request.get('/subgenres/')).text();
     const inline = [
       ...html.matchAll(/<script(?![^>]*\b(?:src|type)=)[^>]*>([\s\S]*?)<\/script>/g),
     ].map((m) => m[1] ?? '');

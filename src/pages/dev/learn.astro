@@ -1,0 +1,523 @@
+---
+/**
+ * "Four things to listen for" lab (L-01): the Learn page's pink section as a slideshow, with
+ * knobs for the illustrations (a Star or one of three glyphs per step), the timing, how much each
+ * illustration acts, the words' transition, the controls and the panel. The phone frame is this
+ * page again with `?bare=1`; knob changes reach it over a BroadcastChannel. Dev only: a 404 in
+ * production builds unless HOUSER_DEV_PAGES=1.
+ */
+import ListenSlides from '../../components/learn/ListenSlides.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DNA_R, printElements } from '../../core/dna-shape';
+import { LISTEN_STEPS, artOutline, outlinePath, type ListenArt } from '../../core/listen-art';
+import PrintShapes from '../../components/dna/PrintShapes.astro';
+
+if (!import.meta.env.DEV && process.env.HOUSER_DEV_PAGES !== '1') {
+  return new Response(null, { status: 404, statusText: 'Not Found' });
+}
+
+const GLYPH_NAMES: Record<string, string> = {
+  star: 'Star',
+  clover: 'clover',
+  disc: 'kick disc',
+  square: 'square',
+  ribbon: 'ribbon',
+  lean: 'lean',
+  bean: 'bean',
+  stack: 'stack',
+  eq: 'level bars',
+  trio: 'three notes',
+  bubble: 'speech bubble',
+  mouth: 'mouth',
+  mic: 'mic',
+};
+const choices = LISTEN_STEPS.map((step, i) => ({
+  step,
+  i,
+  options: (['star', ...step.glyphs] as ListenArt[]).map((art) => ({
+    art,
+    path: outlinePath(artOutline(step, art)),
+    name: GLYPH_NAMES[art] ?? art,
+  })),
+}));
+
+type Knob = { key: string; label: string; values: [string, string][] };
+const knobs: Knob[] = [
+  {
+    key: 'beatsPerShape',
+    label: 'Slide',
+    values: [
+      ['16', '16 beats (~8 s)'],
+      ['24', '24 beats (~12 s)'],
+      ['32', '32 beats (~15 s)'],
+    ],
+  },
+  {
+    key: 'morphBeats',
+    label: 'Morph',
+    values: [
+      ['1', '1 beat'],
+      ['1.5', '1.5 beats'],
+      ['2', '2 beats'],
+    ],
+  },
+  {
+    key: 'liquid',
+    label: 'Liquid',
+    values: [
+      ['0', 'off'],
+      ['0.6', 'some'],
+      ['1', 'lots'],
+    ],
+  },
+  {
+    key: 'acting',
+    label: 'Acting',
+    values: [
+      ['0', 'off'],
+      ['0.6', 'subtle'],
+      ['1', 'full'],
+      ['1.5', 'big'],
+    ],
+  },
+  {
+    key: 'echoes',
+    label: 'Echoes',
+    values: [
+      ['landing', 'on the landing'],
+      ['beat', 'every beat'],
+      ['off', 'off'],
+    ],
+  },
+  {
+    key: 'bpm',
+    label: 'Tempo',
+    values: [
+      ['118', '118'],
+      ['124', '124'],
+      ['128', '128'],
+    ],
+  },
+  {
+    key: 'tones',
+    label: 'Print ink',
+    values: [
+      ['alternate', 'pink ↔ green'],
+      ['pink', 'pink'],
+      ['green', 'green'],
+      ['paper', 'paper'],
+    ],
+  },
+  {
+    key: 'panel',
+    label: 'Panel',
+    values: [
+      ['pink', 'pink'],
+      ['alternate', 'pink ↔ green'],
+      ['trio', 'pink · green · paper'],
+    ],
+  },
+  {
+    key: 'text',
+    label: 'Words',
+    values: [
+      ['lift', 'lift like a sticker'],
+      ['slide', 'slide up'],
+      ['fade', 'fade'],
+    ],
+  },
+  {
+    key: 'textBg',
+    label: 'Words on',
+    values: [
+      ['card', 'a paper card'],
+      ['panel', 'the panel'],
+    ],
+  },
+  {
+    key: 'number',
+    label: 'Number',
+    values: [
+      ['sticker', 'sticker on the art'],
+      ['text', 'above the title'],
+    ],
+  },
+  {
+    key: 'controls',
+    label: 'Controls',
+    values: [
+      ['dots', 'dots'],
+      ['bars', 'story bars'],
+      ['count', '01 / 04'],
+    ],
+  },
+  {
+    key: 'size',
+    label: 'Art size',
+    values: [
+      ['s', 'small'],
+      ['m', 'medium'],
+      ['l', 'large'],
+    ],
+  },
+  {
+    key: 'auto',
+    label: 'Auto-play',
+    values: [
+      ['true', 'on'],
+      ['false', 'off'],
+    ],
+  },
+  {
+    key: 'afterTap',
+    label: 'After a tap',
+    values: [
+      ['continue', 'keep playing'],
+      ['hold', 'hold that step'],
+    ],
+  },
+  {
+    key: 'hoverHold',
+    label: 'Hover holds',
+    values: [
+      ['true', 'yes'],
+      ['false', 'no'],
+    ],
+  },
+  {
+    key: 'speed',
+    label: 'Speed',
+    values: [
+      ['1', '1×'],
+      ['0.25', '0.25× slow-mo'],
+    ],
+  },
+  {
+    key: 'reduced',
+    label: 'Motion',
+    values: [
+      ['false', 'normal'],
+      ['true', 'reduced (simulated)'],
+    ],
+  },
+];
+---
+
+<BaseLayout title="Four things lab" description="Learn slideshow lab (dev only)" noindex>
+  <div class="ll-page">
+    <div class="ll-controls mb-8" data-lab-controls>
+      <p class="eyebrow">Dev · L-01 · Four things to listen for, as a slideshow</p>
+
+      <div class="ll-arts">
+        {choices.map((c) => (
+          <div class="ll-art-row">
+            <span>
+              {String(c.i + 1).padStart(2, '0')} {c.step.title}
+            </span>
+            <div class="ll-thumbs">
+              {c.options.map((o) => (
+                <button
+                  type="button"
+                  class="ll-thumb"
+                  data-art-step={c.i}
+                  data-art={o.art}
+                  title={o.name}
+                >
+                  <svg viewBox="-230 -230 460 460" aria-hidden="true" class="dna" data-tone="pink">
+                    <defs>
+                      <clipPath id={`ll-${c.i}-${o.art}`}>
+                        <path d={o.path} />
+                      </clipPath>
+                    </defs>
+                    <path class="dna__shadow" d={o.path} />
+                    <path class="dna__body" d={o.path} />
+                    <g class="dna__print" clip-path={`url(#ll-${c.i}-${o.art})`}>
+                      <g transform={`translate(${-DNA_R} ${-DNA_R})`}>
+                        <PrintShapes elements={printElements(c.step.dna, 2 * DNA_R)} />
+                      </g>
+                    </g>
+                  </svg>
+                  <span>{o.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+        <div class="ll-row">
+          <span>Presets</span>
+          <button type="button" class="chip" data-preset="glyphs">
+            glyphs (first picks)
+          </button>
+          <button type="button" class="chip" data-preset="stars">
+            all Stars
+          </button>
+          <button type="button" class="chip" data-preset="second">
+            glyphs (second picks)
+          </button>
+          <button type="button" class="chip" data-preset="third">
+            glyphs (third picks)
+          </button>
+        </div>
+      </div>
+
+      {knobs.map((k) => (
+        <div class="ll-row">
+          <span>{k.label}</span>
+          {k.values.map(([v, label]) => (
+            <button type="button" class="chip" data-set={k.key} data-value={v}>
+              {label}
+            </button>
+          ))}
+        </div>
+      ))}
+      <div class="ll-row">
+        <button type="button" class="chip" data-click aria-pressed="false">
+          Click track
+        </button>
+        <button type="button" class="chip" data-reset>
+          Reset to defaults
+        </button>
+        <output class="ll-readout" data-readout>
+          …
+        </output>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-10">
+      <header class="flex flex-col gap-4">
+        <h1 class="m-0 mt-2 text-display-lg">Learn to hear house</h1>
+        <p class="m-0 max-w-[52ch] text-lg text-text-muted">
+          House is a family of dozens of styles that all share a steady beat. You do not need to be
+          a DJ to tell them apart: you need to know what to listen for. Start here, then open a
+          subgenre to hear the details.
+        </p>
+      </header>
+      <ListenSlides auto={false} />
+    </div>
+
+    <div class="ll-phone mt-10" data-phone>
+      <p class="eyebrow mb-3">Phone, 375 × 667</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import type { ListenArt } from '../../core/listen-art';
+  import { LISTEN_STEPS } from '../../core/listen-art';
+  import {
+    SLIDES_DEFAULTS,
+    enhanceListenSlides,
+    type SlidesSettings,
+  } from '../../lib/listen-slides';
+
+  const KEY = 'houser-learn-lab';
+  const bare = new URLSearchParams(location.search).get('bare') === '1';
+  const page = document.querySelector<HTMLElement>('.ll-page') as HTMLElement;
+  const section = document.querySelector<HTMLElement>('[data-listen]') as HTMLElement;
+  const readout = document.querySelector<HTMLOutputElement>('[data-readout]');
+  const channel = new BroadcastChannel(KEY);
+
+  type Lab = SlidesSettings & { acting: number };
+  const DEFAULTS: Lab = { ...SLIDES_DEFAULTS, acting: SLIDES_DEFAULTS.intensity ?? 1 };
+  const load = (): Lab => {
+    try {
+      return { ...DEFAULTS, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Lab>) };
+    } catch {
+      return DEFAULTS;
+    }
+  };
+  let lab = load();
+  const toSettings = (l: Lab): SlidesSettings => ({
+    ...l,
+    behaviours: l.acting > 0,
+    intensity: l.acting || 1,
+  });
+
+  // Click track: a tick on every beat, higher on each landing.
+  let audio: AudioContext | null = null;
+  let lastWhole = -1;
+  const click = (landing: boolean) => {
+    if (!audio) return;
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+    osc.frequency.value = landing ? 1760 : 1100;
+    gain.gain.setValueAtTime(landing ? 0.35 : 0.18, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.05);
+    osc.connect(gain).connect(audio.destination);
+    osc.start();
+    osc.stop(audio.currentTime + 0.06);
+  };
+
+  const slides = enhanceListenSlides(section, toSettings(lab), {
+    onFrame(st) {
+      const whole = Math.floor(st.beat);
+      if (whole !== lastWhole) {
+        lastWhole = whole;
+        click(whole === 0);
+        const step = LISTEN_STEPS[st.index];
+        const nextStep = LISTEN_STEPS[st.next];
+        if (readout && step)
+          readout.textContent = `${st.morphing && nextStep ? `${step.title} → ${nextStep.title}` : step.title} · beat ${whole + 1} of ${lab.beatsPerShape}${st.changing ? ' · changing' : ''}`;
+      }
+    },
+  });
+
+  const mark = () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-set]').forEach((b) => {
+      const key = b.dataset.set as keyof Lab;
+      b.classList.toggle('is-on', String(lab[key]) === b.dataset.value);
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-art-step]').forEach((b) => {
+      const i = Number(b.dataset.artStep);
+      b.classList.toggle('is-on', lab.arts[i] === b.dataset.art);
+    });
+  };
+  const apply = (next: Lab, from: 'me' | 'channel', goTo?: number) => {
+    const reload = next.reduced !== lab.reduced;
+    lab = next;
+    mark();
+    if (from === 'me') {
+      localStorage.setItem(KEY, JSON.stringify(lab));
+      channel.postMessage({ type: 'settings', lab, goTo });
+    }
+    if (reload) {
+      location.reload();
+      return;
+    }
+    slides?.set(toSettings(lab));
+    if (goTo !== undefined) slides?.motion.go(goTo);
+  };
+
+  const NUMERIC = new Set(['beatsPerShape', 'morphBeats', 'liquid', 'acting', 'bpm', 'speed']);
+  const BOOL = new Set(['auto', 'hoverHold', 'reduced']);
+  document.querySelectorAll<HTMLButtonElement>('[data-set]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const key = b.dataset.set ?? '';
+      const raw = b.dataset.value ?? '';
+      const value = NUMERIC.has(key) ? Number(raw) : BOOL.has(key) ? raw === 'true' : raw;
+      apply({ ...lab, [key]: value } as Lab, 'me');
+    }),
+  );
+  document.querySelectorAll<HTMLButtonElement>('[data-art-step]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const i = Number(b.dataset.artStep);
+      const arts = [...lab.arts];
+      arts[i] = (b.dataset.art ?? 'star') as ListenArt;
+      apply({ ...lab, arts }, 'me', i);
+    }),
+  );
+  document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const p = b.dataset.preset;
+      const pick = (n: number) => LISTEN_STEPS.map((s) => (s.glyphs[n] ?? 'star') as ListenArt);
+      const arts: ListenArt[] =
+        p === 'stars'
+          ? LISTEN_STEPS.map(() => 'star')
+          : pick(p === 'second' ? 1 : p === 'third' ? 2 : 0);
+      apply({ ...lab, arts }, 'me');
+    }),
+  );
+  document.querySelector('[data-reset]')?.addEventListener('click', () => apply(DEFAULTS, 'me'));
+  const clickBtn = document.querySelector<HTMLButtonElement>('[data-click]');
+  clickBtn?.addEventListener('click', () => {
+    const on = clickBtn.getAttribute('aria-pressed') !== 'true';
+    clickBtn.setAttribute('aria-pressed', String(on));
+    clickBtn.classList.toggle('is-on', on);
+    audio = on ? (audio ?? new AudioContext()) : null;
+  });
+  channel.addEventListener('message', (e: MessageEvent) => {
+    const msg = e.data as { type: string; lab?: Lab; goTo?: number };
+    if (msg.type === 'settings' && msg.lab) apply(msg.lab, 'channel', msg.goTo);
+  });
+
+  if (bare) {
+    page.classList.add('is-bare');
+  } else {
+    const frame = document.createElement('iframe');
+    frame.src = '/dev/learn/?bare=1';
+    frame.title = 'The slideshow on a 375 × 667 phone';
+    frame.width = '375';
+    frame.height = '667';
+    document.querySelector('[data-phone]')?.append(frame);
+  }
+  mark();
+</script>
+
+<style is:global>
+  .ll-controls {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .ll-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .ll-row > span,
+  .ll-art-row > span {
+    width: 6.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+  .ll-art-row > span {
+    width: auto;
+  }
+  .ll-arts {
+    display: grid;
+    gap: 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+  .ll-art-row {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .ll-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .ll-thumb {
+    display: grid;
+    justify-items: center;
+    gap: 0.15rem;
+    width: 5.5rem;
+    padding: 0.4rem 0.3rem 0.35rem;
+    border: 2px dashed var(--color-border);
+    border-radius: 1rem;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+  .ll-thumb svg {
+    width: 3.75rem;
+  }
+  .ll-thumb.is-on {
+    border-style: solid;
+    border-color: var(--color-pink);
+    color: var(--color-text);
+  }
+  .ll-page .chip {
+    cursor: pointer;
+  }
+  .ll-page .chip.is-on {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border-style: solid;
+  }
+  .ll-readout {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .ll-phone iframe {
+    border: 2px solid var(--color-border);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+  }
+  .ll-page.is-bare .ll-controls,
+  .ll-page.is-bare .ll-phone {
+    display: none;
+  }
+</style>
