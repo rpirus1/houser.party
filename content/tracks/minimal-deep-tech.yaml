@@ -227,6 +227,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: cj-jeff-huelas
+    title: Huelas
+    artist_display: Cj Jeff
+    providers:
+      deezer_id: 3726720162
+      isrc: GBBMQ1400003
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: ricardo-villalobos-max-loderbauer-recat
     title: Recat
     artist_display: Ricardo Villalobos, Max Loderbauer
