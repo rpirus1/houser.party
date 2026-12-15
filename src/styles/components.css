@@ -339,14 +339,40 @@
   list-style: none;
   font-weight: 600;
 }
-.site-footer__feedback {
-  margin: 0;
-  font-weight: 600;
-}
 .site-footer__data {
   margin: 0;
   font-size: 0.9rem;
   color: var(--color-text-muted);
+}
+/* Contact line: Instagram and the feedback email side by side, each with an outline icon. */
+.site-footer__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+.site-footer__contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+}
+.footer-icon {
+  width: 1.4em;
+  height: 1.4em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.footer-icon .footer-icon__dot {
+  fill: currentColor;
+  stroke: none;
 }
 /* The wordmark: as wide as the page, a shade lighter than the background, cut off halfway
  * down its small letters. Drawn from outlines (public/images/wordmark.svg, made by
@@ -377,10 +403,16 @@
   background-color: color-mix(in srgb, var(--color-text) 7%, var(--color-surface));
   mask: url('/images/wordmark.svg') 0 0 / 100% 100% no-repeat;
 }
-/* Phones: a little air between the wordmark and the floating tab bar above the page bottom. */
+/* Phones: the wordmark runs to the bottom edge of the screen, as it meets the page edge on
+ * desktop, and the floating tab bar sits over its lower part. The box grows by the bar's
+ * space, so everything readable in the footer stays above the bar. */
 @media (max-width: 767px) {
   .site-footer {
-    padding-bottom: calc(var(--tabbar-space) + 0.75rem);
+    padding-bottom: 0;
+  }
+  .site-footer__mark {
+    margin-top: 3rem;
+    height: calc(var(--wm-w) * 0.1214 + var(--tabbar-space) - 1.5rem);
   }
 }
 .site-header {

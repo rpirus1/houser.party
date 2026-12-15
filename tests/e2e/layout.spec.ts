@@ -41,9 +41,15 @@ test('the footer wordmark never covers a footer link, at any width', async ({ pa
     );
     expect(covered, `width ${width}`).toEqual([]);
   }
-  await expect(
-    page.getByRole('contentinfo').getByRole('link', { name: 'feedback@houser.party' }),
-  ).toHaveAttribute('href', 'mailto:feedback@houser.party');
+  const footer = page.getByRole('contentinfo');
+  await expect(footer.getByRole('link', { name: 'feedback@houser.party' })).toHaveAttribute(
+    'href',
+    'mailto:feedback@houser.party',
+  );
+  await expect(footer.getByRole('link', { name: 'Instagram: @houser.party' })).toHaveAttribute(
+    'href',
+    'https://www.instagram.com/houser.party/',
+  );
 });
 
 test('focus is visible on interactive elements', async ({ page }) => {

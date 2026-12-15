@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ### Fixed
 
+- Footer: Instagram (@houser.party) beside the feedback email, each with an icon. On phones the big "houser" wordmark now runs to the bottom of the screen with the tab bar over it, instead of being cut in half just above the bar.
 - Practice reveal on a phone: "Finish practising" sits on its own line again under "I like this", i and "Next round", instead of squeezing all four buttons into one row.
 
 ### Added
