@@ -330,6 +330,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: dale-howard-on-lock
+    title: On Lock
+    artist_display: Dale Howard
+    providers:
+      deezer_id: 4059152391
+      isrc: GBKQU2660212
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: solardo-maur-free
     title: Free
     artist_display: Solardo, Maur
