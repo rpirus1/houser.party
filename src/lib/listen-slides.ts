@@ -36,26 +36,26 @@ export interface SlidesSettings
 }
 
 export const SLIDES_DEFAULTS: SlidesSettings = {
-  arts: ['clover', 'ribbon', 'stack', 'bubble'],
-  text: 'lift',
-  textBg: 'card',
+  arts: ['disc', 'ribbon', 'eq', 'mouth'],
+  text: 'fade',
+  textBg: 'panel',
   controls: 'dots',
-  number: 'sticker',
+  number: 'text',
   size: 'm',
-  panel: 'pink',
+  panel: 'alternate',
   auto: true,
   afterTap: 'continue',
   hoverHold: true,
-  beatsPerShape: 24,
+  beatsPerShape: 16,
   morphBeats: 1,
   liquid: 0.6,
   bpm: 124,
   speed: 1,
   tapSpeed: 2,
   tones: 'alternate',
-  echoes: 'landing',
+  echoes: 'beat',
   behaviours: true,
-  intensity: 1,
+  intensity: 0.6,
 };
 
 /** The settings the illustration's driver reads. */

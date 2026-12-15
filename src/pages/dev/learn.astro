@@ -318,7 +318,7 @@ const knobs: Knob[] = [
   const channel = new BroadcastChannel(KEY);
 
   type Lab = SlidesSettings & { acting: number };
-  const DEFAULTS: Lab = { ...SLIDES_DEFAULTS, acting: 1 };
+  const DEFAULTS: Lab = { ...SLIDES_DEFAULTS, acting: SLIDES_DEFAULTS.intensity ?? 1 };
   const load = (): Lab => {
     try {
       return { ...DEFAULTS, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Lab>) };

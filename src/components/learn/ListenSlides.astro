@@ -12,6 +12,7 @@
  */
 import { DNA_R, printElements } from '../../core/dna-shape';
 import { LISTEN_STEPS, artOutline, outlinePath, type ListenArt } from '../../core/listen-art';
+import { SLIDES_DEFAULTS } from '../../lib/listen-slides';
 import PrintShapes from '../dna/PrintShapes.astro';
 import { nextDnaId } from '../dna/uid';
 
@@ -21,7 +22,7 @@ interface Props {
   id?: string;
 }
 
-const { arts = ['clover', 'ribbon', 'stack', 'bubble'], id = 'steps' } = Astro.props;
+const { arts = SLIDES_DEFAULTS.arts, id = 'steps' } = Astro.props;
 const first = LISTEN_STEPS[0];
 const firstPath = first ? outlinePath(artOutline(first, arts[0] ?? 'star')) : '';
 const clipId = `${nextDnaId()}l`;

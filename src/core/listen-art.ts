@@ -243,22 +243,25 @@ const lead = (dimension: Dimension, runner: Dimension): Dna => ({
   [dimension]: 10,
 });
 
-/** The four steps, in order. The words are the Learn page's (reviewed); don't edit here alone. */
+/**
+ * The four steps, in order: the Learn page's words live here. Each text is about the same length
+ * (110–125 characters), so every slide fits 4 lines on a 360 px phone.
+ */
 export const LISTEN_STEPS: readonly ListenStep[] = [
   {
     id: 'pulse',
     dimension: 'tempo',
     title: 'Find the pulse',
-    text: 'Most house has a kick drum on every beat, called four-on-the-floor. Tap along and count roughly how many beats per minute (BPM) you feel: slow is closer to 118, fast closer to 130.',
+    text: 'Most house has a kick on every beat, called four-on-the-floor. Tap along: slow sits near 118 BPM, fast near 130.',
     dna: lead('tempo', 'percussion'),
-    glyphs: ['clover', 'disc', 'square'],
+    glyphs: ['disc', 'clover', 'square'],
     artLabel: 'A shape pressing down on every beat.',
   },
   {
     id: 'groove',
     dimension: 'groove',
     title: 'Listen for the groove',
-    text: 'Is the rhythm rigid and mechanical, or does it swing and shuffle? Hi-hats, shakers and hand drums usually give it away.',
+    text: 'Does the rhythm march straight, or does it swing and shuffle? Hi-hats, shakers and hand drums usually give it away.',
     dna: lead('groove', 'energy'),
     glyphs: ['ribbon', 'lean', 'bean'],
     artLabel: 'Waves swaying with a shuffle.',
@@ -267,18 +270,18 @@ export const LISTEN_STEPS: readonly ListenStep[] = [
     id: 'chords',
     dimension: 'melody',
     title: 'Follow the bass and chords',
-    text: 'Does a warm bassline lead, or are there big chords and a memorable melody? Melody is what separates, for example, deep house from melodic house.',
+    text: 'Is a warm bassline in charge, or big chords and a melody you could hum? Melody is what splits deep house from melodic house.',
     dna: lead('melody', 'percussion'),
-    glyphs: ['stack', 'eq', 'trio'],
+    glyphs: ['eq', 'stack', 'trio'],
     artLabel: 'Stripes stabbing like chords over a bouncing bass.',
   },
   {
     id: 'voice',
     dimension: 'vocals',
     title: 'Notice the voice',
-    text: 'No vocals, a chopped-up sample, or a full song? Vocal style narrows the field quickly.',
+    text: 'No vocals, a chopped-up sample, or a full song with a chorus? How a track uses the voice narrows the field fast.',
     dna: lead('vocals', 'melody'),
-    glyphs: ['bubble', 'mouth', 'mic'],
+    glyphs: ['mouth', 'bubble', 'mic'],
     artLabel: 'Rings rippling out in phrases, like a singer.',
   },
 ];
