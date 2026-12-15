@@ -4,7 +4,8 @@
  *  1. Daily (paper): the entry to the game, primary + secondary.
  *  2. Learn (pink): a strip of print cards, one per subgenre.
  *  3. Compare (green): the deep vs tech teaser with the two-sticker DNA.
- *  4. About (the dark page): who made it, and a coffee link when COFFEE_URL is set.
+ *  4. About (the dark page): who made it, Ruslan's Spotify playlists (H-03), and a coffee link
+ *     when COFFEE_URL is set.
  * JS on the first screen: only the hero Star (H-02, D66). The server draws it as deep house; a
  * module script then loads `src/lib/star-motion.ts` to morph it through eight styles, one every
  * 8 beats, with a pause button (none with reduced motion).
@@ -18,6 +19,7 @@ import PanelGrain from '../islands/PanelGrain';
 import SoundDna from '../components/dna/SoundDna.astro';
 import SubgenreCard from '../components/subgenre/SubgenreCard.astro';
 import JsonLd from '../components/subgenre/JsonLd.astro';
+import Playlists from '../components/home/Playlists.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_CARD_ALT, SITE_CARD_PATH } from '../lib/og';
 import { siteJsonLd } from '../lib/seo';
@@ -257,7 +259,7 @@ const n = subgenres.length;
     )}
 
     <section
-      class="reveal grid items-center gap-8 px-2 py-10 md:grid-cols-[auto_1fr] md:gap-14 md:px-10"
+      class="reveal grid items-center gap-8 px-2 py-10 md:grid-cols-[auto_1fr] md:items-start md:gap-14 md:px-10"
       aria-labelledby="about-h"
     >
       <div class="avatar">
@@ -274,14 +276,19 @@ const n = subgenres.length;
         <h2 id="about-h" class="text-display-md">
           Hi, I’m Ruslan.
         </h2>
-        <p class="mt-4 max-w-[46ch] text-lg text-text-muted">
+        <p class="mt-4 max-w-[46ch] text-lg md:max-w-[46rem] text-text-muted">
           I’ve been into electronic music for years, but I fell for house about ten years ago, in a
           Berlin club. It put me in a flow I never wanted to end.
         </p>
-        <p class="mt-3 max-w-[46ch] text-lg text-text-muted">
+        <p class="mt-3 max-w-[46ch] text-lg md:max-w-[46rem] text-text-muted">
           Houser is my hobby project: a way to learn more about house myself, and to help you find
           its flavors. It’s early days, and more curated content is on the way.
         </p>
+        <p class="mt-3 max-w-[46ch] text-lg md:max-w-[46rem] text-text-muted">
+          Since 2020 I’ve kept a playlist of whatever house I can’t stop playing, some of it on the
+          edge of other genres. It’s the best picture of what I love.
+        </p>
+        <Playlists />
         {COFFEE_URL && (
           <div class="mt-8">
             <a class="btn btn-primary" href={COFFEE_URL} rel="noopener">
