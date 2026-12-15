@@ -253,6 +253,20 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: blaze-lovelee-dae
+    title: Lovelee Dae
+    artist_display: Blaze
+    providers:
+      deezer_id: 3155890191
+      isrc: GBCPZ1104910
+    bpm: 124.2
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: candidate
+    notes: 'Anchor artist: Blaze'
   - id: ricardo-villalobos-max-loderbauer-recat
     title: Recat
     artist_display: Ricardo Villalobos, Max Loderbauer
