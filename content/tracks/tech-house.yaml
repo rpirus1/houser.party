@@ -265,6 +265,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: matroda-we-own-this-floor
+    title: We Own This Floor
+    artist_display: Matroda
+    providers:
+      deezer_id: 4250380631
+      isrc: NL8RL2693494
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: solardo-maur-free
     title: Free
     artist_display: Solardo, Maur
