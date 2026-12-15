@@ -196,6 +196,27 @@ test('"Finish practising" returns to the setup card', async ({ page }) => {
   await expect(page.getByTestId('practice-start')).toBeFocused();
 });
 
+test('on a phone, "Finish practising" gets its own line under the reveal buttons', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/practice');
+  await page.getByTestId('practice-start').click();
+  await playRound(page);
+  const next = await page.getByTestId('next').boundingBox();
+  const like = await page.getByTestId('like').boundingBox();
+  const finish = await page.getByTestId('change-filter').boundingBox();
+  expect(next && like && finish).toBeTruthy();
+  if (!next || !like || !finish) return;
+  expect(Math.abs(next.y - like.y)).toBeLessThan(2);
+  expect(finish.y).toBeGreaterThanOrEqual(next.y + next.height);
+  expect(next.width).toBeGreaterThan(100);
+  for (const id of ['next', 'like', 'change-filter']) {
+    const clipped = await page.getByTestId(id).evaluate((b) => b.scrollWidth > b.clientWidth);
+    expect(clipped, id).toBe(false);
+  }
+});
+
 test('sends one practice_round per answer with no ids', async ({ page }) => {
   const beacons = await captureBeacons(page);
   await page.goto('/practice');

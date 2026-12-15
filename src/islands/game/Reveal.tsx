@@ -172,7 +172,7 @@ export default function Reveal({
       <div className="md:col-start-2 md:row-start-2">
         {children}
 
-        <div className="mt-5 flex flex-wrap items-center gap-3 max-sm:mt-4 max-sm:flex-nowrap max-sm:gap-2">
+        <div className="mt-5 flex flex-wrap items-center gap-3 max-sm:mt-4 max-sm:gap-2">
           <button
             type="button"
             className="btn btn-primary max-sm:order-3 max-sm:min-w-0 max-sm:flex-1 max-sm:gap-1.5 max-sm:px-2 max-sm:whitespace-nowrap"

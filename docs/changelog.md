@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ## [Unreleased]
 
+### Fixed
+
+- Practice reveal on a phone: "Finish practising" sits on its own line again under "I like this", i and "Next round", instead of squeezing all four buttons into one row.
+
 ### Added
 
 - L-01: "Four things to listen for" on `/learn` is a slideshow (D67). One step at a time, each with its own illustration in the Sound DNA style that acts it out on the beat (a kick disc pressing on every beat, a ribbon swaying with swing, level bars stabbing like chords, lips sending out rings), Lift & Land between steps, words fading on the panel, pink and green alternating. Auto-plays every 16 beats; step dots, previous, pause and next, swipe and arrow keys. Reduced motion: steps change by hand only; no JS: the plain list. The four texts are rewritten to an even length (4 lines on a phone). `/dev/learn` is the lab.
