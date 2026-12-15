@@ -4,17 +4,29 @@ name: Deploy
 # PRs   → `wrangler versions upload` (a preview version; URL is commented on the PR)
 # Credentials come only from the repo secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID.
 
+# Docs-only changes deploy nothing (D68: Actions minutes are limited); the site never reads docs/.
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
+      - '.claude/**'
+      - 'portfolio/**'
   pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
+      - '.claude/**'
+      - 'portfolio/**'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   deploy:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:

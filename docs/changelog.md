@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 
 ## [Unreleased]
 
+### Changed
+
+- CI spends fewer GitHub Actions minutes (D68): CI runs on pull requests only, Lighthouse only when the site itself changes, docs-only changes run nothing, and the Playwright browser is cached.
+
 ### Fixed
 
 - Footer: Instagram (@houser.party) beside the feedback email, each with an icon. On phones the big "houser" wordmark now runs to the bottom of the screen with the tab bar over it, instead of being cut in half just above the bar.

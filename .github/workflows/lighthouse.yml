@@ -1,0 +1,84 @@
+name: Lighthouse
+
+# Lighthouse budgets on pull requests that change what the site serves (D68: Actions minutes are
+# limited). Tests, scripts and docs alone do not run it. workflow_dispatch: run it by hand.
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'content/**'
+      - 'astro.config.*'
+      - 'lighthouserc.json'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+  workflow_dispatch:
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Lighthouse budgets (W2-11, D40): mobile preset, performance >= 90, accessibility >= 95,
+  # SEO >= 95, LCP < 2.5 s, CLS < 0.1, JS < 200 KB (see lighthouserc.json). The build is the
+  # "audit build": HOUSER_SEO_AUDIT=1 audits the draft content pages as if published (drafts are
+  # noindex, which fails Lighthouse's crawlable check), and the site URL is localhost so the
+  # canonical and robots.txt match the origin Lighthouse sees. Reports stay on this runner and in
+  # the artifact: nothing is uploaded to Lighthouse's public temporary-storage server.
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build (audit build)
+        run: pnpm build
+        env:
+          HOUSER_SEO_AUDIT: '1'
+          HOUSER_SITE_URL: http://localhost
+
+      - name: Lighthouse CI (filesystem output only)
+        run: pnpm exec lhci autorun
+
+      - name: Summarise scores
+        if: always()
+        run: |
+          node -e "
+          const fs = require('fs');
+          const dir = 'dist/lighthouse';
+          if (!fs.existsSync(dir)) process.exit(0);
+          const by = {};
+          for (const f of fs.readdirSync(dir).filter((f) => /\.report\.json$/.test(f))) {
+            const r = JSON.parse(fs.readFileSync(dir + '/' + f, 'utf8'));
+            (by[new URL(r.finalDisplayedUrl || r.finalUrl).pathname] ??= []).push(r);
+          }
+          const rows = ['| Page | Perf | A11y | SEO | LCP ms | CLS | JS KB |', '|---|---|---|---|---|---|---|'];
+          for (const [p, rs] of Object.entries(by)) {
+            const med = (xs) => xs.sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+            const cat = (k) => med(rs.map((r) => Math.round(r.categories[k].score * 100)));
+            const aud = (id) => med(rs.map((r) => r.audits[id].numericValue));
+            const js = med(rs.map((r) => r.audits['resource-summary'].details.items.find((i) => i.resourceType === 'script').transferSize));
+            rows.push('| ' + [p, cat('performance'), cat('accessibility'), cat('seo'), Math.round(aud('largest-contentful-paint')), aud('cumulative-layout-shift').toFixed(3), Math.round(js / 1024)].join(' | ') + ' |');
+          }
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Lighthouse (median of 3, mobile)\n\n' + rows.join('\n') + '\n');
+          "
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-report
+          path: dist/lighthouse/
+          retention-days: 14

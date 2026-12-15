@@ -682,3 +682,14 @@ Format: **context → decision → consequences**. Newest at the bottom. Never e
   - **No-JS and reduced motion:** with scripting off (`@media (scripting: none)`) it is the plain list of four. With reduced motion nothing moves by itself (no auto-play, no morph, no acting, no pause button); the buttons change the step with a short fade.
   - **Code:** `src/core/listen-art.ts` (pure, tested: glyphs, morph, behaviours), `src/lib/listen-motion.ts` (the driver, sharing the print helpers with `star-motion.ts`), `src/lib/listen-slides.ts` (words, controls, input), `src/components/learn/ListenSlides.astro` (drawn at its first step in the chosen look, so nothing shifts when the script arrives).
 - **Consequences:** `/learn` is no longer 0 KB of JS: the slideshow's script loads when the section nears the screen (about 13 KB gzipped, budget 16 KB in `tests/e2e/learn-slides.spec.ts`). The step texts now live in `LISTEN_STEPS`, not in `learn.astro`. `/dev/learn` stays as the lab.
+
+## D68 — Spend GitHub Actions minutes only where they catch something (15 Dec 2026)
+
+- **Context:** the private repo gets 2,000 Actions minutes a month, and a $0 budget blocks Actions (CI, deploys, "Find candidates") once they run out. By 15 Dec, 1,800 were used. Every PR push ran CI (about 8 min), Lighthouse (about 4) and a preview; every push to main, including roadmap-only pushes, ran CI again plus a deploy.
+- **Decision:**
+  - **CI** runs on pull requests only (and by hand). A merge to main ships code its PR already tested; Deploy builds it again.
+  - **Lighthouse** is its own workflow and runs only when a PR changes what the site serves (`src/`, `public/`, `content/`, Astro config, dependencies, `lighthouserc.json`).
+  - **Docs-only changes run nothing:** `docs/**`, root `*.md`, `.claude/**`, `portfolio/**` are ignored by CI and Deploy. The site never reads `docs/`.
+  - **The Playwright browser is cached** by version; on a hit only its system packages install.
+  - **Release rules:** open a PR only when the work is ready for review (push branches freely, a branch push runs nothing). Bundle small fixes into one PR. Batch roadmap/changelog edits. Docs-only PRs have no checks: they merge on Ruslan's word without `gh pr checks`. Every other PR still merges only when `gh pr checks` exits 0.
+- **Consequences:** roughly half the minutes per release. A docs-only PR shows no checks. If the month's minutes still run out, deploys wait for the reset, or Ruslan deploys locally (`pnpm build`, `wrangler deploy`) after local checks, only on his word.

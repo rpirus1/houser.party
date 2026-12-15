@@ -43,5 +43,5 @@ Astro 7 (static-first) + React 19 islands · Tailwind v4 (tokens in `src/styles/
 2. Implement in small commits (conventional commits: `feat:`, `fix:`, `chore:`, `docs:`, `test:`).
 3. `pnpm check && pnpm test` (+ e2e if UI changed). Hand verbose runs to the `qa` subagent.
 4. Add one line to `docs/changelog.md` under Unreleased. If you made a real choice, add a `docs/decisions.md` entry.
-5. Push and open a PR titled `<ID>: <title>`, with the AC checklist ticked and anything not verified stated plainly.
+5. Push and open a PR titled `<ID>: <title>`, with the AC checklist ticked and anything not verified stated plainly. Actions minutes are limited (D68): open the PR only when the work is ready (a branch push runs nothing), bundle small fixes, and push fixes to an open PR in one go rather than commit by commit.
 6. Don't edit `docs/roadmap.md`; the coordinator session does that.
