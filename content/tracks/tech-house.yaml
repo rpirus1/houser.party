@@ -278,6 +278,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: dennis-quin-boom
+    title: Boom
+    artist_display: Dennis Quin
+    providers:
+      deezer_id: 4273363722
+      isrc: CBEFB2606386
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: solardo-maur-free
     title: Free
     artist_display: Solardo, Maur
