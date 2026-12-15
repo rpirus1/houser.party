@@ -6,10 +6,12 @@
  *
  * Sections, one per bar:
  *  - `intro`: kick, clap, offbeat hats. The hook.
- *  - `deep`: + soft, jazzy electric-piano chords (Am9, Dm9) over a round sine bassline. The last
- *    deep bar before a `tech` bar ends with a noise riser (the lift).
- *  - `tech`: the chords drop out for a rubbery, filtered saw bass riff and busier percussion
- *    (16th hats, open hats, rim, shaker). The first tech bar opens with a crash (the land).
+ *  - `deep`: + soft, jazzy electric-piano chords (Am9, Dm9) over a warm, round bassline. The
+ *    last deep bar before a `tech` bar ends with a noise riser (the lift).
+ *  - `tech`: the chords drop out. A rolling saw bass, a short tech synth stab echoing into the
+ *    room, a dark pad whose filter slowly opens, and busier percussion (16th hats, open hats,
+ *    rim, shaker). The first tech bar opens with a crash (the land).
+ * Basses are driven a little so their harmonics carry on phone speakers (Ruslan, 15 Dec 2026).
  * The words on screen come from the compare page ("Listen for chords"); the music only shows it.
  *
  * `beatInPage` runs inside the page (`page.evaluate`): it may use only browser globals.
@@ -134,6 +136,8 @@ export async function beatInPage(spec: BeatSpec): Promise<string> {
     // Sidechain: the music bus ducks on every kick and swells back.
     duck.gain.setValueAtTime(0.4, t);
     duck.gain.linearRampToValueAtTime(1, t + step * 2.4);
+    bassDuck.gain.setValueAtTime(0.7, t);
+    bassDuck.gain.linearRampToValueAtTime(1, t + step * 1.5);
   };
   const clap = (t: number) => {
     for (const dt of [0, 0.011, 0.022]) noiseHit(t + dt, 'bandpass', 1400, 0.9, 0.32, 0.012);
@@ -209,69 +213,137 @@ export async function beatInPage(spec: BeatSpec): Promise<string> {
       mod.stop(t + dur + 0.3);
     }
   };
-  const roundBass = (t: number, f: number, dur: number) => {
+  // Basses: a soft tanh saturation adds the harmonics small speakers can play (a phone cannot
+  // reproduce 55 Hz itself), and they duck less than the rest, so they stay heard.
+  const curve = new Float32Array(1024).map(
+    (_, i) => Math.tanh(2.6 * (i / 511.5 - 1)) / Math.tanh(2.6),
+  );
+  const bassDuck = ctx.createGain();
+  bassDuck.connect(master);
+  const voice = (type: OscillatorType, f: number, t: number, dur: number, out: AudioNode) => {
     const o = ctx.createOscillator();
+    o.type = type;
     o.frequency.value = f;
-    const o2 = ctx.createOscillator();
-    o2.type = 'triangle';
-    o2.frequency.value = f * 2;
-    const g2 = ctx.createGain();
-    g2.gain.value = 0.15;
-    const lp = ctx.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.value = 380;
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(0.4, t + 0.012);
-    g.gain.setValueAtTime(0.34, t + dur * 0.7);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(lp);
-    o2.connect(g2).connect(lp);
-    lp.connect(g).connect(duck);
-    for (const x of [o, o2]) {
-      x.start(t);
-      x.stop(t + dur + 0.02);
-    }
+    o.connect(out);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+    return o;
+  };
+  const shaped = (lp: AudioNode) => {
+    const ws = ctx.createWaveShaper();
+    ws.curve = curve;
+    ws.oversample = '2x';
+    ws.connect(lp);
+    return ws;
   };
 
-  // ---- tech: a rubbery bass riff (two detuned saws through a resonant, enveloped low-pass)
-  const rubber = (t: number, f: number, accent: boolean) => {
+  /** Deep: a warm, round bass (sine and its octave, gently driven). */
+  const deepBass = (t: number, f: number, dur: number) => {
     const lp = ctx.createBiquadFilter();
     lp.type = 'lowpass';
-    lp.Q.value = 9;
-    lp.frequency.setValueAtTime(180, t);
-    lp.frequency.linearRampToValueAtTime(accent ? 2100 : 1100, t + 0.006);
-    lp.frequency.exponentialRampToValueAtTime(200, t + 0.17);
+    lp.frequency.value = 700;
     const g = ctx.createGain();
-    env(g, t, accent ? 0.62 : 0.46, step * 0.95, 0.004);
-    lp.connect(g).connect(duck);
-    for (const cents of [-7, 7]) {
-      const o = ctx.createOscillator();
-      o.type = 'sawtooth';
-      o.frequency.value = f;
-      o.detune.value = cents;
-      o.connect(lp);
-      o.start(t);
-      o.stop(t + step + 0.05);
-    }
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.46, t + 0.01);
+    g.gain.setValueAtTime(0.4, t + dur * 0.75);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    lp.connect(g).connect(bassDuck);
+    const ws = shaped(lp);
+    const oct = ctx.createGain();
+    oct.gain.value = 0.45;
+    oct.connect(ws);
+    voice('sine', f, t, dur, ws);
+    voice('sine', f * 2, t, dur, oct);
+  };
+
+  /** Tech: a rolling saw bass, short and driven, under the synth. */
+  const techBass = (t: number, f: number, dur: number, vel: number) => {
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.Q.value = 1.2;
+    lp.frequency.setValueAtTime(340, t);
+    lp.frequency.linearRampToValueAtTime(760, t + 0.008);
+    lp.frequency.exponentialRampToValueAtTime(400, t + 0.1);
+    const g = ctx.createGain();
+    env(g, t, 0.6 * vel, dur, 0.004);
+    lp.connect(g).connect(bassDuck);
+    voice('sawtooth', f, t, dur, shaped(lp));
+  };
+
+  /** Tech: the lead, a short square-and-saw stab, two octaves up, echoing into the room. */
+  const techSynth = (t: number, f: number, accent: boolean) => {
+    const hp = ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 180;
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.Q.value = 2.2;
+    lp.frequency.setValueAtTime(500, t);
+    lp.frequency.linearRampToValueAtTime(accent ? 3200 : 2000, t + 0.006);
+    lp.frequency.exponentialRampToValueAtTime(700, t + 0.14);
+    const g = ctx.createGain();
+    env(g, t, accent ? 0.19 : 0.13, step * 1.4, 0.003);
+    hp.connect(lp).connect(g);
+    g.connect(duck);
+    const toDelay = ctx.createGain();
+    toDelay.gain.value = 0.55;
+    g.connect(toDelay).connect(delayIn);
+    const toVerb = ctx.createGain();
+    toVerb.gain.value = 0.4;
+    g.connect(toVerb).connect(verbIn);
+    voice('square', f, t, step * 1.5, hp).detune.value = -9;
+    voice('sawtooth', f, t, step * 1.5, hp).detune.value = 9;
+  };
+
+  /** Tech: a dark pad underneath (A, E, G) whose filter opens slowly: the depth. */
+  const darkPad = (t0: number, t1: number) => {
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.Q.value = 0.8;
+    lp.frequency.setValueAtTime(320, t0);
+    lp.frequency.exponentialRampToValueAtTime(1500, t1);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(0.07, t0 + 0.8);
+    g.gain.setValueAtTime(0.07, t1 - 0.4);
+    g.gain.linearRampToValueAtTime(0, t1 + 0.4);
+    lp.connect(g);
+    g.connect(duck);
+    g.connect(verbIn);
+    for (const f of [110, 164.81, 196])
+      for (const cents of [-12, 12])
+        voice('sawtooth', f, t0, t1 - t0 + 0.4, lp).detune.value = cents;
   };
 
   // ---- the arrangement
-  const N = { A1: 55, C2: 65.41, D2: 73.42, E2: 82.41, G2: 98, A2: 110 };
+  const N = { G1: 49, A1: 55, D2: 73.42, E2: 82.41, A2: 110 };
   const AM9 = [196, 246.94, 261.63, 329.63]; // G3 B3 C4 E4 over A
   const DM9 = [174.61, 220, 261.63, 329.63]; // F3 A3 C4 E4 over D
-  const RIFF: [number, number, boolean][] = [
-    [2, N.A1, true],
-    [3, N.A1, false],
-    [6, N.A2, true],
-    [7, N.A1, false],
-    [10, N.A1, true],
-    [11, N.C2, false],
-    [13, N.A1, false],
-    [14, N.G2, true],
-    [15, N.A1, false],
+  // The tech lead (A minor, A3 to A4) and the rolling bass under it (offbeats and 16th pickups).
+  const LEAD: [number, number, boolean][] = [
+    [2, 220, true],
+    [3, 220, false],
+    [6, 440, true],
+    [7, 220, false],
+    [10, 220, true],
+    [11, 261.63, false],
+    [13, 220, false],
+    [14, 392, true],
+    [15, 220, false],
   ];
+  const ROLL: [number, number][] = [
+    [2, 1],
+    [3, 0.55],
+    [6, 1],
+    [7, 0.55],
+    [10, 1],
+    [11, 0.55],
+    [14, 1],
+    [15, 0.7],
+  ];
+  const lastTech = spec.sections.lastIndexOf('tech');
   let deepBar = 0;
+  let techBar = 0;
   spec.sections.forEach((sec, bar) => {
     const next = spec.sections[bar + 1];
     const prev = spec.sections[bar - 1];
@@ -279,13 +351,21 @@ export async function beatInPage(spec: BeatSpec): Promise<string> {
     clap(at(bar, 4));
     clap(at(bar, 12));
     if (sec === 'tech') {
-      if (prev !== 'tech') crash(at(bar, 0));
+      if (prev !== 'tech') {
+        crash(at(bar, 0));
+        darkPad(at(bar, 0), at(lastTech + 1, 0));
+      }
       for (let s = 0; s < 16; s++) {
         hat(at(bar, s), [0.35, 0.5, 1, 0.5][s % 4] ?? 0.5, s % 4 === 2);
         shaker(at(bar, s) + 0.008, s % 2 ? 0.6 : 1);
       }
       for (const s of [3, 7, 11, 14]) rim(at(bar, s));
-      for (const [s, f, acc] of RIFF) rubber(at(bar, s), f, acc);
+      for (const [s, f, acc] of LEAD) techSynth(at(bar, s), f, acc);
+      // Every second bar ends on G, pulling back to A.
+      const turn = techBar % 2 === 1;
+      for (const [s, vel] of ROLL)
+        techBass(at(bar, s), turn && s >= 14 ? N.G1 : N.A1, step * (vel === 1 ? 1.6 : 0.8), vel);
+      techBar++;
       return;
     }
     for (const s of [2, 6, 10, 14]) hat(at(bar, s), 0.9);
@@ -302,12 +382,13 @@ export async function beatInPage(spec: BeatSpec): Promise<string> {
     ] as const)
       ep(at(bar, s), chord, d * step);
     for (const [s, f, d] of [
-      [2, root, 2],
-      [6, root, 1.5],
-      [10, root, 2],
-      [13, fifth, 2],
+      [2, root, 1.6],
+      [6, root, 1.6],
+      [10, root, 1.6],
+      [12, root * 2, 1],
+      [14, fifth, 2],
     ] as const)
-      roundBass(at(bar, s), f, d * step);
+      deepBass(at(bar, s), f, d * step);
     if (next === 'tech') riser(at(bar, 12), at(bar, 16));
     deepBar++;
   });
