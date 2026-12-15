@@ -1,12 +1,13 @@
 ---
 /**
- * Site footer (P-02): copyright and the About / Privacy links, the data attribution (BRIEF §7),
- * then the "houser" wordmark, huge and cut off at half the height of its small letters, a shade
- * lighter than the page (an outline used as a mask, see .site-footer__mark: a logotype, not
- * text to read). The footer runs to the bottom of the page; on phones it holds the space
- * the floating tab bar covers, so nothing in it sits under the bar.
+ * Site footer (P-02): copyright and the About / Privacy links, the contact line (Instagram and the
+ * feedback email, each with an icon), the data attribution (BRIEF §7), then the "houser"
+ * wordmark, huge and cut off at half the height of its small letters, a shade lighter than the
+ * page (an outline used as a mask, see .site-footer__mark: a logotype, not text to read). The
+ * footer runs to the bottom of the page. On phones the wordmark runs to the bottom of the screen
+ * and the floating tab bar sits over its lower part; nothing readable sits under the bar.
  */
-import { CONTACT_EMAIL as FEEDBACK, OWNER_NAME } from '../lib/site-config';
+import { CONTACT_EMAIL as FEEDBACK, INSTAGRAM_URL, OWNER_NAME } from '../lib/site-config';
 
 const sources = [
   { href: 'https://www.discogs.com', label: 'Discogs' },
@@ -34,9 +35,28 @@ const year = 2026;
         </ul>
       </nav>
     </div>
-    <p class="site-footer__feedback">
-      Feedback: <a href={`mailto:${FEEDBACK}`}>{FEEDBACK}</a>
-    </p>
+    <ul class="site-footer__contact">
+      <li>
+        <a href={INSTAGRAM_URL} rel="noopener">
+          <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5.2"></rect>
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <circle class="footer-icon__dot" cx="17.3" cy="6.7" r="1.2"></circle>
+          </svg>
+          <span class="sr-only">Instagram: </span>@houser.party
+        </a>
+      </li>
+      <li>
+        <a href={`mailto:${FEEDBACK}`}>
+          <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+            <path d="M4 7l8 6 8-6"></path>
+          </svg>
+          <span class="sr-only">Feedback: </span>
+          {FEEDBACK}
+        </a>
+      </li>
+    </ul>
     <p class="site-footer__data">
       Data from{' '}
       {sources.map(({ href, label }, i) => (
