@@ -304,6 +304,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: dale-howard-reckonize-radio-mix
+    title: Reckonize (Radio Mix)
+    artist_display: Dale Howard
+    providers:
+      deezer_id: 4128762731
+      isrc: GBKQU2671540
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: solardo-maur-free
     title: Free
     artist_display: Solardo, Maur
