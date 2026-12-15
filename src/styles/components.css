@@ -949,6 +949,159 @@
   object-fit: cover;
 }
 
+/* ---------- Playlists (Playlists.astro, H-03) ----------
+ * Spotify's layout in our tokens. Phones: a list of rows, as in a Spotify library (cover, name,
+ * "Playlist · Ruslan", a round play button at the end). From 768px: a shelf of three tiles, as
+ * on Spotify's home; the play button rises into the cover's corner on hover or focus (always
+ * shown where there is no hover). */
+.playlists {
+  margin-top: 1.75rem;
+  max-width: 46rem;
+}
+.playlists__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.playlists__title {
+  margin: 0;
+  font: 800 1.5rem / 1.1 var(--font-display);
+  font-stretch: 94%;
+}
+.playlists__on {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.playlists__list {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0 -0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.playlist {
+  --tile: color-mix(in srgb, var(--color-text) 7%, var(--color-surface));
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+.playlist:hover,
+.playlist:focus-visible {
+  background-color: var(--tile);
+}
+.playlist__cover {
+  flex: none;
+  width: 4rem;
+  aspect-ratio: 1;
+  border-radius: 0.3rem;
+}
+.playlist__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.4);
+}
+.playlist__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  padding-right: 3.5rem;
+}
+.playlist__name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.playlist__meta {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+.playlist__play {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: -1.375rem;
+  border-radius: 50%;
+  background-color: var(--color-green);
+  color: var(--color-ink);
+  box-shadow: 0 8px 16px rgb(0 0 0 / 0.35);
+  transition:
+    translate var(--duration-base) var(--ease-standard),
+    opacity var(--duration-base) var(--ease-standard),
+    scale var(--duration-fast) var(--ease-standard);
+}
+.playlist__play svg {
+  width: 45%;
+  height: 45%;
+  fill: currentColor;
+}
+@media (min-width: 768px) {
+  .playlists__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .playlist {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+  .playlist__cover {
+    position: relative;
+    width: 100%;
+    border-radius: 0.4rem;
+  }
+  .playlist__text {
+    padding-right: 0;
+  }
+  .playlist__play {
+    top: auto;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    width: 3rem;
+    height: 3rem;
+    margin-top: 0;
+  }
+}
+@media (min-width: 768px) and (hover: hover) {
+  .playlist__play {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+  .playlist:hover .playlist__play,
+  .playlist:focus-visible .playlist__play {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .playlist:hover .playlist__play:hover {
+    scale: 1.06;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playlist,
+  .playlist__play {
+    transition: none;
+  }
+}
+
 /* A strip that runs to the panel's edges, so the next card disappears under the edge instead of
    being cut inside the panel. The first card still lines up with the panel's text. */
 .strip-bleed {

@@ -72,14 +72,14 @@ export const OWNER_NAME = 'Ruslan Pirus';
  */
 export const CONTACT_EMAIL = 'feedback@houser.party';
 
+/** Houser's Instagram account (footer, JSON-LD `sameAs`). */
+export const INSTAGRAM_URL = 'https://www.instagram.com/houser.party/';
+
 /** Houser's own social profiles, for the JSON-LD `sameAs` (D58). */
-export const SOCIAL_PROFILES: readonly string[] = ['https://www.instagram.com/houser.party/'];
+export const SOCIAL_PROFILES: readonly string[] = [INSTAGRAM_URL];
 
 /**
  * Ruslan's "buy me a coffee" page, linked from the home page's about section. A plain link, no
  * widget script (no third-party code or data flow). Empty = the button is not shown.
  */
 export const COFFEE_URL: string = 'https://buymeacoffee.com/ruslan.p';
-
-/** Houser's Instagram account (footer). */
-export const INSTAGRAM_URL = 'https://www.instagram.com/houser.party/';

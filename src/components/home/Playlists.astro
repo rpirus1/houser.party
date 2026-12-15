@@ -1,0 +1,62 @@
+---
+/**
+ * Ruslan's Spotify playlists (H-03) in the home page's about section, laid out like Spotify with
+ * our tokens: a list of rows on phones (cover, title, "Playlist · Ruslan", a round play button),
+ * a shelf of three tiles from 768px (the play button rises into the cover's corner on hover or
+ * focus). Plain links that open Spotify in a new tab: no embed, no script, no third-party request
+ * until a visitor clicks. Covers: src/assets/playlists/, drawn by
+ * scripts/build-playlist-covers.ts, served as WebP by astro:assets.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { OWNER_NAME } from '../../lib/site-config';
+import { PLAYLISTS } from '../../lib/playlists';
+
+const covers = import.meta.glob<{ default: ImageMetadata }>('../../assets/playlists/*.png', {
+  eager: true,
+});
+const coverOf = (id: string): ImageMetadata => {
+  const hit = covers[`../../assets/playlists/${id}.png`];
+  if (!hit)
+    throw new Error(`Playlists: no cover for "${id}" (run scripts/build-playlist-covers.ts)`);
+  return hit.default;
+};
+const owner = OWNER_NAME.split(' ')[0];
+---
+
+<div class="playlists" data-testid="playlists">
+  <div class="playlists__head">
+    <h3 id="playlists-h" class="playlists__title">
+      My playlists
+    </h3>
+    <span class="playlists__on">Listen on Spotify</span>
+  </div>
+  <ul class="playlists__list" aria-labelledby="playlists-h">
+    {PLAYLISTS.map((p) => (
+      <li>
+        <a class="playlist" href={p.url} target="_blank" rel="noopener">
+          <span class="playlist__cover">
+            <Image
+              src={coverOf(p.id)}
+              alt=""
+              widths={[128, 256, 440]}
+              sizes="(min-width: 768px) 14rem, 4rem"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="playlist__play" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
+              </svg>
+            </span>
+          </span>
+          <span class="playlist__text">
+            <span class="playlist__name">{p.title}</span>
+            <span class="playlist__meta">Playlist · {owner}</span>
+          </span>
+          <span class="sr-only"> (Spotify, opens in a new tab)</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
