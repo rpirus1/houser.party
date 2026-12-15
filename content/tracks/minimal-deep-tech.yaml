@@ -240,6 +240,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: dousk-jmp-last-night
+    title: Last Night
+    artist_display: Dousk, Jmp
+    providers:
+      deezer_id: 2741061531
+      isrc: TCAIC2411537
+    preview_duration: 30
+    labels:
+      - subgenre: minimal-deep-tech
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: ricardo-villalobos-max-loderbauer-recat
     title: Recat
     artist_display: Ricardo Villalobos, Max Loderbauer
