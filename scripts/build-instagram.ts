@@ -1,10 +1,11 @@
 /**
  * Renders the Instagram kit (MKT-01): the six launch posts, the avatar options and the profile
- * grid preview to PNG (`posts`, the default), and the reel music to WAV (`beat`). The art is HTML and inline SVG from `marketing/instagram/src/` (the site's
+ * grid preview to PNG (`posts`, the default), the reel music to WAV (`beat`), and the reels to
+ * MP4 (`reels`; `stills` renders review frames only, see marketing/reels/src/render.ts). The art is HTML and inline SVG from `marketing/instagram/src/` (the site's
  * tokens, fonts and Star geometry); Playwright's Chromium (already a devDependency) screenshots it,
  * so no image library is added. Nothing here runs at build time; the PNGs are committed.
  *
- *   pnpm tsx scripts/build-instagram.ts [posts] [beat] [--html]
+ *   pnpm tsx scripts/build-instagram.ts [posts] [beat] [reels] [stills] [--only=<slug part>] [--html]
  *
  * The music (`marketing/reels/src/beat.ts`) is synthesised by Web Audio in the same Chromium,
  * offline and seeded: no samples, nothing downloaded.
@@ -19,6 +20,7 @@ import { AVATARS, avatarHtml } from '../marketing/instagram/src/avatar';
 import { CANVAS, TILE, TILES, launchHtml } from '../marketing/instagram/src/launch';
 import { profileHtml, PROFILE } from '../marketing/instagram/src/profile';
 import { SAMPLE, beatInPage } from '../marketing/reels/src/beat';
+import { renderReels } from '../marketing/reels/src/render';
 
 const OUT = fileURLToPath(new URL('../marketing/instagram/', import.meta.url));
 const CONTENT = fileURLToPath(new URL('../content', import.meta.url));
@@ -49,6 +51,18 @@ if (want('beat')) {
 }
 
 if (want('posts')) await renderPosts();
+const only = process.argv.filter((a) => a.startsWith('--only=')).map((a) => a.slice(7));
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+if (want('stills'))
+  await renderReels(browser, {
+    root: ROOT,
+    contentDir: CONTENT,
+    outDir: `${REELS}stills`,
+    stillPositions: [4, 6, 8, 9.2, 12, 30.5, 33, 66],
+    only,
+  });
+if (want('reels'))
+  await renderReels(browser, { root: ROOT, contentDir: CONTENT, outDir: REELS, only });
 await browser.close();
 
 async function renderPosts() {

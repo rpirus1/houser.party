@@ -108,8 +108,16 @@ Put them at the end of the caption, after one empty line. No hashtags in the ima
 
 **The grid moves.** The newest post sits top left, and each new post shifts every tile one place. Only left–right neighbours in a row stay neighbours, and only if posts go up in threes. So: art may cross a vertical seam inside a row, never a horizontal one; post in batches of 3 to keep rows whole; every tile must still work alone in the feed.
 
+## Reels
+
+- **Silent, music added in the app.** Ruslan picks a track from Instagram's library when posting: one track, no switch in the music (15 Dec 2026). A code-made beat exists (`marketing/reels/src/beat.ts`) but is parked.
+- **On a 124 BPM grid.** The Star changes shape every 8 beats and lands on the "one"; reels start on a downbeat and last whole bars, so a 120–126 BPM house track started on a downbeat stays in time and the loop is seamless.
+- **The real Star.** Reels are drawn by the site's own driver (`src/lib/star-motion.ts`) through Astro's dev server, frame by frame on a fake clock, and encoded to H.264 MP4 by Chromium (no ffmpeg). `pnpm tsx scripts/build-instagram.ts reels`; `stills` for review frames.
+- **Layout.** 1080 × 1920: eyebrow and headline from y 270, Star in the middle, name and one line under it, nothing below y 1540 (app chrome) or above y 250. Captions, music notes and alt text: `marketing/reels/captions.md`.
+
 ## Files
 
 - `marketing/instagram/src/kit.ts`: tokens, fonts, Star, overprint, mark and sticker renderers.
 - `marketing/instagram/src/launch.ts`: the 6 launch posts as one canvas. `avatar.ts`, `profile.ts`: avatar options, grid preview.
 - `marketing/instagram/posts/`, `avatar/`, `grid-preview.png`: rendered PNGs. `captions.md`: captions, alt text, hashtags, posting order.
+- `marketing/reels/src/`: `reels.ts` (the reels), `render.ts` (frames to MP4), `mp4.ts` (the MP4 writer), `beat.ts` (the parked beat). `marketing/reels/captions.md`.
