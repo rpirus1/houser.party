@@ -185,7 +185,7 @@ export function startStarMotion(
       opts.box === 'first'
         ? starReach(at(0).dna)
         : Math.max(...shapes.map((s) => starReach(s.dna))) * 1.05;
-    const half = Math.ceil(reach + 24);
+    const half = Math.round((reach + 24) * 10) / 10; // as SoundDna draws it: no jump at start
     svg.setAttribute('viewBox', `${-half} ${-half} ${half * 2} ${half * 2}`);
   };
   sizeBox();

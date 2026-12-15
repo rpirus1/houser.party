@@ -8,28 +8,17 @@
 import SoundDna from '../../components/dna/SoundDna.astro';
 import PanelGrain from '../../islands/PanelGrain';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { HERO_CYCLE } from '../../core/home-hero';
 import { loadSubgenres, type SubgenreEntry } from '../subgenres/_data';
 
 if (!import.meta.env.DEV && process.env.HOUSER_DEV_PAGES !== '1') {
   return new Response(null, { status: 404, statusText: 'Not Found' });
 }
 
-// The most contrasting cycle of eight (largest DNA distance between neighbours, no two
-// neighbours with the same print motif), deep house first: it is the logo.
-const EIGHT = [
-  'deep-house',
-  'bass-house',
-  'afro-house',
-  'electro-house',
-  'soulful-house',
-  'minimal-deep-tech',
-  'melodic-house',
-  'uk-garage',
-];
 const all = await loadSubgenres();
 const mid = (d: { bpm_min: number; bpm_max: number }) => Math.round((d.bpm_min + d.bpm_max) / 2);
 const toShape = (e: SubgenreEntry) => ({ dna: e.data.dna, bpm: mid(e.data), label: e.data.name });
-const eight = EIGHT.map((s) => all.find((e) => e.id === s))
+const eight = HERO_CYCLE.map((s) => all.find((e) => e.id === s))
   .filter((e): e is SubgenreEntry => !!e)
   .map(toShape);
 const fifteen = all.map(toShape);
@@ -138,7 +127,11 @@ const lists = JSON.stringify({ eight, fifteen });
         </div>
       </div>
       {first && (
-        <div class="corner-art hero-art max-md:order-first" data-morph-host>
+        <div
+          class="corner-art hero-art max-md:order-first"
+          data-morph-host
+          style={`--hero-bpm:${first.bpm}`}
+        >
           <SoundDna dna={first.dna} bpm={first.bpm} label={first.label} />
           <span class="sticker" aria-hidden="true">
             ?
@@ -168,6 +161,7 @@ const lists = JSON.stringify({ eight, fifteen });
 </BaseLayout>
 
 <script>
+  import { HERO_MOTION } from '../../core/home-hero';
   import { startStarMotion, type MotionShape, type StarMotion } from '../../lib/star-motion';
 
   type Settings = {
@@ -180,12 +174,12 @@ const lists = JSON.stringify({ eight, fifteen });
   };
   const KEY = 'houser-morph-lab';
   const DEFAULTS: Settings = {
-    morphBeats: 1.5,
-    liquid: 0.6,
-    tones: 'fixed',
+    morphBeats: HERO_MOTION.morphBeats ?? 1,
+    liquid: HERO_MOTION.liquid ?? 0.6,
+    tones: HERO_MOTION.tones,
     list: 'eight',
     speed: 1,
-    box: 'fit',
+    box: HERO_MOTION.box,
   };
   const bare = new URLSearchParams(location.search).get('bare') === '1';
   const page = document.querySelector<HTMLElement>('.ml-page') as HTMLElement;
@@ -272,7 +266,7 @@ const lists = JSON.stringify({ eight, fifteen });
   toggle.addEventListener('click', () => {
     const pause = toggle.getAttribute('aria-pressed') !== 'true';
     toggle.setAttribute('aria-pressed', String(pause));
-    toggle.setAttribute('aria-label', pause ? 'Play the moving shapes' : 'Pause the moving shapes');
+    document.querySelector('[data-morph-host]')?.toggleAttribute('data-paused', pause);
     if (pause) motion?.pause();
     else motion?.play();
   });

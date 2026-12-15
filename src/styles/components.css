@@ -784,6 +784,9 @@
 .motion-toggle[aria-pressed='true'] [data-icon='play'] {
   display: block;
 }
+.motion-toggle[hidden] {
+  display: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .motion-toggle {
     display: none;
@@ -1176,6 +1179,28 @@
   width: 3.25rem;
   height: 3.25rem;
   font-size: 1.5rem;
+}
+/* The hero's "?" breathes, one breath every 4 beats of the hero's tempo (H-02): subtle, but
+   alive. It holds still with the Star (pause button) and with reduced motion. */
+.hero-art .sticker {
+  animation: sticker-breathe calc(240s / var(--hero-bpm, 121)) ease-in-out infinite;
+}
+.hero-art[data-paused] .sticker {
+  animation-play-state: paused;
+}
+@keyframes sticker-breathe {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.07;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art .sticker {
+    animation: none;
+  }
 }
 @media (min-width: 768px) {
   .corner-host {
