@@ -1,0 +1,134 @@
+---
+/**
+ * "Four things to listen for" (L-01): the Learn page's four listening steps. Without JavaScript
+ * (and before it loads) it is the list of four steps, every word in the HTML. With JavaScript
+ * (`src/lib/listen-slides.ts`) it becomes a slideshow: one step at a time, its illustration in
+ * the Sound DNA Star's style acting its idea out on the beat, Lift & Land between steps
+ * (`src/lib/listen-motion.ts`), and small controls (steps, previous, pause, next).
+ *
+ * With scripting on, the slideshow layout is there from the first paint (no shift when the script
+ * arrives), the first step and its illustration drawn here. With scripting off (`@media
+ * (scripting: none)`) it stays the plain list of four. Styles: `.lsl` in components.css.
+ */
+import { DNA_R, printElements } from '../../core/dna-shape';
+import { LISTEN_STEPS, artOutline, outlinePath, type ListenArt } from '../../core/listen-art';
+import PrintShapes from '../dna/PrintShapes.astro';
+import { nextDnaId } from '../dna/uid';
+
+interface Props {
+  /** What each step shows (Star or glyph), in step order. */
+  arts?: readonly ListenArt[];
+  id?: string;
+}
+
+const { arts = ['clover', 'ribbon', 'stack', 'bubble'], id = 'steps' } = Astro.props;
+const first = LISTEN_STEPS[0];
+const firstPath = first ? outlinePath(artOutline(first, arts[0] ?? 'star')) : '';
+const clipId = `${nextDnaId()}l`;
+const half = 230;
+const pause = 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z';
+const play = 'M8 5v14l11-7z';
+---
+
+<section
+  class="panel panel-pink lsl-panel"
+  aria-labelledby={`${id}-h`}
+  data-testid="steps"
+  data-listen={JSON.stringify(arts)}
+>
+  <h2 id={`${id}-h`} class="m-0 text-display-md">
+    Four things to listen for
+  </h2>
+  <div class="lsl" aria-roledescription="carousel" aria-labelledby={`${id}-h`}>
+    <div class="lsl__art" aria-hidden="true">
+      <svg
+        class="dna lsl__svg"
+        viewBox={`${-half} ${-half} ${2 * half} ${2 * half}`}
+        data-motion="none"
+        data-tone="pink"
+        focusable="false"
+      >
+        <defs>
+          <clipPath id={clipId}>
+            <path d={firstPath}></path>
+          </clipPath>
+        </defs>
+        <g data-art>
+          <path class="dna__echo" d={firstPath}></path>
+          <path class="dna__shadow" d={firstPath}></path>
+          <path class="dna__body" d={firstPath}></path>
+          <g class="dna__print" clip-path={`url(#${clipId})`}>
+            <g transform={`translate(${-DNA_R} ${-DNA_R})`}>
+              {first && <PrintShapes elements={printElements(first.dna, 2 * DNA_R)} />}
+            </g>
+          </g>
+        </g>
+      </svg>
+      <span class="sticker lsl__sticker" data-sticker>
+        01
+      </span>
+    </div>
+
+    <ol class="learn-steps lsl__slides" aria-live="off" data-slides>
+      {LISTEN_STEPS.map((s, i) => (
+        <li
+          class="learn-step lsl__slide"
+          id={`${id}-${s.id}`}
+          aria-label={`${i + 1} of ${LISTEN_STEPS.length}`}
+          data-slide={i}
+        >
+          <span class="learn-step__n" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <h3 class="m-0 text-display-sm">{s.title}</h3>
+          <p class="m-0">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="lsl__controls" data-controls>
+      <div class="lsl__dots" role="group" aria-label="Steps">
+        {LISTEN_STEPS.map((s, i) => (
+          <button
+            type="button"
+            class="lsl__dot"
+            aria-label={`Step ${i + 1}: ${s.title}`}
+            aria-controls={`${id}-${s.id}`}
+            data-go={i}
+          >
+            <span class="lsl__fill" />
+          </button>
+        ))}
+      </div>
+      <span class="lsl__count" aria-hidden="true">
+        <b data-count>01</b> / {String(LISTEN_STEPS.length).padStart(2, '0')}
+      </span>
+      <div class="lsl__buttons">
+        <button type="button" class="lsl__btn" aria-label="Previous step" data-prev>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7"></path>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="lsl__btn"
+          aria-label="Pause the slideshow"
+          aria-pressed="false"
+          data-pause
+        >
+          <svg data-icon="pause" viewBox="0 0 24 24" aria-hidden="true">
+            <path d={pause}></path>
+          </svg>
+          <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d={play}></path>
+          </svg>
+        </button>
+        <button type="button" class="lsl__btn" aria-label="Next step" data-next>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

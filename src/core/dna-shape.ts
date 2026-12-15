@@ -68,8 +68,8 @@ export function starTips(dna: Dna): Point[] {
   return DIMENSIONS.map((d, i) => axisPoint(i, v[d]));
 }
 
-/** Closed spline through `pts`; `k[i]` is the handle length at point i. */
-function spline(pts: readonly Point[], k: readonly number[]): string {
+/** Closed spline through `pts`; `k[i]` is the handle length at point i (shares of the chord). */
+export function splinePath(pts: readonly Point[], k: readonly number[]): string {
   const n = pts.length;
   const at = (i: number) => pts[(i + n) % n] as Point;
   const kt = (i: number) => k[(i + n) % n] as number;
@@ -120,7 +120,7 @@ export function starPoints(dna: Dna, look: Partial<StarLook> = {}): { pts: Point
  */
 export function starPath(dna: Dna, look: Partial<StarLook> = {}): string {
   const { pts, k } = starPoints(dna, look);
-  return spline(pts, k);
+  return splinePath(pts, k);
 }
 
 /** Grid ring at `value` (a hexagon through the six axes). */
