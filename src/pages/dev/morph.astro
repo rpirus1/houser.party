@@ -1,0 +1,336 @@
+---
+/**
+ * "Lift & Land" lab (H-02): the home hero with the Star changing style every 8 beats, plus knobs
+ * to judge the transition (morph length, how liquid, ink, shape list, slow motion, a click track).
+ * The phone frame is this page again with `?bare=1`; knob changes reach it over a
+ * BroadcastChannel. Dev only: a 404 in production builds unless HOUSER_DEV_PAGES=1.
+ */
+import SoundDna from '../../components/dna/SoundDna.astro';
+import PanelGrain from '../../islands/PanelGrain';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadSubgenres, type SubgenreEntry } from '../subgenres/_data';
+
+if (!import.meta.env.DEV && process.env.HOUSER_DEV_PAGES !== '1') {
+  return new Response(null, { status: 404, statusText: 'Not Found' });
+}
+
+// The most contrasting cycle of eight (largest DNA distance between neighbours, no two
+// neighbours with the same print motif), deep house first: it is the logo.
+const EIGHT = [
+  'deep-house',
+  'bass-house',
+  'afro-house',
+  'electro-house',
+  'soulful-house',
+  'minimal-deep-tech',
+  'melodic-house',
+  'uk-garage',
+];
+const all = await loadSubgenres();
+const mid = (d: { bpm_min: number; bpm_max: number }) => Math.round((d.bpm_min + d.bpm_max) / 2);
+const toShape = (e: SubgenreEntry) => ({ dna: e.data.dna, bpm: mid(e.data), label: e.data.name });
+const eight = EIGHT.map((s) => all.find((e) => e.id === s))
+  .filter((e): e is SubgenreEntry => !!e)
+  .map(toShape);
+const fifteen = all.map(toShape);
+const first = eight[0] ?? fifteen[0];
+const play = 'M8 5v14l11-7z';
+const lists = JSON.stringify({ eight, fifteen });
+---
+
+<BaseLayout title="Lift & Land lab" description="Hero morph lab (dev only)" noindex>
+  <div class="ml-page" data-lists={lists}>
+    <div class="ml-controls mb-6" data-controls>
+      <p class="eyebrow">Dev · Lift &amp; Land · the home hero, changing style every 8 beats</p>
+      <div class="ml-row">
+        <span>Morph</span>
+        <button type="button" class="chip" data-set="morphBeats" data-value="1">
+          1 beat
+        </button>
+        <button type="button" class="chip" data-set="morphBeats" data-value="1.5">
+          1.5 beats
+        </button>
+        <button type="button" class="chip" data-set="morphBeats" data-value="2">
+          2 beats
+        </button>
+      </div>
+      <div class="ml-row">
+        <span>Liquid</span>
+        <button type="button" class="chip" data-set="liquid" data-value="0">
+          off
+        </button>
+        <button type="button" class="chip" data-set="liquid" data-value="0.6">
+          some
+        </button>
+        <button type="button" class="chip" data-set="liquid" data-value="1">
+          lots
+        </button>
+      </div>
+      <div class="ml-row">
+        <span>Ink</span>
+        <button type="button" class="chip" data-set="tones" data-value="fixed">
+          pink
+        </button>
+        <button type="button" class="chip" data-set="tones" data-value="alternate">
+          pink ↔ green
+        </button>
+      </div>
+      <div class="ml-row">
+        <span>Shapes</span>
+        <button type="button" class="chip" data-set="list" data-value="eight">
+          the eight (most contrast)
+        </button>
+        <button type="button" class="chip" data-set="list" data-value="fifteen">
+          all 15
+        </button>
+      </div>
+      <div class="ml-row">
+        <span>Size</span>
+        <button type="button" class="chip" data-set="box" data-value="fit">
+          fit all (smaller)
+        </button>
+        <button type="button" class="chip" data-set="box" data-value="first">
+          as today (big ones spill)
+        </button>
+      </div>
+      <div class="ml-row">
+        <span>Speed</span>
+        <button type="button" class="chip" data-set="speed" data-value="1">
+          1×
+        </button>
+        <button type="button" class="chip" data-set="speed" data-value="0.25">
+          0.25× slow-mo
+        </button>
+      </div>
+      <div class="ml-row">
+        <button type="button" class="chip" data-next>
+          Skip to the next change
+        </button>
+        <button type="button" class="chip" data-click aria-pressed="false">
+          Click track
+        </button>
+        <output class="ml-readout" data-readout>
+          …
+        </output>
+      </div>
+    </div>
+
+    <section
+      class="panel panel-paper corner-host grid items-center gap-3 md:grid-cols-[1.15fr_1fr] md:gap-8 md:py-20"
+      aria-labelledby="home-h"
+    >
+      <PanelGrain />
+      <div class="corner-text">
+        <p class="eyebrow">Houser Daily</p>
+        <h1 id="home-h" class="mt-3 text-display-lg max-md:text-[3rem] md:mt-4">
+          Five tracks. Name the house.
+        </h1>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a class="btn btn-primary" href="/daily/">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={play}></path>
+            </svg>
+            Play today’s five
+          </a>
+          <a class="btn btn-secondary" href="/learn/">
+            Learn the styles first
+          </a>
+        </div>
+      </div>
+      {first && (
+        <div class="corner-art hero-art max-md:order-first" data-morph-host>
+          <SoundDna dna={first.dna} bpm={first.bpm} label={first.label} />
+          <span class="sticker" aria-hidden="true">
+            ?
+          </span>
+        </div>
+      )}
+      <button
+        type="button"
+        class="motion-toggle"
+        aria-pressed="false"
+        aria-label="Pause the moving shapes"
+        data-toggle
+      >
+        <svg data-icon="pause" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path>
+        </svg>
+        <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true">
+          <path d={play}></path>
+        </svg>
+      </button>
+    </section>
+
+    <div class="ml-phone mt-10" data-phone>
+      <p class="eyebrow mb-3">Phone, 375 × 667</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { startStarMotion, type MotionShape, type StarMotion } from '../../lib/star-motion';
+
+  type Settings = {
+    morphBeats: number;
+    liquid: number;
+    tones: 'fixed' | 'alternate';
+    list: 'eight' | 'fifteen';
+    speed: number;
+    box: 'fit' | 'first';
+  };
+  const KEY = 'houser-morph-lab';
+  const DEFAULTS: Settings = {
+    morphBeats: 1.5,
+    liquid: 0.6,
+    tones: 'fixed',
+    list: 'eight',
+    speed: 1,
+    box: 'fit',
+  };
+  const bare = new URLSearchParams(location.search).get('bare') === '1';
+  const page = document.querySelector<HTMLElement>('.ml-page') as HTMLElement;
+  const lists = JSON.parse(page.dataset.lists ?? '{}') as Record<string, MotionShape[]>;
+  const svg = document.querySelector<SVGSVGElement>('[data-morph-host] svg.dna') as SVGSVGElement;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-toggle]') as HTMLButtonElement;
+  const readout = document.querySelector<HTMLOutputElement>('[data-readout]');
+  const channel = new BroadcastChannel(KEY);
+
+  const load = (): Settings => {
+    try {
+      return { ...DEFAULTS, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Settings) };
+    } catch {
+      return DEFAULTS;
+    }
+  };
+  let settings = load();
+
+  // Click track (this frame only): a short tick on every beat, higher on each landing.
+  let audio: AudioContext | null = null;
+  const tick = (landing: boolean) => {
+    if (!audio) return;
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+    osc.frequency.value = landing ? 1760 : 1100;
+    gain.gain.setValueAtTime(landing ? 0.35 : 0.18, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.05);
+    osc.connect(gain).connect(audio.destination);
+    osc.start();
+    osc.stop(audio.currentTime + 0.06);
+  };
+
+  let motion: StarMotion | null = null;
+  const start = () => {
+    motion?.destroy();
+    const shapes = lists[settings.list] ?? [];
+    svg.setAttribute(
+      'aria-label',
+      `Sound DNA of ${shapes.length} house styles, one after another.`,
+    );
+    motion = startStarMotion(svg, shapes, {
+      ...settings,
+      onBeat: (s) => {
+        tick(s.beat === 0);
+        if (readout)
+          readout.textContent = `${s.morphing ? `${s.from.label} → ${s.to.label}` : s.from.label} · beat ${s.beat + 1} of 8 · ${Math.round(s.bpm)} BPM`;
+      },
+    });
+    if (toggle.getAttribute('aria-pressed') === 'true') motion.pause();
+  };
+
+  const apply = (next: Settings, restart: boolean) => {
+    settings = next;
+    document.querySelectorAll<HTMLButtonElement>('[data-set]').forEach((b) => {
+      const key = b.dataset.set as keyof Settings;
+      b.classList.toggle('is-on', String(settings[key]) === b.dataset.value);
+    });
+    if (restart || !motion) start();
+    else motion.set(settings);
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-set]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const key = b.dataset.set as keyof Settings;
+      const raw = b.dataset.value ?? '';
+      const value = key === 'tones' || key === 'list' || key === 'box' ? raw : Number(raw);
+      const next = { ...settings, [key]: value } as Settings;
+      localStorage.setItem(KEY, JSON.stringify(next));
+      channel.postMessage({ type: 'settings', settings: next, restart: key === 'list' });
+      apply(next, key === 'list');
+    }),
+  );
+  document.querySelector('[data-next]')?.addEventListener('click', () => {
+    motion?.next();
+    channel.postMessage({ type: 'next' });
+  });
+  const clickBtn = document.querySelector<HTMLButtonElement>('[data-click]');
+  clickBtn?.addEventListener('click', () => {
+    const on = clickBtn.getAttribute('aria-pressed') !== 'true';
+    clickBtn.setAttribute('aria-pressed', String(on));
+    clickBtn.classList.toggle('is-on', on);
+    audio = on ? (audio ?? new AudioContext()) : null;
+  });
+  toggle.addEventListener('click', () => {
+    const pause = toggle.getAttribute('aria-pressed') !== 'true';
+    toggle.setAttribute('aria-pressed', String(pause));
+    toggle.setAttribute('aria-label', pause ? 'Play the moving shapes' : 'Pause the moving shapes');
+    if (pause) motion?.pause();
+    else motion?.play();
+  });
+  channel.addEventListener('message', (e: MessageEvent) => {
+    const msg = e.data as { type: string; settings?: Settings; restart?: boolean };
+    if (msg.type === 'settings' && msg.settings) apply(msg.settings, !!msg.restart);
+    if (msg.type === 'next') motion?.next();
+  });
+
+  if (bare) {
+    page.classList.add('is-bare');
+  } else {
+    const frame = document.createElement('iframe');
+    frame.src = '/dev/morph/?bare=1';
+    frame.title = 'The hero on a 375 × 667 phone';
+    frame.width = '375';
+    frame.height = '667';
+    document.querySelector('[data-phone]')?.append(frame);
+  }
+  apply(settings, true);
+</script>
+
+<style is:global>
+  .ml-controls {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .ml-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .ml-row > span {
+    width: 4.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+  .ml-page .chip {
+    cursor: pointer;
+  }
+  .ml-page .chip.is-on {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border-style: solid;
+  }
+  .ml-readout {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .ml-phone iframe {
+    border: 2px solid var(--color-border);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+  }
+  .ml-page.is-bare .ml-controls,
+  .ml-page.is-bare .ml-phone {
+    display: none;
+  }
+</style>

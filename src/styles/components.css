@@ -728,6 +728,68 @@
   }
 }
 
+/* "Lift & Land" (H-02, src/lib/star-motion.ts): the script draws the echo, shadow and print every
+   frame, so the CSS loops step aside. Ink swaps (alternating tones) ease instead of snapping. */
+.dna[data-motion='driven'] .dna__echo,
+.dna[data-motion='driven'] .dna__shadow {
+  animation: none;
+  translate: none;
+}
+.dna[data-motion='driven'] .dna__shadow,
+.dna[data-motion='driven'] .dna__print {
+  transition: fill 0.6s var(--ease-standard);
+}
+.dna[data-motion='driven'] .dna__echo,
+.dna[data-motion='driven'] .dna__print .dna__stroke {
+  transition: stroke 0.6s var(--ease-standard);
+}
+
+/* Pause button for a moving print (WCAG 2.2.2): a small ink disc in the panel's corner. */
+/* Phones: top left, beside the print (bottom right is where the buttons end). */
+.motion-toggle {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  box-shadow: 3px 3px 0 var(--color-pink);
+}
+.motion-toggle svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentColor;
+}
+@media (min-width: 768px) {
+  .motion-toggle {
+    top: auto;
+    left: auto;
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+}
+.motion-toggle:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.motion-toggle [data-icon='play'],
+.motion-toggle[aria-pressed='true'] [data-icon='pause'] {
+  display: none;
+}
+.motion-toggle[aria-pressed='true'] [data-icon='play'] {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle {
+    display: none;
+  }
+}
+
 /* Compare legend (DnaKey.astro): same inks as the print. */
 .dna-key {
   display: flex;
