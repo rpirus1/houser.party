@@ -1054,9 +1054,13 @@
   fill: currentColor;
 }
 @media (min-width: 768px) {
+  /* The tiles' padding hangs outside the column, so the covers line up with the heading row:
+     "My playlists" over the first cover's left edge, "Listen on Spotify" over the last one's
+     right edge. */
   .playlists__list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.5rem;
+    margin-inline: -0.75rem;
   }
   .playlist {
     flex-direction: column;

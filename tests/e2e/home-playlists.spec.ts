@@ -47,3 +47,26 @@ test('rows on a phone, a shelf of three tiles on desktop', async ({ page }) => {
   );
   expect(new Set(desktop).size, 'one shelf').toBe(1);
 });
+
+test('desktop: the covers line up with the heading row on both edges', async ({ page }) => {
+  // No reveal animation, so nothing is mid-transform when measured.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const block = page.getByTestId('playlists');
+  await block.scrollIntoViewIfNeeded();
+  const edges = await block.evaluate((el) => {
+    const box = (s: string) => el.querySelector(s)?.getBoundingClientRect();
+    const covers = [...el.querySelectorAll('.playlist__cover')].map((c) =>
+      c.getBoundingClientRect(),
+    );
+    return {
+      title: box('.playlists__title')?.left,
+      on: box('.playlists__on')?.right,
+      first: covers[0]?.left,
+      last: covers.at(-1)?.right,
+    };
+  });
+  expect(edges.first).toBeCloseTo(edges.title ?? NaN, 0);
+  expect(edges.last).toBeCloseTo(edges.on ?? NaN, 0);
+});
