@@ -265,6 +265,20 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: joey-negro-dave-lee-the-sunburst-band-angela-johnson-in-the
+    title: In The Thick of It (Album Mix)
+    artist_display: Joey Negro, Dave Lee, The Sunburst Band, Angela Johnson
+    providers:
+      deezer_id: 357859531
+      isrc: GBPKF1200079
+    bpm: 123.1
+    preview_duration: 30
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Joey Negro'
   - id: frankie-knuckles-director-s-cut-eric-kupper-b-slade-dj-meme
     title: You Make Me Feel (Mighty Real) (DJ Meme's Mix of Epic Proportions)
     artist_display: Frankie Knuckles, Director's Cut, Eric Kupper, B. Slade, DJ Meme
@@ -291,20 +305,6 @@ tracks:
         source: curator
     status: candidate
     notes: 'Anchor artist: Kerri Chandler'
-  - id: joey-negro-dave-lee-the-sunburst-band-angela-johnson-in-the
-    title: In The Thick of It (Album Mix)
-    artist_display: Joey Negro, Dave Lee, The Sunburst Band, Angela Johnson
-    providers:
-      deezer_id: 357859531
-      isrc: GBPKF1200079
-    bpm: 123.1
-    preview_duration: 30
-    labels:
-      - subgenre: soulful-house
-        confidence: 0.9
-        source: curator
-    status: candidate
-    notes: 'Anchor artist: Joey Negro'
   - id: louie-vega-n-you-up-nico-vega-how-he-works-feat-nico-vega-n
     title: How He Works (feat. Nico Vega) (N-You-Up Remix)
     artist_display: Louie Vega, N-You-Up, Nico Vega
