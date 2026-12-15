@@ -226,6 +226,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: matt-warren-bang-the-box
+    title: Bang the Box
+    artist_display: Matt Warren
+    providers:
+      deezer_id: 1190577402
+      isrc: UKD2G1871008
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: maesic-marshall-jefferson-salome-das-life-is-simple-move-you
     title: Life Is Simple (Move Your Body)
     artist_display: Maesic, Marshall Jefferson, Salomé Das
