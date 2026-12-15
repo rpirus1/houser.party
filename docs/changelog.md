@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). One line per merged task
 ### Fixed
 
 - Security (SEC-01): every page now sends a Content-Security-Policy and the usual security headers (HSTS, nosniff, no framing). The public preview API plays only Houser's own tracks (the admin panel has its own, signed-in route), and "Wrong subgenre?" flags are kept only for real tracks. The compare page's player is 2.5 KB gzipped instead of 27 KB (it no longer bundles the content validator).
+- Desktop top bar: each nav icon now centres on its label's capital letters (it sat about a pixel low), and the Me icon is no longer drawn low in its box.
 - Footer: Instagram (@houser.party) beside the feedback email, each with an icon. On phones the big "houser" wordmark now runs to the bottom of the screen with the tab bar over it, instead of being cut in half just above the bar.
 - Practice reveal on a phone: "Finish practising" sits on its own line again under "I like this", i and "Next round", instead of squeezing all four buttons into one row.
 

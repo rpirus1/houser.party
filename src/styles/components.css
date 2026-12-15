@@ -513,6 +513,17 @@
     width: 1.1rem;
     height: 1.1rem;
   }
+  /* Flex centring lines the icon up with the middle of the line box, which sits about 1px below
+     the middle of the capitals. Trim the label to its capitals so the icon centres on them;
+     browsers without text-box get the same lift as a nudge. */
+  .site-nav span {
+    text-box: trim-both cap alphabetic;
+  }
+  @supports not (text-box: trim-both cap alphabetic) {
+    .site-nav svg {
+      translate: 0 -0.07em;
+    }
+  }
   .site-nav a:hover {
     color: var(--color-text);
     background-color: var(--color-surface-raised);
