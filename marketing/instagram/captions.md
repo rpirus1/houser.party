@@ -1,5 +1,7 @@
 # Launch posts: order, captions, alt text
 
+Approved by Ruslan on 15 Dec 2026, with avatar A (`avatar/avatar-a-mark-dark.png`).
+
 Six posts, 1080 × 1440, in `posts/`. Post them **in this order**: Instagram puts the newest top left, so post 1 ends bottom right and post 6 top left (see `grid-preview.png`).
 
 | Post | File                                      | Grid spot     | Feature | Panel |

@@ -85,7 +85,7 @@ Rules that matter most on Instagram: talk to one person ("you"); feeling first, 
 
 - **Handle:** @houser.party (linked from the site, `SOCIAL_PROFILES`).
 - **Name:** Houser. **Bio (≤ 150 characters):** "Hear the difference between house styles. / Daily game · 15 styles · A/B compares" + link houser.party.
-- **Avatar:** 1080 × 1080, the art inside the middle ~70 % (it is shown as a small circle, ~110 px on a profile and ~32–40 px next to posts). Check it at 40 px before using it.
+- **Avatar:** 1080 × 1080, the art inside the middle ~70 % (it is shown as a small circle, ~110 px on a profile and ~32–40 px next to posts). Check it at 40 px before using it. **In use: option A** (`instagram/avatar/avatar-a-mark-dark.png`, the logo mark on black; Ruslan, 15 Dec 2026). B and C stay as files: they turned to noise at 40 px.
 
 ## Hashtags
 
