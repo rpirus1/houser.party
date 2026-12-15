@@ -239,6 +239,20 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: adonis-no-way-back
+    title: No Way Back
+    artist_display: Adonis
+    providers:
+      deezer_id: 573132612
+      isrc: US3VR8600001
+    bpm: 125.3
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: maesic-marshall-jefferson-salome-das-life-is-simple-move-you
     title: Life Is Simple (Move Your Body)
     artist_display: Maesic, Marshall Jefferson, Salomé Das
