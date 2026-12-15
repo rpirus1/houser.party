@@ -305,6 +305,17 @@ tracks:
         source: curator
     status: candidate
     notes: 'Anchor artist: Joey Negro'
+  - id: blaze-lovelee-dae
+    title: Lovelee Dae
+    artist_display: Blaze
+    providers:
+      deezer_id: 3155890191
+      isrc: GBCPZ1104910
+    bpm: 124.2
+    preview_duration: 30
+    labels: []
+    status: candidate
+    notes: 'Anchor artist: Blaze'
   - id: louie-vega-n-you-up-nico-vega-how-he-works-feat-nico-vega-n
     title: How He Works (feat. Nico Vega) (N-You-Up Remix)
     artist_display: Louie Vega, N-You-Up, Nico Vega
@@ -345,17 +356,6 @@ tracks:
     labels: []
     status: rejected
     notes: 'Anchor artist: Joe Claussell'
-  - id: blaze-lovelee-dae
-    title: Lovelee Dae
-    artist_display: Blaze
-    providers:
-      deezer_id: 3155890191
-      isrc: GBCPZ1104910
-    bpm: 124.2
-    preview_duration: 30
-    labels: []
-    status: rejected
-    notes: 'Anchor artist: Blaze'
   - id: osunlade-envision-ame-remix-dixon-edit
     title: Envision (Âme Remix; Dixon Edit)
     artist_display: Osunlade
