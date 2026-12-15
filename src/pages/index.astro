@@ -5,8 +5,10 @@
  *  2. Learn (pink): a strip of print cards, one per subgenre.
  *  3. Compare (green): the deep vs tech teaser with the two-sticker DNA.
  *  4. About (the dark page): who made it, and a coffee link when COFFEE_URL is set.
- * JS: none on the first screen. On phones the subgenre strip becomes a listening strip (H-01): a
- * tiny module script waits until the strip is near the viewport, then loads the strip controller
+ * JS on the first screen: only the hero Star (H-02, D66). The server draws it as deep house; a
+ * module script then loads `src/lib/star-motion.ts` to morph it through eight styles, one every
+ * 8 beats, with a pause button (none with reduced motion).
+ * On phones the subgenre strip becomes a listening strip (H-01): a tiny module script waits until the strip is near the viewport, then loads the strip controller
  * (`src/lib/home-listen.ts`), which plays each card's #1 track through the global audio
  * controller. Without JS it is the plain strip, with no sound button. Desktop is unchanged.
  * Panels 2–4 rise in on scroll; the first screen never does (LCP). Internal links use the slash
@@ -19,6 +21,7 @@ import JsonLd from '../components/subgenre/JsonLd.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_CARD_ALT, SITE_CARD_PATH } from '../lib/og';
 import { siteJsonLd } from '../lib/seo';
+import { HERO_CYCLE } from '../core/home-hero';
 import { DESKTOP_HEADING, MOBILE_HEADING } from '../core/home-listen';
 import { CONTACT_EMAIL, COFFEE_URL, OWNER_NAME, SOCIAL_PROFILES } from '../lib/site-config';
 import { loadComparisons } from './compare/_data';
@@ -30,8 +33,15 @@ const subgenres = await loadSubgenres();
 const comparisons = await loadComparisons();
 const teaser =
   comparisons.find((c) => c.id === 'deep-house-vs-tech-house') ?? comparisons.at(0) ?? null;
-const mystery = subgenres.find((s) => s.id === 'deep-house') ?? subgenres.at(0) ?? null;
 const mid = (d: { bpm_min: number; bpm_max: number }) => Math.round((d.bpm_min + d.bpm_max) / 2);
+// The hero Star's cycle (H-02): the server draws the first, the script morphs through the rest.
+const heroCycle = HERO_CYCLE.map((slug) => subgenres.find((s) => s.id === slug)).filter(
+  (s) => s !== undefined,
+);
+const mystery = heroCycle.at(0) ?? subgenres.at(0) ?? null;
+const heroShapes = JSON.stringify(
+  heroCycle.map((s) => ({ dna: s.data.dna, bpm: mid(s.data), label: s.data.name })),
+);
 const short = (name: string) => name.replace(/ house$/i, '');
 const play = 'M8 5v14l11-7z';
 // Each card's #1 track: the one the subgenre page's "Play the #1 track" button plays.
@@ -79,13 +89,64 @@ const n = subgenres.length;
         </div>
       </div>
       {mystery && (
-        <div class="corner-art hero-art max-md:order-first">
-          <SoundDna dna={mystery.data.dna} bpm={mid(mystery.data)} label="Today’s first track" />
+        <div
+          class="corner-art hero-art max-md:order-first"
+          data-hero-star={heroShapes}
+          style={`--hero-bpm:${mid(mystery.data)}`}
+        >
+          <SoundDna dna={mystery.data.dna} bpm={mid(mystery.data)} label={mystery.data.name} />
           <span class="sticker" aria-hidden="true">
             ?
           </span>
         </div>
       )}
+      <button
+        type="button"
+        class="motion-toggle"
+        aria-pressed="false"
+        aria-label="Pause the moving shapes"
+        data-hero-toggle
+        hidden
+      >
+        <svg data-icon="pause" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path>
+        </svg>
+        <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true">
+          <path d={play}></path>
+        </svg>
+      </button>
+      <script>
+        // The hero Star changes style every 8 beats (H-02, D66). The server draws the first; the
+        // driver loads after the page, never with reduced motion. The pause button appears only
+        // once something moves (WCAG 2.2.2).
+        import { HERO_MOTION, heroLabel } from '../core/home-hero';
+        import type { MotionShape } from '../lib/star-motion';
+
+        const host = document.querySelector<HTMLElement>('[data-hero-star]');
+        const svg = host?.querySelector<SVGSVGElement>('svg.dna');
+        const toggle = document.querySelector<HTMLButtonElement>('[data-hero-toggle]');
+        const shapes = JSON.parse(host?.dataset.heroStar ?? '[]') as MotionShape[];
+        if (
+          host &&
+          svg &&
+          toggle &&
+          shapes.length > 1 &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          void import('../lib/star-motion').then(({ startStarMotion }) => {
+            const motion = startStarMotion(svg, shapes, HERO_MOTION);
+            svg.setAttribute('aria-label', heroLabel(shapes.length));
+            toggle.hidden = false;
+            toggle.addEventListener('click', () => {
+              const pause = toggle.getAttribute('aria-pressed') !== 'true';
+              toggle.setAttribute('aria-pressed', String(pause));
+              host.toggleAttribute('data-paused', pause);
+              if (pause) motion.pause();
+              else motion.play();
+            });
+          });
+        }
+      </script>
     </section>
 
     {subgenres.length > 0 && (
