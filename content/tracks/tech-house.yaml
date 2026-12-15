@@ -317,6 +317,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: felmann-astrohertz-beat-electric
+    title: Beat Electric
+    artist_display: Felmann, AstroHertz
+    providers:
+      deezer_id: 4092528831
+      isrc: GBKQU2660756
+    preview_duration: 30
+    labels:
+      - subgenre: tech-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: solardo-maur-free
     title: Free
     artist_display: Solardo, Maur
