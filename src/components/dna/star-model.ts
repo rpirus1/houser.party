@@ -90,7 +90,8 @@ export function starModel(input: StarInput): StarModel {
   const spokeEnd = radiusOf(10);
 
   return {
-    viewBox: `${-half} ${top} ${half * 2} ${height}`,
+    // Rounded to 0.1: float noise (`-166.79999999999998`) is just bytes in every page.
+    viewBox: [-half, top, half * 2, height].map((v) => Math.round(v * 10) / 10).join(' '),
     description: starDescription(input),
     vars: {
       '--bpm': String(bpm),

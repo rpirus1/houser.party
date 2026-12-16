@@ -11,6 +11,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { AstroPWAIntegration } from '@vite-pwa/astro';
 
 import { curateDevPlugin } from './src/lib/curate/vite-plugin.ts';
+import { keepReachable } from './src/lib/precache.ts';
 import {
   CSP_PLACEHOLDER,
   contentSecurityPolicy,
@@ -99,6 +100,9 @@ function cspHeaders() {
  *
  * The brand is not final: icons are a placeholder mark rendered by scripts/build-icons.ts.
  */
+/** Where the static build lands (the Cloudflare adapter's client output). */
+const BUILD_CLIENT_DIR = join(fileURLToPath(import.meta.url), '..', 'dist', 'client');
+
 const pwaIntegration = AstroPWAIntegration({
   registerType: 'autoUpdate',
   injectRegister: false,
@@ -135,14 +139,27 @@ const pwaIntegration = AstroPWAIntegration({
       'og/**',
       '_headers',
       '_redirects',
-      // Scripts of the dev-only pages (their shared chunks are still precached).
-      '_astro/audio*.astro_astro_type_script_*',
     ],
     navigateFallback: null,
     // Cloudflare serves a page at `/learn/` and 307-redirects `/learn` there, and the site's own
     // links have no trailing slash. Precache the slash form and let the slashless request
     // find it (D31).
     manifestTransforms: [
+      // Only the `_astro/` files a precached page reaches (PERF-01): not the admin islands, not
+      // the dev pages' scripts and fonts. Runs first, while page entries still end in .html.
+      (entries) => {
+        const { kept, dropped } = keepReachable(entries, (p) => {
+          try {
+            return readFileSync(join(BUILD_CLIENT_DIR, p), 'utf8');
+          } catch {
+            return null;
+          }
+        });
+        return {
+          manifest: kept,
+          warnings: dropped.length > 0 ? [] : ['precache: nothing dropped, check keepReachable'],
+        };
+      },
       (entries) => ({
         manifest: entries.map((e) =>
           e.url.endsWith('.html')
