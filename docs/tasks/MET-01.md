@@ -23,12 +23,15 @@ Files: `src/core/analytics-event.ts`, `src/core/traffic.ts`, `src/core/progress.
 
 ## PR 2: dashboard
 
-Files: `src/pages/admin/metrics/`, `src/islands/admin/metrics/`, `src/lib/admin/metrics*.ts`,
-`src/lib/admin/handler.ts`, `src/pages/api/admin/[...path].ts`, `wrangler.jsonc` (Analytics SQL
-binding), `src/env.d.ts`, the admin shell link, docs.
+Files: `src/pages/admin/metrics/`, `src/islands/admin/MetricsDashboard.tsx`,
+`src/islands/admin/metrics/`, `src/lib/admin/metrics*.ts`, `src/lib/admin/handler.ts`,
+`src/pages/api/admin/[...path].ts`, `wrangler.jsonc` (Analytics SQL binding), `astro.config.mjs`
+(`remoteBindings` switch), `src/env.d.ts`, the admin shell link, docs (D72).
 
-- [ ] `/admin/metrics/` behind Cloudflare Access; range 7 / 30 / 90 days; bots and own-visits switches.
-- [ ] Headline numbers with trend lines; traffic by page, country or device; game funnel; returning
-      players and streaks; learning (misses, confusion pairs); engagement.
-- [ ] Fixed queries only, run by the Worker, cached 5 minutes; every chart has a table view.
-- [ ] Works on a phone.
+- [x] `/admin/metrics/` behind Cloudflare Access; range 7 / 30 / 90 days; bots and own-visits switches.
+- [x] Headline numbers with trend lines; traffic by page, country, device or source; game funnel;
+      returning players and streaks; learning (misses, confusion pairs); engagement; bots.
+- [x] Fixed queries only, run by the Worker, kept 5 minutes; every chart has a table view.
+- [x] Works on a phone (375 px: no sideways scroll).
+- [x] Queries checked against the live dataset through a remote dev binding (16 Dec).
+- [ ] Bot, source, streak and pick panels fill up only after PR 1 is deployed.

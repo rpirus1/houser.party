@@ -24,6 +24,11 @@
       "migrations_dir": "migrations",
     },
   ],
+  // Read side of Analytics Engine for the admin metrics dashboard (MET-01, D72): SQL queries
+  // without an API token. Needs Wrangler 4.145+.
+  "analytics": {
+    "binding": "ANALYTICS_SQL",
+  },
   "analytics_engine_datasets": [
     {
       "binding": "EVENTS",

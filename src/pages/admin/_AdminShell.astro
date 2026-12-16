@@ -28,9 +28,12 @@ const { title } = Astro.props;
     hidden
     class="mb-4 rounded-md border-2 border-accent px-3 py-2 font-semibold"
   ></p>
-  <p class="mb-3">
+  <p class="mb-3 flex gap-4">
     <a id="admin-flags-link" href="/admin/flags/" class="font-semibold underline">
       Flags
+    </a>
+    <a href="/admin/metrics/" class="font-semibold underline">
+      Metrics
     </a>
   </p>
   <UnpublishedBar client:only="react" />

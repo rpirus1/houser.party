@@ -1,0 +1,354 @@
+/*
+ * Metrics dashboard (MET-01, D72). Dark only, like the site. The six series slots are the
+ * dataviz reference palette's dark steps, validated against this card surface (#1e1915) for the
+ * lightness band, chroma, colour-blind separation of neighbours, normal-vision separation and
+ * 3:1 contrast (all pass). Fixed order; "Other" is neutral grey. Text never takes a series colour.
+ */
+.viz-root {
+  --viz-surface: var(--color-surface-raised);
+  --viz-1: #338ced;
+  --viz-2: #e76624;
+  --viz-3: #00a888;
+  --viz-4: #d28e05;
+  --viz-5: #e24d8b;
+  --viz-6: #0aac23;
+  --viz-other: #7a6f66;
+  --viz-muted: var(--color-text-muted);
+  --viz-grid: #2f2823;
+  --viz-axis: #4a4038;
+  --viz-up: var(--color-success);
+  --viz-down: var(--color-danger);
+  margin-top: 1rem;
+}
+
+.viz-filters {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding: 0.6rem 0;
+  background: var(--color-surface);
+}
+
+.viz-seg {
+  display: inline-flex;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.viz-seg button {
+  padding: 0.35rem 0.8rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.viz-seg button[aria-checked='true'] {
+  background: var(--color-text);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.viz-seg--small {
+  margin-bottom: 0.5rem;
+}
+.viz-seg--small button {
+  padding: 0.2rem 0.65rem;
+  font-size: var(--text-xs);
+}
+
+.viz-switch {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: var(--text-sm);
+}
+.viz-switch input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--color-accent);
+}
+
+.viz-toggle {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  color: var(--color-text);
+}
+.viz-toggle:hover {
+  border-color: var(--color-text-muted);
+}
+.viz-toggle:disabled {
+  opacity: 0.6;
+}
+
+.viz-error {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--color-danger);
+  border-radius: 0.5rem;
+}
+
+.viz-body {
+  transition: opacity 150ms;
+}
+.viz-body--loading {
+  opacity: 0.55;
+}
+
+.viz-h2 {
+  margin: 1.75rem 0 0.75rem;
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.viz-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+}
+.viz-tile {
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--viz-surface);
+}
+.viz-tile__label,
+.viz-tile__note {
+  font-size: var(--text-xs);
+  color: var(--viz-muted);
+}
+.viz-tile__value {
+  margin: 0.15rem 0;
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.viz-tile__note {
+  margin-top: 0.25rem;
+}
+.viz-spark {
+  display: block;
+  max-width: 100%;
+  margin-top: 0.35rem;
+}
+
+.viz-delta {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--viz-muted);
+}
+.viz-delta--up {
+  color: var(--viz-up);
+}
+.viz-delta--down {
+  color: var(--viz-down);
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+@media (min-width: 900px) {
+  .viz-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .viz-card--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.viz-card {
+  min-width: 0;
+  padding: 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--viz-surface);
+}
+.viz-card__head {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+.viz-card__title {
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+.viz-card__sub,
+.viz-note,
+.viz-foot,
+.viz-none {
+  font-size: var(--text-xs);
+  color: var(--viz-muted);
+}
+.viz-note {
+  margin-top: 0.5rem;
+}
+.viz-foot {
+  margin-top: 1.5rem;
+}
+
+.viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.85rem;
+  margin-bottom: 0.4rem;
+  font-size: var(--text-xs);
+  color: var(--viz-muted);
+}
+.viz-legend li {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+.viz-key {
+  display: inline-block;
+  flex: none;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  background: var(--viz-muted);
+}
+.viz-key--line {
+  width: 0.9rem;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.viz-plot {
+  position: relative;
+  width: 100%;
+}
+.viz-plot svg {
+  display: block;
+  overflow: visible;
+  touch-action: pan-y;
+}
+.viz-plot svg:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.viz-grid line,
+line.viz-grid {
+  stroke: var(--viz-grid);
+  stroke-width: 1;
+}
+.viz-cross {
+  stroke: var(--viz-axis);
+  stroke-width: 1;
+}
+.viz-tick {
+  fill: var(--viz-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.viz-empty {
+  fill: var(--viz-muted);
+  font-size: 12px;
+}
+
+.viz-tip {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  min-width: 10rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface-overlay);
+  font-size: var(--text-xs);
+  pointer-events: none;
+}
+.viz-tip__head {
+  margin-bottom: 0.2rem;
+  color: var(--viz-muted);
+}
+.viz-tip__row {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.viz-tip__row strong {
+  font-variant-numeric: tabular-nums;
+}
+.viz-tip__row span:last-child {
+  color: var(--viz-muted);
+}
+
+.viz-ranked {
+  display: grid;
+  gap: 0.45rem;
+}
+.viz-ranked li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'label value'
+    'track track';
+  gap: 0.15rem 0.6rem;
+  align-items: baseline;
+  font-size: var(--text-sm);
+}
+.viz-ranked__label {
+  grid-area: label;
+  overflow-wrap: anywhere;
+}
+.viz-ranked__detail {
+  margin-left: 0.4rem;
+  font-size: var(--text-xs);
+  color: var(--viz-muted);
+}
+.viz-ranked__value {
+  grid-area: value;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.viz-ranked__track {
+  grid-area: track;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--viz-grid);
+}
+.viz-ranked__bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--viz-1);
+}
+
+.viz-table-wrap {
+  max-height: 22rem;
+  overflow: auto;
+}
+.viz-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.viz-table th,
+.viz-table td {
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--viz-grid);
+  text-align: right;
+  white-space: nowrap;
+}
+.viz-table th:first-child,
+.viz-table thead th:first-child {
+  text-align: left;
+  font-weight: 400;
+}
+.viz-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--viz-surface);
+  color: var(--viz-muted);
+  font-weight: 600;
+}

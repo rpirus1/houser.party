@@ -29,6 +29,10 @@ interface Env {
   DB: D1Database;
   /** Analytics Engine dataset `houser_events`. Absent locally: writes are skipped. */
   EVENTS?: AnalyticsEngineDataset;
+  /** Analytics SQL binding: reads `houser_events` for /admin/metrics (MET-01, D72). Absent locally. */
+  ANALYTICS_SQL?: {
+    query(input: { query: string }): Promise<{ data?: Record<string, unknown>[] }>;
+  };
 }
 
 // Workers Analytics Engine (W2-10, D35). Minimal structural type, same reason as D1 above.
@@ -43,4 +47,9 @@ interface AnalyticsEngineDataset {
 
 declare module 'cloudflare:workers' {
   export const env: Env;
+}
+
+interface ImportMetaEnv {
+  /** '1' when `astro dev` runs with remote bindings (`HOUSER_REMOTE_BINDINGS=1`), else ''. */
+  readonly HOUSER_REMOTE_BINDINGS: string;
 }
