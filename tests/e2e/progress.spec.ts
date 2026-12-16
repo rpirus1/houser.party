@@ -279,6 +279,7 @@ test.describe('analytics cohort (D35)', () => {
       e: 'game_start',
       path: expect.stringMatching(/^\/daily\/?$/) as unknown as string,
       days_since_first_play: '7-29',
+      wd: true,
     });
     expect(JSON.stringify(start)).not.toContain(addDays(today, -10));
   });

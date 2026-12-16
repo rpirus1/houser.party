@@ -145,6 +145,7 @@ test.describe('result screen', () => {
           path: expect.stringMatching(/^\/daily\/?$/) as unknown as string,
           method: 'clipboard',
           score,
+          wd: true,
         },
       ]);
   });
