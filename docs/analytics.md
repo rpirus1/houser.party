@@ -132,7 +132,7 @@ Cloudflare keeps Analytics Engine rows for 3 months.
 dataset through the Analytics SQL binding, whose dialect differs from the queries below: the
 dataset is `events.analyticsEngine."houser_events"`, the sample column is `sampleInterval`, and a
 time bound is an ISO string (`timestamp >= '2026-12-01T00:00:00Z'`). Its queries are in
-`src/lib/admin/metrics-sql.ts`.
+`src/lib/admin/metrics-sql.ts`. Ranges: the last 24 hours (by the hour, D73), 7, 30 or 90 days.
 
 ## Saved queries
 

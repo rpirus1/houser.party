@@ -27,7 +27,8 @@ const BREAKDOWNS: { id: Breakdown; label: string }[] = [
   { id: 'sources', label: 'Source' },
 ];
 
-const RANGES = [7, 30, 90] as const;
+const RANGES = [1, 7, 30, 90] as const;
+const rangeName = (r: number) => (r === 1 ? '24 hours' : `${r} days`);
 
 export default function MetricsDashboard() {
   const [days, setDays] = useState<(typeof RANGES)[number]>(30);
@@ -87,7 +88,7 @@ export default function MetricsDashboard() {
               aria-checked={days === r}
               onClick={() => setDays(r)}
             >
-              {r} days
+              {rangeName(r)}
             </button>
           ))}
         </div>
@@ -122,7 +123,10 @@ export default function MetricsDashboard() {
         <div className={loading ? 'viz-body viz-body--loading' : 'viz-body'} aria-busy={loading}>
           <Dashboard data={data} breakdown={breakdown} setBreakdown={setBreakdown} />
           <p className="viz-foot">
-            Days are UTC. Every number counts events, not people: Houser has no visitor id.{' '}
+            {data.granularity === 'hour'
+              ? 'Hours are in your time zone; the last hour is still running. '
+              : 'Days are UTC. '}
+            Every number counts events, not people: Houser has no visitor id.{' '}
             {data.cached ? 'From the 5-minute cache. ' : ''}Updated{' '}
             {new Date(data.generatedAt).toLocaleTimeString('en-GB', {
               hour: '2-digit',
@@ -148,6 +152,7 @@ function Dashboard({
   setBreakdown: (b: Breakdown) => void;
 }) {
   const { dates, traffic, funnel, players, learning, engagement, agents } = data;
+  const per = data.granularity === 'hour' ? 'hour' : 'day';
   const trafficSeries: ChartSeries[] = traffic[breakdown];
   const hiddenBots =
     agents.daily.find((s) => s.key === 'bot')?.values.reduce((a, b) => a + b, 0) ?? 0;
@@ -156,7 +161,7 @@ function Dashboard({
     <>
       <section aria-labelledby="m-headline">
         <h2 id="m-headline" className="viz-h2">
-          Last {data.days} days
+          Last {rangeName(data.days)}
         </h2>
         <div className="viz-tiles">
           {data.kpis.map((k) => (
@@ -183,12 +188,12 @@ function Dashboard({
           >
             <RankedBars items={funnel.steps} />
           </Card>
-          <Card title="Funnel by day" table={seriesTable(dates, funnel.daily)}>
+          <Card title={`Funnel by ${per}`} table={seriesTable(dates, funnel.daily)}>
             <TimeChart
               labels={dates}
               series={funnel.daily}
               kind="line"
-              title="Funnel steps by day"
+              title={`Funnel steps by ${per}`}
             />
           </Card>
         </div>
@@ -201,7 +206,7 @@ function Dashboard({
         <div className="viz-grid">
           <Card
             wide
-            title="Page views by day"
+            title={`Page views by ${per}`}
             subtitle={
               breakdown === 'sources'
                 ? 'Visits that arrived from outside Houser, by where they came from'
@@ -227,7 +232,7 @@ function Dashboard({
               series={trafficSeries}
               kind="stack"
               height={220}
-              title={`Page views by day, split by ${breakdown}`}
+              title={`Page views by ${per}, split by ${breakdown}`}
             />
             {traffic.installedShare !== null ? (
               <p className="viz-note">
@@ -350,12 +355,15 @@ function Dashboard({
           Engagement
         </h2>
         <div className="viz-grid">
-          <Card title="Practice answers by day" table={seriesTable(dates, engagement.practice)}>
+          <Card
+            title={`Practice answers by ${per}`}
+            table={seriesTable(dates, engagement.practice)}
+          >
             <TimeChart
               labels={dates}
               series={engagement.practice}
               kind="line"
-              title="Practice answers by day"
+              title={`Practice answers by ${per}`}
             />
           </Card>
           <Card title="Compare pages played" table={rankedTable(engagement.compares, 'Plays')}>
@@ -388,8 +396,16 @@ function Dashboard({
               title="Page views by hour of day"
             />
           </Card>
-          <Card title="Wrong-subgenre flags by day" table={seriesTable(dates, engagement.flags)}>
-            <TimeChart labels={dates} series={engagement.flags} kind="line" title="Flags by day" />
+          <Card
+            title={`Wrong-subgenre flags by ${per}`}
+            table={seriesTable(dates, engagement.flags)}
+          >
+            <TimeChart
+              labels={dates}
+              series={engagement.flags}
+              kind="line"
+              title={`Flags by ${per}`}
+            />
           </Card>
         </div>
       </section>

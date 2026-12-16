@@ -33,8 +33,21 @@ export function formatValue(v: number, format: Format, compact = false): string 
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-/** `2026-12-16` → `16 Dec`; anything else is shown as given. */
-export function dayLabel(label: string): string {
+const HOUR_SLOT = /^\d{4}-\d{2}-\d{2}T\d{2}$/;
+
+/** A UTC hour slot (`2026-12-16T14`) in the viewer's time zone: `15:00`, or `16 Dec, 15:00`. */
+function hourLabel(slot: string, withDay: boolean): string {
+  const d = new Date(`${slot}:00:00Z`);
+  const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  return withDay ? `${d.getDate()} ${MONTHS[d.getMonth()] ?? ''}, ${time}` : time;
+}
+
+/**
+ * `2026-12-16` → `16 Dec`; an hour slot → its local time (`15:00`, or with the day for
+ * tooltips and tables); anything else is shown as given.
+ */
+export function dayLabel(label: string, withDay = false): string {
+  if (HOUR_SLOT.test(label)) return hourLabel(label, withDay);
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(label);
   return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1] ?? ''}` : label;
 }
@@ -283,7 +296,7 @@ export function TimeChart({
         ) : null}
         {at !== null ? (
           <div id={tipId} className="viz-tip" role="status" style={{ left: tipLeft }}>
-            <p className="viz-tip__head">{dayLabel(labels[at] ?? '')}</p>
+            <p className="viz-tip__head">{dayLabel(labels[at] ?? '', true)}</p>
             {series.map((s, si) => (
               <p key={s.key} className="viz-tip__row">
                 <span
@@ -509,16 +522,20 @@ export function DataTable({ data }: { data: TableData }) {
 
 // ------------------------------------------------------------------------- table helpers
 
-/** A day-by-series table for a time chart, newest day first. */
+/** A slot-by-series table for a time chart, newest first (days, or hours in local time). */
 export function seriesTable(
   labels: string[],
   series: ChartSeries[],
   format: Format = 'count',
 ): TableData {
+  const hourly = labels.some((l) => HOUR_SLOT.test(l));
   return {
-    columns: ['Day', ...series.map((s) => s.label)],
+    columns: [hourly ? 'Hour' : 'Day', ...series.map((s) => s.label)],
     rows: labels
-      .map((l, i) => [dayLabel(l), ...series.map((s) => formatValue(s.values[i] ?? 0, format))])
+      .map((l, i) => [
+        dayLabel(l, true),
+        ...series.map((s) => formatValue(s.values[i] ?? 0, format)),
+      ])
       .reverse(),
   };
 }
