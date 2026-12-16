@@ -39,8 +39,30 @@ describe('windowDays', () => {
     expect(w.span).toHaveLength(90);
   });
 
+  it('24 hours: the last 24 UTC hours, rolling, with the 24 before as the previous period', () => {
+    const w = windowDays(1, NOW);
+    expect(w.current).toHaveLength(24);
+    expect(w.current.at(-1)).toBe('2026-12-16T15');
+    expect(w.current[0]).toBe('2026-12-15T16');
+    expect(w.span).toHaveLength(48);
+    expect(w.span[0]).toBe('2026-12-14T16');
+  });
+
   it('crosses month and year ends', () => {
     expect(windowDays(7, new Date('2027-01-02T01:00:00Z')).current[0]).toBe('2026-12-27');
+  });
+});
+
+describe('buildQueries, 24 hours', () => {
+  const q = buildQueries({ days: 1, bots: false, mine: false }, NOW);
+  it('groups by hour and starts on the hour', () => {
+    expect(q.pages).toContain("toStartOfInterval(timestamp, INTERVAL '1' HOUR)");
+    expect(q.pages).not.toContain("INTERVAL '1' DAY");
+    expect(q.pages).toContain("timestamp >= '2026-12-15T16:00:00Z'");
+    expect(q.daily).toContain("timestamp >= '2026-12-14T16:00:00Z'");
+  });
+  it('accepts 1 from the request', () => {
+    expect(parseFilters(new URLSearchParams('days=1')).days).toBe(1);
   });
 });
 

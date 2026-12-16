@@ -4,7 +4,13 @@
  * which only renders. Days are UTC. Every number is a count of events (sampling already weighted),
  * not of people: Houser has no visitor id (D35, D71).
  */
-import { QUERY_NAMES, windowDays, type MetricsFilters, type QueryName } from './metrics-sql';
+import {
+  QUERY_NAMES,
+  isHourly,
+  windowDays,
+  type MetricsFilters,
+  type QueryName,
+} from './metrics-sql';
 
 export type Row = Record<string, unknown>;
 export type QueryRows = Record<QueryName, readonly Row[]>;
@@ -39,6 +45,8 @@ export interface Ranked {
 
 export interface MetricsModel {
   days: number;
+  /** `hour` for the last 24 hours: then `dates` are UTC hours (`YYYY-MM-DDTHH`). */
+  granularity: 'day' | 'hour';
   filters: MetricsFilters;
   generatedAt: string;
   dates: string[];
@@ -99,17 +107,22 @@ export const num = (v: unknown): number => {
 export const str = (v: unknown): string => (typeof v === 'string' ? v : v == null ? '' : String(v));
 /** `2026-12-16 00:00:00` (or an ISO string) → `2026-12-16`. */
 export const dayOf = (v: unknown): string => str(v).slice(0, 10);
+/** `2026-12-16 14:00:00` (or an ISO string) → `2026-12-16T14`, the hourly slot key. */
+export const hourOf = (v: unknown): string => str(v).replace(' ', 'T').slice(0, 13);
 
 const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
 const rate = (part: number, whole: number): number | null => (whole > 0 ? part / whole : null);
 const pct = (r: number | null) => (r === null ? '–' : `${Math.round(r * 100)}%`);
 
-/** Per-day totals of rows matching `pick`, aligned to `dates` (missing days are 0). */
+/**
+ * Per-slot totals of rows matching `pick`, aligned to `dates` (missing slots are 0). Rows have
+ * their `day` already turned into a slot key by `buildModel`.
+ */
 function perDay(rows: readonly Row[], dates: readonly string[], pick: (r: Row) => boolean) {
   const at = new Map(dates.map((d, i) => [d, i]));
   const out = dates.map(() => 0);
   for (const r of rows) {
-    const i = at.get(dayOf(r['day']));
+    const i = at.get(str(r['day']));
     if (i !== undefined && pick(r)) out[i] = (out[i] ?? 0) + num(r['n']);
   }
   return out;
@@ -227,7 +240,15 @@ export function buildModel(
   filters: MetricsFilters,
   now: Date,
 ): MetricsModel {
-  const q = Object.fromEntries(QUERY_NAMES.map((n) => [n, rows[n] ?? []])) as QueryRows;
+  const hourly = isHourly(filters.days);
+  const slotOf = hourly ? hourOf : dayOf;
+  // One slot key per row (`YYYY-MM-DD` or `YYYY-MM-DDTHH`), so per-slot sums are plain lookups.
+  const q = Object.fromEntries(
+    QUERY_NAMES.map((n) => [
+      n,
+      (rows[n] ?? []).map((r) => ('day' in r ? { ...r, day: slotOf(r['day']) } : r)),
+    ]),
+  ) as unknown as QueryRows;
   const { current: dates, span } = windowDays(filters.days, now);
   const previousDates = span.slice(0, span.length - dates.length);
   const previousComplete = previousDates.length === dates.length;
@@ -404,6 +425,7 @@ export function buildModel(
 
   return {
     days: filters.days,
+    granularity: hourly ? 'hour' : 'day',
     filters,
     generatedAt: now.toISOString(),
     dates,

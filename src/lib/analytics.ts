@@ -9,8 +9,8 @@
  * server adds a coarse country and a device class. Retention (D7) comes from the progress store
  * (W2-07), which exists for the product anyway: `DailyGame` derives "days since this device first
  * played" from it locally and passes only a coarse bucket (`0`, `1`, `2-6`, `7-29`, `30+`) as a
- * prop of `game_start`. This module never reads that store or any other storage, so the bucket is
- * the caller's to compute; there is no visitor id and no date (ePrivacy, D35).
+ * prop of `game_start`. This module never reads that store (only the internal flag above), so the
+ * bucket is the caller's to compute; there is no visitor id and no date (ePrivacy, D35).
  */
 import type { ContextProps, EventName, EventProps } from '../core/analytics-event';
 

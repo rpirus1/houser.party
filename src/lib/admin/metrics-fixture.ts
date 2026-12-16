@@ -37,7 +37,8 @@ const SUBGENRES = [
 export function fixtureRows(f: MetricsFilters, now: Date): QueryRows {
   const r = rng(f.days * 31 + (f.bots ? 7 : 0) + (f.mine ? 3 : 0));
   const { current, span } = windowDays(f.days, now);
-  const day = (d: string) => `${d} 00:00:00`;
+  // Rows carry the bucket as Analytics Engine writes it: `2026-12-16 00:00:00` or `… 14:00:00`.
+  const day = (d: string) => (d.length === 13 ? `${d.replace('T', ' ')}:00:00` : `${d} 00:00:00`);
   const grow = (i: number, len: number) => 0.6 + (0.8 * i) / Math.max(1, len - 1);
 
   const daily: Row[] = [];

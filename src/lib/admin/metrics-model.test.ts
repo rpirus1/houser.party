@@ -195,4 +195,39 @@ describe('buildModel', () => {
       expect(m.learning.confusions.length).toBeGreaterThan(0);
     }
   });
+
+  it('24 hours: hourly slots, rows matched by their hour', () => {
+    const m = buildModel(
+      {
+        ...empty,
+        daily: [
+          { day: '2026-12-16 15:00:00', event: 'page_view', first: 0, n: 4 },
+          { day: '2026-12-16 09:00:00', event: 'page_view', first: 0, n: 3 },
+          // The previous 24 hours.
+          { day: '2026-12-15 10:00:00', event: 'page_view', first: 0, n: 2 },
+        ],
+        pages: [{ day: '2026-12-16 15:00:00', key: '/', n: 4 }],
+      },
+      { days: 1, bots: false, mine: false },
+      NOW,
+    );
+    expect(m.granularity).toBe('hour');
+    expect(m.dates).toHaveLength(24);
+    expect(m.dates.at(-1)).toBe('2026-12-16T15');
+    const views = m.kpis.find((k) => k.id === 'views');
+    expect(views).toMatchObject({ value: 7, previous: 2 });
+    expect(views?.trend.at(-1)).toBe(4);
+    expect(m.traffic.pages[0]?.values.at(-1)).toBe(4);
+    expect(m.previousComplete).toBe(true);
+  });
+
+  it('days stay days', () => {
+    expect(buildModel(empty, F, NOW).granularity).toBe('day');
+    const fx = buildModel(
+      fixtureRows({ days: 1, bots: false, mine: false }, NOW),
+      { ...F, days: 1 },
+      NOW,
+    );
+    expect(fx.kpis[0]?.value).toBeGreaterThan(0);
+  });
 });

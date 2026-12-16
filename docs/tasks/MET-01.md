@@ -35,3 +35,8 @@ Files: `src/pages/admin/metrics/`, `src/islands/admin/MetricsDashboard.tsx`,
 - [x] Works on a phone (375 px: no sideways scroll).
 - [x] Queries checked against the live dataset through a remote dev binding (16 Dec).
 - [ ] Bot, source, streak and pick panels fill up only after PR 1 is deployed.
+
+## Follow-up: 24-hour range (D73)
+
+- [x] "24 hours" next to 7 / 30 / 90 days: rolling, hourly, local time, previous 24 hours as the comparison.
+- [x] Hourly query checked on the live dataset; unit tests for the window, the queries and the model.

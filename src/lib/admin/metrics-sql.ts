@@ -13,7 +13,8 @@
  * Column layout: `docs/analytics.md` (blob1 path … blob15 internal).
  */
 
-export const RANGES = [7, 30, 90] as const;
+/** `1` is the last 24 hours, drawn by the hour; the others are whole UTC days. */
+export const RANGES = [1, 7, 30, 90] as const;
 export type RangeDays = (typeof RANGES)[number];
 
 /** Analytics Engine keeps rows for three months; a previous period past that is incomplete. */
@@ -58,11 +59,27 @@ const DAY_MS = 86_400_000;
 /** `YYYY-MM-DD` of a UTC date. */
 export const isoDay = (d: Date): string => d.toISOString().slice(0, 10);
 
+const HOUR_MS = 3_600_000;
+
+/** `YYYY-MM-DDTHH` of a UTC hour: the slot key of the 24-hour range. */
+export const isoHour = (d: Date): string => d.toISOString().slice(0, 13);
+
+/** Whether a range is drawn by the hour (the last 24 hours) or by the day. */
+export const isHourly = (days: RangeDays): boolean => days === 1;
+
 /**
- * The UTC days shown, oldest first, ending today. `span` days back covers the previous period too,
- * capped at what Analytics Engine keeps.
+ * The slots shown, oldest first, ending now: UTC days (`YYYY-MM-DD`), or for the 24-hour range the
+ * last 24 UTC hours (`YYYY-MM-DDTHH`, the current hour included, so it is rolling). `span` covers
+ * the previous period too, capped at what Analytics Engine keeps.
  */
 export function windowDays(days: RangeDays, now: Date): { current: string[]; span: string[] } {
+  if (isHourly(days)) {
+    const hourMs = Math.floor(now.getTime() / HOUR_MS) * HOUR_MS;
+    const span = Array.from({ length: 48 }, (_, i) =>
+      isoHour(new Date(hourMs - (47 - i) * HOUR_MS)),
+    );
+    return { current: span.slice(-24), span };
+  }
   const spanLength = Math.min(days * 2, RETENTION_DAYS);
   const todayMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
   const span = Array.from({ length: spanLength }, (_, i) =>
@@ -71,7 +88,12 @@ export function windowDays(days: RangeDays, now: Date): { current: string[]; spa
   return { current: span.slice(-days), span };
 }
 
-const DAY = `toStartOfInterval(timestamp, INTERVAL '1' DAY)`;
+/** The ISO time a slot starts at, for a `timestamp >=` bound. */
+export const slotStart = (slot: string | undefined): string =>
+  slot && slot.length === 13 ? `${slot}:00:00Z` : `${slot ?? ''}T00:00:00Z`;
+
+const DAY_BUCKET = `toStartOfInterval(timestamp, INTERVAL '1' DAY)`;
+const HOUR = `toStartOfInterval(timestamp, INTERVAL '1' HOUR)`;
 const N = 'sum(sampleInterval)';
 
 /** The dataset as the binding names it. */
@@ -84,7 +106,9 @@ export function buildQueries(
   table: string = TABLE,
 ): Record<QueryName, string> {
   const { current, span } = windowDays(f.days, now);
-  const since = (day: string | undefined) => `timestamp >= '${day}T00:00:00Z'`;
+  const since = (slot: string | undefined) => `timestamp >= '${slotStart(slot)}'`;
+  // The time bucket every per-slot query groups by (still called `day` in the rows).
+  const DAY = isHourly(f.days) ? HOUR : DAY_BUCKET;
   // Own visits: the MET-01 flag, and any admin page (Ruslan's, also from before the flag existed).
   const who = [
     f.bots ? '' : ` AND blob7 != 'bot'`,
