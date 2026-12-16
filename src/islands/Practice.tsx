@@ -26,7 +26,7 @@ import {
   type PracticeSubgenre,
   type PracticeTrack,
 } from '../core/practice';
-import { isLiked } from '../core/progress';
+import { daysSinceFirstPlay, firstPlayBucket, isLiked } from '../core/progress';
 import type { Dna } from '../core/types';
 import { track } from '../lib/analytics';
 import { play, prefetch, stop } from '../lib/audio';
@@ -284,6 +284,10 @@ function Session({
       correct: s.last.correct,
       hint_used: s.last.hintUsed,
       subgenre: s.last.answer,
+      picked: s.last.picked,
+      days_since_first_play: firstPlayBucket(
+        daysSinceFirstPlay(progress().state.get(), localDate()),
+      ),
     });
   }, [s.answered, s.last]);
 

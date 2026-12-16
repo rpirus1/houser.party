@@ -13,6 +13,7 @@ import {
   recordDay,
   recordPracticeRound,
   streak,
+  streakBucket,
   unlike,
   type DnaLookup,
   type RoundRecord,
@@ -363,5 +364,24 @@ describe('parseProgress: versions, migration, corrupt data', () => {
     });
     expect(r.status).toBe('ok');
     expect(Object.keys(r.state.days)).toHaveLength(MAX_DAYS);
+  });
+});
+
+describe('streakBucket (MET-01)', () => {
+  it('maps a current streak to a coarse bucket', () => {
+    expect([0, 1, 2, 3, 6, 7, 13, 14, 29, 30, 365].map(streakBucket)).toEqual([
+      '1',
+      '1',
+      '2',
+      '3-6',
+      '3-6',
+      '7-13',
+      '7-13',
+      '14-29',
+      '14-29',
+      '30+',
+      '30+',
+    ]);
+    expect(streakBucket(Number.NaN)).toBe('1');
   });
 });

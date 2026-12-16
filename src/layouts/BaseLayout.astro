@@ -18,12 +18,20 @@ interface Props {
 const { title, description, canonical, noindex, image, imageAlt } = Astro.props;
 
 // The one inline script on content pages (D31, D35; must stay well under 1 KB, pwa.spec.ts checks):
-// registers the service worker once the page has loaded, and sends one `page_view` beacon (path
-// only, no query or hash, no cookie or storage) to /api/e. The beacon costs one Worker request per
-// page view against the 100k/day free plan. Production builds only; `astro dev` has neither.
+// registers the service worker once the page has loaded, and sends one `page_view` beacon to
+// /api/e: the path (no query or hash), the referrer's host only, the landing URL's utm_source, and
+// three flags sent only when true (automated browser, installed app, Ruslan's `houser:internal`
+// device flag, the one storage read). No cookie, nothing written (MET-01, D71). It mirrors
+// `contextProps()` in src/lib/analytics.ts; change both together. The beacon costs one Worker
+// request per page view against the 100k/day free plan. Production builds only.
 const inline =
   "'serviceWorker'in navigator&&addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'));" +
-  "navigator.sendBeacon?.('/api/e',JSON.stringify({e:'page_view',path:location.pathname}))";
+  "{let n=navigator,b={e:'page_view',path:location.pathname};try{" +
+  "let r=document.referrer,u=new URLSearchParams(location.search).get('utm_source');" +
+  'r&&(b.ref=new URL(r).host.slice(0,100));u&&(b.utm=u.slice(0,40));n.webdriver&&(b.wd=!0);' +
+  "(n.standalone||matchMedia('(display-mode: standalone)').matches)&&(b.app=!0);" +
+  "localStorage.getItem('houser:internal')=='1'&&(b.int=!0)}catch(x){}" +
+  "n.sendBeacon?.('/api/e',JSON.stringify(b))}";
 ---
 
 <!doctype html>
