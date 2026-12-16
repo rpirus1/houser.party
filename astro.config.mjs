@@ -1,6 +1,7 @@
 // @ts-check
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { env as processEnv } from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 
@@ -280,6 +281,11 @@ export default defineConfig({
     imageService: 'compile',
     // Prerender static pages in Node (not workerd) so build-time `process.env` and fs work (D22).
     prerenderEnvironment: 'node',
+    // The Analytics SQL binding (MET-01, D72) only exists remotely. Off by default so `astro dev`,
+    // `astro preview` and CI never reach the Cloudflare account (the metrics page then shows
+    // made-up numbers in dev). `HOUSER_REMOTE_BINDINGS=1 pnpm dev` reads the live dataset with
+    // your own wrangler login.
+    remoteBindings: processEnv.HOUSER_REMOTE_BINDINGS === '1',
   }),
 
   // No sessions: avoids the adapter's auto-provisioned KV namespace (D22).
@@ -287,5 +293,11 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    // Lets the admin route know, under `astro dev`, whether ANALYTICS_SQL can really run (MET-01).
+    define: {
+      'import.meta.env.HOUSER_REMOTE_BINDINGS': JSON.stringify(
+        processEnv.HOUSER_REMOTE_BINDINGS === '1' ? '1' : '',
+      ),
+    },
   },
 });

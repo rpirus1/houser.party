@@ -1,0 +1,17 @@
+---
+/**
+ * /admin/metrics/: product metrics from Workers Analytics Engine (MET-01, D72). Prerendered: the
+ * HTML holds no data; the island reads `/api/admin/metrics` behind the same Access check.
+ */
+import MetricsDashboard from '../../../islands/admin/MetricsDashboard';
+import AdminShell from '../_AdminShell.astro';
+---
+
+<AdminShell title="Metrics">
+  <h1 class="text-3xl font-bold">Metrics</h1>
+  <p class="mt-2 text-text-muted">
+    Page views, the daily game, returning players and what people learn, from Houser's own events.
+    Bots and your own visits are left out unless you switch them on.
+  </p>
+  <MetricsDashboard client:only="react" />
+</AdminShell>

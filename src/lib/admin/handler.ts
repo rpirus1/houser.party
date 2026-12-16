@@ -8,6 +8,7 @@
  *   GET /api/admin/flags/count     → { open }                                (the nav)
  *   POST /api/admin/flags/<track>/resolve → marks that track's open flags handled → { resolved }
  *   GET /api/admin/previews?ids=…   → previews of any Deezer/iTunes id (the public route: content only)
+ *   GET /api/admin/metrics?days=&bots=&mine=&fresh → the metrics dashboard model (MET-01, D72)
  *   GET /api/admin/status          → { email, branch, fallback, tokenExpires? }
  *   GET /api/admin/curate/_search?q=…         → Deezer hits for "Add a track"
  *   POST /api/admin/curate/<slug>             → { id, action, version? } → snapshot (+ rank / moved)
@@ -45,11 +46,12 @@ import {
 import { createCandidates, lookupSource, validateStart } from './candidates';
 import { createPublisher } from './publish';
 import { countOpenFlags, listOpenFlags, resolveTrackFlags, type TrackInfo } from './flags';
+import { MetricsError, loadMetrics, type MetricsDeps, type MetricsEnv } from './metrics';
 
 export const ADMIN_API = '/api/admin';
 
 /** The Worker's vars (`wrangler.jsonc`) and secrets (`ADMIN_EMAILS`, `GITHUB_TOKEN`: dashboard). */
-export interface AdminEnv {
+export interface AdminEnv extends MetricsEnv {
   ACCESS_TEAM_DOMAIN?: string;
   ACCESS_AUD?: string;
   /** A Worker secret: the allowed sign-in email(s), comma separated. Missing denies everything. */
@@ -75,6 +77,8 @@ export interface AdminDeps extends AccessDeps {
   loadTrackInfo?: () => Promise<(id: string) => TrackInfo | undefined>;
   /** `GET /api/admin/previews`: resolves any provider id (see `servePreviews`). */
   servePreviews?: (url: URL) => Promise<Response>;
+  /** Clock, memory cache and the dev-only fixture for `GET /api/admin/metrics`. */
+  metrics?: Pick<MetricsDeps, 'now' | 'cache' | 'fixture'>;
 }
 
 const JSON_HEADERS = {
@@ -122,6 +126,18 @@ export async function handleAdminRequest(
       status: 405,
       headers: { ...JSON_HEADERS, Allow: 'GET, POST' },
     });
+  }
+
+  // Metrics come from Analytics Engine: no GitHub either (MET-01).
+  if (rest === 'metrics') {
+    if (method !== 'GET') return json(405, { error: 'GET only' });
+    try {
+      const { model, cached, via } = await loadMetrics(url, env, deps.metrics);
+      return json(200, { ...model, cached, via });
+    } catch (e) {
+      if (e instanceof MetricsError) return json(e.status, { error: e.message });
+      return json(502, { error: 'Analytics could not be read. Try again in a minute.' });
+    }
   }
 
   // Flags live in D1: they need neither GitHub nor the curation branch.

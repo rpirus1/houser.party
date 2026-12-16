@@ -126,9 +126,18 @@ Cloudflare keeps Analytics Engine rows for 3 months.
    switched on in the dashboard with no code. Until then the inline `page_view` is the only
    page-view counter.
 
+## Dashboard
+
+`/admin/metrics/` (MET-01, D72) shows all of this as charts, behind the admin sign-in. It reads the
+dataset through the Analytics SQL binding, whose dialect differs from the queries below: the
+dataset is `events.analyticsEngine."houser_events"`, the sample column is `sampleInterval`, and a
+time bound is an ISO string (`timestamp >= '2026-12-01T00:00:00Z'`). Its queries are in
+`src/lib/admin/metrics-sql.ts`.
+
 ## Saved queries
 
-Written from the Analytics Engine SQL documentation and **not yet run against live data**. Change
+For the SQL HTTP API with a token. Written from the Analytics Engine SQL documentation and **not yet
+run against live data**; the dashboard's binding queries are. Change
 `'30'` to the window you want. Table name: `houser_events`.
 
 ### 1. Daily page views by path

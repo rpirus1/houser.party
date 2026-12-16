@@ -448,3 +448,42 @@ describe('GET /api/admin/previews', () => {
     expect(post.serve).not.toHaveBeenCalled();
   });
 });
+
+describe('GET /api/admin/metrics (MET-01)', () => {
+  const metricsCall = (init: RequestInit = {}, env: AdminEnv = ENV, signed = true) =>
+    (async () => {
+      const token = signed ? await sign(key, claims()) : undefined;
+      return call(`${HOST}/api/admin/metrics?days=7`, init, token, env);
+    })();
+
+  it('needs Access like every admin route', async () => {
+    expect((await metricsCall({}, ENV, false)).status).toBe(401);
+  });
+
+  it('GET only', async () => {
+    const res = await metricsCall({
+      method: 'POST',
+      body: '{}',
+      headers: { 'content-type': 'application/json' },
+    });
+    expect(res.status).toBe(405);
+  });
+
+  it('503 with a plain message when the Worker has no SQL binding', async () => {
+    const res = await metricsCall();
+    expect(res.status).toBe(503);
+    expect(((await res.json()) as { error: string }).error).toMatch(/ANALYTICS_SQL/);
+  });
+
+  it('answers the model from the binding, without needing GitHub', async () => {
+    const query = vi.fn(async () => ({ data: [] }));
+    const env: AdminEnv = { ...ENV, GITHUB_TOKEN: '', ANALYTICS_SQL: { query } };
+    const res = await metricsCall({}, env);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('cache-control')).toBe('no-store');
+    const body = (await res.json()) as { days: number; via: string; kpis: unknown[] };
+    expect(body.days).toBe(7);
+    expect(body.via).toBe('binding');
+    expect(body.kpis).toHaveLength(6);
+  });
+});

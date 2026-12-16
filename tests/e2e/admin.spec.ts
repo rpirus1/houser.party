@@ -1,6 +1,8 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
+import { fixtureRows } from '../../src/lib/admin/metrics-fixture';
+import { buildModel } from '../../src/lib/admin/metrics-model';
 
 /**
  * Admin panel (P-01a read side, P-01b writes and Publish). The Worker's `/api/admin/*` needs a Cloudflare Access token and
@@ -83,6 +85,59 @@ test.use({ serviceWorkers: 'block' });
 test.describe('admin shells', () => {
   test.beforeEach(({ browserName: _b }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium', 'chromium only');
+  });
+
+  test('/admin/metrics/ draws the dashboard, swaps a chart for its table, and refetches on a switch', async ({
+    page,
+  }) => {
+    await stubAdminApi(page);
+    const asked: string[] = [];
+    const now = new Date();
+    await page.route('**/api/admin/metrics**', (route) => {
+      const u = new URL(route.request().url());
+      asked.push(u.search);
+      const filters = {
+        days: Number(u.searchParams.get('days')) as 7 | 30 | 90,
+        bots: u.searchParams.get('bots') === '1',
+        mine: u.searchParams.get('mine') === '1',
+      };
+      return route.fulfill({
+        json: {
+          ...buildModel(fixtureRows(filters, now), filters, now),
+          cached: false,
+          via: 'fixture',
+        },
+      });
+    });
+    await page.goto('/admin/metrics/');
+    await expect(page.locator('.viz-tile')).toHaveCount(6);
+    await expect(page.getByRole('heading', { name: 'Daily game funnel' })).toBeVisible();
+    await expect(page.locator('.viz-plot svg').first()).toBeVisible();
+    expect(asked[0]).toBe('?days=30&bots=0&mine=0');
+
+    // Table view of the funnel: the same four steps as text.
+    const funnel = page.locator('.viz-card', { hasText: 'Started → shared' });
+    await funnel.getByRole('button', { name: 'Table' }).click();
+    await expect(funnel.getByRole('table')).toContainText('Answered round 1');
+
+    await page.getByLabel('Show bot traffic').check();
+    await expect.poll(() => asked.at(-1)).toBe('?days=30&bots=1&mine=0');
+    await page.getByRole('radio', { name: '7 days' }).click();
+    await expect.poll(() => asked.at(-1)).toBe('?days=7&bots=1&mine=0');
+    await expect(page.getByRole('heading', { name: 'Last 7 days' })).toBeVisible();
+
+    // The admin pages mark this browser as Ruslan's (MET-01).
+    expect(await page.evaluate(() => localStorage.getItem('houser:internal'))).toBe('1');
+  });
+
+  test('/admin/metrics/ says so when analytics cannot be read', async ({ page }) => {
+    await stubAdminApi(page);
+    await page.route('**/api/admin/metrics**', (route) =>
+      route.fulfill({ status: 503, json: { error: 'Analytics access is not configured.' } }),
+    );
+    await page.goto('/admin/metrics/');
+    await expect(page.getByRole('alert')).toContainText('Analytics access is not configured.');
+    await expect(page.getByRole('button', { name: 'Try again' }).last()).toBeVisible();
   });
 
   test('/admin/ lists the subgenres from the API, with links to their pages', async ({ page }) => {
