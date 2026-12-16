@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createDeezerProvider, parseDeezerExp } from './deezer';
 import { createItunesProvider } from './itunes';
 import {
+  MAX_CANDIDATES,
   MAX_IDS,
   cacheKey,
   cacheTtlSeconds,
@@ -10,7 +11,9 @@ import {
   layeredCache,
   parseId,
   parsePreviewIds,
+  previewIdsOf,
   resolvePreviews,
+  splitKnown,
   type CacheLike,
   type Preview,
   type PreviewProvider,
@@ -74,6 +77,34 @@ describe('parseId / parsePreviewIds', () => {
     if (!tooMany.ok) expect(tooMany.error).toContain('max');
     const ok = Array.from({ length: MAX_IDS }, (_, i) => `dz:${i + 1}`).join(',');
     expect(parsePreviewIds(ok).ok).toBe(true);
+  });
+
+  it('allows at most MAX_CANDIDATES ids in one fallback chain', () => {
+    expect(MAX_CANDIDATES).toBe(2);
+    expect(parsePreviewIds('dz:1|it:2').ok).toBe(true);
+    const long = parsePreviewIds('dz:1|it:2|dz:3');
+    expect(long.ok).toBe(false);
+    if (!long.ok) expect(long.error).toContain('fallbacks');
+  });
+});
+
+describe('known ids', () => {
+  it('collects the provider ids of tracks as cache keys', () => {
+    const ids = previewIdsOf([
+      { deezer_id: 1, itunes_id: 2 },
+      { deezer_id: 3 },
+      { itunes_id: 4 },
+      {},
+    ]);
+    expect([...ids].sort()).toEqual(['dz:1', 'dz:3', 'it:2', 'it:4']);
+  });
+
+  it('keeps an entry only when every candidate is known', () => {
+    const r = parsePreviewIds('dz:1,dz:1|it:2,dz:9,dz:1|it:9');
+    if (!r.ok) throw new Error(r.error);
+    const { known, unknown } = splitKnown(r.entries, new Set(['dz:1', 'it:2']));
+    expect(known.map((e) => e.key)).toEqual(['dz:1', 'dz:1|it:2']);
+    expect(unknown).toEqual(['dz:9', 'dz:1|it:9']);
   });
 });
 

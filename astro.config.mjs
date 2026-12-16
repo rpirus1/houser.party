@@ -1,5 +1,5 @@
 // @ts-check
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
@@ -11,6 +11,12 @@ import tailwindcss from '@tailwindcss/vite';
 import { AstroPWAIntegration } from '@vite-pwa/astro';
 
 import { curateDevPlugin } from './src/lib/curate/vite-plugin.ts';
+import {
+  CSP_PLACEHOLDER,
+  contentSecurityPolicy,
+  inlineHandlers,
+  inlineScriptHashes,
+} from './src/lib/csp.ts';
 import { isNoindexHtml } from './src/lib/seo.ts';
 import { siteUrl } from './src/lib/site-config.ts';
 
@@ -35,6 +41,46 @@ function curateDev() {
           entrypoint: './src/pages/dev/curate/_slug.astro',
         });
         updateConfig({ vite: { plugins: [curateDevPlugin()] } });
+      },
+    },
+  };
+}
+
+/**
+ * Content-Security-Policy header (SEC-01). After the build, hash every inline script in the built
+ * HTML and put the policy in place of the placeholder in `_headers`, so it is a real header that
+ * always matches the scripts Astro emitted. Fails the build if the placeholder is gone or a page
+ * has an inline event handler, which the policy would block.
+ *
+ * @returns {import('astro').AstroIntegration}
+ */
+function cspHeaders() {
+  return {
+    name: 'houser-csp-headers',
+    hooks: {
+      'astro:build:done': ({ dir, logger }) => {
+        const root = fileURLToPath(dir);
+        const hashes = new Set();
+        let pages = 0;
+        for (const file of readdirSync(root, { recursive: true, encoding: 'utf8' })) {
+          if (!file.endsWith('.html')) continue;
+          const html = readFileSync(join(root, file), 'utf8');
+          const handlers = inlineHandlers(html);
+          if (handlers.length > 0) {
+            throw new Error(
+              `${file}: inline event handler(s) ${handlers.join(', ')} would be blocked by the CSP`,
+            );
+          }
+          for (const h of inlineScriptHashes(html)) hashes.add(h);
+          pages++;
+        }
+        const headersFile = join(root, '_headers');
+        const headers = readFileSync(headersFile, 'utf8');
+        if (!headers.includes(CSP_PLACEHOLDER)) {
+          throw new Error(`_headers has no ${CSP_PLACEHOLDER} to replace`);
+        }
+        writeFileSync(headersFile, headers.replace(CSP_PLACEHOLDER, contentSecurityPolicy(hashes)));
+        logger.info(`CSP: ${hashes.size} inline script hash(es) from ${pages} pages`);
       },
     },
   };
@@ -201,7 +247,14 @@ export default defineConfig({
   // setting stays `'ignore'`: pages are built as `<path>/index.html`, which is what Cloudflare
   // serves with a slash.
   trailingSlash: 'ignore',
-  integrations: [react(), curateDev(), pwa, sitemapSource, sitemap({ filter: isIndexablePage })],
+  integrations: [
+    react(),
+    curateDev(),
+    pwa,
+    sitemapSource,
+    sitemap({ filter: isIndexablePage }),
+    cspHeaders(),
+  ],
 
   // Pages are static (prerendered). Only future `/api/*` routes opt in to SSR
   // with `export const prerender = false`; those run in the Worker.

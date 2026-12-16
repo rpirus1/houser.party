@@ -4,7 +4,8 @@
  * A comparison is a pair of subgenres, `a` and `b`; its page plays one track from each and
  * switches between them at the same position (D15).
  */
-import { SLUG_RE, type Comparison, type TrackFile } from './content-schema';
+import type { Comparison, TrackFile } from './content-schema';
+import { SLUG_RE } from './slug';
 import { previewKeyFor, topReferenceTracks } from './reference-tracks';
 
 export type Side = 'a' | 'b';

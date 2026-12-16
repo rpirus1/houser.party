@@ -32,6 +32,18 @@ interface Waiter {
 }
 
 /**
+ * The public `/api/previews` plays only tracks in the content. The admin panel also plays Deezer
+ * search hits, so its pages ask `/api/admin/previews`, which sits behind the Access check.
+ */
+export function defaultEndpoint(
+  pathname: string | undefined = globalThis.location?.pathname,
+): string {
+  return pathname === '/admin' || pathname?.startsWith('/admin/')
+    ? '/api/admin/previews'
+    : '/api/previews';
+}
+
+/**
  * Client side of `/api/previews`: a cache of resolved URLs plus request batching.
  *
  *  - `get(id)` resolves one entry now (joining any queued ids into the same request).
@@ -42,7 +54,7 @@ interface Waiter {
 export function createResolver(opts: ResolverOptions = {}) {
   const doFetch: FetchLike = opts.fetch ?? ((i, init) => fetch(i, init));
   const now = opts.now ?? Date.now;
-  const endpoint = opts.endpoint ?? '/api/previews';
+  const endpoint = opts.endpoint ?? defaultEndpoint();
   const delay = opts.prefetchDelayMs ?? PREFETCH_DELAY_MS;
   const margin = opts.freshMarginMs ?? FRESH_MARGIN_MS;
   const retryDelay = opts.retryDelayMs ?? RETRY_DELAY_MS;

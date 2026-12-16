@@ -7,6 +7,7 @@
  *   GET /api/admin/flags           → { flags } open "Wrong subgenre?" flags grouped by track (G-01)
  *   GET /api/admin/flags/count     → { open }                                (the nav)
  *   POST /api/admin/flags/<track>/resolve → marks that track's open flags handled → { resolved }
+ *   GET /api/admin/previews?ids=…   → previews of any Deezer/iTunes id (the public route: content only)
  *   GET /api/admin/status          → { email, branch, fallback, tokenExpires? }
  *   GET /api/admin/curate/_search?q=…         → Deezer hits for "Add a track"
  *   POST /api/admin/curate/<slug>             → { id, action, version? } → snapshot (+ rank / moved)
@@ -72,6 +73,8 @@ export interface AdminDeps extends AccessDeps {
   devBypass?: boolean;
   /** Title and artist for a flagged track id (from `content/tracks`); loaded only for the flags list. */
   loadTrackInfo?: () => Promise<(id: string) => TrackInfo | undefined>;
+  /** `GET /api/admin/previews`: resolves any provider id (see `servePreviews`). */
+  servePreviews?: (url: URL) => Promise<Response>;
 }
 
 const JSON_HEADERS = {
@@ -108,6 +111,12 @@ export async function handleAdminRequest(
   const url = new URL(request.url);
   const rest = url.pathname.slice(ADMIN_API.length).replace(/^\/+|\/+$/g, '');
   const method = request.method;
+
+  // Previews of any track, Deezer search hits included; the public route plays only content ids.
+  if (rest === 'previews') {
+    if (method !== 'GET') return json(405, { error: 'GET only' });
+    return deps.servePreviews ? deps.servePreviews(url) : json(404, { error: 'Not found' });
+  }
   if (method !== 'GET' && method !== 'POST') {
     return new Response(JSON.stringify({ error: 'method not allowed' }), {
       status: 405,

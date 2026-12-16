@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { env } from 'cloudflare:workers';
 import { handleAdminRequest, type AdminEnv } from '../../../lib/admin/handler';
+import { servePreviews } from '../../../lib/previews-route';
 
 // SSR: runs in the Worker. The second exception to "static by default" besides the other /api/*
 // routes (P-01a, D59). Every request, any method, any path, is checked against the Cloudflare
@@ -28,6 +29,7 @@ export const ALL: APIRoute = ({ request }) => {
     // `import.meta.env.DEV` is true only under `astro dev`; every build replaces it with false,
     // so the Access check cannot be skipped on a deployed Worker.
     devBypass: import.meta.env.DEV,
+    servePreviews: (url) => servePreviews(url),
     loadTrackInfo: async () => {
       const tracks = await trackInfo();
       return (id) => tracks.get(id);

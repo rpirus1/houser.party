@@ -417,3 +417,34 @@ describe('flags', () => {
     expect((await run('flags', {}, { token: false, env, devBypass: true })).status).toBe(200);
   });
 });
+
+describe('GET /api/admin/previews', () => {
+  const previews = (url: string, token?: string, method = 'GET') => {
+    const serve = vi.fn(async (u: URL) => new Response(`served ${u.searchParams.get('ids')}`));
+    const headers = new Headers();
+    if (token) headers.set('Cf-Access-Jwt-Assertion', token);
+    const res = handleAdminRequest(new Request(url, { method, headers }), ENV, {
+      fetch: fetchMock as unknown as typeof fetch,
+      now: () => NOW,
+      servePreviews: serve,
+    });
+    return { res, serve };
+  };
+
+  it('needs the Access token like every admin path', async () => {
+    const { res, serve } = previews(`${WORKERS_DEV}/api/admin/previews?ids=dz:1`);
+    expect((await res).status).toBe(401);
+    expect(serve).not.toHaveBeenCalled();
+  });
+
+  it('hands any id to servePreviews once signed in, and answers only GET', async () => {
+    const token = await sign(key, claims());
+    const ok = previews(`${HOST}/api/admin/previews?ids=dz:999`, token);
+    expect(await (await ok.res).text()).toBe('served dz:999');
+    expect(ok.serve).toHaveBeenCalledTimes(1);
+
+    const post = previews(`${HOST}/api/admin/previews?ids=dz:999`, token, 'POST');
+    expect((await post.res).status).toBe(405);
+    expect(post.serve).not.toHaveBeenCalled();
+  });
+});
