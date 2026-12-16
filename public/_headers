@@ -1,3 +1,15 @@
+# Security headers on every page and file (SEC-01). The build replaces the CSP placeholder with the
+# policy from src/lib/csp.ts, including the hashes of the inline scripts in the built HTML.
+# HSTS has no includeSubDomains yet: a mail subdomain is still planned (BRIEF, PLAN §1).
+/*
+  Content-Security-Policy: __CONTENT_SECURITY_POLICY__
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
 # Cloudflare Workers static assets (W2-09). The service worker and the manifest must always be
 # revalidated, or a stale sw.js delays updates.
 /sw.js

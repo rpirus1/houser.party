@@ -3,10 +3,11 @@
  * Shared by `src/content.config.ts` (Astro collections) and `scripts/validate-content.ts`.
  */
 import { z } from 'astro/zod';
+import { SLUG_RE } from './slug';
+
+export { SLUG_RE };
 
 // ---------------------------------------------------------------- primitives
-
-export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const slugSchema = z
   .string()

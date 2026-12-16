@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Preview } from '../preview-provider';
-import { createResolver, PreviewError } from './resolver';
+import { createResolver, defaultEndpoint, PreviewError } from './resolver';
 
 const NOW = 1_000_000;
 const preview = (id: string, expiresIn = 600_000): Preview => ({
@@ -158,5 +158,15 @@ describe('createResolver', () => {
     r.prefetch(['dz:1']);
     await vi.advanceTimersByTimeAsync(60);
     expect(r.peek('dz:1')).toBeUndefined();
+  });
+});
+
+describe('defaultEndpoint', () => {
+  it('sends admin pages to the Access-protected route and everything else to the public one', () => {
+    expect(defaultEndpoint('/admin')).toBe('/api/admin/previews');
+    expect(defaultEndpoint('/admin/deep-house/')).toBe('/api/admin/previews');
+    expect(defaultEndpoint('/daily/')).toBe('/api/previews');
+    expect(defaultEndpoint('/administer/')).toBe('/api/previews');
+    expect(defaultEndpoint(undefined)).toBe('/api/previews');
   });
 });

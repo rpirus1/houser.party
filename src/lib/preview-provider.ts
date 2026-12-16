@@ -35,6 +35,8 @@ export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>
 export const PREVIEW_SECONDS = 30;
 /** Max entries in one `/api/previews` call (PLAN C15: 1 request per game or compare page). */
 export const MAX_IDS = 10;
+/** Max ids in one `a|b` fallback chain. Content keys have at most two (Deezer, then iTunes). */
+export const MAX_CANDIDATES = 2;
 /** Upper bound for how long we cache a resolved preview. */
 export const MAX_CACHE_TTL_S = 600;
 /** Never serve or cache a URL with less than this left (3 min), so a client can start a track and play its 30 s. */
@@ -83,7 +85,10 @@ export function parsePreviewIds(raw: string | null | undefined): ParseResult {
     const key = part.trim();
     if (!key || seen.has(key)) continue;
     const candidates: ParsedId[] = [];
-    for (const piece of key.split('|')) {
+    const pieces = key.split('|');
+    if (pieces.length > MAX_CANDIDATES)
+      return { ok: false, error: `Too many fallbacks in "${key}" (max ${MAX_CANDIDATES})` };
+    for (const piece of pieces) {
       const parsed = parseId(piece);
       if (!parsed)
         return { ok: false, error: `Invalid id "${piece}" (expected dz:<number> or it:<number>)` };
@@ -95,6 +100,36 @@ export function parsePreviewIds(raw: string | null | undefined): ParseResult {
   if (entries.length === 0) return { ok: false, error: 'Missing ids' };
   if (entries.length > MAX_IDS) return { ok: false, error: `Too many ids (max ${MAX_IDS})` };
   return { ok: true, entries };
+}
+
+/** The provider ids of a set of tracks, as cache keys (`dz:1`, `it:2`). */
+export function previewIdsOf(
+  tracks: Iterable<{ deezer_id?: number | undefined; itunes_id?: number | undefined }>,
+): Set<string> {
+  const ids = new Set<string>();
+  for (const t of tracks) {
+    if (t.deezer_id) ids.add(`dz:${t.deezer_id}`);
+    if (t.itunes_id) ids.add(`it:${t.itunes_id}`);
+  }
+  return ids;
+}
+
+/**
+ * Splits parsed entries into those whose every candidate is a known id and the keys of the rest.
+ * The public route resolves only ids of tracks in the site's content, so a script cannot use it
+ * to look up arbitrary tracks (and spend the Deezer and iTunes rate limits) through the Worker.
+ */
+export function splitKnown(
+  entries: PreviewRequest[],
+  known: ReadonlySet<string>,
+): { known: PreviewRequest[]; unknown: string[] } {
+  const ok: PreviewRequest[] = [];
+  const unknown: string[] = [];
+  for (const e of entries) {
+    if (e.candidates.every((c) => known.has(cacheKey(c)))) ok.push(e);
+    else unknown.push(e.key);
+  }
+  return { known: ok, unknown };
 }
 
 // ------------------------------------------------------------------- caching
