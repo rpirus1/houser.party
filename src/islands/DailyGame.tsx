@@ -20,7 +20,14 @@
  */
 import { useEffect, useReducer, useRef, useState, type RefObject } from 'react';
 import type { DailyGame as Game } from '../core/game';
-import { daysSinceFirstPlay, firstPlayBucket, isLiked, recordDay, streak } from '../core/progress';
+import {
+  daysSinceFirstPlay,
+  firstPlayBucket,
+  isLiked,
+  recordDay,
+  streak,
+  streakBucket,
+} from '../core/progress';
 import { track } from '../lib/analytics';
 import { prefetch, play, stop } from '../lib/audio';
 import { localDate, isValidDate } from '../lib/game/date';
@@ -278,6 +285,9 @@ function Playing({
       const days = daysSinceFirstPlay(progress().state.get(), localDate());
       track('game_start', { days_since_first_play: firstPlayBucket(days) });
     }
+    // Same coarse bucket on each answer and on the result, so accuracy can be read by how long
+    // a device has been playing (MET-01). Computed once per effect run, from the device only.
+    const cohort = firstPlayBucket(daysSinceFirstPlay(progress().state.get(), localDate()));
     for (; done.rounds < s.results.length; done.rounds++) {
       const result = s.results[done.rounds];
       const played = game.rounds[done.rounds];
@@ -288,13 +298,23 @@ function Playing({
         correct: result.correct,
         hint_used: result.hintUsed,
         subgenre: played.answer,
+        picked: result.picked,
+        days_since_first_play: cohort,
       });
     }
     if (s.phase === 'done' && !done.complete) {
       done.complete = true;
-      track('game_complete', { score: score(s.results), hints: hintsUsed(s.results) });
+      // The streak the result screen shows: this game's day counted, even before it is stored.
+      const withGame = recordDay(progress().state.get(), game.date, toRecords(game, s.results));
+      const run = streak(withGame, game.date).current;
+      track('game_complete', {
+        score: score(s.results),
+        hints: hintsUsed(s.results),
+        days_since_first_play: cohort,
+        streak: streakBucket(run),
+      });
     }
-  }, [s.phase, s.results, game.rounds]);
+  }, [s.phase, s.results, game]);
 
   // Record the finished game once. A restored day is already stored.
   const recorded = useRef(restored.current !== null);

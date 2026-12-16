@@ -10,9 +10,19 @@
  * Data point layout (documented for queries in `docs/analytics.md`):
  *
  *   indexes[0] = event name
- *   blobs      = [path, subgenre, difficulty, country, device, cohort]   (always 6, '' when not applicable)
+ *   blobs      = [path, subgenre, difficulty, country, device, cohort,            (W2-10, W2-07)
+ *                 agent, bot_reason, source, source_site, campaign, display,     (MET-01, D71)
+ *                 picked, streak, internal]
+ *                (always 15, '' when not applicable; new columns go at the end only)
  *   doubles    = [round, correct, score, hint_used]              (always 4, 0 when not applicable)
  */
+import {
+  classifySource,
+  isBotUserAgent,
+  isDatacenterAsn,
+  normaliseCampaign,
+  type BotReason,
+} from './traffic';
 
 export const EVENT_NAMES = [
   'page_view',
@@ -42,6 +52,13 @@ export type ShareMethod = (typeof SHARE_METHODS)[number];
 export const FIRST_PLAY_BUCKETS = ['0', '1', '2-6', '7-29', '30+'] as const;
 export type EventFirstPlayBucket = (typeof FIRST_PLAY_BUCKETS)[number];
 
+/**
+ * Coarse current-streak bucket sent with `game_complete` (MET-01, D71), counted after today's game.
+ * Like the first-play bucket it is derived on the device; the dates never leave it.
+ */
+export const STREAK_BUCKETS = ['1', '2', '3-6', '7-13', '14-29', '30+'] as const;
+export type EventStreakBucket = (typeof STREAK_BUCKETS)[number];
+
 /** Largest body `/api/e` reads, in bytes. */
 export const MAX_BODY_BYTES = 1024;
 
@@ -51,9 +68,23 @@ const MAX_SCORE = 20;
 
 export type DeviceClass = 'mobile' | 'desktop';
 
+/**
+ * Facts about the browser that any event may carry (MET-01, D71). Lenient: a value of the wrong type
+ * is ignored, never a reason to drop the event.
+ *   wd   `navigator.webdriver` is true (an automated browser)
+ *   app  the installed app (display-mode standalone), not a browser tab
+ *   int  Ruslan's own device (set by opening /admin), hidden on the dashboard by default
+ */
+export interface ContextProps {
+  wd?: boolean;
+  app?: boolean;
+  int?: boolean;
+}
+
 /** What a client may send, per event. `path` is optional everywhere: the server stores '' without it. */
 export interface EventProps {
-  page_view: { path: string };
+  /** `ref`: the referrer's host only (never the URL); `utm`: the landing URL's `utm_source`. */
+  page_view: { path: string; ref?: string; utm?: string };
   game_start: { path?: string; days_since_first_play?: EventFirstPlayBucket };
   game_round: {
     path?: string;
@@ -63,14 +94,30 @@ export interface EventProps {
     hint_used: boolean;
     /** The subgenre slug the round was about (the right answer). */
     subgenre: string;
+    /** The subgenre the player chose (MET-01): with `subgenre`, a confusion pair. */
+    picked?: string;
+    days_since_first_play?: EventFirstPlayBucket;
   };
-  game_complete: { path?: string; score: number; hints: number };
+  game_complete: {
+    path?: string;
+    score: number;
+    hints: number;
+    days_since_first_play?: EventFirstPlayBucket;
+    streak?: EventStreakBucket;
+  };
   /** Wired by W2-03. `subgenre` holds the comparison slug (`a-vs-b`). */
   compare_play: { path?: string; subgenre: string };
   /** Wired by W2-06. `method` is stored in `blob3`. */
   share_tap: { path?: string; score?: number; method?: ShareMethod };
   /** `/practice` answer (W2-07). No round number or difficulty: practice has neither. */
-  practice_round: { path?: string; correct: boolean; hint_used: boolean; subgenre: string };
+  practice_round: {
+    path?: string;
+    correct: boolean;
+    hint_used: boolean;
+    subgenre: string;
+    picked?: string;
+    days_since_first_play?: EventFirstPlayBucket;
+  };
   /** Home listening strip (H-01): the sound toggle was switched on. */
   home_sound_on: { path?: string };
   /** Home listening strip (H-01): a subgenre's #1 track started. `subgenre` is its slug. */
@@ -80,7 +127,7 @@ export interface EventProps {
 }
 
 /** The wire format: `{ e: <event name>, ...props }`. */
-export type WireEvent<E extends EventName = EventName> = { e: E } & EventProps[E];
+export type WireEvent<E extends EventName = EventName> = { e: E } & EventProps[E] & ContextProps;
 
 export interface DataPoint {
   indexes: [EventName];
@@ -91,6 +138,15 @@ export interface DataPoint {
     country: string,
     device: string,
     cohort: string,
+    agent: string,
+    botReason: string,
+    source: string,
+    sourceSite: string,
+    campaign: string,
+    display: string,
+    picked: string,
+    streak: string,
+    internal: string,
   ];
   doubles: [round: number, correct: number, score: number, hint_used: number];
 }
@@ -102,6 +158,12 @@ export interface Context {
   /** Two-letter country from `request.cf.country`, or undefined. */
   country?: string | undefined;
   device: DeviceClass;
+  /** The user agent says it is a bot (`isBotUserAgent`); the string itself is not passed. */
+  uaBot?: boolean;
+  /** Cloudflare's network number is a cloud provider's (`isDatacenterAsn`). */
+  datacenter?: boolean;
+  /** Host the site was requested on, to tell a click inside Houser from an outside referrer. */
+  host?: string;
 }
 
 // ----------------------------------------------------------------------------- primitives
@@ -147,6 +209,8 @@ export function deviceClass(userAgent: string | null | undefined): DeviceClass {
 
 interface Fields {
   path?: string;
+  picked?: string;
+  streak?: string;
   subgenre?: string;
   labelled?: string;
   suggested?: string;
@@ -170,6 +234,15 @@ const optional =
 
 const pathProp = (raw: unknown) => normalisePath(raw);
 const slugProp = (raw: unknown) => (typeof raw === 'string' && SLUG.test(raw) ? raw : null);
+const firstPlayProp = (r: unknown) =>
+  typeof r === 'string' && (FIRST_PLAY_BUCKETS as readonly string[]).includes(r) ? r : null;
+const streakProp = (r: unknown) =>
+  typeof r === 'string' && (STREAK_BUCKETS as readonly string[]).includes(r) ? r : null;
+
+/** Props every event may carry; parsed leniently by `contextOf`, never a reason to reject. */
+const CONTEXT_KEYS = ['wd', 'app', 'int'] as const;
+/** page_view only, also lenient: an odd referrer or campaign tag must not lose a page view. */
+const SOURCE_KEYS = ['ref', 'utm'] as const;
 
 const SCHEMAS: Record<EventName, { required: Schema; optional: Schema }> = {
   page_view: { required: { path: pathProp }, optional: {} },
@@ -177,8 +250,7 @@ const SCHEMAS: Record<EventName, { required: Schema; optional: Schema }> = {
     required: {},
     optional: {
       path: pathProp,
-      days_since_first_play: (r) =>
-        typeof r === 'string' && (FIRST_PLAY_BUCKETS as readonly string[]).includes(r) ? r : null,
+      days_since_first_play: firstPlayProp,
     },
   },
   game_round: {
@@ -190,16 +262,16 @@ const SCHEMAS: Record<EventName, { required: Schema; optional: Schema }> = {
       hint_used: bool,
       subgenre: slugProp,
     },
-    optional: { path: pathProp },
+    optional: { path: pathProp, picked: slugProp, days_since_first_play: firstPlayProp },
   },
   game_complete: {
     required: { score: (r) => clampInt(r, 0, MAX_SCORE), hints: (r) => clampInt(r, 0, MAX_SCORE) },
-    optional: { path: pathProp },
+    optional: { path: pathProp, days_since_first_play: firstPlayProp, streak: streakProp },
   },
   compare_play: { required: { subgenre: slugProp }, optional: { path: pathProp } },
   practice_round: {
     required: { correct: bool, hint_used: bool, subgenre: slugProp },
-    optional: { path: pathProp },
+    optional: { path: pathProp, picked: slugProp, days_since_first_play: firstPlayProp },
   },
   home_sound_on: { required: {}, optional: { path: pathProp } },
   home_listen: { required: { subgenre: slugProp }, optional: { path: pathProp } },
@@ -234,7 +306,13 @@ function validate(
   if (!isEventName(event)) return { ok: false, error: 'unknown event' };
   const schema = SCHEMAS[event];
 
-  const allowed = new Set(['e', ...Object.keys(schema.required), ...Object.keys(schema.optional)]);
+  const allowed = new Set<string>([
+    'e',
+    ...Object.keys(schema.required),
+    ...Object.keys(schema.optional),
+    ...CONTEXT_KEYS,
+    ...(event === 'page_view' ? SOURCE_KEYS : []),
+  ]);
   for (const key of Object.keys(value)) {
     if (!allowed.has(key)) return { ok: false, error: `unexpected prop: ${key}` };
   }
@@ -253,6 +331,34 @@ function validate(
   return { ok: true, event, f: out as Fields };
 }
 
+interface Extras {
+  webdriver: boolean;
+  app: boolean;
+  internal: boolean;
+  ref: string | null;
+  utm: string;
+}
+
+/** The lenient props: wrong types are ignored. Only called after `validate` accepted the object. */
+function extrasOf(value: Obj): Extras {
+  const ref = value['ref'];
+  return {
+    webdriver: value['wd'] === true,
+    app: value['app'] === true,
+    internal: value['int'] === true,
+    ref: typeof ref === 'string' ? ref.slice(0, 253) : null,
+    utm: normaliseCampaign(value['utm']),
+  };
+}
+
+/** Most certain first: the browser says so, it is automated, it runs in a cloud network. */
+function botReasonOf(ctx: Context, webdriver: boolean): BotReason | null {
+  if (ctx.uaBot) return 'ua';
+  if (webdriver) return 'webdriver';
+  if (ctx.datacenter) return 'datacenter';
+  return null;
+}
+
 /** Decode a request body (already size-checked) and build the data point to write. */
 export function parseEvent(body: string, ctx: Context): Parsed {
   if (byteLength(body) > MAX_BODY_BYTES) {
@@ -267,6 +373,9 @@ export function parseEvent(body: string, ctx: Context): Parsed {
   const v = validate(json);
   if (!v.ok) return v;
   const f = v.f;
+  const x = extrasOf(json as Obj);
+  const bot = botReasonOf(ctx, x.webdriver);
+  const source = v.event === 'page_view' ? classifySource(x.ref, ctx.host ?? '') : null;
   return {
     ok: true,
     point: {
@@ -279,9 +388,22 @@ export function parseEvent(body: string, ctx: Context): Parsed {
         f.difficulty ?? f.method ?? f.source ?? '',
         normaliseCountry(ctx.country),
         ctx.device,
-        // game_start: the coarse days-since-first-play bucket (W2-07); '' elsewhere.
+        // game_start, game_round, practice_round, game_complete: the coarse days-since-first-play
+        // bucket (W2-07, MET-01); '' elsewhere.
         // track_flag: the player's pick (a slug or `other`).
         f.days_since_first_play ?? f.suggested ?? '',
+        bot ? 'bot' : 'human',
+        bot ?? '',
+        // page_view only: where the visit came from (a class, and a known site's short name).
+        source?.class ?? '',
+        source?.site ?? '',
+        v.event === 'page_view' ? x.utm : '',
+        x.app ? 'app' : 'browser',
+        // game_round / practice_round: the subgenre the player chose.
+        f.picked ?? '',
+        // game_complete: the coarse streak bucket, today included.
+        f.streak ?? '',
+        x.internal ? '1' : '',
       ],
       doubles: [
         f.round ?? 0,
@@ -309,6 +431,8 @@ export interface EventRequest {
   body: string | null;
   userAgent: string | null;
   country?: string | undefined;
+  /** Cloudflare's autonomous system number for the client network (`request.cf.asn`). */
+  asn?: number | undefined;
 }
 
 export type Decision =
@@ -346,6 +470,12 @@ export function handleEvent(req: EventRequest): Decision {
     return { status: 413, error: 'body too large' };
   }
 
-  const parsed = parseEvent(req.body, { country: req.country, device: deviceClass(req.userAgent) });
+  const parsed = parseEvent(req.body, {
+    country: req.country,
+    device: deviceClass(req.userAgent),
+    uaBot: isBotUserAgent(req.userAgent),
+    datacenter: isDatacenterAsn(req.asn),
+    host: req.host,
+  });
   return parsed.ok ? { status: 204, point: parsed.point } : { status: 400, error: parsed.error };
 }

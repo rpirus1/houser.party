@@ -227,7 +227,18 @@ test('sends one practice_round per answer with no ids', async ({ page }) => {
   await expect.poll(() => beacons.filter((b) => b.body['e'] === 'practice_round').length).toBe(2);
   const sent = beacons.map((b) => b.body).filter((b) => b['e'] === 'practice_round');
   for (const b of sent) {
-    expect(Object.keys(b).sort()).toEqual(['correct', 'e', 'hint_used', 'path', 'subgenre']);
+    // No ids: the answer, the pick and the coarse first-play bucket (MET-01); `wd` because
+    // Playwright's browser reports navigator.webdriver.
+    expect(Object.keys(b).sort()).toEqual([
+      'correct',
+      'days_since_first_play',
+      'e',
+      'hint_used',
+      'path',
+      'picked',
+      'subgenre',
+      'wd',
+    ]);
   }
   expect(beacons.some((b) => b.body['e'] === 'game_start')).toBe(false);
 });

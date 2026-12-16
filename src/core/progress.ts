@@ -17,7 +17,7 @@
  * Versions: **v1** (prototype shape) had no `likes`/`taste` and no `hint` on rounds. Unknown
  * versions and corrupt data reset to {@link EMPTY_PROGRESS} (never throw), see {@link parseProgress}.
  */
-import type { EventFirstPlayBucket } from './analytics-event';
+import type { EventFirstPlayBucket, EventStreakBucket } from './analytics-event';
 import { addDays, daysBetween } from './game';
 import {
   EMPTY_EAR_PROFILE,
@@ -222,6 +222,16 @@ export function firstPlayBucket(days: number): EventFirstPlayBucket {
   if (days < 2) return '1';
   if (days < 7) return '2-6';
   if (days < 30) return '7-29';
+  return '30+';
+}
+
+/** Coarse current-streak bucket sent with `game_complete` (MET-01, D71): no dates leave the device. */
+export function streakBucket(current: number): EventStreakBucket {
+  if (!(current >= 2)) return '1';
+  if (current < 3) return '2';
+  if (current < 7) return '3-6';
+  if (current < 14) return '7-13';
+  if (current < 30) return '14-29';
   return '30+';
 }
 

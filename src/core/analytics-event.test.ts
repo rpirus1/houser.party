@@ -10,6 +10,11 @@ import {
   type EventRequest,
 } from './analytics-event';
 
+/** The MET-01 columns (7–15) of an event from a person in a browser tab, not a page view. */
+const HUMAN = ['human', '', '', '', '', 'browser', '', '', ''];
+/** The same for a page view with no referrer: its source is `direct`. */
+const VIEW = ['human', '', 'direct', '', '', 'browser', '', '', ''];
+
 const ctx = { country: 'nl', device: 'desktop' } as const;
 const ok = (body: unknown) => parseEvent(JSON.stringify(body), ctx);
 
@@ -40,7 +45,7 @@ describe('valid events', () => {
       ok: true,
       point: {
         indexes: ['track_flag'],
-        blobs: ['/daily', 'deep-house', 'daily', 'NL', 'desktop', 'other'],
+        blobs: ['/daily', 'deep-house', 'daily', 'NL', 'desktop', 'other', ...HUMAN],
         doubles: [0, 0, 0, 0],
       },
     });
@@ -55,7 +60,7 @@ describe('valid events', () => {
       ok: true,
       point: {
         indexes: ['page_view'],
-        blobs: ['/subgenres/deep-house', '', '', 'NL', 'desktop', ''],
+        blobs: ['/subgenres/deep-house', '', '', 'NL', 'desktop', '', ...VIEW],
         doubles: [0, 0, 0, 0],
       },
     });
@@ -70,7 +75,10 @@ describe('valid events', () => {
     for (const bucket of ['0', '1', '2-6', '7-29', '30+']) {
       expect(ok({ e: 'game_start', path: '/daily', days_since_first_play: bucket })).toMatchObject({
         ok: true,
-        point: { blobs: ['/daily', '', '', 'NL', 'desktop', bucket], doubles: [0, 0, 0, 0] },
+        point: {
+          blobs: ['/daily', '', '', 'NL', 'desktop', bucket, ...HUMAN],
+          doubles: [0, 0, 0, 0],
+        },
       });
     }
   });
@@ -88,7 +96,7 @@ describe('valid events', () => {
         correct: true,
         hint_used: false,
         subgenre: 'deep-house',
-        days_since_first_play: '0',
+        days_since_first_play: '12',
       }),
     ).toMatchObject({ ok: false });
   });
@@ -106,7 +114,7 @@ describe('valid events', () => {
       ok: true,
       point: {
         indexes: ['practice_round'],
-        blobs: ['/practice', 'deep-house', '', 'NL', 'desktop', ''],
+        blobs: ['/practice', 'deep-house', '', 'NL', 'desktop', '', ...HUMAN],
         doubles: [0, 1, 0, 0],
       },
     });
@@ -139,7 +147,7 @@ describe('valid events', () => {
       ok: true,
       point: {
         indexes: ['game_round'],
-        blobs: ['/daily', 'afro-house', 'medium', 'NL', 'desktop', ''],
+        blobs: ['/daily', 'afro-house', 'medium', 'NL', 'desktop', '', ...HUMAN],
         doubles: [3, 0, 0, 1],
       },
     });
@@ -150,7 +158,7 @@ describe('valid events', () => {
       ok: true,
       point: {
         indexes: ['game_complete'],
-        blobs: ['/daily', '', '', 'NL', 'desktop', ''],
+        blobs: ['/daily', '', '', 'NL', 'desktop', '', ...HUMAN],
         doubles: [0, 0, 4, 2],
       },
     });
@@ -168,7 +176,7 @@ describe('valid events', () => {
     for (const method of ['web_share', 'clipboard', 'story']) {
       expect(ok({ e: 'share_tap', score: 4, method })).toMatchObject({
         ok: true,
-        point: { blobs: ['', '', method, 'NL', 'desktop', ''], doubles: [0, 0, 4, 0] },
+        point: { blobs: ['', '', method, 'NL', 'desktop', '', ...HUMAN], doubles: [0, 0, 4, 0] },
       });
     }
     expect(ok({ e: 'share_tap', method: 'carrier-pigeon' })).toMatchObject({ ok: false });
@@ -181,11 +189,11 @@ describe('valid events', () => {
   it('home_sound_on and home_listen (H-01) are accepted; home_listen needs a slug', () => {
     expect(ok({ e: 'home_sound_on', path: '/' })).toMatchObject({
       ok: true,
-      point: { indexes: ['home_sound_on'], blobs: ['/', '', '', 'NL', 'desktop', ''] },
+      point: { indexes: ['home_sound_on'], blobs: ['/', '', '', 'NL', 'desktop', '', ...HUMAN] },
     });
     expect(ok({ e: 'home_listen', path: '/', subgenre: 'deep-house' })).toMatchObject({
       ok: true,
-      point: { blobs: ['/', 'deep-house', '', 'NL', 'desktop', ''] },
+      point: { blobs: ['/', 'deep-house', '', 'NL', 'desktop', '', ...HUMAN] },
     });
     expect(ok({ e: 'home_listen' })).toMatchObject({ ok: false });
     expect(ok({ e: 'home_sound_on', subgenre: 'deep-house' })).toMatchObject({ ok: false });
@@ -208,7 +216,7 @@ describe('valid events', () => {
   it('a query string or fragment on the path is cut off, never stored', () => {
     expect(ok({ e: 'page_view', path: '/daily?date=2026-11-30&utm=x#top' })).toMatchObject({
       ok: true,
-      point: { blobs: ['/daily', '', '', 'NL', 'desktop', ''] },
+      point: { blobs: ['/daily', '', '', 'NL', 'desktop', '', ...VIEW] },
     });
   });
 });
@@ -290,9 +298,9 @@ describe('what is stored', () => {
     expect(r.status).toBe(204);
     if (r.status !== 204) return;
     expect(Object.keys(r.point).sort()).toEqual(['blobs', 'doubles', 'indexes']);
-    expect(r.point.blobs).toHaveLength(6);
+    expect(r.point.blobs).toHaveLength(15);
     expect(r.point.doubles).toHaveLength(4);
-    expect(r.point.blobs).toEqual(['/learn', '', '', 'SE', 'mobile', '']);
+    expect(r.point.blobs).toEqual(['/learn', '', '', 'SE', 'mobile', '', ...VIEW]);
     const flat = JSON.stringify(r.point);
     expect(flat).not.toContain('UNIQUE-UA-TOKEN');
     expect(flat).not.toContain('Mozilla');
@@ -372,5 +380,132 @@ describe('handleEvent (request policy)', () => {
     expect(handleEvent(request({ body: '{"e":"nope"}' })).status).toBe(400);
     expect(handleEvent(request({ body: '{"e":"page_view","path":"x"}' })).status).toBe(400);
     expect(handleEvent(request({ body: '' })).status).toBe(400);
+  });
+});
+
+describe('MET-01 columns (D71)', () => {
+  const host = 'houser.party';
+  const at = (body: unknown, extra: object = {}) =>
+    parseEvent(JSON.stringify(body), { country: 'NL', device: 'mobile', host, ...extra });
+  const blobs = (r: ReturnType<typeof parseEvent>) => (r.ok ? r.point.blobs : null);
+
+  it('labels a person in a browser tab as human by default', () => {
+    expect(blobs(at({ e: 'game_start' }))?.slice(6)).toEqual(HUMAN);
+  });
+
+  it('bot reasons, most certain first: user agent, then webdriver, then a cloud network', () => {
+    expect(
+      blobs(at({ e: 'game_start', wd: true }, { uaBot: true, datacenter: true }))?.slice(6, 8),
+    ).toEqual(['bot', 'ua']);
+    expect(blobs(at({ e: 'game_start', wd: true }, { datacenter: true }))?.slice(6, 8)).toEqual([
+      'bot',
+      'webdriver',
+    ]);
+    expect(blobs(at({ e: 'game_start' }, { datacenter: true }))?.slice(6, 8)).toEqual([
+      'bot',
+      'datacenter',
+    ]);
+  });
+
+  it('page_view: source class, known site name and campaign; the referrer host is not stored', () => {
+    const r = at({ e: 'page_view', path: '/', ref: 'l.instagram.com', utm: 'IG_Reel' });
+    expect(blobs(r)?.slice(8, 11)).toEqual(['social', 'instagram', 'ig_reel']);
+    expect(JSON.stringify(r)).not.toContain('l.instagram.com');
+    expect(
+      blobs(at({ e: 'page_view', path: '/learn', ref: 'houser.party' }))?.slice(8, 10),
+    ).toEqual(['site', '']);
+    expect(blobs(at({ e: 'page_view', path: '/', ref: 'blog.example' }))?.slice(8, 10)).toEqual([
+      'referral',
+      '',
+    ]);
+  });
+
+  it('odd referrer or campaign values never lose the page view', () => {
+    expect(at({ e: 'page_view', path: '/', ref: 42, utm: { x: 1 } })).toMatchObject({ ok: true });
+    expect(blobs(at({ e: 'page_view', path: '/', utm: 'not a tag' }))?.[10]).toBe('other');
+  });
+
+  it('ref and utm are page_view only', () => {
+    expect(at({ e: 'game_start', ref: 'google.com' })).toMatchObject({ ok: false });
+    expect(at({ e: 'game_start', utm: 'x' })).toMatchObject({ ok: false });
+  });
+
+  it('installed app and internal flags; wrong types are ignored, not rejected', () => {
+    expect(blobs(at({ e: 'game_start', app: true, int: true }))?.slice(11)).toEqual([
+      'app',
+      '',
+      '',
+      '1',
+    ]);
+    const odd = at({ e: 'game_start', app: 'yes', int: 1, wd: 'true' });
+    expect(odd).toMatchObject({ ok: true });
+    expect(blobs(odd)?.slice(6)).toEqual(HUMAN);
+  });
+
+  it('game_round and practice_round carry the pick and the first-play bucket', () => {
+    const round = at({
+      e: 'game_round',
+      round: 2,
+      difficulty: 'hard',
+      correct: false,
+      hint_used: false,
+      subgenre: 'deep-house',
+      picked: 'soulful-house',
+      days_since_first_play: '7-29',
+    });
+    expect(blobs(round)?.[5]).toBe('7-29');
+    expect(blobs(round)?.[12]).toBe('soulful-house');
+    const practice = at({
+      e: 'practice_round',
+      correct: true,
+      hint_used: true,
+      subgenre: 'afro-house',
+      picked: 'afro-house',
+      days_since_first_play: '0',
+    });
+    expect(blobs(practice)?.[12]).toBe('afro-house');
+    expect(
+      at({
+        e: 'practice_round',
+        correct: true,
+        hint_used: false,
+        subgenre: 'a',
+        picked: 'Not A Slug',
+      }),
+    ).toMatchObject({ ok: false });
+  });
+
+  it('game_complete carries a streak bucket and nothing finer', () => {
+    const done = at({
+      e: 'game_complete',
+      score: 4,
+      hints: 0,
+      streak: '7-13',
+      days_since_first_play: '7-29',
+    });
+    expect(blobs(done)?.[13]).toBe('7-13');
+    expect(blobs(done)?.[5]).toBe('7-29');
+    for (const bad of ['8', 8, '0', '2026-12-01']) {
+      expect(at({ e: 'game_complete', score: 4, hints: 0, streak: bad })).toMatchObject({
+        ok: false,
+      });
+    }
+  });
+
+  it('handleEvent derives the bot labels from the user agent and network, and drops both', () => {
+    const r = handleEvent(
+      request({
+        body: JSON.stringify({ e: 'page_view', path: '/' }),
+        userAgent: 'Mozilla/5.0 (X11; Linux x86_64) HeadlessChrome/131.0',
+        asn: 16509,
+      }),
+    );
+    expect(r).toMatchObject({ status: 204 });
+    if (r.status !== 204) return;
+    expect(r.point.blobs.slice(6, 8)).toEqual(['bot', 'ua']);
+    expect(JSON.stringify(r.point)).not.toContain('16509');
+    expect(JSON.stringify(r.point)).not.toContain('HeadlessChrome');
+    const cloud = handleEvent(request({ asn: 24940 }));
+    expect(cloud.status === 204 && cloud.point.blobs.slice(6, 8)).toEqual(['bot', 'datacenter']);
   });
 });

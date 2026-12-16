@@ -38,6 +38,14 @@ const { title } = Astro.props;
 </BaseLayout>
 
 <script>
+  // Mark this device as Ruslan's (MET-01, D71): its analytics events carry `int` and the metrics
+  // dashboard hides them by default. Only these pages set it; visitors never have it.
+  try {
+    localStorage.setItem('houser:internal', '1');
+  } catch {
+    // Storage blocked: the visits simply stay in the numbers.
+  }
+
   // "Flags (N)": how many "Wrong subgenre?" flags are open (G-01). Refreshed after "Mark handled".
   const flagsLink = document.getElementById('admin-flags-link');
   const showFlagCount = () =>

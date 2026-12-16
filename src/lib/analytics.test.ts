@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { parseEvent } from '../core/analytics-event';
-import { ENDPOINT, eventBody, track } from './analytics';
+import { ENDPOINT, INTERNAL_FLAG, contextProps, eventBody, track } from './analytics';
+
+/** The MET-01 columns (7–15) of an event from a person in a browser tab, not a page view. */
+const HUMAN = ['human', '', '', '', '', 'browser', '', '', ''];
 
 const ctx = { country: 'NL', device: 'desktop' } as const;
 
@@ -28,7 +31,10 @@ describe('game_start cohort bucket (W2-07, D35)', () => {
       });
       expect(parseEvent(body, ctx)).toMatchObject({
         ok: true,
-        point: { indexes: ['game_start'], blobs: ['/daily', '', '', 'NL', 'desktop', bucket] },
+        point: {
+          indexes: ['game_start'],
+          blobs: ['/daily', '', '', 'NL', 'desktop', bucket, ...HUMAN],
+        },
       });
     }
   });
@@ -66,7 +72,7 @@ describe('track', () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
-  it('sends one beacon with the path only, and touches no storage', () => {
+  it('sends one beacon with the path only, and writes no storage', () => {
     const sendBeacon = vi.fn(() => true);
     vi.stubGlobal('navigator', { sendBeacon });
     track('game_complete', { score: 3, hints: 1 });
@@ -77,7 +83,9 @@ describe('track', () => {
     expect(body).not.toContain('date=');
     const storage = (globalThis as unknown as { localStorage: Record<string, unknown> })
       .localStorage;
-    expect(storage['getItem']).not.toHaveBeenCalled();
+    // The one read is Ruslan's own device flag (MET-01); nothing is ever written.
+    expect(storage['getItem']).toHaveBeenCalledWith(INTERNAL_FLAG);
+    expect(storage['getItem']).toHaveBeenCalledTimes(1);
     expect(storage['setItem']).not.toHaveBeenCalled();
   });
 
@@ -102,5 +110,50 @@ describe('track', () => {
     expect(() => track('game_start')).not.toThrow();
     vi.stubGlobal('navigator', undefined);
     expect(() => track('game_start')).not.toThrow();
+  });
+});
+
+describe('contextProps (MET-01, D71)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const stub = (o: {
+    webdriver?: boolean;
+    standalone?: boolean;
+    display?: boolean;
+    flag?: string;
+  }) => {
+    vi.stubGlobal('navigator', { webdriver: o.webdriver ?? false, standalone: o.standalone });
+    vi.stubGlobal('matchMedia', () => ({ matches: o.display ?? false }));
+    vi.stubGlobal('localStorage', { getItem: () => o.flag ?? null });
+  };
+
+  it('is empty for an ordinary browser tab', () => {
+    stub({});
+    expect(contextProps()).toEqual({});
+  });
+
+  it('flags an automated browser, the installed app and the admin device, each only when true', () => {
+    stub({ webdriver: true, display: true, flag: '1' });
+    expect(contextProps()).toEqual({ wd: true, app: true, int: true });
+    stub({ standalone: true });
+    expect(contextProps()).toEqual({ app: true });
+    stub({ flag: '0' });
+    expect(contextProps()).toEqual({});
+  });
+
+  it('survives blocked storage and a missing matchMedia', () => {
+    vi.stubGlobal('navigator', { webdriver: true });
+    vi.stubGlobal('matchMedia', undefined);
+    vi.stubGlobal('localStorage', {
+      getItem: () => {
+        throw new Error('blocked');
+      },
+    });
+    expect(() => contextProps()).not.toThrow();
+    expect(contextProps()).toEqual({ wd: true });
+  });
+
+  it('the server accepts every flag on any event', () => {
+    const body = eventBody('game_start', {}, '/daily', { wd: true, app: true, int: true });
+    expect(parseEvent(body, ctx)).toMatchObject({ ok: true });
   });
 });

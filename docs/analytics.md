@@ -11,18 +11,23 @@ visitor's device, and nothing in a data point can identify a visitor: no IP, no 
 
 ## What is sent
 
-| Event            | Sent by                                        | Props (all strict, anything else is a 400)                                                                |
-| ---------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `page_view`      | inline script in `BaseLayout`, once per load   | `path`                                                                                                    |
-| `game_start`     | `DailyGame` when the player presses Start      | `path`, optional `days_since_first_play` (`0`, `1`, `2-6`, `7-29`, `30+`)                                 |
-| `game_round`     | `DailyGame` after each answer                  | `path`, `round` 1–20, `difficulty`, `correct`, `hint_used`, `subgenre` (the right answer's slug)          |
-| `game_complete`  | `DailyGame` when the score screen appears      | `path`, `score` 0–20, `hints` 0–20                                                                        |
-| `compare_play`   | **not wired yet** (W2-03)                      | `path`, `subgenre` (comparison slug)                                                                      |
-| `share_tap`      | the result screen (W2-06): Share or Save story | `path`, optional `score`, optional `method` (`web_share` / `clipboard` / `story`)                         |
-| `practice_round` | `Practice` after each answer (W2-07)           | `path`, `correct`, `hint_used`, `subgenre` (the right answer's slug). No round number, no difficulty      |
-| `home_sound_on`  | home listening strip (H-01): sound toggled on  | `path`                                                                                                    |
-| `home_listen`    | home listening strip (H-01): a #1 track starts | `path`, `subgenre` (the card's slug)                                                                      |
-| `track_flag`     | reveal's "Wrong subgenre?" (G-01), after a 204 | `path`, `labelled` (the track's label), `suggested` (a slug, or `other`), `source` (`daily` / `practice`) |
+| Event            | Sent by                                        | Props (all strict, anything else is a 400)                                                                                                                              |
+| ---------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `page_view`      | inline script in `BaseLayout`, once per load   | `path`, optional `ref` (the referrer's host only), optional `utm` (the landing URL's `utm_source`)                                                                      |
+| `game_start`     | `DailyGame` when the player presses Start      | `path`, optional `days_since_first_play` (`0`, `1`, `2-6`, `7-29`, `30+`)                                                                                               |
+| `game_round`     | `DailyGame` after each answer                  | `path`, `round` 1–20, `difficulty`, `correct`, `hint_used`, `subgenre` (the right answer's slug), optional `picked` (the chosen slug), optional `days_since_first_play` |
+| `game_complete`  | `DailyGame` when the score screen appears      | `path`, `score` 0–20, `hints` 0–20, optional `days_since_first_play`, optional `streak` (`1`, `2`, `3-6`, `7-13`, `14-29`, `30+`)                                       |
+| `compare_play`   | **not wired yet** (W2-03)                      | `path`, `subgenre` (comparison slug)                                                                                                                                    |
+| `share_tap`      | the result screen (W2-06): Share or Save story | `path`, optional `score`, optional `method` (`web_share` / `clipboard` / `story`)                                                                                       |
+| `practice_round` | `Practice` after each answer (W2-07)           | `path`, `correct`, `hint_used`, `subgenre` (the right answer's slug), optional `picked`, optional `days_since_first_play`. No round number, no difficulty               |
+| `home_sound_on`  | home listening strip (H-01): sound toggled on  | `path`                                                                                                                                                                  |
+| `home_listen`    | home listening strip (H-01): a #1 track starts | `path`, `subgenre` (the card's slug)                                                                                                                                    |
+| `track_flag`     | reveal's "Wrong subgenre?" (G-01), after a 204 | `path`, `labelled` (the track's label), `suggested` (a slug, or `other`), `source` (`daily` / `practice`)                                                               |
+
+**Every event** may also carry three flags, each sent only when true (MET-01, D71): `wd`
+(`navigator.webdriver`: an automated browser), `app` (the installed app, display-mode standalone)
+and `int` (Ruslan's own device: opening any `/admin` page sets `houser:internal` in its storage).
+These and `ref` / `utm` are lenient: a wrong type is ignored, never a reason to drop the event.
 
 `path` is the page path with no query string or fragment and no trailing slash (`/daily`, not
 `/daily/?date=…`). The server cuts a query or fragment off if a client ever sends one.
@@ -37,19 +42,34 @@ client ignores every answer.
 One data point per event. Columns in SQL are `index1`, `blob1…blob6`, `double1…double4`, plus
 Cloudflare's own `timestamp` and `_sample_interval`.
 
-| Column    | Field      | Meaning                                                                                                                                               |
-| --------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `index1`  | event name | `page_view`, `game_start`, `game_round`, `game_complete`, `compare_play`, `share_tap`, `practice_round`, `home_sound_on`, `home_listen`, `track_flag` |
-| `blob1`   | path       | page path (see above)                                                                                                                                 |
-| `blob2`   | subgenre   | `game_round`: the round's right answer. `compare_play`: comparison slug. `home_listen`: the card's slug. `track_flag`: the label. Else `''`           |
-| `blob3`   | difficulty | `easy` / `medium` / `hard` for `game_round`; the share method for `share_tap`; `daily` / `practice` for `track_flag`; else `''`                       |
-| `blob4`   | country    | two-character code from `request.cf.country` (`NL`, `T1` for Tor…), `''` if unknown                                                                   |
-| `blob5`   | device     | `mobile` or `desktop`, from the user agent, which is then dropped                                                                                     |
-| `blob6`   | cohort     | `game_start`: the coarse days-since-first-play bucket (`0`, `1`, `2-6`, `7-29`, `30+`, W2-07); `track_flag`: the pick (slug or `other`); else `''`    |
-| `double1` | round      | 1–5 in `game_round`, else 0                                                                                                                           |
-| `double2` | correct    | 1 / 0 in `game_round`, else 0                                                                                                                         |
-| `double3` | score      | `game_complete` and `share_tap`: 0–5, else 0                                                                                                          |
-| `double4` | hint_used  | `game_round`: 1 / 0. `game_complete`: the number of rounds that used a hint                                                                           |
+| Column    | Field       | Meaning                                                                                                                                                                                                                             |
+| --------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index1`  | event name  | `page_view`, `game_start`, `game_round`, `game_complete`, `compare_play`, `share_tap`, `practice_round`, `home_sound_on`, `home_listen`, `track_flag`                                                                               |
+| `blob1`   | path        | page path (see above)                                                                                                                                                                                                               |
+| `blob2`   | subgenre    | `game_round`: the round's right answer. `compare_play`: comparison slug. `home_listen`: the card's slug. `track_flag`: the label. Else `''`                                                                                         |
+| `blob3`   | difficulty  | `easy` / `medium` / `hard` for `game_round`; the share method for `share_tap`; `daily` / `practice` for `track_flag`; else `''`                                                                                                     |
+| `blob4`   | country     | two-character code from `request.cf.country` (`NL`, `T1` for Tor…), `''` if unknown                                                                                                                                                 |
+| `blob5`   | device      | `mobile` or `desktop`, from the user agent, which is then dropped                                                                                                                                                                   |
+| `blob6`   | cohort      | `game_start`, `game_round`, `practice_round`, `game_complete`: the coarse days-since-first-play bucket (`0`, `1`, `2-6`, `7-29`, `30+`, W2-07; on the last three since MET-01); `track_flag`: the pick (slug or `other`); else `''` |
+| `blob7`   | agent       | `human` or `bot` (MET-01). Rows written before MET-01 have `''`: count them as unlabelled                                                                                                                                           |
+| `blob8`   | bot reason  | `ua` (the user agent says bot, crawler, headless or an HTTP library), `webdriver`, `datacenter` (a cloud provider's network), else `''`. First match in that order                                                                  |
+| `blob9`   | source      | `page_view` only: `site` (a click inside Houser), `direct`, `search`, `social`, `ai`, `referral`; else `''`                                                                                                                         |
+| `blob10`  | source site | `page_view` only: a known site's short name (`google`, `instagram`, `chatgpt`…), else `''`. Never a raw host                                                                                                                        |
+| `blob11`  | campaign    | `page_view` only: `utm_source` in lower case, `other` if it is not a short URL-safe tag, else `''`                                                                                                                                  |
+| `blob12`  | display     | `app` (installed) or `browser`                                                                                                                                                                                                      |
+| `blob13`  | picked      | `game_round`, `practice_round`: the subgenre the player chose (equal to `blob2` when right)                                                                                                                                         |
+| `blob14`  | streak      | `game_complete`: the current streak bucket with this game counted (`1`, `2`, `3-6`, `7-13`, `14-29`, `30+`)                                                                                                                         |
+| `blob15`  | internal    | `1` on Ruslan's own devices, else `''`                                                                                                                                                                                              |
+| `double1` | round       | 1–5 in `game_round`, else 0                                                                                                                                                                                                         |
+| `double2` | correct     | 1 / 0 in `game_round`, else 0                                                                                                                                                                                                       |
+| `double3` | score       | `game_complete` and `share_tap`: 0–5, else 0                                                                                                                                                                                        |
+| `double4` | hint_used   | `game_round`: 1 / 0. `game_complete`: the number of rounds that used a hint                                                                                                                                                         |
+
+**People only:** add `AND blob7 != 'bot' AND blob15 = ''` to any query (unlabelled rows from before
+MET-01 then count as people). Bot labelling is best effort: it catches bots that say so, default
+automation (Playwright, Puppeteer, Selenium) and most scrapers on cloud servers; it misses bots that
+pose as a real browser on a home connection, and labels a few VPN users `datacenter`. Nothing is
+blocked: the labels only change what is counted.
 
 Always use `SUM(_sample_interval)` instead of `COUNT()`, and weight averages by it: Analytics Engine
 may sample at high volume. The layout is fixed in `src/core/analytics-event.ts`; changing it means
@@ -262,6 +282,43 @@ ORDER BY day DESC
 
 Which subgenres people practise most: group by `blob2` the same way as query 6.
 
+### 9. Where visits come from (MET-01)
+
+Landing page views only (not clicks inside Houser), people only:
+
+```sql
+SELECT blob9 AS source, blob10 AS site, blob11 AS campaign, SUM(_sample_interval) AS visits
+FROM houser_events
+WHERE index1 = 'page_view' AND blob9 NOT IN ('site', '') AND blob7 != 'bot' AND blob15 = ''
+  AND timestamp > NOW() - INTERVAL '30' DAY
+GROUP BY source, site, campaign
+ORDER BY visits DESC
+LIMIT 50
+```
+
+### 10. Confusion pairs: what people mistake for what (MET-01)
+
+```sql
+SELECT blob2 AS answer, blob13 AS picked, SUM(_sample_interval) AS times
+FROM houser_events
+WHERE index1 IN ('game_round', 'practice_round') AND double2 = 0 AND blob13 != ''
+  AND blob7 != 'bot' AND blob15 = '' AND timestamp > NOW() - INTERVAL '30' DAY
+GROUP BY answer, picked
+ORDER BY times DESC
+LIMIT 20
+```
+
+### 11. Streaks of finished games (MET-01)
+
+```sql
+SELECT toDate(timestamp) AS day, blob14 AS streak, SUM(_sample_interval) AS games
+FROM houser_events
+WHERE index1 = 'game_complete' AND blob14 != '' AND blob7 != 'bot' AND blob15 = ''
+  AND timestamp > NOW() - INTERVAL '30' DAY
+GROUP BY day, streak
+ORDER BY day DESC, streak
+```
+
 ## Free-tier budget
 
 Everything runs on the Workers Free plan: 100,000 dynamic (Worker) requests per day; static assets
@@ -283,11 +340,19 @@ are free and do not count.
 
 ## Privacy
 
-- No cookie, no `localStorage` or `sessionStorage`, no fingerprint, no visitor id.
-  `src/lib/analytics.ts` reads and writes nothing on the device (a unit test asserts it).
-- Stored: event name, page path, a few game fields, a two-letter country, `mobile` or `desktop`. The
-  request's IP address and user agent are used within the request (country, device class) and not
-  stored. Cloudflare's edge sees IPs as it does for any request to the site.
+- No cookie, no fingerprint, no visitor id, nothing written to the device for analytics.
+  `src/lib/analytics.ts` writes nothing and reads only the internal flag (a unit test asserts it).
+- Stored: event name, page path, a few game fields, a two-letter country, `mobile` or `desktop`, and
+  coarse labels (MET-01): bot or human and why, where a page view came from (a class and a known
+  site's name, never the referrer host or URL), a campaign tag, installed app or browser, and the
+  internal flag. The request's IP address, user agent and network number are used within the request
+  (country, device class, bot label) and not stored.
+- **Streak and pick (MET-01, D71).** `game_complete` adds the current streak as a bucket, worked out
+  on the device like the first-play bucket; the dates stay there. `game_round` and `practice_round`
+  add the subgenre the player chose, which is a game answer, not a fact about the person.
+- **One storage read for analytics:** `houser:internal`, set only by the admin pages (behind
+  Cloudflare Access) on Ruslan's own devices, so his visits can be hidden. Visitors never have it,
+  and nothing is written to a visitor's device for analytics. Cloudflare's edge sees IPs as it does for any request to the site.
 - **Retention (D7) from a coarse bucket, not an id (W2-07).** The game's progress store (the guest's
   own `localStorage`, functional storage for the product) keeps the date of the first play. When a
   game starts, the page works out "days since first play" on the device and sends only a bucket

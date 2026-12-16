@@ -59,13 +59,22 @@ async function playGame(page: Page): Promise<{ rounds: Round[]; hinted: number }
 }
 
 test.describe('page views', () => {
-  test('one page_view beacon per page, path only, as text/plain', async ({ page }) => {
+  test('one page_view beacon per page: path, campaign and context flags, as text/plain', async ({
+    page,
+  }) => {
     const beacons = await captureBeacons(page);
     await page.goto('/learn?utm_source=newsletter#top');
     await expect.poll(() => beacons.length).toBe(1);
     expect(beacons[0]).toEqual({
       contentType: expect.stringContaining('text/plain') as unknown as string,
-      body: { e: 'page_view', path: expect.stringMatching(/^\/learn\/?$/) as unknown as string },
+      // No query or hash in the path; the utm_source rides along as a campaign tag, and Playwright's
+      // browser reports navigator.webdriver, so the server will label it a bot (MET-01, D71).
+      body: {
+        e: 'page_view',
+        path: expect.stringMatching(/^\/learn\/?$/) as unknown as string,
+        utm: 'newsletter',
+        wd: true,
+      },
     });
     // Nothing else follows on an idle page.
     await page.waitForTimeout(300);
@@ -91,7 +100,7 @@ test.describe('game events', () => {
 
     const sent = events();
     // A first game on this device: only the coarse first-play bucket rides along (W2-07, D35).
-    expect(sent[0]).toEqual({ e: 'game_start', path: DAILY, days_since_first_play: '0' });
+    expect(sent[0]).toEqual({ e: 'game_start', path: DAILY, days_since_first_play: '0', wd: true });
     for (const [i, round] of rounds.entries()) {
       expect(sent[i + 1]).toEqual({
         e: 'game_round',
@@ -101,11 +110,25 @@ test.describe('game events', () => {
         correct: i % 2 === 0,
         hint_used: i === 0 && hinted === 1,
         subgenre: round.answer,
+        picked: expect.any(String) as unknown as string,
+        days_since_first_play: '0',
+        wd: true,
       });
+      // The pick is the answer exactly when the round was right (MET-01: confusion pairs).
+      expect(sent[i + 1]?.['picked'] === round.answer).toBe(i % 2 === 0);
     }
-    expect(sent[6]).toEqual({ e: 'game_complete', path: DAILY, score: 3, hints: hinted });
+    // First game on this device: a streak of one, counted with today's game (MET-01).
+    expect(sent[6]).toEqual({
+      e: 'game_complete',
+      path: DAILY,
+      score: 3,
+      hints: hinted,
+      days_since_first_play: '0',
+      streak: '1',
+      wd: true,
+    });
     // The page view for /daily came first, and every body is small.
-    expect(beacons[0]?.body).toEqual({ e: 'page_view', path: DAILY });
+    expect(beacons[0]?.body).toEqual({ e: 'page_view', path: DAILY, wd: true });
     for (const b of beacons) expect(JSON.stringify(b.body).length).toBeLessThan(300);
   });
 
