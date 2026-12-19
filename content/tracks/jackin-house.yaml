@@ -405,6 +405,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: mattei-omich-drop-the-bomb
+    title: Drop the Bomb
+    artist_display: Mattei, Omich
+    providers:
+      deezer_id: 69555135
+      isrc: DEAR41333300
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: claude-vonstroke-deep-throat
     title: Deep Throat
     artist_display: Claude VonStroke
