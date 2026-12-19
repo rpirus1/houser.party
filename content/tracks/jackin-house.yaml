@@ -379,6 +379,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: angelo-ferreri-giuclaudio-groove-district-edit
+    title: Groove District (Edit)
+    artist_display: Angelo Ferreri, Giuclaudio
+    providers:
+      deezer_id: 4418448531
+      isrc: GBLV62620026
+    preview_duration: 30
+    labels:
+      - subgenre: jackin-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: cajmere-dajae-satisfy-original-mix
     title: Satisfy (Original Mix)
     artist_display: Cajmere, Dajaé
