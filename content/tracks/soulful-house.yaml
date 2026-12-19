@@ -2,19 +2,6 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
-  - id: louie-vega-the-martinez-brothers-marc-e-bassy-let-it-go
-    title: Let It Go
-    artist_display: Louie Vega, The Martinez Brothers, Marc E. Bassy
-    providers:
-      deezer_id: 3156075461
-      isrc: QMZQ41626002
-    preview_duration: 30
-    labels:
-      - subgenre: soulful-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: 'Anchor artist: Louie Vega'
   - id: dennis-ferrer-danil-wright-church-lady
     title: Church Lady
     artist_display: Dennis Ferrer, Danil Wright

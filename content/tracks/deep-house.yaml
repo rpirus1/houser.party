@@ -372,6 +372,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: louie-vega-the-martinez-brothers-marc-e-bassy-let-it-go
+    title: Let It Go
+    artist_display: Louie Vega, The Martinez Brothers, Marc E. Bassy
+    providers:
+      deezer_id: 3156075461
+      isrc: QMZQ41626002
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: 'Anchor artist: Louie Vega'
   - id: ron-trent-magic-is
     title: Magic Is
     artist_display: Ron Trent
