@@ -2,19 +2,19 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
-  - id: louie-vega-the-martinez-brothers-marc-e-bassy-let-it-go
-    title: Let It Go
-    artist_display: Louie Vega, The Martinez Brothers, Marc E. Bassy
+  - id: revival-house-project-peyton-you-can-t-hide
+    title: You Can't Hide
+    artist_display: Revival House Project, Peyton
     providers:
-      deezer_id: 3156075461
-      isrc: QMZQ41626002
+      deezer_id: 4437382771
+      isrc: GBLV62628452
     preview_duration: 30
     labels:
       - subgenre: soulful-house
         confidence: 0.9
         source: curator
     status: approved
-    notes: 'Anchor artist: Louie Vega'
+    notes: Added by hand
   - id: dennis-ferrer-danil-wright-church-lady
     title: Church Lady
     artist_display: Dennis Ferrer, Danil Wright
@@ -292,19 +292,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Frankie Knuckles'
-  - id: kerri-chandler-abbielee-let-it-give-me-back-my-love
-    title: Let It (Give Me Back My Love)
-    artist_display: Kerri Chandler, AbbieLee
+  - id: louie-vega-the-martinez-brothers-marc-e-bassy-let-it-go
+    title: Let It Go
+    artist_display: Louie Vega, The Martinez Brothers, Marc E. Bassy
     providers:
-      deezer_id: 2701210182
-      isrc: GBKQU2422771
+      deezer_id: 3156075461
+      isrc: QMZQ41626002
     preview_duration: 30
     labels:
       - subgenre: soulful-house
         confidence: 0.9
         source: curator
-    status: candidate
-    notes: 'Anchor artist: Kerri Chandler'
+    status: approved
+    notes: 'Anchor artist: Louie Vega'
   - id: louie-vega-n-you-up-nico-vega-how-he-works-feat-nico-vega-n
     title: How He Works (feat. Nico Vega) (N-You-Up Remix)
     artist_display: Louie Vega, N-You-Up, Nico Vega

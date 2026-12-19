@@ -253,6 +253,19 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
+  - id: cajmere-dajae-satisfy-original-mix
+    title: Satisfy (Original Mix)
+    artist_display: Cajmere, Dajaé
+    providers:
+      deezer_id: 496495872
+      isrc: USCEI1135304
+    preview_duration: 30
+    labels:
+      - subgenre: chicago-house
+        confidence: 0.9
+        source: curator
+    status: candidate
+    notes: 'Anchor artist: Cajmere'
   - id: maesic-marshall-jefferson-salome-das-life-is-simple-move-you
     title: Life Is Simple (Move Your Body)
     artist_display: Maesic, Marshall Jefferson, Salomé Das
