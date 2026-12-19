@@ -2,6 +2,19 @@
 # status: candidate = found by the script, not yet heard. Only approved tracks are published.
 # The script never edits or removes an existing entry; set `status: rejected` to drop one for good.
 tracks:
+  - id: revival-house-project-peyton-you-can-t-hide
+    title: You Can't Hide
+    artist_display: Revival House Project, Peyton
+    providers:
+      deezer_id: 4437382771
+      isrc: GBLV62628452
+    preview_duration: 30
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: dennis-ferrer-danil-wright-church-lady
     title: Church Lady
     artist_display: Dennis Ferrer, Danil Wright
@@ -279,19 +292,6 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Frankie Knuckles'
-  - id: revival-house-project-peyton-you-can-t-hide
-    title: You Can't Hide
-    artist_display: Revival House Project, Peyton
-    providers:
-      deezer_id: 4437382771
-      isrc: GBLV62628452
-    preview_duration: 30
-    labels:
-      - subgenre: soulful-house
-        confidence: 0.9
-        source: curator
-    status: approved
-    notes: Added by hand
   - id: louie-vega-the-martinez-brothers-marc-e-bassy-let-it-go
     title: Let It Go
     artist_display: Louie Vega, The Martinez Brothers, Marc E. Bassy
