@@ -393,6 +393,19 @@ tracks:
     labels: []
     status: candidate
     notes: 'Anchor artist: Moodymann'
+  - id: kerri-chandler-abbielee-let-it-give-me-back-my-love
+    title: Let It (Give Me Back My Love)
+    artist_display: Kerri Chandler, AbbieLee
+    providers:
+      deezer_id: 2701210182
+      isrc: GBKQU2422771
+    preview_duration: 30
+    labels:
+      - subgenre: deep-house
+        confidence: 0.9
+        source: curator
+    status: candidate
+    notes: 'Anchor artist: Kerri Chandler'
   - id: moodymann-wednesday-night-people
     title: Wednesday Night People
     artist_display: Moodymann

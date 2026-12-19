@@ -305,19 +305,6 @@ tracks:
         source: curator
     status: approved
     notes: Added by hand
-  - id: kerri-chandler-abbielee-let-it-give-me-back-my-love
-    title: Let It (Give Me Back My Love)
-    artist_display: Kerri Chandler, AbbieLee
-    providers:
-      deezer_id: 2701210182
-      isrc: GBKQU2422771
-    preview_duration: 30
-    labels:
-      - subgenre: soulful-house
-        confidence: 0.9
-        source: curator
-    status: candidate
-    notes: 'Anchor artist: Kerri Chandler'
   - id: louie-vega-n-you-up-nico-vega-how-he-works-feat-nico-vega-n
     title: How He Works (feat. Nico Vega) (N-You-Up Remix)
     artist_display: Louie Vega, N-You-Up, Nico Vega
