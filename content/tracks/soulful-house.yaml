@@ -292,6 +292,19 @@ tracks:
         source: curator
     status: approved
     notes: 'Anchor artist: Frankie Knuckles'
+  - id: revival-house-project-peyton-you-can-t-hide
+    title: You Can't Hide
+    artist_display: Revival House Project, Peyton
+    providers:
+      deezer_id: 4437382771
+      isrc: GBLV62628452
+    preview_duration: 30
+    labels:
+      - subgenre: soulful-house
+        confidence: 0.9
+        source: curator
+    status: approved
+    notes: Added by hand
   - id: kerri-chandler-abbielee-let-it-give-me-back-my-love
     title: Let It (Give Me Back My Love)
     artist_display: Kerri Chandler, AbbieLee
